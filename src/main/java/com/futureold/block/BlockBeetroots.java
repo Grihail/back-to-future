@@ -79,13 +79,16 @@ public class BlockBeetroots extends BlockCrops implements ModBlocks.HasVariants 
         }
         int meta = world.getBlockMetadata(x, y, z);
         if (world.getBlockLightValue(x, y + 1, z) >= 9 && age(meta) < MAX_AGE
-            && random.nextInt((int) (25.0F / growthSpeed(world, x, y, z)) + 1) == 0) {
+            && random.nextInt((int) (25.0F / growthSpeed(this, world, x, y, z)) + 1) == 0) {
             world.setBlockMetadataWithNotify(x, y, z, age(meta) + 1, 2);
         }
     }
 
-    /** CropBlock.getGrowthSpeed: the farmland around below (moist counts 3), halved among rows of its kind. */
-    private float growthSpeed(World world, int x, int y, int z) {
+    /**
+     * CropBlock.getGrowthSpeed of a crop block: the farmland around below (moist counts 3), halved among rows of its
+     * kind.
+     */
+    static float growthSpeed(Block self, World world, int x, int y, int z) {
         float speed = 1.0F;
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
@@ -99,15 +102,25 @@ public class BlockBeetroots extends BlockCrops implements ModBlocks.HasVariants 
                 speed += s;
             }
         }
-        boolean horizontal = world.getBlock(x - 1, y, z) == this || world.getBlock(x + 1, y, z) == this;
-        boolean vertical = world.getBlock(x, y, z - 1) == this || world.getBlock(x, y, z + 1) == this;
-        if (horizontal && vertical || world.getBlock(x - 1, y, z - 1) == this
-            || world.getBlock(x + 1, y, z - 1) == this
-            || world.getBlock(x + 1, y, z + 1) == this
-            || world.getBlock(x - 1, y, z + 1) == this) {
+        boolean horizontal = world.getBlock(x - 1, y, z) == self || world.getBlock(x + 1, y, z) == self;
+        boolean vertical = world.getBlock(x, y, z - 1) == self || world.getBlock(x, y, z + 1) == self;
+        if (horizontal && vertical || world.getBlock(x - 1, y, z - 1) == self
+            || world.getBlock(x + 1, y, z - 1) == self
+            || world.getBlock(x + 1, y, z + 1) == self
+            || world.getBlock(x - 1, y, z + 1) == self) {
             speed /= 2.0F;
         }
         return speed;
+    }
+
+    /**
+     * Level.getRawBrightness(pos, 0): the light at a place, of the sky as it is by day (not darkened by the time of
+     * day, as 1.7.10's getBlockLightValue is) or of blocks.
+     */
+    static int rawBrightness(World world, int x, int y, int z) {
+        return Math.max(
+            world.getSavedLightValue(net.minecraft.world.EnumSkyBlock.Sky, x, y, z),
+            world.getSavedLightValue(net.minecraft.world.EnumSkyBlock.Block, x, y, z));
     }
 
     /** Bone meal (and a bee's pollen): one more age, or none (a crop's 2 to 5, a third of it). */

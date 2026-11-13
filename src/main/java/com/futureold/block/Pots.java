@@ -20,6 +20,7 @@ public final class Pots {
             "golden_dandelion",
             "cornflower",
             "lily_of_the_valley",
+            "torchflower",
             "wither_rose",
             "open_eyeblossom",
             "closed_eyeblossom",

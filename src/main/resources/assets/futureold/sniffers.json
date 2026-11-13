@@ -1,0 +1,23 @@
+{
+ "food": [
+  "futureold:torchflower_seeds:0"
+ ],
+ "diggable": [
+  "futureold:cube_29:0",
+  "futureold:cube_29:1",
+  "futureold:cube_30:0",
+  "futureold:cube_42:0",
+  "futureold:pillar_10:0",
+  "minecraft:dirt:0",
+  "minecraft:dirt:1",
+  "minecraft:dirt:2",
+  "minecraft:grass:0"
+ ],
+ "hatch_boost": [
+  "futureold:cube_29:0"
+ ],
+ "digging": [
+  "futureold:torchflower_seeds:0",
+  "futureold:pitcher_pod:0"
+ ]
+}

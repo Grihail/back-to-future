@@ -8664,6 +8664,13 @@
   },
   {
    "ingredients": [
+    "futureold:pitcher_plant:0"
+   ],
+   "result": "minecraft:dye:6",
+   "count": 2
+  },
+  {
+   "ingredients": [
     "minecraft:planks:5"
    ],
    "result": "futureold:dark_oak_button:0",
@@ -9641,6 +9648,13 @@
   },
   {
    "ingredients": [
+    "futureold:plant_0:9"
+   ],
+   "result": "minecraft:dye:14",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "futureold:cube_30:0",
     "minecraft:wheat:0"
    ],
@@ -10130,6 +10144,22 @@
     {
      "id": "weakness",
      "duration": 140
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "futureold:plant_0:9"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "night_vision",
+     "duration": 100
     }
    ]
   },

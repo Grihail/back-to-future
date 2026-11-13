@@ -130,6 +130,12 @@ public final class ModItems {
                         ModBlocks.get("beetroots"),
                         net.minecraft.init.Blocks.farmland);
                     break;
+                case "torchflower_seeds":
+                    item = new ItemModSeeds("torchflower_crop");
+                    break;
+                case "pitcher_pod":
+                    item = new ItemModSeeds("pitcher_crop");
+                    break;
                 case "chorus_fruit":
                     item = new ItemChorusFruit();
                     break;

@@ -172,6 +172,9 @@ public final class ModBlocks {
                 case "frogspawn":
                     GameRegistry.registerBlock(block, BlockFrogspawn.ItemFrogspawn.class, spec.name);
                     break;
+                case "sniffer_egg":
+                    GameRegistry.registerBlock(block, BlockSnifferEgg.ItemSnifferEgg.class, spec.name);
+                    break;
                 case "beehive":
                     GameRegistry.registerBlock(block, BlockBeehive.ItemBeehive.class, spec.name);
                     break;
@@ -406,6 +409,14 @@ public final class ModBlocks {
                 return new BlockFrogspawn(spec, m);
             case "crop":
                 return new BlockBeetroots(spec, m);
+            case "torchflower_crop":
+                return new BlockTorchflowerCrop(spec, m);
+            case "pitcher_crop":
+                return new BlockPitcherCrop(spec, m);
+            case "double_plant":
+                return new BlockPitcherPlant(spec, m);
+            case "sniffer_egg":
+                return new BlockSnifferEgg(spec, m);
             case "chorus_plant":
                 return new BlockChorusPlant(spec, m);
             case "chorus_flower":
@@ -506,6 +517,8 @@ public final class ModBlocks {
                 // Placed by their items (registerSignItems)
                 return true;
             case "crop":
+            case "torchflower_crop":
+            case "pitcher_crop":
                 // Planted by its seeds
                 return true;
             default:

@@ -2573,6 +2573,7 @@
        "futureold:plant_0:7",
        "futureold:plant_0:8",
        "futureold:plant_0:5",
+       "futureold:plant_0:9",
        "futureold:plant_0:1",
        "futureold:plant_0:6",
        "futureold:pale_moss_carpet:0",
@@ -2588,6 +2589,7 @@
        "minecraft:double_plant:2",
        "minecraft:double_plant:3",
        "futureold:hanging_roots:0",
+       "futureold:pitcher_plant:0",
        "futureold:seagrass:0",
        "futureold:tall_seagrass:0",
        "futureold:plant_0:0",
@@ -11095,6 +11097,7 @@
        "futureold:plant_0:7",
        "futureold:plant_0:8",
        "futureold:plant_0:5",
+       "futureold:plant_0:9",
        "futureold:plant_0:1",
        "futureold:plant_0:6",
        "futureold:pale_moss_carpet:0",
@@ -11110,6 +11113,7 @@
        "minecraft:double_plant:2",
        "minecraft:double_plant:3",
        "futureold:hanging_roots:0",
+       "futureold:pitcher_plant:0",
        "futureold:seagrass:0",
        "futureold:tall_seagrass:0",
        "futureold:plant_0:0",
@@ -12076,6 +12080,7 @@
        "futureold:plant_0:7",
        "futureold:plant_0:8",
        "futureold:plant_0:5",
+       "futureold:plant_0:9",
        "futureold:plant_0:1",
        "futureold:plant_0:6",
        "futureold:pale_moss_carpet:0",
@@ -12091,6 +12096,7 @@
        "minecraft:double_plant:2",
        "minecraft:double_plant:3",
        "futureold:hanging_roots:0",
+       "futureold:pitcher_plant:0",
        "futureold:seagrass:0",
        "futureold:tall_seagrass:0",
        "futureold:plant_0:0",
@@ -13282,6 +13288,73 @@
    "water": true
   },
   {
+   "name": "pitcher_crop",
+   "kind": "pitcher_crop",
+   "material": "plants",
+   "sound": "futureold:crop",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pitcher_crop",
+     "tex": [
+      "pitcher_crop_top"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:pitcher_pod:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     },
+     "support": [
+      "minecraft:farmland:*"
+     ]
+    }
+   ],
+   "model": true
+  },
+  {
+   "name": "pitcher_plant",
+   "kind": "double_plant",
+   "material": "plants",
+   "sound": "futureold:crop",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pitcher_plant",
+     "tex": [
+      "pitcher_crop_bottom_stage_4"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "pitcher_plant",
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ]
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "plant_0",
    "kind": "plant",
    "material": "plants",
@@ -13585,6 +13658,35 @@
      "id": "lily_of_the_valley",
      "tex": [
       "lily_of_the_valley"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "shape": [
+      6,
+      10
+     ],
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ]
+    },
+    {
+     "meta": 9,
+     "id": "torchflower",
+     "tex": [
+      "torchflower"
      ],
      "hardness": 0.0,
      "resistance": 0.0,
@@ -14424,6 +14526,7 @@
        "futureold:plant_0:7",
        "futureold:plant_0:8",
        "futureold:plant_0:5",
+       "futureold:plant_0:9",
        "futureold:plant_0:1",
        "futureold:plant_0:6",
        "futureold:pale_moss_carpet:0",
@@ -14439,6 +14542,7 @@
        "minecraft:double_plant:2",
        "minecraft:double_plant:3",
        "futureold:hanging_roots:0",
+       "futureold:pitcher_plant:0",
        "futureold:seagrass:0",
        "futureold:tall_seagrass:0",
        "futureold:plant_0:0",
@@ -17137,6 +17241,29 @@
    "water": true
   },
   {
+   "name": "sniffer_egg",
+   "kind": "sniffer_egg",
+   "material": "rock_soft",
+   "sound": "futureold:metal",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sniffer_egg",
+     "tex": [
+      "sniffer_egg_not_cracked_north"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "sniffer_egg"
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "soul_campfire",
    "kind": "campfire",
    "material": "wood",
@@ -17741,6 +17868,37 @@
      "tool": "hoe",
      "level": 0,
      "light": 0
+    }
+   ]
+  },
+  {
+   "name": "torchflower_crop",
+   "kind": "torchflower_crop",
+   "material": "plants",
+   "sound": "futureold:crop",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "torchflower_crop",
+     "tex": [
+      "torchflower_crop_stage0",
+      "torchflower_crop_stage1"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:torchflower_seeds:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     },
+     "support": [
+      "minecraft:farmland:*"
+     ]
     }
    ]
   },

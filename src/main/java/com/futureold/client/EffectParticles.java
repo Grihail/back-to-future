@@ -239,6 +239,9 @@ public final class EffectParticles {
                 Minecraft.getMinecraft().effectRenderer.addBlockDestroyEffects(x, y, z, b, data >> 12 & 255);
                 return true;
             }
+            case com.futureold.block.BlockSnifferEgg.EGG_CRACK:
+                eggCrack(world, x, y, z, random);
+                return true;
             case com.futureold.block.BlockDecoratedPot.DUST_PLUME:
                 for (int i = 0; i < 7; i++) {
                     Minecraft.getMinecraft().effectRenderer.addEffect(new DustPlume(world, x + 0.5D, y + 1.2D, z + 0.5D));
@@ -613,6 +616,79 @@ public final class EffectParticles {
             if (this.particleAge++ >= this.particleMaxAge) {
                 setDead();
             }
+        }
+    }
+
+    /**
+     * ParticleUtils.spawnParticlesOnBlockFaces of egg crack (LevelEvent.PARTICLES_EGG_CRACK): on each face 3 to 6,
+     * 0.55 off the middle, anywhere across it, moving along it by -0.5 to 0.5 each way.
+     */
+    private static void eggCrack(World world, int x, int y, int z, Random random) {
+        int[][] faces = { { 0, -1, 0 }, { 0, 1, 0 }, { 0, 0, -1 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 } };
+        for (int[] f : faces) {
+            int n = 3 + random.nextInt(4);
+            for (int i = 0; i < n; i++) {
+                double sx = -0.5D + random.nextDouble(), sy = -0.5D + random.nextDouble(),
+                    sz = -0.5D + random.nextDouble();
+                double px = x + 0.5D + (f[0] == 0 ? -0.5D + random.nextDouble() : f[0] * 0.55D);
+                double py = y + 0.5D + (f[1] == 0 ? -0.5D + random.nextDouble() : f[1] * 0.55D);
+                double pz = z + 0.5D + (f[2] == 0 ? -0.5D + random.nextDouble() : f[2] * 0.55D);
+                Minecraft.getMinecraft().effectRenderer.addEffect(
+                    new EggCrack(
+                        world,
+                        px,
+                        py,
+                        pz,
+                        f[0] == 0 ? sx : 0.0D,
+                        f[1] == 0 ? sy : 0.0D,
+                        f[2] == 0 ? sz : 0.0D));
+            }
+        }
+    }
+
+    /**
+     * SuspendedTownParticle of EggCrackProvider: the glint sprite, white, 0.5 to 1.1 of a particle's size; the speed
+     * given spread as a particle's (Particle's constructor) and slowed to 0.02 of it, then by 0.99 a tick, through
+     * blocks and without gravity, for 20 / (0.2..1) ticks.
+     */
+    private static final class EggCrack extends Own {
+
+        EggCrack(World world, double x, double y, double z, double xa, double ya, double za) {
+            super(world, x, y, z);
+            double vx = xa + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double vy = ya + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double vz = za + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double speed = (this.rand.nextFloat() + this.rand.nextFloat() + 1.0F) * 0.15F;
+            double dd = Math.sqrt(vx * vx + vy * vy + vz * vz);
+            this.motionX = vx / dd * speed * 0.4F * 0.02F;
+            this.motionY = (vy / dd * speed * 0.4F + 0.1F) * 0.02F;
+            this.motionZ = vz / dd * speed * 0.4F * 0.02F;
+            this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
+            setSize(0.02F, 0.02F);
+            this.particleScale *= this.rand.nextFloat() * 0.6F + 0.5F;
+            this.particleMaxAge = (int) (20.0D / (this.rand.nextFloat() * 0.8D + 0.2D));
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return GLINT;
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            this.posX += this.motionX;
+            this.posY += this.motionY;
+            this.posZ += this.motionZ;
+            this.motionX *= 0.99D;
+            this.motionY *= 0.99D;
+            this.motionZ *= 0.99D;
         }
     }
 

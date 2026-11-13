@@ -54,6 +54,9 @@ public class CommonProxy {
     /** A guardian's beam starts: its looping sound (client; entity event 21). */
     public void guardianAttackSound(com.futureold.entity.EntityGuardian guardian) {}
 
+    /** The sniffer's digging sound (entity event 63, the client's SnifferSoundInstance). */
+    public void snifferDiggingSound(com.futureold.entity.EntitySniffer sniffer) {}
+
     /** A charged spear hit, of this player (client; from the network thread). */
     public void kineticHit(int entityId) {}
 

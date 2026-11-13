@@ -841,6 +841,16 @@
    ]
   },
   {
+   "name": "sniffer_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sniffer_spawn_egg",
+     "tex": "sniffer_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1527,6 +1537,26 @@
      "meta": 0,
      "id": "goat_horn",
      "tex": "goat_horn"
+    }
+   ]
+  },
+  {
+   "name": "torchflower_seeds",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "torchflower_seeds",
+     "tex": "torchflower_seeds"
+    }
+   ]
+  },
+  {
+   "name": "pitcher_pod",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pitcher_pod",
+     "tex": "pitcher_pod"
     }
    ]
   },

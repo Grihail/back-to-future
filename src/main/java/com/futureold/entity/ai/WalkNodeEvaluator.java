@@ -30,7 +30,16 @@ public class WalkNodeEvaluator extends NodeEvaluator {
     private final Node[] reusableNeighbors = new Node[4];
 
     @Override
+    public void prepare(AiMob owner) {
+        super.prepare(owner);
+        owner.onPathfindingStart();
+    }
+
+    @Override
     public void done() {
+        if (this.owner != null) {
+            this.owner.onPathfindingDone();
+        }
         this.pathTypesByPosCacheByMob.clear();
         this.collisionCache.clear();
         super.done();

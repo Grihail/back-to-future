@@ -364,6 +364,18 @@ public final class Brain<E extends EntityCreature> {
                     m.setTag("value", gp);
                     break;
                 }
+                case GLOBAL_POS_LIST: {
+                    net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
+                    for (Object o : (List<?>) s.value) {
+                        int[] g = (int[]) o;
+                        NBTTagCompound gp = new NBTTagCompound();
+                        gp.setString("dimension", dimensionKey(g[0]));
+                        gp.setIntArray("pos", new int[] { g[1], g[2], g[3] });
+                        list.appendTag(gp);
+                    }
+                    m.setTag("value", list);
+                    break;
+                }
                 default:
                     m.setTag("value", new NBTTagCompound());
                     break;
@@ -417,6 +429,22 @@ public final class Brain<E extends EntityCreature> {
                             value = new int[] { dim, p[0], p[1], p[2] };
                         }
                     }
+                    break;
+                }
+                case GLOBAL_POS_LIST: {
+                    List<int[]> list = new java.util.ArrayList<>();
+                    if (v instanceof net.minecraft.nbt.NBTTagList) {
+                        net.minecraft.nbt.NBTTagList l = (net.minecraft.nbt.NBTTagList) v;
+                        for (int i = 0; i < l.tagCount(); i++) {
+                            NBTTagCompound gp = l.getCompoundTagAt(i);
+                            int[] p = gp.getIntArray("pos");
+                            Integer dim = dimensionOf(gp.getString("dimension"));
+                            if (p.length == 3 && dim != null) {
+                                list.add(new int[] { dim, p[0], p[1], p[2] });
+                            }
+                        }
+                    }
+                    value = list;
                     break;
                 }
                 default:

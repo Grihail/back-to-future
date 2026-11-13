@@ -28,6 +28,12 @@ public interface AiMob {
         return null;
     }
 
+    /** Mob.onPathfindingStart: before a path is looked for on land or in the air (WalkNodeEvaluator.prepare). */
+    default void onPathfindingStart() {}
+
+    /** Mob.onPathfindingDone: after it (WalkNodeEvaluator.done). */
+    default void onPathfindingDone() {}
+
     /** Mob.getHeadRotSpeed. */
     default int getHeadRotSpeed() {
         return 10;

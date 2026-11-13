@@ -54,9 +54,9 @@ public final class Leashes {
         void setAngularMomentum(double m);
     }
 
-    /** supportQuadLeash: the horses and camels (AbstractHorse; not the llamas). */
+    /** supportQuadLeash: the horses and camels (AbstractHorse; not the llamas), the sniffer. */
     public static boolean supportQuadLeash(Entity e) {
-        return e instanceof EntityHorse || e instanceof EntityCamel;
+        return e instanceof EntityHorse || e instanceof EntityCamel || e instanceof EntitySniffer;
     }
 
     /**

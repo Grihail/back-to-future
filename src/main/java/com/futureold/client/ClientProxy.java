@@ -282,6 +282,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void snifferDiggingSound(com.futureold.entity.EntitySniffer sniffer) {
+        SnifferSound.play(sniffer);
+    }
+
+    @Override
     public void kineticHit(int entityId) {
         Minecraft.getMinecraft()
             .func_152344_a(() -> SpearRender.onKineticHit(entityId));
@@ -603,6 +608,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityGoat.class, new RenderGoat());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityArmadillo.class, new RenderArmadillo());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntitySniffer.class, new RenderSniffer());
         RenderNautilus nautilus = new RenderNautilus();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);

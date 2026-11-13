@@ -230,6 +230,7 @@ public final class PathTypes {
     private static final java.util.Set<String> NOT_PATHFINDABLE = new java.util.HashSet<>(
         java.util.Arrays.asList(
             "bed",
+            "sniffer_egg",
             "lava_cauldron",
             "dragon_head",
             "azalea",

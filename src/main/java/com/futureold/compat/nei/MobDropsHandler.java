@@ -54,6 +54,7 @@ import org.lwjgl.opengl.GL12;
 
 import com.futureold.FutureOld;
 import com.futureold.block.BannerPatterns;
+import com.futureold.block.ModBlocks;
 import com.futureold.content.Refs;
 import com.futureold.entity.EntityCamel;
 import com.futureold.entity.EntityFrog;
@@ -471,7 +472,8 @@ public class MobDropsHandler extends TemplateRecipeHandler {
      * a creeper's disc (EntityCreeper.onDeath and EntityModSkeleton.Drops), the discs of ItemModRecord.Drops, a slime and
      * a magma cube eaten by a frog (EntityFrog.Food), and what mobs wear: a pig's saddle (EntityPig.dropFewItems),
      * horses' saddle, armor and chest (EntityHorse.dropChestItems), a wolf's armor (WolfArmor), the mod's mounts'
-     * (their dropEquipment), a goat's horns, which its rams break off (EntityGoat.dropHorn), and an armadillo's scutes, shed and brushed off.
+     * (their dropEquipment), a goat's horns, which its rams break off (EntityGoat.dropHorn), an armadillo's scutes, shed and
+     * brushed off, and a sniffer's seeds, dug up, and egg, laid when bred.
      */
     private static void specials(Mob m) {
         EntityLiving e = m.entity;
@@ -627,6 +629,21 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                     m.special(new Drop(s).when("armadillo_brush"));
                 }
             }
+        }
+        if (e instanceof com.futureold.entity.EntitySniffer) {
+            // not of its death: what an adult digs up (gameplay/sniffer_digging), the egg a bred pair lays
+            List<ItemStack> dug = new ArrayList<>();
+            for (String ref : com.futureold.entity.EntitySniffer.data().digging) {
+                ItemStack s = Refs.stack(ref, 1);
+                if (s != null) {
+                    dug.add(s);
+                }
+            }
+            if (!dug.isEmpty()) {
+                m.special(oneOf(dug.toArray(new ItemStack[0])).when("sniffer_digging"));
+            }
+            m.special(new Drop(new ItemStack(ModBlocks.get("sniffer_egg"), 1, ModBlocks.metaOf("sniffer_egg")))
+                .when("sniffer_egg"));
         }
     }
 

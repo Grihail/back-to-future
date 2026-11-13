@@ -87,6 +87,7 @@ public class ItemModSpawnEgg extends Item {
             case "piglin_brute":
             case "goat":
             case "armadillo":
+            case "sniffer":
                 this.entity = com.futureold.FutureOld.MOD_ID + "." + m;
                 this.type = 0;
                 break;
@@ -270,7 +271,11 @@ public class ItemModSpawnEgg extends Item {
             }
             EntityLiving offspring = (EntityLiving) e;
             if (offspring instanceof EntityAgeable) {
-                ((EntityAgeable) offspring).setGrowingAge(-24000);
+                // AgeableMob.setBaby: its getBabyStartAge (the sniffer's -48000)
+                ((EntityAgeable) offspring).setGrowingAge(
+                    offspring instanceof com.futureold.entity.EntitySniffer
+                        ? com.futureold.entity.EntitySniffer.BABY_START_AGE
+                        : -24000);
             } else if (offspring instanceof EntityZombie) {
                 ((EntityZombie) offspring).setChild(true);
             } else if (offspring instanceof com.futureold.entity.EntityPiglin) {

@@ -1371,6 +1371,17 @@ public class EntityBee extends EntityAnimal implements AiMob {
                 Block b = world.getBlock(x, y, z);
                 int meta = world.getBlockMetadata(x, y, z);
                 int grown = -1;
+                if (b instanceof com.futureold.block.BlockTorchflowerCrop) {
+                    // A CropBlock: its next age, the torchflower after the last
+                    com.futureold.block.BlockTorchflowerCrop.growByBee(world, x, y, z);
+                    world.playAuxSFX(2005, x, y, z, 15);
+                    EntityBee.this.numCropsGrownSincePollination++;
+                    continue;
+                }
+                if (b instanceof com.futureold.block.BlockPitcherCrop) {
+                    // Of bee_growables, but no CropBlock, stem, berry bush or cave vines: not grown
+                    continue;
+                }
                 if (b instanceof com.futureold.block.BlockBeetroots) {
                     grown = com.futureold.block.BlockBeetroots.nextAge(meta);
                 } else if (b instanceof BlockCrops) {

@@ -32,7 +32,9 @@ public final class Memory<T> {
         UUID,
         POS,
         /** GlobalPos.CODEC: {"dimension": its key, "pos": three ints}; an int[] {dimension id, x, y, z} here. */
-        GLOBAL_POS
+        GLOBAL_POS,
+        /** Codec.list(GlobalPos.CODEC): a list of them (a List of int[] here). */
+        GLOBAL_POS_LIST
     }
 
     public static final Memory<List<EntityLivingBase>> NEAREST_LIVING_ENTITIES = new Memory<>("mobs", Codec.NONE);
@@ -80,6 +82,13 @@ public final class Memory<T> {
     public static final Memory<Boolean> DIG_COOLDOWN = new Memory<>("dig_cooldown", Codec.UNIT);
     public static final Memory<Boolean> ROAR_SOUND_COOLDOWN = new Memory<>("roar_sound_cooldown", Codec.UNIT);
     public static final Memory<Boolean> SNIFF_COOLDOWN = new Memory<>("sniff_cooldown", Codec.UNIT);
+    /** The sniffer's: where it dug (each {dimension id, x, y, z}), the place it goes sniffing, digging, happy. */
+    public static final Memory<List<int[]>> SNIFFER_EXPLORED_POSITIONS = new Memory<>(
+        "sniffer_explored_positions",
+        Codec.GLOBAL_POS_LIST);
+    public static final Memory<int[]> SNIFFER_SNIFFING_TARGET = new Memory<>("sniffer_sniffing_target", Codec.NONE);
+    public static final Memory<Boolean> SNIFFER_DIGGING = new Memory<>("sniffer_digging", Codec.NONE);
+    public static final Memory<Boolean> SNIFFER_HAPPY = new Memory<>("sniffer_happy", Codec.NONE);
     public static final Memory<Boolean> TOUCH_COOLDOWN = new Memory<>("touch_cooldown", Codec.UNIT);
     public static final Memory<Boolean> VIBRATION_COOLDOWN = new Memory<>("vibration_cooldown", Codec.UNIT);
     public static final Memory<Boolean> SONIC_BOOM_COOLDOWN = new Memory<>("sonic_boom_cooldown", Codec.UNIT);

@@ -127,6 +127,11 @@ public final class LeashRender {
         return quadOffsets(c.width, c.height, 0.02D, 0.48D, 0.25D, 0.82D);
     }
 
+    /** Sniffer.getQuadLeashOffsets (its size by its state and age). */
+    private static double[][] snifferQuadOffsets(com.futureold.entity.EntitySniffer s) {
+        return quadOffsets(s.width, s.height, -0.01D, 0.63D, 0.38D, 1.15D);
+    }
+
     /** HappyGhast.getQuadLeashHolderOffsets. */
     private static double[][] ghastHolderOffsets(com.futureold.entity.EntityHappyGhast g) {
         return quadOffsets(g.width, g.height, -0.03125D, 0.4375D, 0.46875D, 0.03125D);
@@ -155,19 +160,20 @@ public final class LeashRender {
     }
 
     /**
-     * The leash of a mob drawn at (x, y, z), its feet relative to the view; a horse's to a happy ghast four straight
-     * ropes, from its corners to the ghast's (EntityRenderer's quadConnection).
+     * The leash of a mob drawn at (x, y, z), its feet relative to the view; a horse's, camel's or sniffer's to a happy
+     * ghast four straight ropes, from its corners to the ghast's (EntityRenderer's quadConnection).
      */
     public static void render(EntityLiving e, double x, double y, double z, float partial) {
         Entity holder = e.getLeashedToEntity();
         if (holder == null) {
             return;
         }
-        if (holder instanceof com.futureold.entity.EntityHappyGhast
-            && (e instanceof EntityHorse || e instanceof com.futureold.entity.EntityCamel)) {
+        if (holder instanceof com.futureold.entity.EntityHappyGhast && com.futureold.entity.Leashes.supportQuadLeash(e)) {
             com.futureold.entity.EntityHappyGhast g = (com.futureold.entity.EntityHappyGhast) holder;
             double[][] mine = e instanceof EntityHorse ? horseQuadOffsets((EntityHorse) e)
-                : camelQuadOffsets((com.futureold.entity.EntityCamel) e);
+                : e instanceof com.futureold.entity.EntitySniffer
+                    ? snifferQuadOffsets((com.futureold.entity.EntitySniffer) e)
+                    : camelQuadOffsets((com.futureold.entity.EntityCamel) e);
             double[][] its = ghastHolderOffsets(g);
             double a = lerp(partial, e.prevRenderYawOffset, e.renderYawOffset) * Math.PI / 180.0D;
             double ga = lerp(partial, g.prevRenderYawOffset, g.renderYawOffset) * Math.PI / 180.0D;
