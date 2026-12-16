@@ -114,7 +114,11 @@ public final class LegacyTable {
     private static final Set<String> HUGE_MUSHROOM_BLOCKS = Set.of("minecraft:brown_mushroom_block",
         "minecraft:red_mushroom_block", "minecraft:mushroom_stem");
 
-    /** The row with most properties alike (the lowest meta of equals). */
+    /**
+     * The row with most faces alike; of equals the one that keeps more of the state's skin faces, then the lowest meta.
+     * 26.4's red mushroom has the skin on one side only of the middle block of a cap's side (no skin on top, under
+     * another cap block): 1.7.10 has that side with the top (a hidden face) or pores all around, as far from the state.
+     */
     private static @Nullable Row nearest(List<Row> rows, Map<String, String> values) {
         Row best = null;
         int bestScore = -1;
@@ -122,7 +126,8 @@ public final class LegacyTable {
             int score = 0;
             for (Map.Entry<String, String> p : r.properties.entrySet()) {
                 if (p.getValue().equals(values.get(p.getKey()))) {
-                    score++;
+                    // a face alike outweighs every skin face (six at most)
+                    score += "true".equals(p.getValue()) ? 9 : 8;
                 }
             }
             if (score > bestScore || score == bestScore && r.meta < best.meta) {
