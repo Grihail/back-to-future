@@ -83,9 +83,54 @@ public final class SignNet {
         net.registerMessage(WaterlogCellHandler.class, MsgCell.class, 28, Side.CLIENT);
         net.registerMessage(SpectatorHandler.class, SpectatorMsg.class, 29, Side.CLIENT);
         net.registerMessage(SwitchModeHandler.class, SwitchMode.class, 30, Side.SERVER);
+        net.registerMessage(IdsHandler.class, IdsMsg.class, 31, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
+    }
+
+    // ------------------------------------------------------------------ the numbers of effects, enchantments and
+    // biomes (FixedIds): the server's, at the login
+
+    public static void sendIds(EntityPlayerMP player) {
+        IdsMsg msg = new IdsMsg();
+        msg.ids.putAll(com.futureold.FixedIds.all());
+        net.sendTo(msg, player);
+    }
+
+    public static final class IdsMsg implements IMessage {
+
+        public final java.util.Map<String, Integer> ids = new java.util.TreeMap<>();
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            for (int n = buf.readShort(); n > 0; n--) {
+                String name = ByteBufUtils.readUTF8String(buf);
+                this.ids.put(name, buf.readInt());
+            }
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeShort(this.ids.size());
+            for (java.util.Map.Entry<String, Integer> e : this.ids.entrySet()) {
+                ByteBufUtils.writeUTF8String(buf, e.getKey());
+                buf.writeInt(e.getValue());
+            }
+        }
+    }
+
+    public static final class IdsHandler implements IMessageHandler<IdsMsg, IMessage> {
+
+        @Override
+        public IMessage onMessage(IdsMsg m, MessageContext ctx) {
+            String differences = com.futureold.FixedIds.differences(m.ids);
+            if (!differences.isEmpty()) {
+                FutureOld.LOGGER.error("The server's ids are not this game's:{}", differences);
+                FutureOld.proxy.wrongIds(differences);
+            }
+            return null;
+        }
     }
 
     // ------------------------------------------------------------------ waterlogging (waterlog/): the cells holding a

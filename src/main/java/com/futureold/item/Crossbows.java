@@ -18,6 +18,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 import com.futureold.entity.Arrows;
 import com.futureold.entity.EntityModFirework;
@@ -36,14 +37,12 @@ import com.grihail.modernposes.api.ModernHands;
  * <li>Quick Charge (I to III, weight 5, cost 12 + 20 a level to 50): crossbow_charge_time 0.25 s less a level, and its
  * charging sounds (quick_charge_1 to 3 at the start, loading_end at the end, none in the middle).</li>
  * </ul>
- * Their ids are the first free ones from 90 (1.7.10's enchantments are numbered), after the trident's.
+ * Their ids (FixedIds) are the first free ones from 90 (1.7.10's enchantments are numbered), after the trident's.
  * <p>
  * The charged projectiles (DataComponents.CHARGED_PROJECTILES) are the item's "ChargedProjectiles": each a stack, a
  * free copy marked "Intangible" (DataComponents.INTANGIBLE_PROJECTILE).
  */
 public final class Crossbows {
-
-    private static final int FIRST_ID = 90;
 
     /** CrossbowItem's numbers. */
     public static final float MAX_CHARGE_DURATION = 1.25F;
@@ -69,13 +68,8 @@ public final class Crossbows {
     }
 
     private static Enchantment create(Kind kind) {
-        for (int id = FIRST_ID; id < Enchantment.enchantmentsList.length; id++) {
-            if (Enchantment.enchantmentsList[id] == null) {
-                return new CrossbowEnchantment(id, kind);
-            }
-        }
-        FutureOld.LOGGER.error("No free enchantment id for {}", kind.name);
-        return null;
+        int id = FixedIds.enchantment(kind.name);
+        return id < 0 ? null : new CrossbowEnchantment(id, kind);
     }
 
     private enum Kind {

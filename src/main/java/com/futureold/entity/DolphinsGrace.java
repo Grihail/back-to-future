@@ -4,6 +4,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -14,7 +15,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * it to a player swimming near. It acts in LivingEntity.travelInWater only: the water's drag is 0.96 instead of 0.8
  * (0.9 sprinting) sideways. So a nautilus, whose travelInWater is its own, does not feel it, nor does a rider (they do
  * not travel). Its drag is applied with Depth Strider's, on 1.7.10's water move and on Modern Poses' swimming
- * (entity/WaterMovement). Its id is the first free one after the breath of the nautilus's.
+ * (entity/WaterMovement). Its id (FixedIds) is the first free one after the breath of the nautilus's.
  */
 public final class DolphinsGrace extends Potion {
 
@@ -27,18 +28,10 @@ public final class DolphinsGrace extends Potion {
 
     /** Registers the effect (pre-init, after the breath of the nautilus). */
     public static void register() {
-        Potion[] types = Potion.potionTypes;
-        int id = -1;
-        for (int i = 26; id < 0 && i < types.length; i++) {
-            if (types[i] == null) {
-                id = i;
-            }
+        int id = FixedIds.potion("dolphins_grace");
+        if (id >= 0) {
+            GRACE = FixedIds.made("dolphins_grace", new DolphinsGrace(id));
         }
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for dolphin's grace (dolphins will not give it)");
-            return;
-        }
-        GRACE = new DolphinsGrace(id);
     }
 
     public static boolean has(EntityLivingBase e) {

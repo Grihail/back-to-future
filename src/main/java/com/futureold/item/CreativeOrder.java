@@ -256,6 +256,15 @@ public final class CreativeOrder {
         return out;
     }
 
+    /** All the tabs' stacks in their order (compat/nei/CreativeSort). */
+    public static List<ItemStack> all() {
+        List<ItemStack> out = new ArrayList<>();
+        for (List<ItemStack> tab : contents()) {
+            out.addAll(tab);
+        }
+        return out;
+    }
+
     /** One of 26.3's tabs, at the place of a vanilla one. */
     public static final class Tab extends CreativeTabs {
 

@@ -4,6 +4,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -13,7 +14,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * 26.3's breath of the nautilus (MobEffects.BREATH_OF_THE_NAUTILUS: beneficial, color 65518), which 1.7.10 lacks: a
  * nautilus gives it to its rider. Under water its holder's air neither runs out (MobEffectUtil.hasWaterBreathing:
  * MixinEntityLivingBase.decreaseAirSupply) nor fills (shouldEffectsRefillAirsupply), as 1.7.10's water breathing
- * keeps it. Its id is the first free one after darkness's; its icon is 26.3's sprite.
+ * keeps it. Its id (FixedIds) is the first free one after darkness's; its icon is 26.3's sprite.
  */
 public final class BreathOfTheNautilus extends Potion {
 
@@ -26,18 +27,10 @@ public final class BreathOfTheNautilus extends Potion {
 
     /** Registers the effect (pre-init, after darkness). */
     public static void register() {
-        Potion[] types = Potion.potionTypes;
-        int id = -1;
-        for (int i = 26; id < 0 && i < types.length; i++) {
-            if (types[i] == null) {
-                id = i;
-            }
+        int id = FixedIds.potion("breath_of_the_nautilus");
+        if (id >= 0) {
+            BREATH = FixedIds.made("breath_of_the_nautilus", new BreathOfTheNautilus(id));
         }
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for the breath of the nautilus (nautiluses will not give it)");
-            return;
-        }
-        BREATH = new BreathOfTheNautilus(id);
     }
 
     public static boolean has(EntityLivingBase e) {

@@ -4,6 +4,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -13,7 +14,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * 26.3's hero of the village (MobEffects.HERO_OF_THE_VILLAGE: beneficial, color 4521796), which 1.7.10 lacks: a
  * villager's prices are lower for a hero (Villager.updateSpecialPrices: 0.3 and 0.0625 a level above I of the first
  * cost, at least 1: entity/Villagers) and villagers throw a hero gifts (VillagerAi.GiveGiftToHero). A raid won gives it
- * to the raid's heroes for 40 minutes, of the raid's level (entity/Raid). Its id is the first free one from 26 (after
+ * to the raid's heroes for 40 minutes, of the raid's level (entity/Raid). Its id (FixedIds) is the first free one from 26 (after
  * the mod's others); its icon is 26.3's sprite.
  */
 public final class HeroOfTheVillage extends Potion {
@@ -27,14 +28,10 @@ public final class HeroOfTheVillage extends Potion {
 
     /** Registers the effect (pre-init). */
     public static void register() {
-        Potion[] types = Potion.potionTypes;
-        for (int i = 26; i < types.length; i++) {
-            if (types[i] == null) {
-                HERO = new HeroOfTheVillage(i);
-                return;
-            }
+        int id = FixedIds.potion("hero_of_the_village");
+        if (id >= 0) {
+            HERO = FixedIds.made("hero_of_the_village", new HeroOfTheVillage(id));
         }
-        FutureOld.LOGGER.error("No free potion id for hero of the village");
     }
 
     public static boolean isHero(EntityLivingBase e) {

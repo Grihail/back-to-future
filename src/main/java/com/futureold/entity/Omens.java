@@ -10,6 +10,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -26,7 +27,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * ("raid_omen_position" in the player's data). RaidOmenMobEffect: at its last tick it starts (or extends) the raid
  * there (entity/Raids.createOrExtendRaid) and forgets the place.
  * <p>
- * Their ids are the first free ones after the glowing's; their icons 26.3's sprites. 1.7.10 has no effects without
+ * Their ids (FixedIds) are the first free ones after the glowing's; their icons 26.3's sprites. 1.7.10 has no effects without
  * particles (26.3's bottle hides bad omen's) nor raid and trial omens' own sprites: all show the effect's colored
  * swirls.
  */
@@ -99,36 +100,20 @@ public final class Omens {
         }
     }
 
-    private static int freeId() {
-        Potion[] types = Potion.potionTypes;
-        for (int i = 26; i < types.length; i++) {
-            if (types[i] == null) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
     /** Registers the effects (pre-init, after the glowing). */
     public static void register() {
-        int id = freeId();
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for bad omen (the ominous bottle will do nothing)");
-            return;
+        int id = FixedIds.potion("bad_omen");
+        if (id >= 0) {
+            BAD_OMEN = FixedIds.made("bad_omen", new Effect(id, 745784, "bad_omen"));
         }
-        BAD_OMEN = new Effect(id, 745784, "bad_omen");
-        id = freeId();
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for raid omen (bad omen will not turn into it)");
-            return;
+        id = FixedIds.potion("raid_omen");
+        if (id >= 0) {
+            RAID_OMEN = FixedIds.made("raid_omen", new RaidOmen(id));
         }
-        RAID_OMEN = new RaidOmen(id);
-        id = freeId();
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for trial omen (trial spawners will not turn ominous)");
-            return;
+        id = FixedIds.potion("trial_omen");
+        if (id >= 0) {
+            TRIAL_OMEN = FixedIds.made("trial_omen", new Effect(id, 1484454, "trial_omen"));
         }
-        TRIAL_OMEN = new Effect(id, 1484454, "trial_omen");
     }
 
     /** OminousBottleAmplifier.onConsume: bad omen of this level for 100 minutes. */

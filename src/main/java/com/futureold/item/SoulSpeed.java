@@ -22,6 +22,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 import com.futureold.block.ModBlocks;
 import com.futureold.entity.Elytra;
@@ -41,11 +42,10 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * <li>tick, every 5 ticks it walks on them on the ground (not flying): a soul particle at its feet thrown back from its
  * movement (the client's), and 35 times in 100 the soul escape sound (0.6, pitch 0.6 to 1).</li>
  * </ul>
- * Its id is the first free one from 90 (1.7.10's enchantments are numbered), after the crossbow's.
+ * Its id (FixedIds) is the first free one from 90 (1.7.10's enchantments are numbered), after the crossbow's.
  */
 public final class SoulSpeed extends Enchantment {
 
-    private static final int FIRST_ID = 90;
     /** The speed modifier's id (26.3's "minecraft:enchantment.soul_speed"). */
     public static final UUID MODIFIER = UUID.fromString("87f46a96-686f-4796-b035-22e16ee9e038");
 
@@ -58,13 +58,10 @@ public final class SoulSpeed extends Enchantment {
 
     /** Call in pre-init after the crossbow's. */
     public static void register() {
-        for (int id = FIRST_ID; id < Enchantment.enchantmentsList.length; id++) {
-            if (Enchantment.enchantmentsList[id] == null) {
-                SOUL_SPEED = new SoulSpeed(id);
-                return;
-            }
+        int id = FixedIds.enchantment("soul_speed");
+        if (id >= 0) {
+            SOUL_SPEED = new SoulSpeed(id);
         }
-        FutureOld.LOGGER.error("No free enchantment id for Soul Speed");
     }
 
     @Override

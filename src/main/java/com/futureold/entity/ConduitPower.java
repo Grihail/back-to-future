@@ -5,6 +5,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -24,7 +25,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * <li>night vision under water (LightmapRenderStateExtractor): with no night vision, the eyes' getting used to the
  * water (client/WaterView) brightens the light as night vision would (MixinEntityRendererLightmap).</li>
  * </ul>
- * Its id is the first free one after dolphin's grace's; its icon is 26.3's sprite.
+ * Its id (FixedIds) is the first free one after dolphin's grace's; its icon is 26.3's sprite.
  */
 public final class ConduitPower extends Potion {
 
@@ -37,18 +38,10 @@ public final class ConduitPower extends Potion {
 
     /** Registers the effect (pre-init, after dolphin's grace). */
     public static void register() {
-        Potion[] types = Potion.potionTypes;
-        int id = -1;
-        for (int i = 26; id < 0 && i < types.length; i++) {
-            if (types[i] == null) {
-                id = i;
-            }
+        int id = FixedIds.potion("conduit_power");
+        if (id >= 0) {
+            POWER = FixedIds.made("conduit_power", new ConduitPower(id));
         }
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for conduit power (conduits will not give it)");
-            return;
-        }
-        POWER = new ConduitPower(id);
     }
 
     public static boolean has(EntityLivingBase e) {

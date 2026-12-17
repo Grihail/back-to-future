@@ -22,6 +22,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 import com.futureold.entity.Armor;
 import com.futureold.entity.Elytra;
@@ -56,7 +57,6 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public final class Maces {
 
-    private static final int FIRST_ID = 90;
     /** LevelEvent.PARTICLES_SMASH_ATTACK (unused by 1.7.10), its data the particles' count. */
     public static final int SMASH_PARTICLES = 2013;
     /** ServerPlayer.spawnExtraParticlesOnFall (26.3's key). */
@@ -84,13 +84,8 @@ public final class Maces {
     }
 
     private static Enchantment create(Kind kind) {
-        for (int id = FIRST_ID; id < Enchantment.enchantmentsList.length; id++) {
-            if (Enchantment.enchantmentsList[id] == null) {
-                return new MaceEnchantment(id, kind);
-            }
-        }
-        FutureOld.LOGGER.error("No free enchantment id for {}", kind.name);
-        return null;
+        int id = FixedIds.enchantment(kind.name);
+        return id < 0 ? null : new MaceEnchantment(id, kind);
     }
 
     private enum Kind {

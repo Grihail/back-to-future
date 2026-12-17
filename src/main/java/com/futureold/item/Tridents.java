@@ -11,6 +11,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockLightningRod;
 import com.futureold.entity.EntityTags;
@@ -29,11 +30,9 @@ import com.futureold.entity.EntityTags;
  * Arthropods: exclusive_set/damage): 2.5 more damage a level to sensitive_to_impaling (the aquatic mobs), held or
  * thrown.</li>
  * </ul>
- * Their ids are the first free ones from 90 (1.7.10's enchantments are numbered), after Lunge's.
+ * Their ids (FixedIds) are the first free ones from 90 (1.7.10's enchantments are numbered), after Lunge's.
  */
 public final class Tridents {
-
-    private static final int FIRST_ID = 90;
 
     public static Enchantment LOYALTY;
     public static Enchantment RIPTIDE;
@@ -51,13 +50,8 @@ public final class Tridents {
     }
 
     private static Enchantment create(Kind kind) {
-        for (int id = FIRST_ID; id < Enchantment.enchantmentsList.length; id++) {
-            if (Enchantment.enchantmentsList[id] == null) {
-                return new TridentEnchantment(id, kind);
-            }
-        }
-        FutureOld.LOGGER.error("No free enchantment id for {}", kind.name);
-        return null;
+        int id = FixedIds.enchantment(kind.name);
+        return id < 0 ? null : new TridentEnchantment(id, kind);
     }
 
     private enum Kind {

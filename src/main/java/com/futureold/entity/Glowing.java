@@ -8,6 +8,7 @@ import net.minecraft.scoreboard.ScorePlayerTeam;
 import net.minecraft.scoreboard.Team;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -18,7 +19,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * 26.3's glowing effect (MobEffects.GLOWING: neutral, color 0x94A061), which 1.7.10 lacks: the spectral arrow gives
  * it. As 26.3's LivingEntity.updateGlowingStatus, the server keeps the entity's shared flag 6 (bit 64 of 1.7.10's
  * watched flags, unused there) set while it has the effect, so every client sees it; the client draws its outline
- * through walls in its team's color (client/GlowingOutline). Its id is the first free one after the mod's other
+ * through walls in its team's color (client/GlowingOutline). Its id (FixedIds) is the first free one after the mod's other
  * effects; its icon is 26.3's sprite. 1.7.10 has no "Glowing" entity tag (no /data to set it).
  */
 public final class Glowing extends Potion {
@@ -36,18 +37,10 @@ public final class Glowing extends Potion {
 
     /** Registers the effect (pre-init, after the mod's other effects). */
     public static void register() {
-        Potion[] types = Potion.potionTypes;
-        int id = -1;
-        for (int i = 26; id < 0 && i < types.length; i++) {
-            if (types[i] == null) {
-                id = i;
-            }
+        int id = FixedIds.potion("glowing");
+        if (id >= 0) {
+            GLOWING = FixedIds.made("glowing", new Glowing(id));
         }
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for glowing (spectral arrows will not make things glow)");
-            return;
-        }
-        GLOWING = new Glowing(id);
     }
 
     /** Entity.isCurrentlyGlowing on a client: the shared flag the server set. */

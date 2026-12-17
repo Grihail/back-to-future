@@ -43,6 +43,10 @@ public class NEIFutureOldConfig implements IConfigureNEI {
         LingeringBrewingHandler.addRecipes();
         LingeringBrewingHandler.addItems();
         handler(new LingeringBrewingHandler());
+        CreativeSort.register();
+        // the discs and the eggs join NEI's own groups (mixins/late/MixinNEICollapsibleItems)
+        API.addCollapsibleGroup("futureold:lingering_potion");
+        API.addCollapsibleGroup("futureold:tipped_arrow");
         // the bundle's tooltip with its items (client/BundleClient)
         codechicken.nei.guihook.GuiContainerManager.addTooltipHandler(new BundleTooltipHandler());
     }

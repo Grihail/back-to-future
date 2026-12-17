@@ -159,6 +159,31 @@ public final class ModConfig {
             .getInt(fallback);
     }
 
+    /** A number kept in a section (FixedIds), or -1. */
+    static int fixedId(String section, String name) {
+        return config.hasKey(section, name) ? config.get(section, name, -1)
+            .getInt(-1) : -1;
+    }
+
+    /** All the numbers kept in a section. */
+    static java.util.Set<Integer> fixedIds(String section) {
+        java.util.Set<Integer> out = new java.util.HashSet<>();
+        for (Property p : config.getCategory(section)
+            .values()) {
+            out.add(p.getInt(-1));
+        }
+        return out;
+    }
+
+    /** Keeps a number; its comment, or null for the one it has. */
+    static void setFixedId(String section, String name, int id, String comment) {
+        Property p = config.get(section, name, id);
+        p.set(id);
+        if (comment != null) {
+            p.comment = comment;
+        }
+    }
+
     public static void saveIfChanged() {
         if (config.hasChanged()) {
             config.save();

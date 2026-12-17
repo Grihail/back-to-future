@@ -29,6 +29,7 @@ public class LateMixins implements ILateMixinLoader {
             if (FMLLaunchHandler.side()
                 .isClient()) {
                 out.add("late.MixinNEISpawnerRenderer");
+                out.add("late.MixinNEICollapsibleItems");
             }
         }
         return out;

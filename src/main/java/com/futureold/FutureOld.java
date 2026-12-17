@@ -308,6 +308,10 @@ public class FutureOld {
         com.futureold.item.Maces.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.Maces.Events());
         com.futureold.item.ModEnchantments.register();
+        ModConfig.saveIfChanged();
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new FixedIds.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ModEnchantments.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaEffects.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.FrostWalker());
@@ -435,6 +439,11 @@ public class FutureOld {
         com.futureold.compat.Poses.register();
         com.futureold.compat.Nei.register();
         com.futureold.compat.MobsInfo.register();
+    }
+
+    @Mod.EventHandler
+    public void loadComplete(cpw.mods.fml.common.event.FMLLoadCompleteEvent event) {
+        FixedIds.loaded();
     }
 
     @Mod.EventHandler

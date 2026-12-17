@@ -228,6 +228,9 @@ public class CommonProxy {
     /** An operation on a raid's boss bar (client: client/RaidBars; from the network thread). */
     public void raidBar(com.futureold.network.SignNet.RaidBar message) {}
 
+    /** The server's ids are not the client's (FixedIds): leaves it, telling which (client). */
+    public void wrongIds(String differences) {}
+
     /** The frost of the dimension's leaves came (client/SnowyLeaves). */
     public void snowyLeaves(int step) {}
 

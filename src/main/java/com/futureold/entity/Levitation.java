@@ -4,6 +4,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -14,7 +15,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * bullet gives it. A falling body under it is not pulled down but goes up toward 0.05 a tick a level
  * (LivingEntity.travelInAir: the vertical speed moves a fifth of the way there each tick, MixinEntityLivingBase,
  * and the bee's and the frog's own travel) and does not fall (its fall distance kept at 0); a mob's levitation is
- * sent to the clients that see it, which move it too. Its id is 1.9's (25), or the first free one if another mod took
+ * sent to the clients that see it, which move it too. Its id (FixedIds) is 1.9's (25), or the first free one if another mod took
  * it;
  * its icon is 26.3's sprite, drawn by the effect itself (1.7.10's icons are one sheet).
  */
@@ -33,18 +34,10 @@ public final class Levitation extends Potion {
 
     /** Registers the effect (pre-init: before what is saved in a world is read). */
     public static void register() {
-        Potion[] types = Potion.potionTypes;
-        int id = ID < types.length && types[ID] == null ? ID : -1;
-        for (int i = 32; id < 0 && i < types.length; i++) {
-            if (types[i] == null) {
-                id = i;
-            }
+        int id = FixedIds.potion("levitation", ID, 32);
+        if (id >= 0) {
+            LEVITATION = FixedIds.made("levitation", new Levitation(id));
         }
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for levitation (the shulker's bullet will not give it)");
-            return;
-        }
-        LEVITATION = new Levitation(id);
     }
 
     /** The entity's levitation, or null. */

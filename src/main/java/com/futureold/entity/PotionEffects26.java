@@ -20,6 +20,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -28,7 +29,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * 26.3's effects of the potions 1.7.10 lacks (MobEffects; item/ModPotions makes the potions), each with the first free
+ * 26.3's effects of the potions 1.7.10 lacks (MobEffects; item/ModPotions makes the potions), each with the first free (FixedIds)
  * id from 26 and its 26.3 sprite:
  * <ul>
  * <li>slow falling (beneficial, 15978425): falling (the vertical speed not above 0), the travel's gravity is at most
@@ -79,14 +80,8 @@ public final class PotionEffects26 extends Potion {
     }
 
     private static Potion make(boolean bad, int color, String name) {
-        Potion[] types = Potion.potionTypes;
-        for (int i = 26; i < types.length; i++) {
-            if (types[i] == null) {
-                return new PotionEffects26(i, bad, color, name);
-            }
-        }
-        FutureOld.LOGGER.error("No free potion id for " + name);
-        return null;
+        int id = FixedIds.potion(name);
+        return id < 0 ? null : FixedIds.made(name, new PotionEffects26(id, bad, color, name));
     }
 
     /** Registers the effects (pre-init: before what is saved in a world is read). */

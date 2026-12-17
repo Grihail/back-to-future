@@ -9,6 +9,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -17,7 +18,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * 26.3's darkness effect (MobEffects.DARKNESS: harmful, color 0x292721, blending in and out over 22 ticks), which
  * 1.7.10 lacks: the warden and the sculk shrieker give it. Its look is the client's (client/DarknessClient: the light
- * pulsing darker, the fog closing in to 15 blocks and darkening). Its id is the first free one after levitation's;
+ * pulsing darker, the fog closing in to 15 blocks and darkening). Its id (FixedIds) is the first free one after levitation's;
  * its icon is 26.3's sprite, drawn by the effect itself. 1.7.10 has no effects without particles: a player in
  * darkness shows its (dark) particles.
  */
@@ -36,18 +37,10 @@ public final class Darkness extends Potion {
 
     /** Registers the effect (pre-init, after levitation). */
     public static void register() {
-        Potion[] types = Potion.potionTypes;
-        int id = -1;
-        for (int i = 26; id < 0 && i < types.length; i++) {
-            if (types[i] == null) {
-                id = i;
-            }
+        int id = FixedIds.potion("darkness");
+        if (id >= 0) {
+            DARKNESS = FixedIds.made("darkness", new Darkness(id));
         }
-        if (id < 0) {
-            FutureOld.LOGGER.error("No free potion id for darkness (the warden and shriekers will not give it)");
-            return;
-        }
-        DARKNESS = new Darkness(id);
     }
 
     public static PotionEffect of(net.minecraft.entity.EntityLivingBase e) {

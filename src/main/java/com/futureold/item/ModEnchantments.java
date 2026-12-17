@@ -37,6 +37,7 @@ import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.event.entity.player.PlayerPickupXpEvent;
 
+import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockDragonHead;
 import com.futureold.trade.Enchantments26;
@@ -70,11 +71,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * All but Depth Strider are treasures: not from the enchanting table (nor on its books), but from trades (tradeable,
  * Swift Sneak not) and random loot (on_random_loot: chests' and fishing's enchanted books and items,
  * {@link #enchantRandomLoot}; Swift Sneak not, it is the ancient cities' only). Max-level-1 ones are named without a
- * level, curses in red (Enchantment.getFullname). Their ids are the first free ones from 90, after the mace's.
+ * level, curses in red (Enchantment.getFullname). Their ids (FixedIds) are the first free ones from 90, after the mace's.
  */
 public final class ModEnchantments {
-
-    private static final int FIRST_ID = 90;
 
     public static Enchantment FROST_WALKER;
     public static Enchantment DEPTH_STRIDER;
@@ -96,13 +95,8 @@ public final class ModEnchantments {
     }
 
     private static Enchantment create(Kind kind) {
-        for (int id = FIRST_ID; id < Enchantment.enchantmentsList.length; id++) {
-            if (Enchantment.enchantmentsList[id] == null) {
-                return new ModEnchantment(id, kind);
-            }
-        }
-        FutureOld.LOGGER.error("No free enchantment id for {}", kind.name);
-        return null;
+        int id = FixedIds.enchantment(kind.name);
+        return id < 0 ? null : new ModEnchantment(id, kind);
     }
 
     public static int level(Enchantment e, ItemStack stack) {

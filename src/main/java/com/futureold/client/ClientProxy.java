@@ -493,6 +493,25 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void wrongIds(String differences) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> {
+                net.minecraft.client.network.NetHandlerPlayClient handler = Minecraft.getMinecraft()
+                    .getNetHandler();
+                if (handler != null) {
+                    // the screen holds a few: the log has all
+                    String[] lines = differences.trim()
+                        .split("\n");
+                    String shown = "\n" + String.join("\n", java.util.Arrays.copyOf(lines, Math.min(lines.length, 6)))
+                        + (lines.length > 6 ? "\n…" : "");
+                    handler.getNetworkManager()
+                        .closeChannel(
+                            new net.minecraft.util.ChatComponentTranslation("futureold.ids.mismatch", shown));
+                }
+            });
+    }
+
+    @Override
     public void waterlogChunk(com.futureold.waterlog.MsgChunk message) {
         Minecraft.getMinecraft()
             .func_152344_a(() -> com.futureold.waterlog.client.WaterlogClient.applyChunk(message));
