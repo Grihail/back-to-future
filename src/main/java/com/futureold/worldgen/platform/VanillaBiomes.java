@@ -16,6 +16,11 @@ import net.minecraft.world.biome.BiomeGenBase;
  * cave biomes, which a column shows only by chance, plains (ice caves ice plains). The temperature's category of a pair
  * is the same (snow, rain or dry). The Nether's biomes are Hell, the End's Sky: the vanilla managers of those
  * dimensions (WorldChunkManagerHell) answer them there.
+ * <p>
+ * In 1.7.10 a biome is also its land: plains are even and at 63…70, and mods place by that (heightVariation, a type
+ * PLAINS, a fixed height). 26.3 shapes the land apart from its biomes, and its plains are on plateaus and slopes too; so
+ * where the land is not the pair's, the pair is the biome of the same kind that has such a land in 1.7.10
+ * ({@link #of}, {@link Terrain26#land}): plains on a slope are extreme hills. The mod's own code never sees it.
  */
 public final class VanillaBiomes {
 
@@ -70,6 +75,51 @@ public final class VanillaBiomes {
         // under the ground
         put(1, "dripstone_caves", "lush_caves", "sulfur_caves", "deep_dark");
         put(12, "ice_caves");
+    }
+
+    /** A flat pair on a plateau → the biome of its kind with a high rootHeight. */
+    private static final Map<Integer, Integer> HIGH = new HashMap<>();
+    /** A pair on a slope → the biome of its kind with a heightVariation over 0.3, where there is one. */
+    private static final Map<Integer, Integer> STEEP = new HashMap<>();
+
+    static {
+        land(1, 20, 3); // plains: extreme hills edge, extreme hills
+        land(129, 20, 3);
+        land(12, 13, 13); // ice plains: ice mountains
+        land(2, 17, 17); // desert: its hills
+        land(6, 134, 134); // swampland: M
+        land(4, 18, 34); // forest: its hills, extreme hills+ (with trees)
+        land(18, 18, 34);
+        land(132, 132, 34);
+        land(27, 28, 156); // birch forest: its hills, those M
+        land(155, 28, 156);
+        land(29, 157, 157); // roofed forest: M
+        land(5, 19, 133); // taiga: its hills, M
+        land(30, 31, 158);
+        land(32, 33, 133);
+        land(160, 33, 133);
+        land(21, 22, 149); // jungle: its hills, M
+        land(23, 151, 151);
+        land(35, 36, 163); // savanna: its plateau, M
+        land(36, 36, 164);
+        land(37, 39, 167); // mesa: its plateau, that M
+        land(38, 38, 166);
+        land(165, 39, 167);
+    }
+
+    private static void land(int id, int high, int steep) {
+        HIGH.put(id, high);
+        STEEP.put(id, steep);
+    }
+
+    /** A pair as the land has it: itself, or the biome of its kind with such a land (water and mountains are themselves). */
+    static BiomeGenBase of(BiomeGenBase pair, Terrain26.Land land) {
+        if (land == Terrain26.Land.FLAT) {
+            return pair;
+        }
+        Integer id = (land == Terrain26.Land.HIGH ? HIGH : STEEP).get(pair.biomeID);
+        BiomeGenBase b = id == null ? null : BiomeGenBase.getBiomeGenArray()[id];
+        return b == null ? pair : b;
     }
 
     private static void put(int id, String... names) {

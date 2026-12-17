@@ -179,13 +179,14 @@ public class ChunkProvider26 implements IChunkProvider {
             ? Biomes3D.quarts(cx, cz, chunk::getNoiseBiome)
             // the Nether's and the End's biomes are the same at every height (their sources read no depth)
             : Biomes3D.flat(cx, cz, terrain));
+        // for the columns' vanilla biomes, which the server thread may ask for: kept by the terrain
+        terrain.land(cx, cz);
         return chunk;
     }
 
     /** The vanilla biome of a column in the chunk's array (WorldChunkManager26's). */
     net.minecraft.world.biome.BiomeGenBase vanillaColumn(int x, int z) {
-        LegacyBiome b = terrain.columnBiome(x, z);
-        return b != null ? b.vanilla : net.minecraft.world.biome.BiomeGenBase.plains;
+        return terrain.vanillaBiome(x >> 2, z >> 2);
     }
 
     /** The blocks of section sy of a column made ({@link #column}). */

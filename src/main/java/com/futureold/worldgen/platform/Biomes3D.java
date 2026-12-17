@@ -305,8 +305,8 @@ public final class Biomes3D {
                 byte[] columns = chunk.getBiomeArray();
                 for (int x = 0; x < 16; x++) {
                     for (int z = 0; z < 16; z++) {
-                        LegacyBiome b = terrain.columnBiome((chunk.xPosition << 4) + x, (chunk.zPosition << 4) + z);
-                        columns[z << 4 | x] = (byte) (b != null ? b.vanilla : BiomeGenBase.plains).biomeID;
+                        columns[z << 4 | x] = (byte) terrain
+                            .vanillaBiome((chunk.xPosition << 4) + x >> 2, (chunk.zPosition << 4) + z >> 2).biomeID;
                     }
                 }
                 chunk.setChunkModified();

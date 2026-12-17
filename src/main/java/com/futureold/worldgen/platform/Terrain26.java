@@ -484,6 +484,88 @@ public final class Terrain26 implements ChunkGenerator {
         return LegacyBiome.byId(columnBiomeId(x >> 2, z >> 2));
     }
 
+    // ---- the biome other mods see (docs/world-compat.md): the column's vanilla pair by its land ----
+
+    /** The land around a chunk, as 1.7.10's biomes promise it by their rootHeight and heightVariation. */
+    public enum Land {
+        /** Low and even, or under the sea: what the biome's name says. */
+        FLAT,
+        /** Even, but above {@link #HIGH_Y}: a plateau. */
+        HIGH,
+        /** The land differs by {@link #STEEP_RELIEF} blocks or more from a chunk to the next. */
+        STEEP
+    }
+
+    /** The average top block from which an even land is high: 1.7.10's flat biomes end about there. */
+    private static final int HIGH_Y = 76;
+    /** The difference of the highest and the lowest of the middles of 3×3 chunks from which a land is steep. */
+    private static final int STEEP_RELIEF = 16;
+
+    /** Chunks asked: bit 63, (cx & 0x3FFFFF) << 34 | (cz & 0x3FFFFF) << 12 | a value; lossy, as {@link #columnCache}. */
+    private final java.util.concurrent.atomic.AtomicLongArray topCache = new java.util.concurrent.atomic.AtomicLongArray(1 << 14);
+    private final java.util.concurrent.atomic.AtomicLongArray landCache = new java.util.concurrent.atomic.AtomicLongArray(1 << 12);
+
+    private static long chunkKey(int cx, int cz) {
+        return Long.MIN_VALUE | (long) (cx & 0x3FFFFF) << 34 | (long) (cz & 0x3FFFFF) << 12;
+    }
+
+    private static int chunkSlot(int cx, int cz, int length) {
+        return (cx * 0x9E3779B1 ^ Integer.rotateLeft(cz * 0x85EBCA6B, 13)) >>> 8 & length - 1;
+    }
+
+    /** The top block of the noise (land or water, without features) in a chunk's middle column, at least the sea's. */
+    private int middleTop(int cx, int cz) {
+        long key = chunkKey(cx, cz);
+        int slot = chunkSlot(cx, cz, topCache.length());
+        long e = topCache.get(slot);
+        if ((e & ~0xFFFL) == key) {
+            return (int) (e & 0xFFF);
+        }
+        int top = Math.max(getSeaLevel() - 1, getFirstOccupiedHeight((cx << 4) + 8, (cz << 4) + 8,
+            com.futureold.worldgen.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,
+            LevelHeightAccessor.create(levelMinY, levelHeight), randomState));
+        topCache.set(slot, key | top);
+        return top;
+    }
+
+    /**
+     * The land around a chunk of the overworld: by the noise at the middles of the 3×3 chunks around, so that it is the
+     * same before the chunks are made and after. A quarter of a millisecond a chunk (the middles are shared).
+     */
+    public Land land(int cx, int cz) {
+        if (dimension != Dimension.OVERWORLD) {
+            return Land.FLAT;
+        }
+        long key = chunkKey(cx, cz);
+        int slot = chunkSlot(cx, cz, landCache.length());
+        long e = landCache.get(slot);
+        if ((e & ~0xFFFL) == key) {
+            return Land.values()[(int) (e & 0xFFF)];
+        }
+        int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE, sum = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                int top = middleTop(cx + dx, cz + dz);
+                min = Math.min(min, top);
+                max = Math.max(max, top);
+                sum += top;
+            }
+        }
+        Land land = max - min >= STEEP_RELIEF ? Land.STEEP : sum > HIGH_Y * 9 ? Land.HIGH : Land.FLAT;
+        landCache.set(slot, key | land.ordinal());
+        return land;
+    }
+
+    /**
+     * The 1.7.10 biome other mods see in a quart column: the vanilla pair of its 26.3 biome for its land
+     * ({@link VanillaBiomes#of}). One function for the chunks' biome arrays and the world's chunk manager.
+     */
+    public net.minecraft.world.biome.BiomeGenBase vanillaBiome(int quartX, int quartZ) {
+        LegacyBiome b = LegacyBiome.byId(columnBiomeId(quartX, quartZ));
+        return b == null ? net.minecraft.world.biome.BiomeGenBase.plains
+            : VanillaBiomes.of(b.vanilla, land(quartX >> 2, quartZ >> 2));
+    }
+
     public void applyBiomeDecoration(final WorldGenLevel level, final ChunkAccess chunk) {
         StructureManager structureManager = structures.manager();
         ChunkPos centerPos = chunk.getPos();

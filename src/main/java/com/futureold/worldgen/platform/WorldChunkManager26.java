@@ -13,7 +13,7 @@ import net.minecraft.world.chunk.Chunk;
  * The chunk manager of a world "Default (26.3)" (its overworld: {@link WorldType26#getChunkManager}): what other mods
  * ask of the biomes before and after a chunk is made (structures by world.getWorldChunkManager().getBiomeGenAt, villages
  * by areBiomesViable, a spawn by findBiomePosition) is 26.3's land in 1.7.10's biomes ({@link VanillaBiomes}), the same
- * function as the chunks' biome arrays ({@link Terrain26#columnBiomeId}): for every column getBiomeGenAt is the chunk's
+ * function as the chunks' biome arrays ({@link Terrain26#vanillaBiome}): for every column getBiomeGenAt is the chunk's
  * biome there, before the chunk is made and after. As 1.7.10's: blocks for getBiomeGenAt and loadBlockGeneratorData,
  * quarts (its GenLayer's scale) for getBiomesForGeneration, areBiomesViable and findBiomePosition.
  * <p>
@@ -35,10 +35,7 @@ public final class WorldChunkManager26 extends WorldChunkManager {
     /** The 1.7.10 biome of a quart column. */
     private BiomeGenBase quart(Terrain26 terrain, int quartX, int quartZ) {
         if (terrain != null) {
-            LegacyBiome b = LegacyBiome.byId(terrain.columnBiomeId(quartX, quartZ));
-            if (b != null) {
-                return b.vanilla;
-            }
+            return terrain.vanillaBiome(quartX, quartZ);
         } else if (world.isRemote) {
             int x = quartX << 2, z = quartZ << 2;
             if (world.getChunkProvider()
