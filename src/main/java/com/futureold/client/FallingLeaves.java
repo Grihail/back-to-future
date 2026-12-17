@@ -7,16 +7,24 @@ import java.util.Map;
 import java.util.Random;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.init.Blocks;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
 import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
+import com.futureold.block.CaveBlocks;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * 26.3's falling leaves (FallingParticlesLeavesBlock.makeFallingLeavesParticles, FallingLeavesParticle): now and then
@@ -25,7 +33,12 @@ import com.futureold.FutureOld;
  * swirl in the leaves' color (vanilla's and the mangrove's — the biome's, the azaleas' — their own), the cherry's
  * flow away on the wind, the pale oak's and the poplars' swirl in their own sprites; the tinted ones are frosted as
  * their leaves in Bedrock's snow (client/SnowyLeaves). Vanilla's leaves:
- * MixinBlockLeaves; the mod's: block/CaveBlocks.Leaves.
+ * MixinBlockLeavesFalling; the mod's: block/CaveBlocks.Leaves.
+ * <p>
+ * 26.3 looks at 667 blocks a tick within 16 of the player and at 667 within 32 (ClientLevel.animateTick), 1.7.10 at 1000
+ * within 16 only (doVoidFogParticles): the petals of a cherry grove were a dense cloud around the player and none beyond
+ * it. So a leaf's own display tick counts for 667 of the 1000, and the farther ones are looked at here
+ * ({@link Far}).
  */
 public final class FallingLeaves {
 
@@ -91,35 +104,83 @@ public final class FallingLeaves {
     }
 
     /** Vanilla's tinted leaves (all but spruce's): 1 in 100. */
-    public static final float VANILLA_CHANCE = 0.01F;
+    private static final Spec VANILLA = new Spec(Kind.TINTED, 0.01F, -1);
+
+    /** The blocks 26.3 looks at a tick, in each of its two ranges. */
+    private static final int LOOKS = 667;
+    /** Of 1.7.10's 1000 blocks a tick within 16. */
+    private static final float NEAR = LOOKS / 1000.0F;
+    private static final int FAR_RANGE = 32;
+
+    /** The falling leaves of the leaves at a place, or null: vanilla's (spruce's none; other mods' none), the mod's. */
+    private static Spec at(World world, Block block, int x, int y, int z) {
+        String name = CaveBlocks.leavesName(block);
+        if (name != null) {
+            return MOD_LEAVES.get(name);
+        }
+        return block == Blocks.leaves2 || block == Blocks.leaves && (world.getBlockMetadata(x, y, z) & 3) != 1 ? VANILLA : null;
+    }
 
     private FallingLeaves() {}
 
-    /** The falling leaves of the mod's leaves of this name, or null (none in 26.3). */
-    public static Spec of(String name) {
-        return MOD_LEAVES.get(name);
+    /** The display tick of leaves (1.7.10's, within 16 of the player). */
+    public static void tick(World world, int x, int y, int z, Random random) {
+        tick(world, world.getBlock(x, y, z), x, y, z, random, NEAR);
+    }
+
+    /** 26.3's blocks looked at within 32 of the player, for their falling leaves. */
+    public static final class Far {
+
+        @SubscribeEvent
+        public void onTick(TickEvent.ClientTickEvent event) {
+            Minecraft mc = Minecraft.getMinecraft();
+            if (event.phase != TickEvent.Phase.END || mc.isGamePaused() || mc.theWorld == null || mc.thePlayer == null
+                || mc.gameSettings.particleSetting == 2) {
+                return;
+            }
+            World world = mc.theWorld;
+            Random random = world.rand;
+            int px = MathHelper.floor_double(mc.thePlayer.posX);
+            int py = MathHelper.floor_double(mc.thePlayer.posY);
+            int pz = MathHelper.floor_double(mc.thePlayer.posZ);
+            for (int i = 0; i < LOOKS; i++) {
+                int x = px + random.nextInt(FAR_RANGE) - random.nextInt(FAR_RANGE);
+                int y = py + random.nextInt(FAR_RANGE) - random.nextInt(FAR_RANGE);
+                int z = pz + random.nextInt(FAR_RANGE) - random.nextInt(FAR_RANGE);
+                Block block = world.getBlock(x, y, z);
+                if (block.getMaterial() == Material.leaves) {
+                    tick(world, block, x, y, z, random, 1.0F);
+                }
+            }
+        }
     }
 
     /**
      * 26.3's makeFallingLeavesParticles: by the chance, if what is below has no full top face; color -1 is the
      * block's tint there (getClientLeafTintColor).
      */
-    public static void tick(World world, int x, int y, int z, Random random, Kind kind, float chance, int color) {
-        if (random.nextFloat() >= chance || fullTop(world, x, y - 1, z)) {
+    private static void tick(World world, Block block, int x, int y, int z, Random random, float share) {
+        Spec spec = at(world, block, x, y, z);
+        if (spec == null || random.nextFloat() >= spec.chance * share || fullTop(world, x, y - 1, z)) {
             return;
         }
         Minecraft mc = Minecraft.getMinecraft();
+        // LevelRenderer.addParticleInternal: none farther than 32 blocks from the camera
+        EntityLivingBase camera = mc.renderViewEntity;
+        if (camera != null && camera.getDistanceSq(x + 0.5D, y, z + 0.5D) > 1024.0D) {
+            return;
+        }
         // As 1.7.10's other particles (RenderGlobal.doSpawnParticle): none at "minimal", 2 in 3 at "decreased"
         int setting = mc.gameSettings.particleSetting;
         if (setting == 2 || setting == 1 && world.rand.nextInt(3) == 0) {
             return;
         }
-        Block block = world.getBlock(x, y, z);
         // Bedrock's snowy leaves: the tinted ones' leaves as white as they are (client/SnowyLeaves)
-        int rgb = color == -1 ? SnowyLeaves.tint(world, block, x, y, z, block.colorMultiplier(world, x, y, z)) : color;
+        int rgb = spec.color == -1 ? SnowyLeaves.tint(world, block, x, y, z, block.colorMultiplier(world, x, y, z))
+            : spec.color;
         // ParticleUtils.spawnParticleBelow
         mc.effectRenderer.addEffect(
-            new Leaf(world, x + random.nextDouble(), y - 0.05D, z + random.nextDouble(), kind, rgb));
+            new Leaf(world, x + random.nextDouble(), y - 0.05D, z + random.nextDouble(), spec.kind, rgb));
     }
 
     /** 26.3's isFaceFull(collision shape, UP): one of the block's boxes covers its whole top. */
@@ -167,7 +228,14 @@ public final class FallingLeaves {
             this.fall = kind.fallAcceleration * 1.2F * 0.0025F;
             float size = kind.scale * (this.rand.nextBoolean() ? 0.05F : 0.075F);
             this.quadSize = size;
+            // its box around the point and under it: setSize alone leaves the corner of EntityFX's box of 0.2, and the
+            // first move put the leaf a tenth of a block aside (into the leaves beside it, where it was gone)
             setSize(size, size);
+            this.yOffset = size;
+            setPosition(x, y, z);
+            this.prevPosX = x;
+            this.prevPosY = y;
+            this.prevPosZ = z;
             this.motionX = 0.0D;
             this.motionZ = 0.0D;
             this.motionY = -kind.startVelocity;

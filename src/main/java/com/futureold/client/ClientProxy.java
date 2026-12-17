@@ -586,6 +586,9 @@ public class ClientProxy extends CommonProxy {
             .register(new BlockMarkers());
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
+            .register(new FallingLeaves.Far());
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
             .register(new AmbientParticles());
         SpyglassClient spyglass = new SpyglassClient();
         MinecraftForge.EVENT_BUS.register(spyglass);

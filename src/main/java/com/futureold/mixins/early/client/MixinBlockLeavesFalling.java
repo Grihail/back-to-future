@@ -3,7 +3,6 @@ package com.futureold.mixins.early.client;
 import java.util.Random;
 
 import net.minecraft.block.BlockLeaves;
-import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,10 +21,6 @@ public abstract class MixinBlockLeavesFalling {
 
     @Inject(method = "randomDisplayTick", at = @At("RETURN"))
     private void futureold$fallingLeaves(World world, int x, int y, int z, Random random, CallbackInfo ci) {
-        Object self = this;
-        if (self == Blocks.leaves ? (world.getBlockMetadata(x, y, z) & 3) == 1 : self != Blocks.leaves2) {
-            return;
-        }
-        FallingLeaves.tick(world, x, y, z, random, FallingLeaves.Kind.TINTED, FallingLeaves.VANILLA_CHANCE, -1);
+        FallingLeaves.tick(world, x, y, z, random);
     }
 }

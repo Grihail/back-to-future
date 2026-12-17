@@ -222,6 +222,11 @@ public final class CaveBlocks {
         return block instanceof Leaves && ((Leaves) block).tint;
     }
 
+    /** The name of the mod's leaves (cherry_leaves), or null of any other block. */
+    public static String leavesName(Block block) {
+        return block instanceof Leaves ? ((Leaves) block).name : null;
+    }
+
     private static final class Leaves extends Block implements IShearable, IGrowable {
 
         /** 26.3's LeavesBlock.DECAY_DISTANCE: kept up to 6 steps from a log. */
@@ -459,11 +464,7 @@ public final class CaveBlocks {
                 world.spawnParticle("dripWater", x + random.nextDouble(), y - 0.05D, z + random.nextDouble(), 0, 0, 0);
             }
             ambientSound(world, x, y, z, random);
-            com.futureold.client.FallingLeaves.Spec falling = com.futureold.client.FallingLeaves.of(this.name);
-            if (falling != null) {
-                com.futureold.client.FallingLeaves
-                    .tick(world, x, y, z, random, falling.kind, falling.chance, falling.color);
-            }
+            com.futureold.client.FallingLeaves.tick(world, x, y, z, random);
         }
 
         /**
