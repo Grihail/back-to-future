@@ -97,6 +97,10 @@ public class BlockObserver extends Block implements BakedModels.Holder {
             int ox = x - Facing.offsetsXForSide[f];
             int oy = y - Facing.offsetsYForSide[f];
             int oz = z - Facing.offsetsZForSide[f];
+            if (!world.getChunkProvider()
+                .chunkExists(ox >> 4, oz >> 4)) {
+                continue; // not loading a chunk for a neighbour's change
+            }
             Block b = world.getBlock(ox, oy, oz);
             if (b instanceof BlockObserver) {
                 int meta = world.getBlockMetadata(ox, oy, oz);

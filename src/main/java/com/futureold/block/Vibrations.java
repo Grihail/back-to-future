@@ -245,6 +245,11 @@ public final class Vibrations {
         /** A block changed that the clients are told of: the observers facing it see it. */
         @Override
         public void markBlockForUpdate(int x, int y, int z) {
+            if (!this.world.getChunkProvider()
+                .chunkExists(x >> 4, z >> 4)) {
+                // a chunk being assembled (a spawner's tile loaded into it): reading a block would generate it again
+                return;
+            }
             BlockObserver.changed(this.world, x, y, z);
             com.futureold.entity.ai.PathTypes.invalidate(this.world, x, y, z);
             com.futureold.entity.ai.PathNavigation.blockChanged(this.world, x, y, z);
