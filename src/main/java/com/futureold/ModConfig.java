@@ -2,6 +2,7 @@ package com.futureold;
 
 import java.io.File;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 
@@ -27,7 +28,10 @@ public final class ModConfig {
      */
     public static boolean snowyLeaves = true;
 
-    /** Free flight on elytra (client/FreeFlight): loops, rolls, the camera rolled; elytraControls=realistic. */
+    /**
+     * Free flight on elytra (client/FreeFlight): loops, rolls, the camera rolled — the controls' Elytra Controls:
+     * Realistic, kept in options.txt (client/ElytraControls), not here.
+     */
     public static boolean elytraFreeFlight;
     /** Free flight: the mouse's left and right rolls (the strafing keys turn); false — it turns (the keys roll). */
     public static boolean elytraMouseRoll;
@@ -86,13 +90,15 @@ public final class ModConfig {
         // the first switch, on by default
         config.getCategory("client")
             .remove("elytraFreeFlight");
-        elytraFreeFlight = "realistic".equals(
-            config.getString(
-                "elytraControls",
-                "client",
-                "vanilla",
-                "Elytra controls. vanilla: as 26.3's (yaw and pitch, the view never upside down). realistic: free flight, turning in the player's own frame (loops, rolls, upside down), the camera rolling with it, sneak levelling it; the elytra* settings below are for it.",
-                new String[] { "vanilla", "realistic" }));
+        // the elytra controls moved to the game's options (client/ElytraControls): the config's old value, once
+        Property oldControls = config.getCategory("client")
+            .remove("elytraControls");
+        if (oldControls != null && FMLCommonHandler.instance()
+            .getSide()
+            .isClient() && !com.futureold.client.ElytraControls.fromOptions) {
+            elytraFreeFlight = "realistic".equals(oldControls.getString());
+            com.futureold.client.ElytraControls.moved();
+        }
         // the first free flight's key, rolling by default
         config.getCategory("client")
             .remove("elytraMouseRoll");

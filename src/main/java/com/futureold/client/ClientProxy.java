@@ -562,6 +562,7 @@ public class ClientProxy extends CommonProxy {
     public void init() {
         BlockRenderers.register();
         com.futureold.client.advancement.ClientAdvancementEvents.register();
+        com.futureold.client.menu.WorldOptions26.Events.register();
         RenderingRegistry.registerEntityRenderingHandler(EntityFallingSpike.class, new RenderFallingSpike());
         RenderingRegistry.registerEntityRenderingHandler(EntityArmorStand.class, new RenderArmorStand());
         SpearRender spear = new SpearRender();

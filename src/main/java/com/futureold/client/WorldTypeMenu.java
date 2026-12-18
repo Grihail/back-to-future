@@ -13,18 +13,25 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.WorldType;
 
 import org.lwjgl.input.Mouse;
+import org.lwjgl.opengl.GL11;
 
+import com.futureold.ModConfig;
+import com.futureold.client.menu.Button26;
+import com.futureold.client.menu.Menu26;
 import com.futureold.worldgen.platform.WorldTypes26;
 
 /**
  * The drop-down list of world types under the world type button of the world creation screen, in place of 1.7.10's
  * cycling (not 26.3: its button cycles too). The screen keeps its button; the list only opens from it, draws over the
  * screen and takes the clicks while open (`MixinGuiCreateWorld`). Order: 26.3's type first, then the others by id, each
- * as 1.7.10 lists them (present and to be made).
+ * as 1.7.10 lists them (present and to be made). Its rows are the game's buttons (26.4's, client/menu/Button26, or
+ * 1.7.10's with ModConfig.modernInterface false), as wide as the type button and right under it (over it when there
+ * is more room there), the current type's inactive; rows past the screen scroll with the wheel, beside 26.4's scroll
+ * bar.
  */
 public final class WorldTypeMenu {
 
-    private static final int ROW = 12;
+    private static final int ROW = 20, BAR = 6;
 
     private int[] ids = new int[0];
     private int x, y, width, visible, scroll;
@@ -41,17 +48,14 @@ public final class WorldTypeMenu {
     /** Opens under the button, or over it when there is more room there; rows past the screen scroll. */
     public void open(GuiButton button, int screenHeight, FontRenderer font) {
         ids = order();
+        x = button.xPosition;
         width = button.width;
-        for (int id : ids) {
-            width = Math.max(width, font.getStringWidth(name(id)) + 8);
-        }
-        x = button.xPosition + button.width - width;
-        int below = screenHeight - 4 - (button.yPosition + button.height);
-        int above = button.yPosition - 4;
-        int room = Math.max(below, above);
-        visible = Math.max(1, Math.min(ids.length, (room - 2) / ROW));
-        int h = visible * ROW + 2;
-        y = below >= h || below >= above ? button.yPosition + button.height : button.yPosition - h;
+        int below = screenHeight - 2 - (button.yPosition + button.height);
+        int above = button.yPosition - 2;
+        int need = ids.length * ROW;
+        boolean under = below >= need || below >= above;
+        visible = Math.max(1, Math.min(ids.length, (under ? below : above) / ROW));
+        y = under ? button.yPosition + button.height : button.yPosition - visible * ROW;
         scroll = 0;
         Mouse.getDWheel();
         open = true;
@@ -76,32 +80,52 @@ public final class WorldTypeMenu {
         if (wheel != 0) {
             scroll = Math.max(0, Math.min(ids.length - visible, scroll - Integer.signum(wheel)));
         }
-        FontRenderer font = mc.fontRenderer;
-        int h = visible * ROW + 2;
-        Gui.drawRect(x, y, x + width, y + h, 0xFFA0A0A0);
-        Gui.drawRect(x + 1, y + 1, x + width - 1, y + h - 1, 0xF0101010);
-        int hover = row(mx, my);
+        boolean bar = ids.length > visible;
+        int rowWidth = bar ? width - BAR : width;
+        GL11.glPushMatrix();
+        GL11.glTranslatef(0.0F, 0.0F, 300.0F);
         for (int r = 0; r < visible; r++) {
             int id = ids[r + scroll];
-            int ry = y + 1 + r * ROW;
-            if (r == hover) {
-                Gui.drawRect(x + 1, ry, x + width - 1, ry + ROW, 0x50FFFFFF);
+            int ry = y + r * ROW;
+            GuiButton b;
+            if (ModConfig.modernInterface) {
+                b = new Button26(id, x, ry, rowWidth, ROW, name(id));
+            } else {
+                String s = name(id);
+                if (mc.fontRenderer.getStringWidth(s) > rowWidth - 8) {
+                    s = mc.fontRenderer.trimStringToWidth(s, rowWidth - 8 - mc.fontRenderer.getStringWidth("..."))
+                        + "...";
+                }
+                b = new GuiButton(id, x, ry, rowWidth, ROW, s);
             }
-            int color = id == current ? 0xFFFFA0 : r == hover ? 0xFFFFFF : 0xE0E0E0;
-            font.drawStringWithShadow(name(id), x + 4, ry + 2, color);
+            boolean hovered = row(mx, my) == r;
+            b.enabled = id != current;
+            if (b instanceof Button26) {
+                ((Button26) b).focused = hovered;
+            }
+            b.drawButton(mc, mx, hovered ? my : Integer.MIN_VALUE);
         }
-        if (ids.length > visible) {
-            int bar = Math.max(4, (h - 2) * visible / ids.length);
-            int by = y + 1 + (h - 2 - bar) * scroll / (ids.length - visible);
-            Gui.drawRect(x + width - 3, by, x + width - 1, by + bar, 0xFF808080);
+        if (bar) {
+            int h = visible * ROW;
+            int thumb = Math.max(32, h * visible / ids.length);
+            int ty = y + (h - thumb) * scroll / (ids.length - visible);
+            if (ModConfig.modernInterface) {
+                Menu26.scrollbar(x + rowWidth, y, h, ty, thumb);
+            } else {
+                Gui.drawRect(x + rowWidth, y, x + width, y + h, 0xFF000000);
+                Gui.drawRect(x + rowWidth, ty, x + width, ty + thumb, 0xFF808080);
+                Gui.drawRect(x + rowWidth, ty, x + width - 1, ty + thumb - 1, 0xFFC0C0C0);
+            }
         }
+        GL11.glPopMatrix();
     }
 
     private int row(int mx, int my) {
-        if (mx < x + 1 || mx >= x + width - 1 || my < y + 1 || my >= y + 1 + visible * ROW) {
+        int rowWidth = ids.length > visible ? width - BAR : width;
+        if (mx < x || mx >= x + rowWidth || my < y || my >= y + visible * ROW) {
             return -1;
         }
-        return (my - y - 1) / ROW;
+        return (my - y) / ROW;
     }
 
     private static String name(int id) {

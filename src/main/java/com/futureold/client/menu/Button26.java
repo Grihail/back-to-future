@@ -15,6 +15,10 @@ public class Button26 extends GuiButton {
 
     public float alpha = 1.0F;
     public boolean focused;
+    /** Its tooltip (Tooltip.create), shown by its screen (Screen26) over it or while it has the keyboard's focus. */
+    public String tooltip;
+    /** In a list (List26): the rows' top and bottom, outside which it is neither drawn nor clicked. */
+    public int clipTop = Integer.MIN_VALUE, clipBottom = Integer.MAX_VALUE;
 
     public Button26(int id, int x, int y, int width, int height, String text) {
         super(id, x, y, width, height, text);
@@ -33,16 +37,39 @@ public class Button26 extends GuiButton {
     }
 
     public boolean isMouseOver(int mouseX, int mouseY) {
-        return mouseX >= this.xPosition && mouseY >= this.yPosition
+        return mouseY >= this.clipTop && mouseY < this.clipBottom
+            && mouseX >= this.xPosition
+            && mouseY >= this.yPosition
             && mouseX < this.xPosition + this.width
             && mouseY < this.yPosition + this.height;
     }
 
     @Override
+    public boolean mousePressed(Minecraft mc, int mouseX, int mouseY) {
+        return this.enabled && this.visible && this.isMouseOver(mouseX, mouseY);
+    }
+
+    /** Wholly outside its list's rows. */
+    public boolean clippedAway() {
+        return this.yPosition >= this.clipBottom || this.yPosition + this.height <= this.clipTop;
+    }
+
+    @Override
     public void drawButton(Minecraft mc, int mouseX, int mouseY) {
-        if (!this.visible) {
+        if (!this.visible || this.clippedAway()) {
             return;
         }
+        boolean clip = this.yPosition < this.clipTop || this.yPosition + this.height > this.clipBottom;
+        if (clip) {
+            Menu26.clip(this.clipTop, this.clipBottom);
+        }
+        this.drawClipped(mc, mouseX, mouseY);
+        if (clip) {
+            Menu26.unclip();
+        }
+    }
+
+    protected void drawClipped(Minecraft mc, int mouseX, int mouseY) {
         this.field_146123_n = this.isMouseOver(mouseX, mouseY);
         ResourceLocation sprite = !this.enabled ? Menu26.BUTTON_DISABLED
             : this.isHighlighted(mouseX, mouseY) ? Menu26.BUTTON_HIGHLIGHTED : Menu26.BUTTON;

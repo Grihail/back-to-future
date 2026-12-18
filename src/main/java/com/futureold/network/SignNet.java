@@ -10,6 +10,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
@@ -50,6 +51,11 @@ public final class SignNet {
 
     private SignNet() {}
 
+    /** Runs on the server's thread at the end of its next tick (the integrated server's, from its client too). */
+    public static void onServer(Runnable task) {
+        SERVER.add(task);
+    }
+
     public static void register() {
         net = NetworkRegistry.INSTANCE.newSimpleChannel(FutureOld.MOD_ID);
         net.registerMessage(OpenHandler.class, Open.class, 0, Side.CLIENT);
@@ -84,6 +90,7 @@ public final class SignNet {
         net.registerMessage(SpectatorHandler.class, SpectatorMsg.class, 29, Side.CLIENT);
         net.registerMessage(SwitchModeHandler.class, SwitchMode.class, 30, Side.SERVER);
         net.registerMessage(IdsHandler.class, IdsMsg.class, 31, Side.CLIENT);
+        net.registerMessage(SetDifficultyHandler.class, SetDifficulty.class, 32, Side.SERVER);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -185,6 +192,46 @@ public final class SignNet {
     public static void sendSpectator(EntityPlayerMP player, boolean spectator, int gameType) {
         if (player.playerNetServerHandler != null) {
             net.sendTo(new SpectatorMsg(spectator, gameType), player);
+        }
+    }
+
+    // ------------------------------------------------------------------ the world's own difficulty, from the options
+    // screen in the world (26.4's ServerboundChangeDifficultyPacket; com.futureold.WorldDifficulty)
+
+    /** The own player changed the world's difficulty (client). */
+    public static void setDifficulty(EnumDifficulty difficulty) {
+        net.sendToServer(new SetDifficulty(difficulty.getDifficultyId()));
+    }
+
+    public static final class SetDifficulty implements IMessage {
+
+        public int difficulty;
+
+        public SetDifficulty() {}
+
+        SetDifficulty(int difficulty) {
+            this.difficulty = difficulty;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.difficulty = buf.readByte();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeByte(this.difficulty);
+        }
+    }
+
+    public static final class SetDifficultyHandler implements IMessageHandler<SetDifficulty, IMessage> {
+
+        @Override
+        public IMessage onMessage(SetDifficulty m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            EnumDifficulty d = EnumDifficulty.getDifficultyEnum(m.difficulty & 3);
+            SERVER.add(() -> com.futureold.WorldDifficulty.change(player, d));
+            return null;
         }
     }
 

@@ -39,6 +39,19 @@ public final class Menu26 {
     static final ResourceLocation MENU_LIST_BACKGROUND = sprite("menu_list_background");
     static final ResourceLocation HEADER_SEPARATOR = sprite("header_separator");
     static final ResourceLocation FOOTER_SEPARATOR = sprite("footer_separator");
+    static final ResourceLocation TAB = sprite("tab");
+    static final ResourceLocation TAB_HIGHLIGHTED = sprite("tab_highlighted");
+    static final ResourceLocation TAB_SELECTED = sprite("tab_selected");
+    static final ResourceLocation TAB_SELECTED_HIGHLIGHTED = sprite("tab_selected_highlighted");
+    static final ResourceLocation TAB_HEADER_BACKGROUND = sprite("tab_header_background");
+    static final ResourceLocation SLIDER = sprite("slider");
+    static final ResourceLocation SLIDER_HIGHLIGHTED = sprite("slider_highlighted");
+    static final ResourceLocation SLIDER_HANDLE = sprite("slider_handle");
+    static final ResourceLocation SLIDER_HANDLE_HIGHLIGHTED = sprite("slider_handle_highlighted");
+    static final ResourceLocation INWORLD_MENU_BACKGROUND = sprite("inworld_menu_background");
+    static final ResourceLocation INWORLD_MENU_LIST_BACKGROUND = sprite("inworld_menu_list_background");
+    static final ResourceLocation INWORLD_HEADER_SEPARATOR = sprite("inworld_header_separator");
+    static final ResourceLocation INWORLD_FOOTER_SEPARATOR = sprite("inworld_footer_separator");
     /** FaviconTexture.MISSING_LOCATION: a world without its icon. */
     static final ResourceLocation UNKNOWN_SERVER = new ResourceLocation(
         FutureOld.MOD_ID,
@@ -48,7 +61,7 @@ public final class Menu26 {
 
     private Menu26() {}
 
-    private static ResourceLocation sprite(String name) {
+    static ResourceLocation sprite(String name) {
         return new ResourceLocation(FutureOld.MOD_ID, "textures/gui/menu/" + name + ".png");
     }
 
@@ -116,12 +129,18 @@ public final class Menu26 {
     /** nine_slice with stretch_inner: the edges and the middle stretched, not repeated. */
     static void nineSlice(ResourceLocation sprite, int sw, int sh, int border, int x, int y, int w, int h, float alpha,
         boolean stretchInner) {
+        nineSlice(sprite, sw, sh, border, border, border, border, x, y, w, h, alpha, stretchInner);
+    }
+
+    /** nine_slice with a border of its own on each side (left, top, right, bottom). */
+    static void nineSlice(ResourceLocation sprite, int sw, int sh, int bl, int bt, int br, int bb, int x, int y, int w,
+        int h, float alpha, boolean stretchInner) {
         if (w <= 0 || h <= 0) {
             return;
         }
         bind(sprite, alpha);
-        int left = Math.min(border, w / 2), right = Math.min(border, w / 2);
-        int top = Math.min(border, h / 2), bottom = Math.min(border, h / 2);
+        int left = Math.min(bl, w / 2), right = Math.min(br, w / 2);
+        int top = Math.min(bt, h / 2), bottom = Math.min(bb, h / 2);
         if (w == sw && h == sh) {
             quad(x, y, x + w, y + h, 0.0D, 0.0D, 1.0D, 1.0D);
             return;
@@ -159,11 +178,22 @@ public final class Menu26 {
     static final ResourceLocation TOOLTIP_FRAME = sprite("tooltip/frame");
 
     /**
-     * A widget's tooltip (Tooltip.create: lines of at most 170) as GuiGraphics draws it: DefaultTooltipPositioner by
-     * the mouse (12 right, 12 up, kept on the screen), TooltipRenderUtil's tooltip/background and tooltip/frame
-     * around it, white lines 10 apart and 2 more after the first.
+     * A tooltip (Tooltip.create: lines of at most 170) as GuiGraphics draws it beside the mouse
+     * (DefaultTooltipPositioner: 12 right, 12 up, kept on the screen).
      */
     static void tooltip(FontRenderer font, String text, int mouseX, int mouseY, int screenW, int screenH) {
+        tooltip(font, text, mouseX, mouseY, screenW, screenH, null, false);
+    }
+
+    /**
+     * A widget's tooltip (WidgetTooltipHolder): by the mouse over the widget (MenuTooltipPositioner: above or below
+     * the widget, not over it), or, focused from the keyboard, under or over the widget's left edge
+     * (BelowOrAboveWidgetTooltipPositioner); rect {x, y, w, h} is the widget's. Without a rect, beside the mouse.
+     * TooltipRenderUtil's tooltip/background and tooltip/frame around it, white lines 10 apart and 2 more after the
+     * first.
+     */
+    static void tooltip(FontRenderer font, String text, int mouseX, int mouseY, int screenW, int screenH, int[] rect,
+        boolean byKeyboard) {
         @SuppressWarnings("unchecked")
         java.util.List<String> lines = font.listFormattedStringToWidth(text, 170);
         if (lines.isEmpty()) {
@@ -174,12 +204,39 @@ public final class Menu26 {
             w = Math.max(w, font.getStringWidth(l));
         }
         int h = (lines.size() == 1 ? -2 : 0) + lines.size() * 10;
-        int x = mouseX + 12, y = mouseY - 12;
-        if (x + w > screenW) {
-            x = Math.max(x - 24 - w, 4);
-        }
-        if (y + h + 3 > screenH) {
-            y = screenH - h - 3;
+        int x, y;
+        if (rect == null) {
+            x = mouseX + 12;
+            y = mouseY - 12;
+            if (x + w > screenW) {
+                x = Math.max(x - 24 - w, 4);
+            }
+            if (y + h + 3 > screenH) {
+                y = screenH - h - 3;
+            }
+        } else if (byKeyboard) {
+            x = rect[0] + 3;
+            y = rect[1] + rect[3] + 3 + 1;
+            if (y + h + 3 > screenH) {
+                y = rect[1] - h - 3 - 1;
+            }
+            if (x + w > screenW) {
+                x = Math.max(rect[0] + rect[2] - w - 3, 4);
+            }
+        } else {
+            x = mouseX + 12;
+            y = mouseY;
+            if (x + w > screenW - 5) {
+                x = Math.max(mouseX - 12 - w, 9);
+            }
+            y += 3;
+            int padded = h + 3 + 3;
+            int top = rect[1], bottom = rect[1] + rect[3], height = rect[3];
+            if (bottom + 3 + offset(0, 0, height) + padded <= screenH - 5) {
+                y += offset(y, top, height);
+            } else {
+                y -= padded + offset(y, bottom, height);
+            }
         }
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         nineSlice(TOOLTIP_BACKGROUND, 100, 100, 9, x - 12, y - 12, w + 24, h + 24, 1.0F);
@@ -190,6 +247,45 @@ public final class Menu26 {
             ty += 10 + (i == 0 ? 2 : 0);
         }
         GL11.glEnable(GL11.GL_DEPTH_TEST);
+    }
+
+    /** MenuTooltipPositioner.getOffset */
+    private static int offset(int mouseY, int widgetY, int widgetHeight) {
+        int distance = Math.min(Math.abs(mouseY - widgetY), widgetHeight);
+        float t = (float) distance / widgetHeight;
+        return Math.round(widgetHeight - 3 + t * (5.0F - (widgetHeight - 3)));
+    }
+
+    /**
+     * Screen.extractBackground: out of a world, the panorama, its blur and menu_background over it; in a world, the
+     * world blurred and inworld_menu_background. The menu background from top down (CreateWorldScreen's tabs have
+     * their own header above it).
+     */
+    static void background(int width, int height, int top) {
+        Minecraft mc = Minecraft.getMinecraft();
+        GL11.glDisable(GL11.GL_ALPHA_TEST);
+        if (mc.theWorld == null) {
+            Panorama26.render(width, height);
+        }
+        MenuBlur.blur();
+        blit(inWorld() ? INWORLD_MENU_BACKGROUND : MENU_BACKGROUND, 0, top, 0.0F, 0.0F, width, height, 32, 32, 1.0F);
+        GL11.glEnable(GL11.GL_ALPHA_TEST);
+    }
+
+    static boolean inWorld() {
+        return Minecraft.getMinecraft().theWorld != null;
+    }
+
+    static ResourceLocation headerSeparator() {
+        return inWorld() ? INWORLD_HEADER_SEPARATOR : HEADER_SEPARATOR;
+    }
+
+    static ResourceLocation footerSeparator() {
+        return inWorld() ? INWORLD_FOOTER_SEPARATOR : FOOTER_SEPARATOR;
+    }
+
+    static ResourceLocation listBackground() {
+        return inWorld() ? INWORLD_MENU_LIST_BACKGROUND : MENU_LIST_BACKGROUND;
     }
 
     /** The region u, v, uw by vh of the bound texture (sw by sh) repeated over x, y, w by h. */
@@ -216,6 +312,29 @@ public final class Menu26 {
 
     static void fill(int x0, int y0, int x1, int y1, int argb) {
         Gui.drawRect(x0, y0, x1, y1, argb);
+        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    /** fillGradient: from the top color to the bottom one (Gui.drawGradientRect). */
+    static void gradient(int x0, int y0, int x1, int y1, int top, int bottom) {
+        GL11.glDisable(GL11.GL_TEXTURE_2D);
+        GL11.glEnable(GL11.GL_BLEND);
+        GL11.glDisable(GL11.GL_ALPHA_TEST);
+        net.minecraft.client.renderer.OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+        GL11.glShadeModel(GL11.GL_SMOOTH);
+        net.minecraft.client.renderer.Tessellator t = net.minecraft.client.renderer.Tessellator.instance;
+        t.startDrawingQuads();
+        t.setColorRGBA(top >> 16 & 255, top >> 8 & 255, top & 255, top >>> 24);
+        t.addVertex(x1, y0, 0.0D);
+        t.addVertex(x0, y0, 0.0D);
+        t.setColorRGBA(bottom >> 16 & 255, bottom >> 8 & 255, bottom & 255, bottom >>> 24);
+        t.addVertex(x0, y1, 0.0D);
+        t.addVertex(x1, y1, 0.0D);
+        t.draw();
+        GL11.glShadeModel(GL11.GL_FLAT);
+        GL11.glDisable(GL11.GL_BLEND);
+        GL11.glEnable(GL11.GL_ALPHA_TEST);
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
@@ -262,7 +381,7 @@ public final class Menu26 {
             double pos = maxPosition * a;
             scissor(left, top, right, bottom);
             text(font, s, left - (int) pos, textTop, rgb, alpha);
-            GL11.glDisable(GL11.GL_SCISSOR_TEST);
+            endScissor();
         } else {
             int center = (left + right) / 2;
             int x = Math.max(left + width / 2, Math.min(center, right - width / 2));
@@ -270,8 +389,43 @@ public final class Menu26 {
         }
     }
 
-    /** enableScissor over x0, y0 to x1, y1 of the GUI. */
+    /** AbstractScrollArea's scroll bar: scroller_background over the height, scroller (6 wide) at thumbY. */
+    public static void scrollbar(int x, int y, int height, int thumbY, int thumbHeight) {
+        nineSlice(SCROLLER_BACKGROUND, 6, 32, 1, x, y, 6, height, 1.0F);
+        nineSlice(SCROLLER, 6, 32, 1, x, thumbY, 6, thumbHeight, 1.0F);
+    }
+
+    /** A list's rows (List26): the scissors of what is drawn in them stay inside clipTop to clipBottom. */
+    private static int clipTop = Integer.MIN_VALUE, clipBottom = Integer.MAX_VALUE;
+
+    /** Clips what follows to the rows from top to bottom (a widget in a list), until unclip. */
+    static void clip(int top, int bottom) {
+        clipTop = top;
+        clipBottom = bottom;
+        GL11.glEnable(GL11.GL_SCISSOR_TEST);
+        Minecraft mc = Minecraft.getMinecraft();
+        scissor(0, top, mc.displayWidth, bottom);
+    }
+
+    static void unclip() {
+        clipTop = Integer.MIN_VALUE;
+        clipBottom = Integer.MAX_VALUE;
+        GL11.glDisable(GL11.GL_SCISSOR_TEST);
+    }
+
+    /** The end of a scissor: back to the rows' clip, if any. */
+    static void endScissor() {
+        if (clipTop == Integer.MIN_VALUE) {
+            GL11.glDisable(GL11.GL_SCISSOR_TEST);
+        } else {
+            scissor(0, clipTop, Minecraft.getMinecraft().displayWidth, clipBottom);
+        }
+    }
+
+    /** enableScissor over x0, y0 to x1, y1 of the GUI (inside the rows' clip, if any). */
     static void scissor(int x0, int y0, int x1, int y1) {
+        y0 = Math.max(y0, clipTop);
+        y1 = Math.max(y0, Math.min(y1, clipBottom));
         Minecraft mc = Minecraft.getMinecraft();
         int scale = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight).getScaleFactor();
         GL11.glEnable(GL11.GL_SCISSOR_TEST);
