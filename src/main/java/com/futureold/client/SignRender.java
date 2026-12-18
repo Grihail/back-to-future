@@ -61,17 +61,23 @@ final class SignRender extends TileEntitySpecialRenderer {
                 s = 0.010416667F;
             }
             GL11.glScalef(s, -s, s);
-            drawText(side, hanging ? 9 : 10, near);
+            drawText(side, hanging ? 9 : 10, hanging ? 60 : 90, near);
             GL11.glPopMatrix();
         }
     }
 
-    private void drawText(TileModSign.Side side, int lineHeight, boolean near) {
+    private void drawText(TileModSign.Side side, int lineHeight, int maxWidth, boolean near) {
         FontRenderer font = func_147498_b();
         int dark = side.darkColor();
         int color = side.glowing ? TileModSign.TEXT_COLORS[side.color] : dark;
         boolean outline = side.glowing && near;
-        GL11.glNormal3f(0.0F, 0.0F, -1.0F);
+        // 26.4's text is not shaded by the sides of the world. Shading it here would be worse than wrong: the matrix
+        // makes a sign's text 96 times smaller and its normal 96 times longer, so any color came out at its brightest
+        // and the dark outline of glowing text merged with the letters
+        boolean lit = GL11.glIsEnabled(GL11.GL_LIGHTING);
+        if (lit) {
+            GL11.glDisable(GL11.GL_LIGHTING);
+        }
         GL11.glDepthMask(false);
         float lx = OpenGlHelper.lastBrightnessX;
         float ly = OpenGlHelper.lastBrightnessY;
@@ -83,20 +89,47 @@ final class SignRender extends TileEntitySpecialRenderer {
             if (line.isEmpty()) {
                 continue;
             }
-            int tx = -font.getStringWidth(line) / 2;
+            int width = font.getStringWidth(line);
+            int tx = -width / 2;
             int ty = i * lineHeight - lineHeight * 2;
+            // Written in the narrower Unifont, which 1.7.10 used for the whole of Russian and the like
+            boolean wide = width > maxWidth;
+            if (wide) {
+                GL11.glPushMatrix();
+                GL11.glScalef((float) maxWidth / width, 1.0F, 1.0F);
+            }
             if (outline) {
+                float d = unifont(font, line) ? 0.5F : 1.0F;
                 for (int[] o : OUTLINE) {
-                    font.drawString(line, tx + o[0], ty + o[1], dark);
+                    GL11.glTranslatef(o[0] * d, o[1] * d, 0.0F);
+                    font.drawString(line, tx, ty, dark);
+                    GL11.glTranslatef(-o[0] * d, -o[1] * d, 0.0F);
                 }
             }
             font.drawString(line, tx, ty, color);
+            if (wide) {
+                GL11.glPopMatrix();
+            }
+        }
+        if (lit) {
+            GL11.glEnable(GL11.GL_LIGHTING);
         }
         if (side.glowing) {
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lx, ly);
         }
         GL11.glDepthMask(true);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    /** A line of Unifont letters only (Chinese, Arabic): they are twice as fine, and so is their outline in 26.4. */
+    private static boolean unifont(FontRenderer font, String line) {
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (c != ' ' && !Fonts26.isUnifont(font, c)) {
+                return false;
+            }
+        }
+        return true;
     }
 
 }

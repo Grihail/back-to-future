@@ -27,7 +27,7 @@ public abstract class MixinGuiContainer extends GuiScreen {
 
     /**
      * The effect cards of a screen that shows them, after its background and buttons, before its slots and the carried
-     * item (MixinInventoryEffectRenderer); the depth test is off there.
+     * item, as 26.4's (client/EffectCards); the depth test is off there. A compact card's tooltip comes last.
      */
     @Inject(
         method = "drawScreen",
@@ -39,12 +39,18 @@ public abstract class MixinGuiContainer extends GuiScreen {
         if (this instanceof AccessorInventoryEffectRenderer
             && ((AccessorInventoryEffectRenderer) this).futureold$showsEffects()) {
             com.futureold.client.EffectCards
-                .draw((net.minecraft.client.renderer.InventoryEffectRenderer) (Object) this);
+                .draw((net.minecraft.client.renderer.InventoryEffectRenderer) (Object) this, mouseX, mouseY);
         }
     }
 
     @Inject(method = "drawScreen", at = @At("TAIL"))
     private void futureold$bundles(int mouseX, int mouseY, float partial, CallbackInfo ci) {
+        if (this instanceof AccessorInventoryEffectRenderer) {
+            java.util.List<String> tip = com.futureold.client.EffectCards.takeTooltip();
+            if (tip != null) {
+                func_146283_a(tip, mouseX, mouseY);
+            }
+        }
         BundleClient.hovered(this.theSlot);
         if (BundleClient.tooltipWithItemInHand((GuiContainer) (Object) this, this.theSlot)
             && !Loader.isModLoaded("NotEnoughItems")) {

@@ -20,6 +20,7 @@ public class NEIFutureOldConfig implements IConfigureNEI {
 
     @Override
     public void loadConfig() {
+        API.registerNEIGuiHandler(new EffectCardsGuiHandler());
         handler(new StonecuttingHandler(), "futureold:stonecutter:0");
         handler(new SmithingHandler(), "futureold:cube_28:5");
         handler(new CookingHandler.Blasting(), "futureold:blast_furnace:0");
