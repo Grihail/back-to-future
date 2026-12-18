@@ -24,6 +24,7 @@ import net.minecraft.util.ResourceLocation;
 import org.apache.logging.log4j.LogManager;
 import org.lwjgl.opengl.GL11;
 
+import com.futureold.ModConfig;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -168,6 +169,9 @@ public final class Fonts26 {
     }
 
     private static Table table() {
+        if (!ModConfig.modernInterface) {
+            return NONE; // 1.7.10's interface, its font too
+        }
         if (table == null) {
             try {
                 table = load(
@@ -522,7 +526,7 @@ public final class Fonts26 {
 
     /** A page of Unifont in Japanese: 26.4's forms for Japan (the filter "jp" of include/unifont.json). */
     public static ResourceLocation page(ResourceLocation texture) {
-        if (!texture.getResourcePath()
+        if (!ModConfig.modernInterface || !texture.getResourcePath()
             .startsWith(PAGE) || !"minecraft".equals(texture.getResourceDomain())) {
             return texture;
         }

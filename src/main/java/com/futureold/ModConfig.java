@@ -38,6 +38,14 @@ public final class ModConfig {
     /** Free flight: the rush of air past blocks (client/FlightWind), times the players' volume (0: none). */
     public static double elytraWindVolume = 1.0D;
 
+    /**
+     * Minecraft 26.4's interface over 1.7.10's: the title screen and the world list with the worlds' icons
+     * (client/menu), 26.4's font (client/Fonts26), the effect cards beside the inventory (client/EffectCards). False:
+     * 1.7.10's, all of it. What shows 26.3's mechanics (the air bar, the windows of the mod's blocks and mobs, the
+     * advancements) stays.
+     */
+    public static boolean modernInterface = true;
+
     /** Not 26.3: the mouse wheel zooms a spyglass in and out while looking through it (client/SpyglassClient). */
     public static boolean spyglassScrollZoom = true;
     /** Without ExtendedHeight a new world of the type "Default" is 26.4's (worldgen/platform/WorldTypes26). */
@@ -120,6 +128,11 @@ public final class ModConfig {
             0.0,
             2.0)
             .getDouble(1.0);
+        modernInterface = config.getBoolean(
+            "modernInterface",
+            "client",
+            true,
+            "Minecraft 26.4's interface: the title screen (its panorama, logo, splash and buttons where 26.4 has them), the world list (search, the worlds' icons, keyboard control), 26.4's font, the effect cards to the right of the inventory. false: all of it as in 1.7.10. Restart the game after changing it.");
         spyglassScrollZoom = config.getBoolean(
             "spyglassScrollZoom",
             "client",

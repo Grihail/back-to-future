@@ -2,6 +2,7 @@ package com.futureold.compat.nei;
 
 import net.minecraft.client.gui.inventory.GuiContainer;
 
+import com.futureold.ModConfig;
 import com.futureold.client.EffectCards;
 import com.futureold.mixins.early.client.AccessorInventoryEffectRenderer;
 
@@ -12,7 +13,7 @@ public class EffectCardsGuiHandler extends INEIGuiAdapter {
 
     @Override
     public boolean hideItemPanelSlot(GuiContainer gui, int x, int y, int w, int h) {
-        if (!(gui instanceof AccessorInventoryEffectRenderer)
+        if (!ModConfig.modernInterface || !(gui instanceof AccessorInventoryEffectRenderer)
             || !((AccessorInventoryEffectRenderer) gui).futureold$showsEffects()) {
             return false;
         }

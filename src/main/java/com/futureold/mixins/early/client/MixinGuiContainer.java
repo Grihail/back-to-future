@@ -36,7 +36,7 @@ public abstract class MixinGuiContainer extends GuiScreen {
             target = "Lnet/minecraft/client/gui/GuiScreen;drawScreen(IIF)V",
             shift = At.Shift.AFTER))
     private void futureold$effects(int mouseX, int mouseY, float partial, CallbackInfo ci) {
-        if (this instanceof AccessorInventoryEffectRenderer
+        if (com.futureold.ModConfig.modernInterface && this instanceof AccessorInventoryEffectRenderer
             && ((AccessorInventoryEffectRenderer) this).futureold$showsEffects()) {
             com.futureold.client.EffectCards
                 .draw((net.minecraft.client.renderer.InventoryEffectRenderer) (Object) this, mouseX, mouseY);
