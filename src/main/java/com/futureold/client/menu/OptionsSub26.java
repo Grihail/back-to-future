@@ -1,7 +1,10 @@
 package com.futureold.client.menu;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiOptionSlider;
@@ -12,7 +15,10 @@ import net.minecraft.client.settings.GameSettings;
 /**
  * 26.4's OptionsSubScreen: HeaderAndFooterLayout 33 and 33, the title in the header, an OptionsList (List26: rows 310
  * wide and 25 high, two 150-wide widgets 160 apart from the middle less 155, or one 310 wide) in between, Done (200)
- * in the footer; Done and Escape save the options (removed) and go back to the screen before.
+ * in the footer; Done and Escape save the options (removed) and go back to the screen before. Over a 1.7.10 screen
+ * (its buttonList, which may hold buttons already) the buttons other mods add to it (InitGuiEvent.Post, or later) are
+ * taken into the list as they appear, when the screen asks for that (adoptsOthers): at the end, two in a row (150
+ * wide or less) or one in the middle, unchanged but for their place.
  */
 public abstract class OptionsSub26 extends GuiScreen26.Content {
 
@@ -22,6 +28,8 @@ public abstract class OptionsSub26 extends GuiScreen26.Content {
     private final String titleKey;
     protected List26 list;
     protected final List<GuiButton> footer = new ArrayList<>();
+    /** Other mods' buttons taken into the list. */
+    private final Set<GuiButton> adopted = Collections.newSetFromMap(new IdentityHashMap<>());
     private int nextId = 0x2600;
 
     protected OptionsSub26(GuiScreen screen, GuiScreen parent, String titleKey) {
@@ -36,6 +44,7 @@ public abstract class OptionsSub26 extends GuiScreen26.Content {
         this.width = width;
         this.height = height;
         this.footer.clear();
+        this.adopted.clear();
         this.list = this.newList();
         this.list.setBounds(width, HEADER, height - FOOTER);
         this.addOptions();
@@ -61,8 +70,34 @@ public abstract class OptionsSub26 extends GuiScreen26.Content {
         return this.nextId++;
     }
 
+    /** OptionsList.addBig: one row of one widget 310 wide. */
+    protected void addBig(GuiButton w) {
+        w.width = 310;
+        List26.Row row = new List26.Row(25) {
+
+            @Override
+            protected void place(List26 list, int left, int top) {
+                for (GuiButton b : this.widgets) {
+                    b.xPosition = list.width / 2 - 155;
+                    b.yPosition = top + 2;
+                }
+            }
+        };
+        row.widgets.add(w);
+        this.buttons.add(w);
+        this.list.rows.add(row);
+    }
+
     /** OptionsList.addSmall: one row of one or two 150-wide widgets. */
     protected void addSmall(GuiButton a, GuiButton b) {
+        this.list.rows.add(smallRow(a, b));
+        this.buttons.add(a);
+        if (b != null) {
+            this.buttons.add(b);
+        }
+    }
+
+    private static List26.Row smallRow(GuiButton a, GuiButton b) {
         List26.Row row = new List26.Row(25) {
 
             @Override
@@ -76,12 +111,71 @@ public abstract class OptionsSub26 extends GuiScreen26.Content {
             }
         };
         row.widgets.add(a);
-        this.buttons.add(a);
         if (b != null) {
             row.widgets.add(b);
-            this.buttons.add(b);
         }
-        this.list.rows.add(row);
+        return row;
+    }
+
+    /** One wider widget in the middle of its row. */
+    private static List26.Row wideRow(GuiButton w) {
+        List26.Row row = new List26.Row(Math.max(25, w.height + 5)) {
+
+            @Override
+            protected void place(List26 list, int left, int top) {
+                for (GuiButton b : this.widgets) {
+                    b.xPosition = list.width / 2 - b.width / 2;
+                    b.yPosition = top + 2;
+                }
+            }
+        };
+        row.widgets.add(w);
+        return row;
+    }
+
+    /** Whether other mods' buttons in the screen's list go into the list (adopt). */
+    protected boolean adoptsOthers() {
+        return false;
+    }
+
+    /**
+     * Other mods' buttons in the screen's list (not in the rows nor the footer, visible, not taken before) into new
+     * rows at the end: those 150 wide or less two in a row, a wider one alone in the middle.
+     */
+    private void adopt() {
+        if (!this.adoptsOthers()) {
+            return;
+        }
+        List<GuiButton> ours = this.list.widgets();
+        List<GuiButton> fresh = new ArrayList<>();
+        for (GuiButton b : this.buttons) {
+            if (b.visible && !this.adopted.contains(b) && !ours.contains(b) && !this.footer.contains(b)) {
+                fresh.add(b);
+            }
+        }
+        if (fresh.isEmpty()) {
+            return;
+        }
+        GuiButton pending = null;
+        for (GuiButton b : fresh) {
+            this.adopted.add(b);
+            if (b.width > 150) {
+                if (pending != null) {
+                    this.list.rows.add(smallRow(pending, null));
+                    pending = null;
+                }
+                this.list.rows.add(wideRow(b));
+            } else if (pending == null) {
+                pending = b;
+            } else {
+                this.list.rows.add(smallRow(pending, b));
+                pending = null;
+            }
+        }
+        if (pending != null) {
+            this.list.rows.add(smallRow(pending, null));
+        }
+        this.list.layout();
     }
 
     /** A button of 26.4 (150 wide), its place set by the list. */
@@ -130,6 +224,7 @@ public abstract class OptionsSub26 extends GuiScreen26.Content {
     public void draw(int mouseX, int mouseY) {
         Menu26.trackMouse(mouseX, mouseY);
         Menu26.background(this.width, this.height, 0);
+        this.adopt();
         this.list.draw(mouseX, mouseY);
         this.title(I18n.format(this.titleKey), 12);
     }
@@ -156,6 +251,11 @@ public abstract class OptionsSub26 extends GuiScreen26.Content {
     @Override
     public void mouseScrolled(int x, int y, int wheel) {
         this.list.mouseScrolled(x, y, wheel);
+    }
+
+    /** A button of this screen's own (in its rows or footer), not another mod's. */
+    public boolean owns(GuiButton b) {
+        return this.footer.contains(b) || !this.adopted.contains(b) && this.list.widgets().contains(b);
     }
 
     @Override

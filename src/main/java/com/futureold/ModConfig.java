@@ -50,6 +50,12 @@ public final class ModConfig {
      */
     public static boolean modernInterface = true;
 
+    /**
+     * The title screen's Minecraft Realms button (1.7.10's Realms no longer work); hidden, Forge's Mods takes its row.
+     * It wins over Hodgepodge's disableRealmsButton (MixinGuiMainMenu).
+     */
+    public static boolean realmsButton = false;
+
     /** Not 26.3: the mouse wheel zooms a spyglass in and out while looking through it (client/SpyglassClient). */
     public static boolean spyglassScrollZoom = true;
     /** Without ExtendedHeight a new world of the type "Default" is 26.4's (worldgen/platform/WorldTypes26). */
@@ -139,6 +145,11 @@ public final class ModConfig {
             "client",
             true,
             "Minecraft 26.4's interface: the title screen (its panorama, logo, splash and buttons where 26.4 has them), the world list (search, the worlds' icons, keyboard control), 26.4's font, the effect cards to the right of the inventory. false: all of it as in 1.7.10. Restart the game after changing it.");
+        realmsButton = config.getBoolean(
+            "realmsButton",
+            "client",
+            false,
+            "The title screen's Minecraft Realms button. false: hidden, and the Mods button takes its row. Wins over Hodgepodge's disableRealmsButton.");
         spyglassScrollZoom = config.getBoolean(
             "spyglassScrollZoom",
             "client",

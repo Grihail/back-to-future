@@ -29,6 +29,7 @@ public final class Options26 extends Screen26 {
     private static final int[] GRID = { 8675309, 106, 101, 100, 102, 103, 105, 107, 104, -1 };
 
     private final GuiScreen parent;
+    private java.util.Set<Integer> present = java.util.Collections.emptySet();
 
     public Options26(GuiOptions screen, GuiScreen parent) {
         super(screen);
@@ -42,6 +43,14 @@ public final class Options26 extends Screen26 {
         this.height = height;
         int left = width / 2 - 154;
         int gridY = Math.min(HEADER + 30, height - FOOTER - GRID.length / 2 * 24);
+        // a 1.7.10 button that is not there (Super Secret Settings, which some mods remove) or hidden leaves no gap
+        java.util.Set<Integer> present = new java.util.HashSet<>();
+        for (GuiButton b : buttons) {
+            if (b.visible && (b.getClass() == GuiButton.class || b.getClass().getEnclosingClass() == GuiOptions.class)) {
+                present.add(b.id);
+            }
+        }
+        this.present = present;
         for (int i = 0; i < buttons.size(); i++) {
             GuiButton b = buttons.get(i);
             GuiButton n = null;
@@ -67,10 +76,15 @@ public final class Options26 extends Screen26 {
         this.initFocus();
     }
 
-    private static int slot(int id) {
-        for (int i = 0; i < GRID.length; i++) {
-            if (GRID[i] == id) {
-                return i;
+    /** The place of a 1.7.10 button in the grid: its order in GRID among the buttons there. */
+    private int slot(int id) {
+        int slot = 0;
+        for (int g : GRID) {
+            if (g == id) {
+                return slot;
+            }
+            if (this.present.contains(g)) {
+                slot++;
             }
         }
         return -1;

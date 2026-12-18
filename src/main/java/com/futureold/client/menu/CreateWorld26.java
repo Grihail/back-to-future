@@ -375,6 +375,7 @@ public final class CreateWorld26 extends Screen26 {
             int x = this.tabX + i * this.tabWidth;
             boolean selected = (i == 1) == this.worldTab();
             boolean hovered = mouseX >= x && mouseY >= 0 && mouseX < x + this.tabWidth && mouseY < TAB_BAR;
+            Cursors26.widget(hovered, true);
             boolean highlighted = Menu26.keyboard ? this.focus == TABS && selected : hovered;
             Menu26.nineSlice(
                 selected ? highlighted ? Menu26.TAB_SELECTED_HIGHLIGHTED : Menu26.TAB_SELECTED

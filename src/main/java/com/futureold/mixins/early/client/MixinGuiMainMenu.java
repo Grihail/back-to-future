@@ -59,6 +59,21 @@ public abstract class MixinGuiMainMenu extends GuiScreen {
     @SuppressWarnings("unchecked")
     @Inject(method = "initGui", at = @At("TAIL"))
     private void futureold$buttons26(CallbackInfo ci) {
+        // ModConfig.realmsButton over Hodgepodge's disableRealmsButton (which hides it before this): shown or hidden,
+        // and Forge's Mods beside it or alone in its row
+        for (Object o : this.buttonList) {
+            GuiButton b = (GuiButton) o;
+            if (b.getClass() == GuiButton.class && b.id == 14) {
+                b.visible = ModConfig.realmsButton;
+            }
+        }
+        for (Object o : this.buttonList) {
+            GuiButton b = (GuiButton) o;
+            if (b.getClass() == GuiButton.class && b.id == 6) {
+                b.xPosition = ModConfig.realmsButton ? this.width / 2 + 2 : this.width / 2 - 100;
+                b.width = ModConfig.realmsButton ? 98 : 200;
+            }
+        }
         if (!ModConfig.modernInterface) {
             return;
         }

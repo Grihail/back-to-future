@@ -15,12 +15,16 @@ import org.lwjgl.input.Keyboard;
  * widget/slider_handle (highlighted under the mouse, or while the keyboard changes the value) 8 wide, the label as a
  * button's; a click or a drag sets the value from the mouse (4 in from each side), the click sounds on release;
  * Enter or Space switches the arrows between moving the focus and changing the value (a step of a pixel), which a
- * focus by the mouse or Tab starts with. The value is the game setting's, as 1.7.10's slider sets it.
+ * focus by the mouse or Tab starts with. The value is the game setting's, as 1.7.10's slider sets it; a slider of
+ * something else (the sound levels) takes its value and label from its subclass, which applies the value (apply). The
+ * cursor over it is AbstractWidget.handleCursor's (Cursors26).
  */
 public class Slider26 extends GuiOptionSlider {
 
+    /** null for a slider not of a game setting (the subclass's apply sets the value). */
     private final GameSettings.Options option;
-    private float value;
+    /** The value, normalized (0 to 1). */
+    protected float value;
     private boolean dragging;
     private boolean focused;
     private boolean canChangeValue;
@@ -37,6 +41,18 @@ public class Slider26 extends GuiOptionSlider {
         Minecraft mc = Minecraft.getMinecraft();
         this.value = option.normalizeValue(mc.gameSettings.getOptionFloatValue(option));
         this.displayString = mc.gameSettings.getKeyBinding(option);
+    }
+
+    /**
+     * A slider not of a game setting: its normalized value and label; apply sets them. (GuiOptionSlider needs an
+     * option: any float one, whose value it reads and nothing else.)
+     */
+    protected Slider26(int id, int x, int y, int width, float value, String label) {
+        super(id, x, y, GameSettings.Options.SENSITIVITY);
+        this.width = width;
+        this.option = null;
+        this.value = value;
+        this.displayString = label;
     }
 
     void setFocused(boolean focused, boolean byArrow) {
@@ -63,8 +79,13 @@ public class Slider26 extends GuiOptionSlider {
     }
 
     private void setValue(float v) {
+        this.apply(Math.max(0.0F, Math.min(1.0F, v)));
+    }
+
+    /** applyValue and updateMessage: the normalized value v (0 to 1) set, value and the label after it. */
+    protected void apply(float v) {
         Minecraft mc = Minecraft.getMinecraft();
-        float f = this.option.denormalizeValue(Math.max(0.0F, Math.min(1.0F, v)));
+        float f = this.option.denormalizeValue(v);
         mc.gameSettings.setOptionFloatValue(this.option, f);
         this.value = this.option.normalizeValue(f);
         this.displayString = mc.gameSettings.getKeyBinding(this.option);
@@ -96,6 +117,7 @@ public class Slider26 extends GuiOptionSlider {
             && mouseX < this.xPosition + this.width
             && mouseY < this.yPosition + this.height;
         this.field_146123_n = this.hovered;
+        Cursors26.widget(this.hovered, this.enabled);
         if (this.dragging) {
             this.fromMouse(mouseX);
         }

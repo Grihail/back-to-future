@@ -52,6 +52,15 @@ public final class Menu26 {
     static final ResourceLocation INWORLD_MENU_LIST_BACKGROUND = sprite("inworld_menu_list_background");
     static final ResourceLocation INWORLD_HEADER_SEPARATOR = sprite("inworld_header_separator");
     static final ResourceLocation INWORLD_FOOTER_SEPARATOR = sprite("inworld_footer_separator");
+    /** StatsScreen's item list: the column headers, their sort arrows and icons, and the item's slot. */
+    static final ResourceLocation STAT_HEADER = sprite("statistics/header");
+    static final ResourceLocation STAT_SORT_UP = sprite("statistics/sort_up");
+    static final ResourceLocation STAT_SORT_DOWN = sprite("statistics/sort_down");
+    static final ResourceLocation STAT_BLOCK_MINED = sprite("statistics/block_mined");
+    static final ResourceLocation STAT_ITEM_BROKEN = sprite("statistics/item_broken");
+    static final ResourceLocation STAT_ITEM_CRAFTED = sprite("statistics/item_crafted");
+    static final ResourceLocation STAT_ITEM_USED = sprite("statistics/item_used");
+    static final ResourceLocation SLOT = sprite("container/slot");
     /** FaviconTexture.MISSING_LOCATION: a world without its icon. */
     static final ResourceLocation UNKNOWN_SERVER = new ResourceLocation(
         FutureOld.MOD_ID,
@@ -105,7 +114,7 @@ public final class Menu26 {
      * blit(texture, x, y, u, v, w, h, texW, texH): the texture's texels u..u+w, v..v+h of a texture taken as texW by
      * texH, repeating where it runs past its edge (1.7.10's textures repeat unless their .mcmeta clamps them).
      */
-    static void blit(ResourceLocation texture, int x, int y, float u, float v, int w, int h, int texW, int texH,
+    public static void blit(ResourceLocation texture, int x, int y, float u, float v, int w, int h, int texW, int texH,
         float alpha) {
         bind(texture, alpha);
         quad(x, y, x + w, y + h, u / texW, v / texH, (u + w) / texW, (v + h) / texH);
@@ -261,7 +270,7 @@ public final class Menu26 {
      * world blurred and inworld_menu_background. The menu background from top down (CreateWorldScreen's tabs have
      * their own header above it).
      */
-    static void background(int width, int height, int top) {
+    public static void background(int width, int height, int top) {
         Minecraft mc = Minecraft.getMinecraft();
         GL11.glDisable(GL11.GL_ALPHA_TEST);
         if (mc.theWorld == null) {
@@ -276,15 +285,15 @@ public final class Menu26 {
         return Minecraft.getMinecraft().theWorld != null;
     }
 
-    static ResourceLocation headerSeparator() {
+    public static ResourceLocation headerSeparator() {
         return inWorld() ? INWORLD_HEADER_SEPARATOR : HEADER_SEPARATOR;
     }
 
-    static ResourceLocation footerSeparator() {
+    public static ResourceLocation footerSeparator() {
         return inWorld() ? INWORLD_FOOTER_SEPARATOR : FOOTER_SEPARATOR;
     }
 
-    static ResourceLocation listBackground() {
+    public static ResourceLocation listBackground() {
         return inWorld() ? INWORLD_MENU_LIST_BACKGROUND : MENU_LIST_BACKGROUND;
     }
 
@@ -399,7 +408,7 @@ public final class Menu26 {
     private static int clipTop = Integer.MIN_VALUE, clipBottom = Integer.MAX_VALUE;
 
     /** Clips what follows to the rows from top to bottom (a widget in a list), until unclip. */
-    static void clip(int top, int bottom) {
+    public static void clip(int top, int bottom) {
         clipTop = top;
         clipBottom = bottom;
         GL11.glEnable(GL11.GL_SCISSOR_TEST);
@@ -407,7 +416,7 @@ public final class Menu26 {
         scissor(0, top, mc.displayWidth, bottom);
     }
 
-    static void unclip() {
+    public static void unclip() {
         clipTop = Integer.MIN_VALUE;
         clipBottom = Integer.MAX_VALUE;
         GL11.glDisable(GL11.GL_SCISSOR_TEST);

@@ -71,6 +71,7 @@ public class Button26 extends GuiButton {
 
     protected void drawClipped(Minecraft mc, int mouseX, int mouseY) {
         this.field_146123_n = this.isMouseOver(mouseX, mouseY);
+        Cursors26.widget(this.field_146123_n, this.enabled);
         ResourceLocation sprite = !this.enabled ? Menu26.BUTTON_DISABLED
             : this.isHighlighted(mouseX, mouseY) ? Menu26.BUTTON_HIGHLIGHTED : Menu26.BUTTON;
         Menu26.nineSlice(

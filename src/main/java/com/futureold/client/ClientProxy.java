@@ -645,6 +645,9 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(new FlightWind());
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.client.menu.Cursors26());
         ElytraEvents elytra = new ElytraEvents();
         MinecraftForge.EVENT_BUS.register(elytra);
         cpw.mods.fml.common.FMLCommonHandler.instance()
