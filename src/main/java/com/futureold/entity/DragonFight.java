@@ -378,11 +378,15 @@ public class DragonFight extends WorldSavedData {
         }
     }
 
-    /** setBlock, or for the open podium dropPreviousAndSetBlock (what was there drops). */
+    /**
+     * setBlock, or for the open podium dropPreviousAndSetBlock (what was there drops). An unbreakable block (the
+     * pillar's bedrock) breaks without a drop: 26.4's have no loot table, while 1.7.10's drops itself.
+     */
     private static void set(World world, int x, int y, int z, Block block, boolean dropPrevious) {
         if (dropPrevious) {
-            if (world.getBlock(x, y, z) != block) {
-                world.func_147480_a(x, y, z, true);
+            Block old = world.getBlock(x, y, z);
+            if (old != block) {
+                world.func_147480_a(x, y, z, old.getBlockHardness(world, x, y, z) >= 0.0F);
                 world.setBlock(x, y, z, block, 0, 2);
             }
         } else {
