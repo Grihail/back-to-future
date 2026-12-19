@@ -306,6 +306,8 @@
     "early.client.MixinGuiVideoSettings",
     "early.client.angelica.MixinCeleritasShaderLoader",
     "early.client.angelica.MixinCeleritasShaderInterface",
+    "early.client.angelica.MixinAngelicaFfpFog",
+    "early.client.angelica.MixinAngelicaFfpShader",
     "early.client.angelica.MixinCeleritasRenderRegion",
     "early.client.angelica.MixinCeleritasWorldRenderer",
     "early.client.angelica.MixinSodiumGameOptionPages",

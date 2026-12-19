@@ -40,6 +40,10 @@ public final class CeleritasShaders {
         if (name.endsWith("blocks/block_layer_opaque.fsh")) {
             return fragment(name, src);
         }
+        if (name.endsWith("combined_glint.frag.glsl")) {
+            // the emulated fixed pipeline's glint: its fog as the rest of the pipeline's (FfpFog)
+            return FfpFog.glint(src);
+        }
         return src;
     }
 

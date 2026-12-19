@@ -33,7 +33,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * </ul>
  * Only where 1.7.10 gives its normal fog (RenderFogEvent: not in water, lava, powder snow or milk, not blind or in the
  * Darkness — those keep their own, as in 26.3's list). The terrain draws both by its program ({@link TerrainShader},
- * Angelica's patched one); the rest of the world has GL's one linear fog, set to the one of the two that closes first.
+ * Angelica's patched one); under Angelica the rest of the world too — mobs, other mods' models, particles: its emulated
+ * fixed pipeline, by the eye's (spherical) distance (compat/angelica/FfpFog). Without it the rest has GL's one linear
+ * fog, set to the one of the two that closes first.
  * The sky keeps 1.7.10's fog; its color, and the fog's, go to the weather's gray ({@link #weatherFogColor},
  * {@link #weatherSkyColor}).
  */
@@ -45,6 +47,10 @@ public final class WorldFog {
     public static float envEnd = 1024.0F;
     public static float renderStart;
     public static float renderEnd;
+    /** GL's one linear fog this class set: the rest of the world's (see {@link #isGlFog}). */
+    private static float glStart, glEnd;
+    /** Goes up when the four distances change (Angelica's emulated pipeline then restages its fog: FfpFog). */
+    public static int version;
 
     /** Bedrock's weather fog: its start and end in shares of the render distance, its gray. */
     private static final float WEATHER_START = 0.23F;
@@ -91,6 +97,9 @@ public final class WorldFog {
             end = Math.min(end, 96.0F);
         }
         float span = MathHelper.clamp_float(distance / 10.0F, 4.0F, 64.0F);
+        if (start != envStart || end != envEnd || distance - span != renderStart || distance != renderEnd) {
+            version++;
+        }
         envStart = start;
         envEnd = end;
         renderStart = distance - span;
@@ -98,12 +107,22 @@ public final class WorldFog {
         atmospheric = true;
         GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
         if (end <= distance) {
-            GL11.glFogf(GL11.GL_FOG_START, start);
-            GL11.glFogf(GL11.GL_FOG_END, end);
+            glStart = start;
+            glEnd = end;
         } else {
-            GL11.glFogf(GL11.GL_FOG_START, renderStart);
-            GL11.glFogf(GL11.GL_FOG_END, renderEnd);
+            glStart = renderStart;
+            glEnd = renderEnd;
         }
+        GL11.glFogf(GL11.GL_FOG_START, glStart);
+        GL11.glFogf(GL11.GL_FOG_END, glEnd);
+    }
+
+    /**
+     * GL's fog now (its linear start and end) is still the one this class set for 26.3's fog in the open: not another
+     * fog set up since, nor a renderer's own (a mod's TESR setting its fog).
+     */
+    public static boolean isGlFog(float start, float end) {
+        return atmospheric && start == glStart && end == glEnd;
     }
 
     /** 26.3's updateRainFogState, eased by the frame's time in ticks. */
