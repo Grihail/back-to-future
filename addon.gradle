@@ -57,3 +57,11 @@ tasks.named('jar') {
         rename { 'LICENSE-back-to-future.md' }
     }
 }
+
+// Memory of the dev client and server (runClient, runClient21, runServer...): RetroFuturaGradle's default is 6G.
+// setup() sets the default after the task is made, so the override goes in afterEvaluate.
+afterEvaluate {
+    tasks.withType(com.gtnewhorizons.retrofuturagradle.minecraft.RunMinecraftTask).configureEach {
+        maxHeapSize = '16G'
+    }
+}

@@ -20,4 +20,8 @@ dependencies {
     // NotEnoughItems (soft dependency): the workstations' recipe tabs, all in compat/nei (loaded by NEI itself)
     compileOnly('com.github.GTNewHorizons:NotEnoughItems:2.9.5-GTNH:dev') { transitive = false }
     compileOnly('com.github.GTNewHorizons:CodeChickenCore:1.4.22:dev') { transitive = false }
+
+    // Modern Poses is required at runtime: its release jar is obfuscated, so the dev client gets a deobfuscated copy.
+    // Put modern-poses-<version>.jar into libs/runtime (not committed).
+    runtimeOnlyNonPublishable(rfg.deobf(fileTree(dir: "libs/runtime", include: "modern-poses-*.jar")))
 }
