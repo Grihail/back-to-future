@@ -54,6 +54,8 @@ import com.futureold.worldgen.world.ticks.LevelTickAccess;
  * into the world's tile entities ({@link BlockEntities26#applyLive}), the mobs into the world ({@link Entities26}).
  * <p>
  * A cubic world of ExtendedHeight is read 256 blocks above and below the place (its columns have no bottom).
+ * <p>
+ * Its positions are 26.3's: a world kept above 26.3's y (Height.shift) is read and written that much higher.
  */
 public final class LiveLevel26 implements WorldGenLevel {
 
@@ -62,6 +64,8 @@ public final class LiveLevel26 implements WorldGenLevel {
 
     private final World world;
     private final @Nullable Terrain26 terrain;
+    /** The world's y less 26.3's (Height.shift). */
+    private final int shift;
     private final int minY;
     private final int height;
     private final RandomSource random;
@@ -78,11 +82,12 @@ public final class LiveLevel26 implements WorldGenLevel {
     public LiveLevel26(World world, @Nullable Terrain26 terrain, int y) {
         this.world = world;
         this.terrain = terrain;
+        this.shift = Height.shift(world);
         if (Height.isCubic(world)) {
             this.minY = Math.floorDiv(y, 16) * 16 - CUBIC_WINDOW;
             this.height = 2 * CUBIC_WINDOW;
         } else {
-            this.minY = Math.floorDiv(Height.minY(world), 16) * 16;
+            this.minY = Math.floorDiv(Height.minY(world), 16) * 16 - shift;
             this.height = (Math.floorDiv(Height.maxY(world), 16) * 16 + 16) - this.minY;
         }
         this.random = RandomSource.create(world.rand.nextLong());
@@ -104,6 +109,11 @@ public final class LiveLevel26 implements WorldGenLevel {
 
     public World world() {
         return world;
+    }
+
+    /** The world's y less 26.3's: the level's positions are 26.3's. */
+    public int shift() {
+        return shift;
     }
 
     // ---- chunks: the world's, read when first touched ----
@@ -147,7 +157,7 @@ public final class LiveLevel26 implements WorldGenLevel {
                 if (s == null || s.isEmpty()) {
                     continue;
                 }
-                int y0 = s.getYLocation();
+                int y0 = s.getYLocation() - shift;
                 if (y0 < minY || y0 >= minY + height) {
                     continue;
                 }
@@ -155,7 +165,8 @@ public final class LiveLevel26 implements WorldGenLevel {
                     int x = i & 15, y = i >> 8, z = i >> 4 & 15;
                     net.minecraft.block.Block b = s.getBlockByExtId(x, y, z);
                     if (b != net.minecraft.init.Blocks.air) {
-                        out.setBlockStateRaw(x, y0 + y, z, stateOf(b, s.getExtBlockMetadata(x, y, z), x0 + x, y0 + y, z0 + z));
+                        out.setBlockStateRaw(x, y0 + y, z,
+                            stateOf(b, s.getExtBlockMetadata(x, y, z), x0 + x, y0 + y + shift, z0 + z));
                     }
                 }
             }
@@ -164,7 +175,7 @@ public final class LiveLevel26 implements WorldGenLevel {
         return out;
     }
 
-    /** The 26.3 state of a block of the world: the table's, waterlogged if it holds water there. */
+    /** The 26.3 state of a block of the world (the world's y): the table's, waterlogged if it holds water there. */
     private BlockState stateOf(net.minecraft.block.Block block, int meta, int x, int y, int z) {
         BlockState state = LegacyStates.state(block, meta);
         if (state == null) {
@@ -200,7 +211,7 @@ public final class LiveLevel26 implements WorldGenLevel {
         if (terrain != null) {
             return terrain.biomeAt(pos.getX(), pos.getY(), pos.getZ());
         }
-        String name = com.futureold.advancement.Biomes26.name(Height.biome(world, pos.getX(), pos.getY(), pos.getZ()));
+        String name = com.futureold.advancement.Biomes26.name(Height.biome(world, pos.getX(), pos.getY() + shift, pos.getZ()));
         if (name == null || name.isEmpty() || DataPack.read("minecraft", "worldgen/biome/" + name + ".json") == null) {
             name = "plains";
         }
@@ -336,7 +347,7 @@ public final class LiveLevel26 implements WorldGenLevel {
         Set<BlockPos> fluids = new LinkedHashSet<>(fluidTicks);
         for (Map.Entry<BlockPos, Integer> e : written.entrySet()) {
             BlockPos p = e.getKey();
-            int x = p.getX(), y = p.getY(), z = p.getZ();
+            int x = p.getX(), y = p.getY() + shift, z = p.getZ();
             BlockState s = getBlockState(p);
             LegacyStates.Legacy l = LegacyStates.of(s);
             boolean water = !s.getFluidState().isEmpty() && s.getFluidState().is(FluidTags.WATER);
@@ -381,23 +392,25 @@ public final class LiveLevel26 implements WorldGenLevel {
             int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
             for (Map.Entry<Integer, BlockEntities26.Gen> g : gens.entrySet()) {
                 int k = g.getKey();
-                BlockEntities26.applyLive(world, x0 + (k & 15), k >> 8, z0 + (k >> 4 & 15), g.getValue());
+                BlockEntities26.applyLive(world, x0 + (k & 15), (k >> 8) + shift, z0 + (k >> 4 & 15), g.getValue());
             }
         }
         for (BlockPos p : neighbors) {
-            world.notifyBlocksOfNeighborChange(p.getX(), p.getY(), p.getZ(), world.getBlock(p.getX(), p.getY(), p.getZ()));
+            int y = p.getY() + shift;
+            world.notifyBlocksOfNeighborChange(p.getX(), y, p.getZ(), world.getBlock(p.getX(), y, p.getZ()));
         }
         for (Map.Entry<BlockPos, Integer> t : blockTicks.entrySet()) {
             BlockPos p = t.getKey();
-            world.scheduleBlockUpdate(p.getX(), p.getY(), p.getZ(), world.getBlock(p.getX(), p.getY(), p.getZ()), Math.max(1, t.getValue()));
+            int y = p.getY() + shift;
+            world.scheduleBlockUpdate(p.getX(), y, p.getZ(), world.getBlock(p.getX(), y, p.getZ()), Math.max(1, t.getValue()));
         }
         for (BlockPos p : fluids) {
-            wake(world, p.getX(), p.getY(), p.getZ());
+            wake(world, p.getX(), p.getY() + shift, p.getZ());
         }
         for (ChunkAccess chunk : touched) {
             List<com.futureold.worldgen.nbt.CompoundTag> mobs = Entities26.of(chunk);
             if (mobs != null) {
-                Entities26.spawnLive(world, mobs);
+                Entities26.spawnLive(world, mobs, shift);
             }
         }
     }
@@ -405,7 +418,7 @@ public final class LiveLevel26 implements WorldGenLevel {
     // ---- fluids ----
 
     /**
-     * A still fluid of the world that can flow becomes a flowing one with its tick (BlockStaticLiquid.setNotStationary):
+     * A still fluid of the world (the world's y) that can flow becomes a flowing one with its tick (BlockStaticLiquid.setNotStationary):
      * a generated chunk's post processing ({@link ChunkProvider26}), 26.3's fluid tick of a placed one.
      */
     static void wake(World world, int x, int y, int z) {

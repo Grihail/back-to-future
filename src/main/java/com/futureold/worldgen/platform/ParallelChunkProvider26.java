@@ -35,7 +35,8 @@ final class ParallelChunkProvider26 extends ChunkProvider26 implements IParallel
         if (top < 0) {
             ctx.setSectionRange(1, 0);
         } else {
-            ctx.setSectionRange(chunk.getSectionYFromSectionIndex(0), chunk.getSectionYFromSectionIndex(top));
+            // the world's sections: 26.3's moved up by the shift (ChunkProvider26.shift)
+            ctx.setSectionRange(chunk.getSectionYFromSectionIndex(0) + (shift >> 4), chunk.getSectionYFromSectionIndex(top) + (shift >> 4));
         }
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
@@ -46,7 +47,7 @@ final class ParallelChunkProvider26 extends ChunkProvider26 implements IParallel
 
     @Override
     public void generateSection(SectionContext ctx) {
-        section(ctx.cx(), ctx.cz(), ctx.sy(), ctx.writer()::set);
+        section(ctx.cx(), ctx.cz(), ctx.sy() - (shift >> 4), ctx.writer()::set);
     }
 
     /**

@@ -42,6 +42,11 @@ public final class WorldTypes26 {
         return world != null && world.getWorldInfo() != null && is26(world.getWorldInfo().getTerrainType());
     }
 
+    /** The world is of 26.4's height ("Default (26.3)" with ExtendedHeight; both sides). */
+    public static boolean isFull(World world) {
+        return full != null && world.getWorldInfo() != null && world.getWorldInfo().getTerrainType() == full;
+    }
+
     public static boolean isLow(World world) {
         return low != null && world.getWorldInfo().getTerrainType() == low;
     }

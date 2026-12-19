@@ -72,8 +72,9 @@ public final class Locate26 {
                     return false;
                 }
                 com.futureold.worldgen.world.level.levelgen.structure.Structure structure = terrain.structures().byName(id);
-                return structure != null
-                    && terrain.structures().manager().getStructureWithPieceAt(x, y, z, structure) != null;
+                // the world's y, the structures' 26.3's (com.futureold.compat.Height.shift)
+                return structure != null && terrain.structures().manager()
+                    .getStructureWithPieceAt(x, com.futureold.compat.Height.to26(world, y), z, structure) != null;
             });
         }
     }
@@ -95,7 +96,7 @@ public final class Locate26 {
 
     /**
      * ServerLevel.findClosestBiome3d: the nearest biome of these names (26.3's, without the namespace): {x, y, z, its
-     * registered name}, or null.
+     * registered name}, or null; the world's y in and out (the search's is 26.3's: com.futureold.compat.Height.shift).
      */
     public static Object[] findClosestBiome3d(World world, Set<String> names, int x, int y, int z, int radius,
         int horizontalStep, int verticalStep) {
@@ -103,14 +104,15 @@ public final class Locate26 {
         if (terrain == null) {
             return null;
         }
+        int shift = com.futureold.compat.Height.shift(world);
         Pair<BlockPos, Holder<Biome>> found = terrain.biomeSource().findClosestBiome3d(
-            new BlockPos(x, y, z), radius, horizontalStep, verticalStep,
+            new BlockPos(x, y - shift, z), radius, horizontalStep, verticalStep,
             b -> names.contains(strip(b.getRegisteredName())), terrain.randomState(), new Height(terrain));
         if (found == null) {
             return null;
         }
         BlockPos p = found.getFirst();
-        return new Object[] { p.getX(), p.getY(), p.getZ(), found.getSecond().getRegisteredName() };
+        return new Object[] { p.getX(), p.getY() + shift, p.getZ(), found.getSecond().getRegisteredName() };
     }
 
     /** The level's height for a search over the biome source (findClosestBiome3d). */

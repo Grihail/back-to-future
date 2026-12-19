@@ -23,6 +23,12 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
 
     /** 26.3's overworld: min_y and height of dimension_type/overworld.json. */
     public static final int MIN_Y = -64, MAX_Y = 319;
+    /**
+     * Where a new world keeps its overworld: 26.3's 384 blocks from 0 (Height.shift: 64 above 26.3's y), so that other
+     * mods and vanilla see it from 0, its bedrock at 0, as a vanilla world (docs/world-compat.md). A world made at
+     * −64…319 before keeps that (its range is in its level.dat): its shift is 0.
+     */
+    public static final int STORED_MIN_Y = 0, STORED_MAX_Y = MAX_Y - MIN_Y;
 
     private WorldType26() {
         super(WorldTypes26.FULL_NAME);
@@ -31,7 +37,7 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
     /** Pre-init, with ExtendedHeight loaded. */
     static WorldType register() {
         WorldType26 type = new WorldType26();
-        ExtendedHeight.register(type, MIN_Y, MAX_Y);
+        ExtendedHeight.register(type, STORED_MIN_Y, STORED_MAX_Y);
         return type;
     }
 
@@ -69,11 +75,24 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
      * it (26.3's clear colour scale 1/32 from min_y: ExtendedHeight's fog from minY), and the void's particles are only
      * under the bedrock, below min_y (ExtendedHeight puts them below particleBaseY + 8), not in the deepslate.
      */
-    private static final VoidEffects VOID = VoidEffects.of(true, MIN_Y - 8, 0.5F);
+    private static final VoidEffects VOID = VoidEffects.of(true, MIN_Y - 8, 0.5F),
+        VOID_SHIFTED = VoidEffects.of(true, STORED_MIN_Y - 8, 0.5F);
 
     @Override
     public VoidEffects getVoidEffects(World world) {
-        return VOID;
+        return com.futureold.compat.Height.shift(world) == 0 ? VOID : VOID_SHIFTED;
+    }
+
+    /** WorldProvider.getAverageGroundLevel: 1.7.10's sea level + 1 (64), at 26.3's height (Height.shift). */
+    @Override
+    public int getMinimumSpawnHeight(World world) {
+        return super.getMinimumSpawnHeight(world) + com.futureold.compat.Height.shift(world);
+    }
+
+    /** The sky darkens below the sea (1.7.10's 63), at 26.3's height (Height.shift). */
+    @Override
+    public double getHorizon(World world) {
+        return super.getHorizon(world) + com.futureold.compat.Height.shift(world);
     }
 
     /** 26.3's biome at a point: its quart's, as the chunk keeps them (null until known: the column's vanilla one). */
@@ -82,7 +101,10 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
         return Biomes3D.at(world, x, y, z);
     }
 
-    /** 26.3's overworld: attribute visual/cloud_height of dimension_type/overworld.json. */
+    /**
+     * 26.3's overworld: attribute visual/cloud_height of dimension_type/overworld.json, in 26.3's y: the world's clouds
+     * are drawn Height.shift higher (mixins/early/client/MixinWorldProviderClouds).
+     */
     @Override
     public float getCloudHeight() {
         return 192.33F;

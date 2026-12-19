@@ -38,7 +38,8 @@ public final class Spawn26 {
         Decorations26 decorations = provider != null ? provider.decorations()
             : new Decorations26(new Terrain26(event.world.getSeed(), Terrain26.Dimension.OVERWORLD, WorldTypes26.isLow(event.world)));
         BlockPos spawn = initialSpawn(decorations);
-        event.world.getWorldInfo().setSpawnPosition(spawn.getX(), spawn.getY(), spawn.getZ());
+        // 26.3's y, the world's higher in a world kept above it (com.futureold.compat.Height.shift)
+        event.world.getWorldInfo().setSpawnPosition(spawn.getX(), com.futureold.compat.Height.from26(event.world, spawn.getY()), spawn.getZ());
         event.setCanceled(true);
     }
 

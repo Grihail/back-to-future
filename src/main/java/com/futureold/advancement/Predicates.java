@@ -436,7 +436,8 @@ public final class Predicates {
         }
         if (p.has("position")) {
             JsonObject pos = p.getAsJsonObject("position");
-            if (!range(pos.get("x"), x) || !range(pos.get("y"), y) || !range(pos.get("z"), z)) {
+            // 26.3's y (a world kept above it: compat/Height.shift; fall_from_world_height, trade_at_world_height)
+            if (!range(pos.get("x"), x) || !range(pos.get("y"), com.futureold.compat.Height.to26(w, y)) || !range(pos.get("z"), z)) {
                 return false;
             }
         }

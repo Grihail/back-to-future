@@ -603,7 +603,8 @@ public class EntityPhantom extends EntityCreature implements IMob, AiMob {
             EntityLivingBase target = p.ai.getTarget();
             if (p.anchorPoint != null && target != null) {
                 int y = MathHelper.floor_double(target.boundingBox.minY) + 20 + p.rand.nextInt(20);
-                p.anchorPoint = new int[] { MathHelper.floor_double(target.posX), y < SEA_LEVEL ? SEA_LEVEL + 1 : y,
+                int seaLevel = com.futureold.compat.Height.from26(p.worldObj, SEA_LEVEL);
+                p.anchorPoint = new int[] { MathHelper.floor_double(target.posX), y < seaLevel ? seaLevel + 1 : y,
                     MathHelper.floor_double(target.posZ) };
             }
         }

@@ -432,7 +432,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         }
         float cloudBottom = this.worldObj.getWorldInfo()
             .getTerrainType()
-            .getCloudHeight() + 0.33F;
+            .getCloudHeight() + 0.33F + com.futureold.compat.Height.shift(this.worldObj);
         if (this.posY + this.height < cloudBottom) {
             return false;
         }

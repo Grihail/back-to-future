@@ -35,9 +35,9 @@ final class Dimensions {
         return nether(world) ? 7 : end(world) ? 15 : random.nextInt(8);
     }
 
-    /** The noise settings' sea_level: 63, the Nether's 32, the End's 0. */
+    /** The noise settings' sea_level: 63, the Nether's 32, the End's 0 (the world's y: compat/Height.shift). */
     static int seaLevel(World world) {
-        return nether(world) ? 32 : end(world) ? 0 : 63;
+        return nether(world) ? 32 : end(world) ? 0 : com.futureold.compat.Height.from26(world, 63);
     }
 
     /** has_ceiling: the Nether. */

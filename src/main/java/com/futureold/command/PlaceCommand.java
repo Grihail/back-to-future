@@ -107,18 +107,19 @@ public final class PlaceCommand extends CommandBase {
     /**
      * The position: the sender's block if the arguments end at {@code at} (BlockPos.containing(source.getPosition())),
      * else x y z there (BlockPosArgument.getLoadedBlockPos: loaded and in the world); more arguments than {@code max}, or
-     * a part of a position, are a wrong usage.
+     * a part of a position, are a wrong usage. Its y is 26.3's (Coords: a world kept above it, Height.shift).
      */
     private static int[] position(ICommandSender sender, World world, String[] args, int at, int max) {
         double[] base = base(sender);
         if (args.length == at) {
-            return new int[] { MathHelper.floor_double(base[0]), MathHelper.floor_double(base[1]), MathHelper.floor_double(base[2]) };
+            return new int[] { MathHelper.floor_double(base[0]), Height.to26(world, MathHelper.floor_double(base[1])),
+                MathHelper.floor_double(base[2]) };
         }
         if (args.length < at + 3 || args.length > Math.max(max, at + 3)) {
             throw new WrongUsageException(USAGE);
         }
         int x = MathHelper.floor_double(func_110666_a(sender, base[0], args[at]));
-        int y = MathHelper.floor_double(func_110666_a(sender, base[1], args[at + 1]));
+        int y = MathHelper.floor_double(Coords.y(world, func_110666_a(sender, base[1], args[at + 1]), args[at + 1]));
         int z = MathHelper.floor_double(func_110666_a(sender, base[2], args[at + 2]));
         if (!world.getChunkProvider().chunkExists(x >> 4, z >> 4)) {
             throw new CommandException("argument.pos.unloaded");
@@ -126,7 +127,8 @@ public final class PlaceCommand extends CommandBase {
         if (Height.isOutside(world, y) || x < -30000000 || z < -30000000 || x >= 30000000 || z >= 30000000) {
             throw new CommandException("argument.pos.outofworld");
         }
-        return new int[] { x, y, z };
+        // 26.3's y: /place's level (LiveLevel26) and its messages
+        return new int[] { x, Height.to26(world, y), z };
     }
 
     /** The source's position (an entity's, else the middle of the sender's block). */

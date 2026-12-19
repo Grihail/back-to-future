@@ -73,6 +73,58 @@ public final class Height {
         return isCubic(world) ? Api.surfaceTop(world, x, z) : Integer.MIN_VALUE;
     }
 
+    /**
+     * How far above 26.3's y the world keeps its blocks: 64 in the overworld of a world "Default (26.3)" kept at 0…383
+     * (WorldType26.STORED_MIN_Y), 0 elsewhere — and in such a world made at −64…319 before (ExtendedHeight keeps a
+     * dimension's range in its level.dat). Other mods and vanilla see that world from 0, as a vanilla one (its bedrock
+     * at 0); the player and the mod's 26.3 code see 26.3's heights, −64…319: what 26.3 means by y is {@link #to26}, a
+     * y the player reads or types is 26.3's ({@link #from26}) — docs/world-compat.md, "Высота для других модов".
+     */
+    public static int shift(World world) {
+        if (!LOADED || world == null || world.provider == null || world.provider.dimensionId != 0
+            || !com.futureold.worldgen.platform.WorldTypes26.isFull(world)) {
+            return 0;
+        }
+        return Api.minY(world) - com.futureold.worldgen.platform.WorldType26.MIN_Y;
+    }
+
+    /** 26.3's y of a block of the world ({@link #shift}): what the player sees, what 26.3's rules mean. */
+    public static int to26(World world, int y) {
+        return y - shift(world);
+    }
+
+    /** The world's y of 26.3's ({@link #shift}). */
+    public static int from26(World world, int y) {
+        return y + shift(world);
+    }
+
+    /** {@link #to26} of an entity's or a point's y. */
+    public static double to26(World world, double y) {
+        return y - shift(world);
+    }
+
+    /** {@link #from26} of a point's y. */
+    public static double from26(World world, double y) {
+        return y + shift(world);
+    }
+
+    /**
+     * The overworld's {@link #shift} for code with no world (a 26.3 biome's temperature at a height): the overworld
+     * loaded last, on either side (an integrated server's and its client's are the same world).
+     */
+    public static int overworldShift() {
+        return overworldShift;
+    }
+
+    private static volatile int overworldShift;
+
+    /** An overworld was loaded (WorldEvent.Load, both sides: Biomes3D.Events). */
+    public static void overworldLoaded(World world) {
+        if (world.provider != null && world.provider.dimensionId == 0) {
+            overworldShift = shift(world);
+        }
+    }
+
     /** The biome at a point (ExtendedHeight's IBiomeAtProvider: a world "Default (26.3)"'s caves), else the column's. */
     public static net.minecraft.world.biome.BiomeGenBase biome(World world, int x, int y, int z) {
         return LOADED ? Api.biome(world, x, y, z) : com.futureold.worldgen.platform.Biomes3D.point(world, x, y, z);

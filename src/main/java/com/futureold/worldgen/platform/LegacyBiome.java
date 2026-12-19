@@ -292,6 +292,10 @@ public final class LegacyBiome extends BiomeGenBase {
 
     /** 26.3's Biome.getHeightAdjustedTemperature at a block (its dimension's sea level): the FROZEN modifier, then the height. */
     public float temperatureAt(int x, int y, int z) {
+        if (this.dimension == Dimension.OVERWORLD) {
+            // the world's y: 26.3's in a world kept above it (com.futureold.compat.Height.shift; no world here)
+            y -= com.futureold.compat.Height.overworldShift();
+        }
         float t = this.frozen ? frozen(x, z, this.temperature26) : this.temperature26;
         int snowLevel = this.seaLevel + 17;
         if (y > snowLevel) {

@@ -318,7 +318,8 @@ public final class LocateCommand extends CommandBase {
         String name = arg.tag ? arg.printable() + " (minecraft:" + foundId + ")" : arg.printable();
         double dx = x - from[0], dz = z - from[2], dy = includeY ? y - from[1] : 0;
         int distance = MathHelper.floor_double(Math.sqrt(dx * dx + dy * dy + dz * dz));
-        String shownY = includeY ? String.valueOf(y) : "~";
+        // the player's y, 26.3's (Height.shift: a world kept above it)
+        String shownY = includeY ? String.valueOf(Height.to26(sender.getEntityWorld(), y)) : "~";
         IChatComponent coordinates = new ChatComponentText("[")
             .appendSibling(new ChatComponentTranslation("chat.coordinates", x, shownY, z))
             .appendText("]");

@@ -141,12 +141,12 @@ public final class BlockEntities26 {
     }
 
     /**
-     * Makes the tile entities of the blocks at these positions ({@link #key}) in the chunk not yet in the world (server
-     * thread), with the generation's data.
+     * Makes the tile entities of the blocks at these positions ({@link #key}, 26.3's y) in the chunk not yet in the
+     * world (server thread), with the generation's data; the world keeps them {@code shift} higher (Height.shift).
      */
-    static void place(World world, Chunk chunk, int[] positions, Map<Integer, Gen> gens) {
+    static void place(World world, Chunk chunk, int[] positions, Map<Integer, Gen> gens, int shift) {
         for (int k : positions) {
-            int x = k & 15, z = k >> 4 & 15, y = k >> 8;
+            int x = k & 15, z = k >> 4 & 15, y = (k >> 8) + shift;
             Block block = chunk.getBlock(x, y, z);
             int meta = chunk.getBlockMetadata(x, y, z);
             if (!block.hasTileEntity(meta)) {

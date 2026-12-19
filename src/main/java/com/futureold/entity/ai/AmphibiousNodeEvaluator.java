@@ -10,7 +10,7 @@ import net.minecraft.world.World;
  */
 public class AmphibiousNodeEvaluator extends WalkNodeEvaluator {
 
-    /** Level.getSeaLevel of 1.7.10's surface. */
+    /** Level.getSeaLevel of 1.7.10's surface (26.3's y: compat/Height.shift). */
     private static final int SEA_LEVEL = 63;
     private final boolean prefersShallowSwimming;
     private float oldWalkableCost;
@@ -70,7 +70,7 @@ public class AmphibiousNodeEvaluator extends WalkNodeEvaluator {
         }
         for (int i = 0; i < count; i++) {
             Node neighbor = neighbors[i];
-            if (neighbor.type == PathType.WATER && this.prefersShallowSwimming && neighbor.y < SEA_LEVEL - 10) {
+            if (neighbor.type == PathType.WATER && this.prefersShallowSwimming && neighbor.y < com.futureold.compat.Height.from26(this.mob.worldObj, SEA_LEVEL) - 10) {
                 neighbor.costMalus++;
             }
         }

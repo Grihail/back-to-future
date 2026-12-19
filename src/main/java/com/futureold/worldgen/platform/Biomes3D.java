@@ -36,6 +36,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * F3).
  * <p>
  * Not as 26.3: a point's biome is its quart's, without BiomeManager's fuzzy zoom (the client has no seed).
+ * <p>
+ * The quarts are 26.3's heights: a world kept above them (com.futureold.compat.Height.shift) is asked at its own y,
+ * taken down by the shift here.
  */
 public final class Biomes3D {
 
@@ -48,6 +51,9 @@ public final class Biomes3D {
     private static final Map<Integer, Map<Long, byte[]>> SERVER = new ConcurrentHashMap<>();
     /** The client's world (one dimension at a time). */
     private static final Map<Long, byte[]> CLIENT = new ConcurrentHashMap<>();
+
+    /** The client's world's Height.shift (its render cache has no world): set as it loads (Events). */
+    private static volatile int clientShift;
 
     /** The chunk asked last on each side (asked for every block's colors: no map lookup each time). */
     private static volatile Last lastClient, lastServer;
@@ -112,6 +118,7 @@ public final class Biomes3D {
         if (!has26(world)) {
             return null;
         }
+        y = com.futureold.compat.Height.to26(world, y);
         long k = key(x >> 4, z >> 4);
         boolean client = world.isRemote;
         Map<Long, byte[]> map = client ? CLIENT : server(world);
@@ -133,7 +140,7 @@ public final class Biomes3D {
         return BiomeGenBase.getBiomeGenArray()[q[index(x, y, z)] & 255];
     }
 
-    /** The server's biome at a block from 26.3's source (the overworld's noise biome there), or null. */
+    /** The server's biome at a block (26.3's y) from 26.3's source (the overworld's noise biome there), or null. */
     private static BiomeGenBase computed(World world, int x, int y, int z) {
         Terrain26 terrain = Locate26.terrain(world);
         if (terrain == null) {
@@ -157,7 +164,7 @@ public final class Biomes3D {
         } else {
             // a render cache is the client's
             byte[] q = CLIENT.get(key(x >> 4, z >> 4));
-            b = q == null ? null : BiomeGenBase.getBiomeGenArray()[q[index(x, y, z)] & 255];
+            b = q == null ? null : BiomeGenBase.getBiomeGenArray()[q[index(x, y - clientShift, z)] & 255];
         }
         return b != null ? b : access.getBiomeGenForCoords(x, z);
     }
@@ -275,6 +282,15 @@ public final class Biomes3D {
     // ------------------------------------------------------------------ events
 
     public static final class Events {
+
+        /** A world's shift (both sides): the client's for its render cache, the overworld's for its biomes' temperature. */
+        @SubscribeEvent
+        public void onWorldLoad(WorldEvent.Load event) {
+            com.futureold.compat.Height.overworldLoaded(event.world);
+            if (event.world.isRemote) {
+                clientShift = com.futureold.compat.Height.shift(event.world);
+            }
+        }
 
         @SubscribeEvent
         public void onDataLoad(ChunkDataEvent.Load event) {

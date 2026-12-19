@@ -49,6 +49,13 @@ public class ChunkProvider26 implements IChunkProvider {
 
     protected final World world;
     protected final Terrain26 terrain;
+    /**
+     * How far above 26.3's y the world keeps the blocks (com.futureold.compat.Height.shift: 64 in the overworld of a
+     * world kept at 0…383, else 0), a multiple of 16. 26.3's chunk, its structures and their positions are 26.3's; what
+     * goes into the world is moved up by it: the sections, and the positions kept for the chunk (keyed by the world's
+     * section y once written), its mobs and tile entities.
+     */
+    protected final int shift;
     private final Decorations26 decorations;
     private final Map<Long, ChunkAccess> columns = new ConcurrentHashMap<>();
     /** Per column, per section y: the waterlogged positions written (x | z << 4 | y << 8, local), until assembled. */
@@ -97,10 +104,15 @@ public class ChunkProvider26 implements IChunkProvider {
      */
     public ChunkProvider26(World world, Terrain26.Dimension dimension, boolean low) {
         this.world = world;
+        this.shift = com.futureold.compat.Height.shift(world);
         this.terrain = new Terrain26(world.getSeed(), dimension, low);
         this.decorations = new Decorations26(terrain);
         this.workers = lightsItself() ? new ChunkWorkers(world, this) : null;
+        this.mapGens = ModdedMapGens.of(world, this, dimension);
     }
+
+    /** The terrain step of 1.7.10 for other mods ({@link ModdedMapGens}); null on a client. */
+    private final ModdedMapGens mapGens;
 
     /**
      * The generator of the Nether or the End of a world of 26.4 (mixins/early/MixinWorldProviderGenerator26), or null in
@@ -189,7 +201,7 @@ public class ChunkProvider26 implements IChunkProvider {
         return terrain.vanillaBiome(x >> 2, z >> 2);
     }
 
-    /** The blocks of section sy of a column made ({@link #column}). */
+    /** The blocks of section sy (26.3's) of a column made ({@link #column}). */
     void section(int cx, int cz, int sy, SectionOut w) {
         long key = key(cx, cz);
         ChunkAccess chunk = columns.get(key);
@@ -264,17 +276,19 @@ public class ChunkProvider26 implements IChunkProvider {
                 }
             }
         }
+        // the world's section y from here on (the tile entities' keys stay 26.3's, as the generation's data: place)
+        int worldSy = sy + (shift >> 4);
         if (water != null) {
-            waterlogged.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(sy, java.util.Arrays.copyOf(water, waters));
+            waterlogged.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(worldSy, java.util.Arrays.copyOf(water, waters));
         }
         if (tile != null) {
             tiles.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(sy, java.util.Arrays.copyOf(tile, tileCount));
         }
         if (wake != null) {
-            madeWake.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(sy, java.util.Arrays.copyOf(wake, wakes));
+            madeWake.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(worldSy, java.util.Arrays.copyOf(wake, wakes));
         }
         if (light != null) {
-            madeLight.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(sy, java.util.Arrays.copyOf(light, lights));
+            madeLight.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(worldSy, java.util.Arrays.copyOf(light, lights));
         }
     }
 
@@ -558,11 +572,15 @@ public class ChunkProvider26 implements IChunkProvider {
     }
 
     /**
-     * The tile entities of the blocks that have one ({@link BlockEntities26}) and the water of the 26.3 blocks that
+     * The terrain step of other mods ({@link ModdedMapGens}), the tile entities of the blocks that have one ({@link BlockEntities26}) and the water of the 26.3 blocks that
      * hold it (server thread, the chunk not in the world yet); the column's chunk is done for the decorations
      * ({@link Decorations26#placed}).
      */
     void assembled(Chunk chunk) {
+        if (mapGens != null && mapGens.apply(chunk)) {
+            // what the mods changed (an oil spill's pit) in the height map and the first sky light
+            chunk.generateSkylightMap();
+        }
         decorations.placed(chunk.xPosition, chunk.zPosition);
         long k = key(chunk.xPosition, chunk.zPosition);
         byte[] quarts = madeBiomes.remove(k);
@@ -580,14 +598,14 @@ public class ChunkProvider26 implements IChunkProvider {
         }
         java.util.List<com.futureold.worldgen.nbt.CompoundTag> mobs = madeEntities.remove(k);
         if (mobs != null) {
-            entities.put(k, Entities26.toNbt(mobs));
+            entities.put(k, Entities26.toNbt(mobs, shift));
         }
         toSpawn.add(k);
         Map<Integer, BlockEntities26.Gen> gens = blockEntities.remove(k);
         Map<Integer, int[]> withTiles = tiles.remove(k);
         if (withTiles != null) {
             for (int[] positions : withTiles.values()) {
-                BlockEntities26.place(world, chunk, positions, gens);
+                BlockEntities26.place(world, chunk, positions, gens, shift);
             }
         }
         Map<Integer, int[]> sections = waterlogged.remove(k);
@@ -807,11 +825,12 @@ public class ChunkProvider26 implements IChunkProvider {
      */
     public com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride spawnOverride26(
         com.futureold.worldgen.world.entity.MobCategory category, int x, int y, int z) {
-        return terrain.structures().spawnOverrideAt(category, x, y, z);
+        return terrain.structures().spawnOverrideAt(category, x, y - shift, z);
     }
 
     /** StructureManager.getStructureAt(pos, structure).isValid(): a start of the structure (its id) whose box holds the point. */
     public boolean inStructure(String structure, int x, int y, int z) {
+        y -= shift;
         Structures26 structures = terrain.structures();
         for (com.futureold.worldgen.world.level.levelgen.structure.StructureStart start : structures.startsReaching(x >> 4, z >> 4)) {
             if (structure.equals(structures.name(start.getStructure())) && start.getBoundingBox().isInside(x, y, z)) {
@@ -833,7 +852,7 @@ public class ChunkProvider26 implements IChunkProvider {
             return null;
         }
         com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride override = terrain.structures()
-            .spawnOverrideAt(category, x, y, z);
+            .spawnOverrideAt(category, x, y - shift, z);
         if (override == null) {
             return null;
         }
@@ -887,8 +906,8 @@ public class ChunkProvider26 implements IChunkProvider {
         if (!"Stronghold".equals(name) || !world.getWorldInfo().isMapFeaturesEnabled()) {
             return null;
         }
-        com.futureold.worldgen.core.BlockPos found = Locate26.eyeOfEnder(terrain, x, y, z);
-        return found == null ? null : new ChunkPosition(found.getX(), found.getY(), found.getZ());
+        com.futureold.worldgen.core.BlockPos found = Locate26.eyeOfEnder(terrain, x, y - shift, z);
+        return found == null ? null : new ChunkPosition(found.getX(), found.getY() + shift, found.getZ());
     }
 
     @Override

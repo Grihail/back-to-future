@@ -743,7 +743,9 @@ public final class MobTypes26 {
             return false;
         }
         Type slime = t("slime");
-        if (BiomeSpawns26.biomeTag(w, x, y, z, "allows_surface_slime_spawns") && y > 50 && y < 70) {
+        // 26.3's heights (compat/Height.shift)
+        int y26 = com.futureold.compat.Height.to26(w, y);
+        if (BiomeSpawns26.biomeTag(w, x, y, z, "allows_surface_slime_spawns") && y26 > 50 && y26 < 70) {
             // the moon's timeline: surface_slime_spawn_chance by its phase (0.5 at full moon, 0 at new)
             float chance = Math.abs(4 - w.provider.getMoonPhase(w.getWorldTime())) * 0.125F;
             if (r.nextFloat() < chance && maxLocalRaw(w, x, y, z) <= r.nextInt(8)) {
@@ -755,7 +757,7 @@ public final class MobTypes26 {
         boolean slimeChunk = new Random(
             w.getSeed() + (long) (cx * cx * 4987142) + (long) (cx * 5947611) + (long) (cz * cz) * 4392871L + (long) (cz * 389711)
                 ^ 987234911L).nextInt(10) == 0;
-        return r.nextInt(10) == 0 && slimeChunk && y < 40 && mobRules(w, x, y, z, slime);
+        return r.nextInt(10) == 0 && slimeChunk && y26 < 40 && mobRules(w, x, y, z, slime);
     }
 
     /** Tag keys by name (the type's immuneTo). */

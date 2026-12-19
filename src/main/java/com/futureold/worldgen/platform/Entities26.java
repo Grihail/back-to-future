@@ -72,13 +72,43 @@ final class Entities26 {
         }
     }
 
-    /** The mobs' tags as 1.7.10's (kept with the chunk until they are in the world: ChunkProvider26). */
-    static List<NBTTagCompound> toNbt(List<CompoundTag> tags) {
+    /**
+     * The mobs' tags as 1.7.10's (kept with the chunk until they are in the world: ChunkProvider26), their positions
+     * moved up from 26.3's y to the world's by {@code shift} (Height.shift).
+     */
+    static List<NBTTagCompound> toNbt(List<CompoundTag> tags, int shift) {
         List<NBTTagCompound> out = new ArrayList<>(tags.size());
         for (CompoundTag tag : tags) {
-            out.add(toNbt(tag));
+            out.add(shifted(toNbt(tag), shift));
         }
         return out;
+    }
+
+    /**
+     * A tag's positions moved up by {@code shift}: its Pos and an item frame's block_pos (what make and itemFrame read;
+     * a mob's home or sleeping place is set by the mob itself in the world).
+     */
+    static NBTTagCompound shifted(NBTTagCompound tag, int shift) {
+        if (shift == 0) {
+            return tag;
+        }
+        if (tag.hasKey("Pos", 9)) {
+            NBTTagList pos = tag.getTagList("Pos", 6);
+            if (pos.tagCount() == 3) {
+                NBTTagList moved = new NBTTagList();
+                moved.appendTag(new net.minecraft.nbt.NBTTagDouble(pos.func_150309_d(0)));
+                moved.appendTag(new net.minecraft.nbt.NBTTagDouble(pos.func_150309_d(1) + shift));
+                moved.appendTag(new net.minecraft.nbt.NBTTagDouble(pos.func_150309_d(2)));
+                tag.setTag("Pos", moved);
+            }
+        }
+        if (tag.hasKey("block_pos", 11)) {
+            int[] p = tag.getIntArray("block_pos");
+            if (p.length == 3) {
+                tag.setIntArray("block_pos", new int[] { p[0], p[1] + shift, p[2] });
+            }
+        }
+        return tag;
     }
 
     /** Puts the mobs into the world, the chunk in it (server thread). */
@@ -100,11 +130,11 @@ final class Entities26 {
         }
     }
 
-    /** Puts the mobs placed in a loaded world into it (/place: LiveLevel26; server thread). */
-    static void spawnLive(World world, List<CompoundTag> tags) {
+    /** Puts the mobs placed in a loaded world into it (/place: LiveLevel26, 26.3's y {@code shift} below the world's). */
+    static void spawnLive(World world, List<CompoundTag> tags, int shift) {
         for (CompoundTag tag : tags) {
             try {
-                Entity e = make(world, toNbt(tag));
+                Entity e = make(world, shifted(toNbt(tag), shift));
                 if (e == null) {
                     LOG.warn("/place: no entity for {}", tag.getStringOr("id", "?"));
                 } else {
