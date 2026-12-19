@@ -72,6 +72,21 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
         super(material);
         this.name = spec.name;
         this.nest = spec.name.equals("bee_nest");
+        ALL.add(this);
+    }
+
+    private static final java.util.List<BlockBeehive> ALL = new java.util.ArrayList<>(2);
+
+    /**
+     * A world is unloaded (BlockEvents): a hive of it broken without a harvest (an explosion, a piston) is let go, else
+     * the block, one for the game, would keep the world and its server.
+     */
+    static void forgetBroken(World world) {
+        for (BlockBeehive b : ALL) {
+            if (b.broken != null && b.broken.getWorldObj() == world) {
+                b.broken = null;
+            }
+        }
     }
 
     @Override

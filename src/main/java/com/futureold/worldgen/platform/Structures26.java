@@ -203,6 +203,12 @@ public final class Structures26 implements StructureManager.References {
         return out;
     }
 
+    /** The world is unloaded: the starts and references found go. */
+    void clearCaches() {
+        starts.clear();
+        reaching.clear();
+    }
+
     // ---- STRUCTURE_STARTS: ChunkGenerator.createStructures ----
 
     /** The valid starts that begin in the chunk. */

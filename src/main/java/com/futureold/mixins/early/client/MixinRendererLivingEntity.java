@@ -54,6 +54,15 @@ public abstract class MixinRendererLivingEntity {
         return j;
     }
 
+    /** The renderer is one for the game: the mob drawn last must not keep its world after it is left. */
+    @org.spongepowered.asm.mixin.injection.Inject(
+        method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V",
+        at = @At("RETURN"))
+    private void futureold$forget(EntityLivingBase e, double x, double y, double z, float yaw, float partial,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        this.futureold$entity = null;
+    }
+
     /*
      * The armor pass and leather's overlay: vanilla's ModelBase.render, or, with Customizable Player Models, its
      * CPMASMClientHooks.renderPass in their place (compat/Cpm); one of each group must be found.

@@ -40,14 +40,15 @@ public final class LanServer {
     /** 26.4's game modes in their order (GameType.values()): the spectator is the mod's (spectator/Spectators). */
     public static final int SURVIVAL = 0, CREATIVE = 1, ADVENTURE = 2, SPECTATOR = 3;
 
-    private static IntegratedServer server;
+    /** Weak: the server left keeps its worlds. */
+    private static java.lang.ref.WeakReference<IntegratedServer> server = new java.lang.ref.WeakReference<>(null);
     private static boolean forceGameMode = true;
 
     private LanServer() {}
 
     private static void track(IntegratedServer s) {
-        if (s != server) {
-            server = s;
+        if (s != server.get()) {
+            server = new java.lang.ref.WeakReference<>(s);
             forceGameMode = true;
         }
     }

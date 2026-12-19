@@ -39,6 +39,12 @@ public final class BlockEvents {
      * Magma blocks burn what stands on them, every tick as in 26.3 (Block.onEntityWalking comes only with step
      * sounds), unless it sneaks or does not burn.
      */
+    /** What the mod's blocks keep of a world goes with it. */
+    @SubscribeEvent
+    public void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload event) {
+        BlockBeehive.forgetBroken(event.world);
+    }
+
     /** 26.3's jumpFactor: off honey half as high. */
     @SubscribeEvent
     public void onJump(LivingEvent.LivingJumpEvent event) {

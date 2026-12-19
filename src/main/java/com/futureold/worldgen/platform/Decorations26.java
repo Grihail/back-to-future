@@ -248,6 +248,14 @@ public final class Decorations26 {
         placed.add(key(cx, cz));
     }
 
+    /** The world is unloaded: its columns go (another mod holding the world must not hold gigabytes of them). */
+    void clear() {
+        synchronized (columns) {
+            columns.clear();
+        }
+        placed.clear();
+    }
+
     private void decorate(int cx, int cz) {
         if (placed.contains(key(cx, cz))) {
             return;

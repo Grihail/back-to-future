@@ -25,7 +25,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public final class WaterMovement {
 
     /** The entity whose 1.7.10 water move ran last, and its age then (the own player's: Modern Poses' did not). */
-    private static EntityLivingBase vanillaMover;
+    private static java.lang.ref.WeakReference<EntityLivingBase> vanillaMover = new java.lang.ref.WeakReference<>(null);
     private static int vanillaTick;
 
     private WaterMovement() {}
@@ -38,8 +38,14 @@ public final class WaterMovement {
 
     /** The input's push in 1.7.10's water move (its base 0.02 or 0.04). */
     public static float speed(EntityLivingBase e, float base) {
-        vanillaMover = e;
-        vanillaTick = e.ticksExisted;
+        // read only for the own player (Ticks): the client's
+        if (e.worldObj.isRemote) {
+            if (vanillaMover.get() != e) {
+                // weak: the mob would keep its world (and the server) after the world is left
+                vanillaMover = new java.lang.ref.WeakReference<>(e);
+            }
+            vanillaTick = e.ticksExisted;
+        }
         float f = efficiency(e);
         return f > 0.0F ? base + (e.getAIMoveSpeed() - base) * f : base;
     }
@@ -74,7 +80,7 @@ public final class WaterMovement {
                 || p.ridingEntity != null
                 || p.capabilities.isFlying
                 || !p.isInWater()
-                || vanillaMover == p && vanillaTick == p.ticksExisted) {
+                || vanillaMover.get() == p && vanillaTick == p.ticksExisted) {
                 return;
             }
             float f = efficiency(p);

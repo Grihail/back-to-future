@@ -512,9 +512,22 @@ public class ChunkProvider26 implements IChunkProvider {
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload event) {
             ChunkProvider26 provider = of(event.world);
-            if (provider != null && provider.workers != null) {
+            if (provider == null) {
+                return;
+            }
+            if (provider.workers != null) {
                 provider.workers.close();
             }
+            // saved already (1.7.10 saves a world before its Unload); other mods that keep the world in their
+            // statics (HBM's RTTYSystem, Hodgepodge's closed containers) would keep these gigabytes with it
+            provider.decorations.clear();
+            provider.terrain.clearCaches();
+            for (Map<Long, ?> m : java.util.List.<Map<Long, ?>>of(provider.columns, provider.waterlogged,
+                provider.toWake, provider.madeWake, provider.toLight, provider.madeLight, provider.tiles,
+                provider.blockEntities, provider.madeEntities, provider.entities, provider.madeBiomes)) {
+                m.clear();
+            }
+            provider.toSpawn.clear();
         }
 
         private static void tryWake(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {

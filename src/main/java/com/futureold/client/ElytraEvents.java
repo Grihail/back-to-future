@@ -21,7 +21,14 @@ public class ElytraEvents {
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
-        if (event.phase != TickEvent.Phase.END || mc.thePlayer == null) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        // played out, or the world left (its sounds stopped): let it go (it holds the player, and the player its world)
+        if (this.wind != null && (this.wind.isDonePlaying() || mc.thePlayer == null)) {
+            this.wind = null;
+        }
+        if (mc.thePlayer == null) {
             this.wasFlying = false;
             return;
         }
@@ -31,7 +38,7 @@ public class ElytraEvents {
             mc.thePlayer.clearItemInUse();
         }
         boolean flying = Elytra.isFlying(mc.thePlayer);
-        if (flying && !this.wasFlying && (this.wind == null || this.wind.isDonePlaying())) {
+        if (flying && !this.wasFlying && this.wind == null) {
             this.wind = new ElytraSound(mc.thePlayer);
             mc.getSoundHandler()
                 .playSound(this.wind);

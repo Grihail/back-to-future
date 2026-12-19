@@ -140,6 +140,13 @@ public final class Terrain26 implements ChunkGenerator {
         return structures;
     }
 
+    /** The world is unloaded: what is kept by chunk goes. */
+    void clearCaches() {
+        chunkBiomes.clear();
+        carverBiomes.clear();
+        structures.clearCaches();
+    }
+
     /** world_preset/normal.json: dimensions.<the dimension> (its type and generator: settings, biome_source). */
     private static com.google.gson.JsonObject presetDimension(Dimension dimension) {
         JsonElement preset = DataPack.read("minecraft", "worldgen/world_preset/normal.json");
