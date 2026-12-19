@@ -147,8 +147,15 @@ public final class WorldTypeMenu {
         }
         for (int id = 0; id < WorldType.worldTypes.length; id++) {
             WorldType type = WorldType.worldTypes[id];
-            if (id != first && type != null && type.getCanBeCreated() && WorldTypes26.listed(type)) {
-                list.add(id);
+            if (type == WorldType.DEFAULT && WorldTypes26.replacesDefault()) {
+                // the low type in "Default"'s place
+                type = WorldTypes26.low;
+            } else if (type == WorldTypes26.low && WorldTypes26.replacesDefault()) {
+                continue;
+            }
+            int at = type == null ? -1 : type.getWorldTypeID();
+            if (at != first && type != null && type.getCanBeCreated() && WorldTypes26.listed(type) && !list.contains(at)) {
+                list.add(at);
             }
         }
         int[] out = new int[list.size()];

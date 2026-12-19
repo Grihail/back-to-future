@@ -52,11 +52,12 @@ public final class WorldTypes26 {
     }
 
     /**
-     * Without ExtendedHeight a new world of 1.7.10's type "Default" is made of the low type in its place (a world made
-     * before keeps its own: the type is in its level.dat); ModConfig.newDefaultWorld turns it off.
+     * A new world of 1.7.10's type "Default" is made of the low type in its place, with ExtendedHeight too (it adds its
+     * own types, 1.7.10's "Default" stays; a world made before keeps its own: the type is in its level.dat);
+     * ModConfig.newDefaultWorld turns it off.
      */
     public static boolean replacesDefault() {
-        return full == null && low != null && ModConfig.newDefaultWorld;
+        return low != null && ModConfig.newDefaultWorld;
     }
 
     /** The type of a new world asked for as this one (a dedicated server's level-type). */
@@ -69,8 +70,11 @@ public final class WorldTypes26 {
         return full != null ? full : replacesDefault() ? low : null;
     }
 
-    /** The world creation screen lists the type: the low one in "Default"'s place, or with it when that is turned off. */
+    /**
+     * The world creation screen lists the type: the low one in "Default"'s place, or with it when that is turned off
+     * (with ExtendedHeight then not: "Default (26.3)" is 26.4's).
+     */
     public static boolean listed(WorldType type) {
-        return type == WorldType.DEFAULT ? !replacesDefault() : type != low || full == null;
+        return type == WorldType.DEFAULT ? !replacesDefault() : type != low || full == null || replacesDefault();
     }
 }

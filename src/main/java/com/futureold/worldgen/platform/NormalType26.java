@@ -9,8 +9,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * The world type with 26.4's generator in 1.7.10's height, 0…255 ({@link LowWorld}): without ExtendedHeight it is the
- * type "Default" of new worlds ({@link WorldTypes26}); its biomes are as {@link WorldType26}'s.
+ * The world type with 26.4's generator in 1.7.10's height, 0…255 ({@link LowWorld}): the type "Default" of new worlds,
+ * with ExtendedHeight too ({@link WorldTypes26}); its biomes are as {@link WorldType26}'s.
  */
 public class NormalType26 extends WorldType {
 
@@ -18,7 +18,7 @@ public class NormalType26 extends WorldType {
         super(WorldTypes26.LOW_NAME);
     }
 
-    /** "Default" in its place; beside it (ModConfig.newDefaultWorld off) and with ExtendedHeight its own name. */
+    /** "Default" in its place; beside it (ModConfig.newDefaultWorld off) its own name. */
     @Override
     @SideOnly(Side.CLIENT)
     public String getTranslateName() {
