@@ -312,6 +312,7 @@
     "early.client.angelica.MixinCeleritasWorldRenderer",
     "early.client.angelica.MixinSodiumGameOptionPages",
     "early.client.angelica.MixinCeleritasBiomeColors",
+    "early.client.angelica.MixinExtendedHeightSliceWorld",
     "early.client.angelica.MixinCeleritasSnowyLeaves",
     "early.client.angelica.MixinAngelicaUnifont",
     "early.client.angelica.MixinAngelicaDebugPosition",
