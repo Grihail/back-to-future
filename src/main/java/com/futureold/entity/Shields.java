@@ -138,15 +138,20 @@ public final class Shields {
             return 0.0F;
         }
         EntityPlayer p = (EntityPlayer) target;
-        ItemStack shield = p.getItemInUse();
+        ItemStack shield = ((com.futureold.mixins.early.AccessorEntityPlayer) p).futureold$itemInUse();
         if (shield == null || !(shield.getItem() instanceof ItemShield)
-            || p.getItemInUseDuration() < BLOCK_DELAY
+            || useTicks(p, shield) < BLOCK_DELAY
             || bypasses(source)
             || angle(p, source) > BLOCK_ANGLE) {
             return 0.0F;
         }
         wear(p, shield, damage);
         return damage;
+    }
+
+    /** EntityPlayer.getItemInUseDuration(), which a dedicated server does not have. */
+    private static int useTicks(EntityPlayer p, ItemStack using) {
+        return using.getMaxItemUseDuration() - ((com.futureold.mixins.early.AccessorEntityPlayer) p).futureold$itemInUseCount();
     }
 
     /** ExplosionEvent.Detonate comes right before the explosion's damage. */
@@ -167,9 +172,9 @@ public final class Shields {
             return;
         }
         EntityPlayer p = (EntityPlayer) event.entityLiving;
-        ItemStack shield = p.getItemInUse();
+        ItemStack shield = ((com.futureold.mixins.early.AccessorEntityPlayer) p).futureold$itemInUse();
         if (shield == null || !(shield.getItem() instanceof ItemShield)
-            || p.getItemInUseDuration() < BLOCK_DELAY
+            || useTicks(p, shield) < BLOCK_DELAY
             || bypasses(event.source)
             || p.isEntityInvulnerable()
             || p.capabilities.disableDamage && !event.source.canHarmInCreative()

@@ -29,8 +29,11 @@ public class ItemModHorseArmor extends Item {
     public static final int[] DEFENSE = { 4, 19, 3 };
     public static final float[] TOUGHNESS = { 0.0F, 3.0F, 0.0F };
     public static final float[] KNOCKBACK = { 0.0F, 0.1F, 0.0F };
-    /** The horse's watcher slot of its leather armor's color (MixinEntityHorse). */
-    public static final int COLOR_DATA = 23;
+    /**
+     * The horse's watcher slot of its leather armor's color (MixinEntityHorse). Not 23: Bookshelf's EntityHorseTransformer
+     * keeps its horse armor there ("Duplicate id value for 23!", no horse could be made).
+     */
+    public static final int COLOR_DATA = 29;
     /** DyedItemColor.LEATHER_COLOR: leather horse armor never dyed. */
     public static final int LEATHER_COLOR = 0xA06540;
 

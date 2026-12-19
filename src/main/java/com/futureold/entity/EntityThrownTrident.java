@@ -124,7 +124,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         this.dataWatcher.updateObject(DATA_LOYALTY, (byte) Tridents.returnAcceleration(this.pickupItemStack));
         this.dataWatcher.updateObject(
             DATA_FOIL,
-            (byte) (this.pickupItemStack != null && this.pickupItemStack.hasEffect(0) ? 1 : 0));
+            (byte) (this.pickupItemStack != null && this.pickupItemStack.isItemEnchanted() ? 1 : 0));
     }
 
     public boolean isFoil() {

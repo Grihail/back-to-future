@@ -28,6 +28,7 @@ public class LateMixins implements ILateMixinLoader {
             out.add("late.MixinNEIItemMobSpawner");
             if (FMLLaunchHandler.side()
                 .isClient()) {
+                out.add("late.MixinNEIItemMobSpawnerClient");
                 out.add("late.MixinNEISpawnerRenderer");
                 out.add("late.MixinNEICollapsibleItems");
             }

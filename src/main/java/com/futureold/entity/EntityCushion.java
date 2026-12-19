@@ -122,7 +122,14 @@ public class EntityCushion extends Entity {
                         continue;
                     }
                     b.setBlockBoundsBasedOnState(world, x, y, z);
-                    AxisAlignedBB shape = b.getSelectedBoundingBoxFromPool(world, x, y, z);
+                    // Block.getSelectedBoundingBoxFromPool is client-only: its box
+                    AxisAlignedBB shape = AxisAlignedBB.getBoundingBox(
+                        x + b.getBlockBoundsMinX(),
+                        y + b.getBlockBoundsMinY(),
+                        z + b.getBlockBoundsMinZ(),
+                        x + b.getBlockBoundsMaxX(),
+                        y + b.getBlockBoundsMaxY(),
+                        z + b.getBlockBoundsMaxZ());
                     if (shape != null && shape.intersectsWith(anchor)) {
                         return true;
                     }

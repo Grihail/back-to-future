@@ -85,8 +85,10 @@ public class EntityElderGuardian extends EntityGuardian {
                 }
                 EntityPlayerMP player = (EntityPlayerMP) o;
                 PotionEffect has = player.getActivePotionEffect(Potion.digSlowdown);
-                if (player.theItemInWorldManager.getGameType()
-                    .isSurvivalOrAdventure() && !com.futureold.spectator.Spectators.is(player)
+                net.minecraft.world.WorldSettings.GameType mode = player.theItemInWorldManager.getGameType();
+                // GameType.isSurvivalOrAdventure() is client-only
+                if ((mode == net.minecraft.world.WorldSettings.GameType.SURVIVAL
+                    || mode == net.minecraft.world.WorldSettings.GameType.ADVENTURE) && !com.futureold.spectator.Spectators.is(player)
                     && !isOnSameTeam(player)
                     && getDistanceSq(player.posX, player.posY, player.posZ) < EFFECT_RADIUS * EFFECT_RADIUS
                     && (has == null || has.getAmplifier() < EFFECT_AMPLIFIER

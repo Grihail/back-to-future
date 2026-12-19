@@ -1,6 +1,7 @@
 package com.futureold.network;
 
 import java.util.Queue;
+import java.util.regex.Pattern;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import net.minecraft.entity.player.EntityPlayer;
@@ -44,6 +45,9 @@ import io.netty.buffer.ByteBuf;
 public final class SignNet {
 
     /** A line's length at most: what fits 90 pixels of the narrowest letters. */
+    /** EnumChatFormatting.getTextWithoutFormattingCodes's pattern (that method is client-only). */
+    private static final Pattern FORMATTING = Pattern.compile("(?i)\u00a7[0-9A-FK-OR]");
+
     private static final int MAX_LINE = 90;
 
     private static SimpleNetworkWrapper net;
@@ -1600,7 +1604,8 @@ public final class SignNet {
         }
         TileModSign.Side side = sign.side(m.front);
         for (int i = 0; i < 4; i++) {
-            String plain = EnumChatFormatting.getTextWithoutFormattingCodes(m.lines[i]);
+            // EnumChatFormatting.getTextWithoutFormattingCodes is client-only: its pattern
+            String plain = m.lines[i] == null ? "" : FORMATTING.matcher(m.lines[i]).replaceAll("");
             StringBuilder b = new StringBuilder();
             for (char c : plain.toCharArray()) {
                 if (ChatAllowedCharacters.isAllowedCharacter(c) && b.length() < MAX_LINE) {

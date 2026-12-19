@@ -17,6 +17,7 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.ChunkWatchEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
+import com.futureold.compat.ChunkBiomes;
 import com.futureold.network.SignNet;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.world.level.biome.Biome;
@@ -166,7 +167,18 @@ public final class Biomes3D {
             byte[] q = CLIENT.get(key(x >> 4, z >> 4));
             b = q == null ? null : BiomeGenBase.getBiomeGenArray()[q[index(x, y - clientShift, z)] & 255];
         }
-        return b != null ? b : access.getBiomeGenForCoords(x, z);
+        if (b != null) {
+            return b;
+        }
+        if (access instanceof World world) {
+            return world.getBiomeGenForCoords(x, z);
+        }
+        // IBlockAccess.getBiomeGenForCoords is client-only: a server's ChunkCache (paths) has no such method
+        if (access instanceof net.minecraft.world.ChunkCache cache) {
+            return ((com.futureold.mixins.early.AccessorChunkCache) cache).futureold$world()
+                .getBiomeGenForCoords(x, z);
+        }
+        return access.getBiomeGenForCoords(x, z);
     }
 
     /**
@@ -318,21 +330,22 @@ public final class Biomes3D {
             lastServer = null;
             if (terrain != null && !vanillaColumns(chunk)) {
                 // made when the columns were 26.3's biomes (ids 174 and up): their vanilla pairs, as the chunk manager
-                byte[] columns = chunk.getBiomeArray();
+                int[] columns = new int[256];
                 for (int x = 0; x < 16; x++) {
                     for (int z = 0; z < 16; z++) {
-                        columns[z << 4 | x] = (byte) terrain
+                        columns[z << 4 | x] = terrain
                             .vanillaBiome((chunk.xPosition << 4) + x >> 2, (chunk.zPosition << 4) + z >> 2).biomeID;
                     }
                 }
+                ChunkBiomes.set(chunk, columns);
                 chunk.setChunkModified();
             }
         }
 
         /** No column of the chunk's array is a biome of 26.3. */
         private static boolean vanillaColumns(Chunk chunk) {
-            for (byte b : chunk.getBiomeArray()) {
-                if (LegacyBiome.byId(b) != null) {
+            for (int b : ChunkBiomes.ids(chunk)) {
+                if (b < 256 && LegacyBiome.byId(b) != null) {
                     return false;
                 }
             }

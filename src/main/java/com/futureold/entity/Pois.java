@@ -187,6 +187,13 @@ public final class Pois {
         return WORLDS.computeIfAbsent(world, w -> new HashMap<>());
     }
 
+    /**
+     * Whether a section's raw id arrays may be read. EndlessIDs (its block module) keeps the ids elsewhere and throws
+     * from {@code getBlockLSBArray}, so with it the scan goes by the block of each position.
+     */
+    private static final boolean RAW_IDS = !cpw.mods.fml.common.Loader.isModLoaded("endlessids")
+        && !cpw.mods.fml.common.Loader.isModLoaded("endlessids_blockitem");
+
     private static boolean[] ids;
 
     /** {@link #blocks()} by block id. */
@@ -225,7 +232,7 @@ public final class Pois {
                 continue;
             }
             int baseY = s.getYLocation();
-            byte[] lsb = s.getBlockLSBArray();
+            byte[] lsb = RAW_IDS ? s.getBlockLSBArray() : null;
             if (lsb == null || lsb.length != 4096) {
                 for (int y = 0; y < 16; y++) {
                     for (int z = 0; z < 16; z++) {

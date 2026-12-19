@@ -84,16 +84,9 @@ public abstract class MixinEntityRenderer {
         }
     }
 
+    /** Vanilla's call before the water is skipped by {@link MixinEntityRendererWeatherOrder}. */
     @Shadow
     protected abstract void renderRainSnow(float partial);
-
-    /** The rain and snow: vanilla's call before the water skipped when they are drawn after it (client/ParticleOrder). */
-    @Inject(method = "renderRainSnow", at = @At("HEAD"), cancellable = true)
-    private void futureold$weatherAfterWater(float partial, CallbackInfo ci) {
-        if (ParticleOrder.skipWeather()) {
-            ci.cancel();
-        }
-    }
 
     @Inject(method = "renderWorld", at = @At("HEAD"))
     private void futureold$frame(float partial, long finish, CallbackInfo ci) {

@@ -384,7 +384,8 @@ public class EntityGoat extends EntityModAnimal
     public void setRotationYawHead(float yaw) {
         int max = getMaxHeadYRot();
         float deltaFromBody = MathHelper.wrapAngleTo180_float(yaw - this.renderYawOffset);
-        super.setRotationYawHead(this.renderYawOffset + MathHelper.clamp_float(deltaFromBody, -max, max));
+        // EntityLivingBase.setRotationYawHead is client-only: its body
+        this.rotationYawHead = this.renderYawOffset + MathHelper.clamp_float(deltaFromBody, -max, max);
     }
 
     // ------------------------------------------------------------------ long jumps and the ram's head

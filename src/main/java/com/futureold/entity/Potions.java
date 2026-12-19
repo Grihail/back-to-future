@@ -150,8 +150,15 @@ public final class Potions {
                 splash(potion, hit, effects);
             }
         }
-        int color = Items.potionitem.getColorFromDamage(damage) & 0xFFFFFF;
-        boolean instant = Items.potionitem.isEffectInstant(damage);
+        // ItemPotion.getColorFromDamage/isEffectInstant are client-only: their bodies, from common methods
+        List<PotionEffect> byDamage = Items.potionitem.getEffects(damage);
+        int color = net.minecraft.potion.PotionHelper.calcPotionLiquidColor(byDamage) & 0xFFFFFF;
+        boolean instant = false;
+        if (byDamage != null) {
+            for (PotionEffect e : byDamage) {
+                instant |= Potion.potionTypes[e.getPotionID()].isInstant();
+            }
+        }
         world.playAuxSFX(
             instant ? INSTANT_SPLASH : SPLASH,
             MathHelper.floor_double(potion.posX),

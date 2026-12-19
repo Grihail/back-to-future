@@ -29,14 +29,15 @@ import com.futureold.waterlog.FluidKeys;
  * Angelica up to 2.2.35 renders blocks in {@code execute} and its deferred ones (renderers that are not thread-safe)
  * in {@code completeDeferred}; 2.2.44 has no {@code completeDeferred}: it captures deferred blocks through its own
  * {@code drawBlock} and encodes them later as the block's material, so a deferred waterlogged block shows no water
- * there. One call is required, so either version loads.
+ * there; 2.2.56 renders a block's passes in its own {@code renderBlockPasses}, called by {@code execute}. One call is
+ * required, so every version loads.
  */
 @Pseudo
 @Mixin(value = AngelicaChunkBuilderMeshingTask.class, remap = false)
 public abstract class MixinCeleritasWaterlog {
 
     @WrapOperation(
-        method = { "execute", "completeDeferred" },
+        method = { "execute", "completeDeferred", "renderBlockPasses" },
         at = @At(
             value = "INVOKE",
             target = "Lcom/gtnewhorizons/angelica/rendering/celeritas/AngelicaChunkBuilderMeshingTask;renderBlock(Lnet/minecraft/block/Block;IIIIILnet/minecraft/client/renderer/Tessellator;Lnet/minecraft/client/renderer/RenderBlocks;Lorg/embeddedt/embeddium/impl/render/chunk/compile/ChunkBuildBuffers;Lcom/gtnewhorizons/angelica/rendering/celeritas/AngelicaChunkBuildContext;Lcom/gtnewhorizons/angelica/rendering/celeritas/iris/BlockRenderContext;IIILorg/embeddedt/embeddium/impl/render/chunk/terrain/material/Material;ZLnet/coderbot/iris/block_rendering/NbtConditionalIdMap;J)V"),

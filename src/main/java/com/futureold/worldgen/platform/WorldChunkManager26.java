@@ -41,7 +41,7 @@ public final class WorldChunkManager26 extends WorldChunkManager {
             if (world.getChunkProvider()
                 .chunkExists(x >> 4, z >> 4)) {
                 Chunk c = world.getChunkFromChunkCoords(x >> 4, z >> 4);
-                BiomeGenBase b = BiomeGenBase.getBiome(c.getBiomeArray()[(z & 15) << 4 | x & 15] & 255);
+                BiomeGenBase b = BiomeGenBase.getBiome(com.futureold.compat.ChunkBiomes.id(c, x, z));
                 if (b != null) {
                     return b;
                 }

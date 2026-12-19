@@ -390,13 +390,18 @@ public final class SnowyLeaves {
 
     /** A biome of the chunk is cold: 26.3's of a world "Default (26.3)" (Biomes3D), else its columns'. */
     private static boolean hasCold(World world, Chunk chunk) {
-        byte[] biomes = Biomes3D.quartsOf(world, chunk.xPosition, chunk.zPosition);
-        if (biomes == null) {
-            biomes = chunk.getBiomeArray();
+        byte[] quarts = Biomes3D.quartsOf(world, chunk.xPosition, chunk.zPosition);
+        int[] biomes;
+        if (quarts != null) {
+            biomes = new int[quarts.length];
+            for (int i = 0; i < quarts.length; i++) {
+                biomes[i] = quarts[i] & 255;
+            }
+        } else {
+            biomes = com.futureold.compat.ChunkBiomes.ids(chunk);
         }
         int last = -1;
-        for (byte b : biomes) {
-            int id = b & 255;
+        for (int id : biomes) {
             if (id == last) {
                 continue;
             }

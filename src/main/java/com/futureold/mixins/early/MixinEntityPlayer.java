@@ -49,7 +49,7 @@ public abstract class MixinEntityPlayer {
             value = "INVOKE",
             target = "Lnet/minecraft/entity/player/EntityPlayer;playSound(Ljava/lang/String;FF)V"))
     private void futureold$drinkSound(EntityPlayer self, String sound, float volume, float pitch) {
-        ItemStack using = self.getItemInUse();
+        ItemStack using = this.itemInUse; // getItemInUse() is client-only
         if (using != null && using.getItem() instanceof ItemHoneyBottle) {
             sound = FutureOld.MOD_ID + ":item.honey_bottle.drink";
         }
