@@ -11,7 +11,7 @@ import cpw.mods.fml.relauncher.FMLLaunchHandler;
 
 /**
  * The mixins into other mods' classes (mixins.futureold.late.json, applied once mods are known): NEI's spawner item
- * as 26.3's empty spawner when NEI is there (mixins/late).
+ * as 26.3's empty spawner when NEI is there, Xaero's Minimap's coordinates with 26.3's y (mixins/late).
  */
 @LateMixin
 public class LateMixins implements ILateMixinLoader {
@@ -32,6 +32,10 @@ public class LateMixins implements ILateMixinLoader {
                 out.add("late.MixinNEISpawnerRenderer");
                 out.add("late.MixinNEICollapsibleItems");
             }
+        }
+        if (loadedMods.contains("XaeroMinimap") && FMLLaunchHandler.side()
+            .isClient()) {
+            out.add("late.MixinXaeroMinimapCoords");
         }
         return out;
     }

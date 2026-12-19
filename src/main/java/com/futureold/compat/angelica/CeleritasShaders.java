@@ -16,10 +16,23 @@ import com.futureold.FutureOld;
  * against the terrain. The uniforms are set by MixinCeleritasShaderInterface. If a text
  * the patch looks for is not there (another Angelica), the shader is left as it is. On old GL (GLSL 1.20, Celeritas's
  * LEGACY) no fade: its 256 ages may not fit the uniforms there, and then no terrain is drawn at all.
+ * <p>
+ * Two texts: up to Angelica 2.2.35 the vertex shader passes the section's age (celeritas_ChunkAges, v_ChunkAgeMs) and
+ * the fade is on by CHUNK_FADE_IN_DURATION_MS; from 2.2.56 (at least) Celeritas passes its progress, age / the pass's
+ * chunkFadeInDurationMs (celeritas_ChunkFade, v_ChunkFade), on by USE_CHUNK_FADE_IN, which it defines when that
+ * duration is above 0: the passes are given {@link #FADE_SPAN_MS} (MixinCeleritasTerrainRenderPass), the age is the
+ * progress times it. The fragment shader is patched only together with a vertex shader of the same text: else its
+ * inputs futureold_Sph/Cyl would come from nowhere.
  */
 public final class CeleritasShaders {
 
+    /** The longest fade (client/ChunkFade.STEPS of 50 ms): Celeritas's progress in 2.2.56 is the age over it. */
+    public static final int FADE_SPAN_MS = com.futureold.client.ChunkFade.STEPS * 50;
+
     private static final String VSH_AGE = "v_ChunkAgeMs = celeritas_ChunkAges[_draw_id];";
+    private static final String VSH_PROGRESS = "v_ChunkFade = celeritas_ChunkFade[_draw_id];";
+    private static final String FSH_AGE = "in float v_ChunkAgeMs;";
+    private static final String FSH_PROGRESS = "in float v_ChunkFade;";
     private static final String VSH_POSITION = "vec3 position = _vert_position + translation;";
     private static final String MAIN = "void main() {";
     private static final String FSH_FOG = "fragColor = _linearFog(diffuseColor, fragDistance, u_FogColor, u_FogStart, u_FogEnd);";
@@ -48,11 +61,12 @@ public final class CeleritasShaders {
     }
 
     private static String vertex(String name, String src) {
-        if (!src.startsWith("#version") || !src.contains(VSH_AGE) || !src.contains(VSH_POSITION)
+        boolean progress = src.contains(VSH_PROGRESS);
+        if (!src.startsWith("#version") || !(progress || src.contains(VSH_AGE)) || !src.contains(VSH_POSITION)
             || !src.contains(MAIN)) {
             return unchanged(name, src);
         }
-        String out = withFade(src);
+        String out = progress ? src : withFade(src);
         out = out.replace(
             MAIN,
             "uniform float futureold_FadeMs;\nout float futureold_Sph;\nout float futureold_Cyl;\n" + MAIN);
@@ -60,20 +74,30 @@ public final class CeleritasShaders {
             VSH_POSITION,
             VSH_POSITION + "\n    futureold_Sph = length(position);\n"
                 + "    futureold_Cyl = max(length(position.xz), abs(position.y));");
+        String near = "clamp((length(position) - 16.0) / 16.0, 0.0, 1.0)";
+        if (progress) {
+            // The fragment shader mixes by the visibility itself
+            return out.replace(
+                VSH_PROGRESS,
+                "v_ChunkFade = mix(1.0, futureold_FadeMs > 0.0 ? clamp(celeritas_ChunkFade[_draw_id] * "
+                    + FADE_SPAN_MS + ".0 / futureold_FadeMs, 0.0, 1.0) : 1.0, " + near + ");");
+        }
         // The fragment shader mixes by age / duration: the age given as 26.3's visibility times the duration
         out = out.replace(
             VSH_AGE,
             "v_ChunkAgeMs = mix(1.0, futureold_FadeMs > 0.0 ? clamp(celeritas_ChunkAges[_draw_id] / futureold_FadeMs, "
-                + "0.0, 1.0) : 1.0, clamp((length(position) - 16.0) / 16.0, 0.0, 1.0)) "
+                + "0.0, 1.0) : 1.0, " + near + ") "
                 + "* float(CHUNK_FADE_IN_DURATION_MS);");
         return out;
     }
 
     private static String fragment(String name, String src) {
-        if (!src.startsWith("#version") || !src.contains(FSH_FOG) || !src.contains(MAIN)) {
+        boolean progress = src.contains(FSH_PROGRESS);
+        if (!src.startsWith("#version") || !(progress || src.contains(FSH_AGE)) || !src.contains(FSH_FOG)
+            || !src.contains(MAIN)) {
             return unchanged(name, src);
         }
-        String out = withFade(src).replace(
+        String out = (progress ? src : withFade(src)).replace(
             MAIN,
             "uniform float futureold_Atmos;\nuniform vec4 futureold_Fog;\nin float futureold_Sph;\nin float futureold_Cyl;\n"
                 + "float futureoldLinear(float d, float s, float e) {\n"

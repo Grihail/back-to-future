@@ -312,6 +312,7 @@
     "early.client.angelica.MixinAngelicaFfpFog",
     "early.client.angelica.MixinAngelicaFfpShader",
     "early.client.angelica.MixinCeleritasRenderRegion",
+    "early.client.angelica.MixinCeleritasTerrainRenderPass",
     "early.client.angelica.MixinCeleritasWorldRenderer",
     "early.client.angelica.MixinSodiumGameOptionPages",
     "early.client.angelica.MixinCeleritasBiomeColors",
