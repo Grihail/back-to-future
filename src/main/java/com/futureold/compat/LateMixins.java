@@ -11,7 +11,8 @@ import cpw.mods.fml.relauncher.FMLLaunchHandler;
 
 /**
  * The mixins into other mods' classes (mixins.futureold.late.json, applied once mods are known): NEI's spawner item
- * as 26.3's empty spawner when NEI is there, Xaero's Minimap's coordinates with 26.3's y (mixins/late).
+ * as 26.3's empty spawner when NEI is there; Xaero's Minimap and World Map with 26.3's y (coordinates shown, the y of
+ * its teleport) and the World Map's grass, leaves and water tinted as the game's (mixins/late).
  */
 @LateMixin
 public class LateMixins implements ILateMixinLoader {
@@ -36,6 +37,14 @@ public class LateMixins implements ILateMixinLoader {
         if (loadedMods.contains("XaeroMinimap") && FMLLaunchHandler.side()
             .isClient()) {
             out.add("late.MixinXaeroMinimapCoords");
+            out.add("late.MixinXaeroWaypointTeleport");
+        }
+        if (loadedMods.contains("XaeroWorldMap") && FMLLaunchHandler.side()
+            .isClient()) {
+            out.add("late.MixinXaeroWorldMapColors");
+            out.add("late.MixinXaeroMapBiomes");
+            out.add("late.MixinXaeroWorldMapCoords");
+            out.add("late.MixinXaeroBlockTints");
         }
         return out;
     }

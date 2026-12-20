@@ -51,6 +51,15 @@ public final class WorldFog {
     private static float glStart, glEnd;
     /** Goes up when the four distances change (Angelica's emulated pipeline then restages its fog: FfpFog). */
     public static int version;
+    /**
+     * For F3: the fog the terrain was last drawn under (Angelica's pass setup, MixinCeleritasShaderInterface): 26.3's
+     * or GL's, GL's mode, start, end and color.
+     */
+    private static boolean drawnAtmospheric;
+    private static int drawnMode;
+    private static float drawnStart, drawnEnd;
+    private static final java.nio.FloatBuffer DRAWN_COLOR = org.lwjgl.BufferUtils.createFloatBuffer(16);
+    private static boolean drawn;
 
     /** Bedrock's weather fog: its start and end in shares of the render distance, its gray. */
     private static final float WEATHER_START = 0.23F;
@@ -194,6 +203,47 @@ public final class WorldFog {
             envEnd,
             renderStart,
             renderEnd);
+    }
+
+    /** Notes the fog the terrain is drawn under now, while F3 is open (its line {@link #drawnDebug}). */
+    public static void noteDrawn() {
+        if (!Minecraft.getMinecraft().gameSettings.showDebugInfo) {
+            return;
+        }
+        drawn = true;
+        drawnAtmospheric = atmospheric;
+        drawnMode = GL11.glIsEnabled(GL11.GL_FOG) ? GL11.glGetInteger(GL11.GL_FOG_MODE) : 0;
+        drawnStart = GL11.glGetFloat(GL11.GL_FOG_START);
+        drawnEnd = GL11.glGetFloat(GL11.GL_FOG_END);
+        DRAWN_COLOR.clear();
+        GL11.glGetFloat(GL11.GL_FOG_COLOR, DRAWN_COLOR);
+    }
+
+    /** The F3 screen's line of the fog the terrain was drawn under, and ExtendedHeight's tint of its color. */
+    public static String drawnDebug() {
+        String eh = Height.skyFogDebug();
+        if (!drawn) {
+            return "[Fog drawn] terrain not seen" + eh;
+        }
+        String mode = switch (drawnMode) {
+            case 0 -> "off";
+            case GL11.GL_LINEAR -> "linear";
+            case GL11.GL_EXP -> "exp";
+            case GL11.GL_EXP2 -> "exp2";
+            default -> Integer.toString(drawnMode);
+        };
+        return String.format(
+            java.util.Locale.ROOT,
+            "[Fog drawn] terrain: %s, GL %s %.0f..%.0f, color %.2f %.2f %.2f %.2f%s",
+            drawnAtmospheric ? "26.3's" : "GL's",
+            mode,
+            drawnStart,
+            drawnEnd,
+            DRAWN_COLOR.get(0),
+            DRAWN_COLOR.get(1),
+            DRAWN_COLOR.get(2),
+            DRAWN_COLOR.get(3),
+            eh);
     }
 
     /** 26.3's boss overlay that makes world fog: the dragon's (its bar is up). */

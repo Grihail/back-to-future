@@ -50,6 +50,7 @@ public abstract class MixinCeleritasShaderInterface {
         if (this.futureold$atmos != null) {
             this.futureold$atmos.setFloat(WorldFog.atmospheric ? 1.0F : 0.0F);
         }
+        WorldFog.noteDrawn();
         if (this.futureold$fog != null) {
             this.futureold$fogValues[0] = WorldFog.envStart;
             this.futureold$fogValues[1] = WorldFog.envEnd;

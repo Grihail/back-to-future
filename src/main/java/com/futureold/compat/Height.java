@@ -30,6 +30,38 @@ public final class Height {
 
     private Height() {}
 
+    private static java.lang.reflect.Method skyFogUp, skyFogDown;
+    private static boolean skyFogLooked;
+
+    /**
+     * For F3: ExtendedHeight's sky fog shares above and below the horizon (its client SkyFog, by which it darkens the
+     * fog's color looking down and tints it looking up), ", ExtendedHeight sky fog up U down D"; "" without it.
+     */
+    public static String skyFogDebug() {
+        if (!skyFogLooked) {
+            skyFogLooked = true;
+            try {
+                Class<?> c = Class.forName("io.github.extendedheight.client.SkyFog");
+                skyFogUp = c.getMethod("up");
+                skyFogDown = c.getMethod("down");
+            } catch (ReflectiveOperationException | LinkageError e) {
+                skyFogUp = skyFogDown = null;
+            }
+        }
+        if (skyFogUp == null) {
+            return "";
+        }
+        try {
+            return String.format(
+                java.util.Locale.ROOT,
+                ", ExtendedHeight sky fog up %.2f down %.2f",
+                (Float) skyFogUp.invoke(null),
+                (Float) skyFogDown.invoke(null));
+        } catch (ReflectiveOperationException e) {
+            return "";
+        }
+    }
+
     /** The world is ExtendedHeight's cubic one (both sides). */
     public static boolean isCubic(World world) {
         return LOADED && Api.isCubic(world);

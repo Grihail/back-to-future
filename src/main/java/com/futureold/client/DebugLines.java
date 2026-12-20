@@ -28,6 +28,7 @@ public final class DebugLines {
             event.left.add(SnowyLeaves.debug(null, 0, 0, 0));
         }
         event.left.add(WorldFog.debug());
+        event.left.add(WorldFog.drawnDebug());
         int shift = com.futureold.compat.Height.shift(mc.theWorld);
         if (shift != 0 && mc.thePlayer != null) {
             for (int i = 0; i < event.left.size(); i++) {

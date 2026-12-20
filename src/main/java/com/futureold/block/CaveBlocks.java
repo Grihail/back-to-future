@@ -227,7 +227,7 @@ public final class CaveBlocks {
         return block instanceof Leaves ? ((Leaves) block).name : null;
     }
 
-    private static final class Leaves extends Block implements IShearable, IGrowable {
+    private static final class Leaves extends Block implements IShearable, IGrowable, MapTint {
 
         /** 26.3's LeavesBlock.DECAY_DISTANCE: kept up to 6 steps from a log. */
         private static final int DECAY_DISTANCE = 7;
@@ -373,6 +373,13 @@ public final class CaveBlocks {
         @SideOnly(Side.CLIENT)
         public int getRenderColor(int meta) {
             return getBlockColor();
+        }
+
+        /** On a map as in the world: tinted by the place's foliage, not the item's constant. */
+        @Override
+        @SideOnly(Side.CLIENT)
+        public int mapTint(IBlockAccess world, int x, int y, int z, int meta) {
+            return colorMultiplier(world, x, y, z);
         }
 
         /** As vanilla's leaves: the foliage of the 3x3 biomes around, averaged. */

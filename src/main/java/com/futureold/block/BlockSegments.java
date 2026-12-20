@@ -32,7 +32,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * stand where vegetation does, their stems in the grass's color, and bone meal adds a quarter (or drops one when they
  * are full); leaf litter lies on any full top, in the dry foliage's color, and gives way to any block put there.
  */
-public class BlockSegments extends Block implements IGrowable, BakedModels.Holder {
+public class BlockSegments extends Block implements IGrowable, BakedModels.Holder, MapTint {
 
     private final String name;
     private final Variants variants;
@@ -182,6 +182,13 @@ public class BlockSegments extends Block implements IGrowable, BakedModels.Holde
         }
         return com.futureold.worldgen.platform.Biomes3D.point(world, x, y, z)
             .getBiomeGrassColor(x, y, z);
+    }
+
+    /** On a map the top is leaf litter's, tinted, or the flower beds' petals, not (their stems are). */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public int mapTint(IBlockAccess world, int x, int y, int z, int meta) {
+        return this.litter ? com.futureold.client.DryFoliage.color(world, x, y, z) : 0xFFFFFF;
     }
 
     // ------------------------------------------------------------------ where it lies
