@@ -1,63 +1,107 @@
-> ## ⚠️ INSTALL [EXTENDED HEIGHT](https://www.curseforge.com/minecraft/mc-mods/back-to-future)! ⚠️
->
-> 🙏 **Please install it to get the full experience.** With it, the 26.4 world has its real height, from -64 to 319. Without it, the world is squeezed into 0 to 255.
->
-> **But be warned: most other mods will NOT work correctly at negative Y coordinates.** They were made for 1.7.10, where the world ends at Y 0. For example, their ores don't generate below it.
-
-***
-
 # Back to Future
 
-This mod brings Minecraft 26.4 to 1.7.10: its blocks, items, mobs, world generation and mechanics.
+A Forge mod for Minecraft 1.7.10 that brings in Minecraft 26.4: its blocks, items, mobs, world generation and
+mechanics.
 
-## What's inside
+This page is for programmers. What the mod gives players is in [DESCRIPTION.md](DESCRIPTION.md).
 
-- **Blocks and items.** Over 900 blocks and 300 items with their recipes: copper, sculk, netherite, shulker boxes, bundles, elytra, the trident, the mace, spears.
-- **Mobs.** Over 50 new ones, from bees and foxes to the warden, the breeze and the happy ghast. Villagers, farm animals and the ender dragon are updated too.
-- **World.** The Overworld, the Nether and the End of 26.4 with their biomes, caves and structures.
-- **Mechanics.** Raids, villager professions, trial chambers, archaeology, armor trims, waterlogging, spectator mode, new enchantments, potions and advancements.
-- **Look and sound.** Textures, sounds and music of 26.4, for the old blocks and mobs as well. No resource pack needed.
+## What you need
 
-## Not only Java Edition
+- [Git](https://git-scm.com/downloads)
+- [JDK 21](https://adoptium.net/temurin/releases/?version=21) (or any JDK from 17 up). The other Java versions the
+  build uses download by themselves.
+- About 6 GB of free disk space.
 
-Most of the mod follows Java Edition 26.4. Some things don't.
+## Build
 
-**From Bedrock Edition:**
+```sh
+git clone https://github.com/Grihail/back-to-future.git
+cd back-to-future
+./gradlew assemble
+```
 
-- Armor stands have arms and 13 poses. Sneak and right-click to change the pose, or use a redstone signal.
-- Leaves in cold biomes turn white while it snows. Can be turned off in the video settings.
-- Rain and snow bring thick gray fog.
-- Anything set on fire by soul fire burns blue.
+In PowerShell on Windows, type `.\gradlew` instead of `./gradlew`.
 
-**Added by me:**
+The first build downloads Gradle, Minecraft, Forge and the libraries, and takes about 10 minutes. The mod appears in
+`build/libs/back-to-future-<version>.jar`. The version is `modVersion` in `gradle.properties`.
 
-- Free elytra flight with loops and rolls. Off by default: `elytraControls=realistic`.
-- The mouse wheel zooms the spyglass from 2x to 50x. To turn it off: `spyglassScrollZoom=false`.
-- Milk can be poured out of a bucket, onto the ground or into a cauldron. It flows like water, and diving into it clears effects just like drinking it.
-- A lead can be stretched between two fences.
-- Crossbows accept Power and Flame.
-- More blocks can hold water: doors, beds, buttons, carpets and others. Exceptions go in `excludedBlocks`.
+## Run the game
 
-These settings are in `config/futureold.cfg`.
+```sh
+./gradlew runClient
+```
 
-**Don't like one of these? Write a comment and tell me why.**
+Minecraft starts with the mod and with [Modern Poses](https://www.curseforge.com/minecraft/mc-mods/modern-poses),
+which the mod needs.
 
-## Installation
+To try the mod in your own game:
 
-You need Minecraft 1.7.10 with Forge 10.13.4.1614. Install the mod on both the client and the server.
+1. Make a Minecraft 1.7.10 instance with Forge 10.13.4.1614, for example in
+   [Prism Launcher](https://prismlauncher.org/download/).
+2. Put into its `mods` folder [UniMixins](https://github.com/LegacyModdingMC/UniMixins/releases)
+   (`+unimixins-all-1.7.10-<version>.jar`) and [Modern Poses](https://www.curseforge.com/minecraft/mc-mods/modern-poses/files).
+3. Run `./gradlew deployMod -PmodsDir="<instance>/.minecraft/mods"`. It builds the mod and puts it into the folder in
+   place of the older version.
 
-| Mod | Required | What for |
+We recommend installing [Extended Height](https://github.com/Grihail/extended-height) as well. Without it the 26.4
+world is squeezed into heights 0 to 255; with it the world has its real height, from −64 to 319.
+
+## Optional mods
+
+The mod works without them. Each one is called only from its own place in the code, so keep it that way.
+
+| Mod | Download | Code |
 | --- | --- | --- |
-| [UniMixins](https://github.com/LegacyModdingMC/UniMixins) | Yes | Lets the mod change the game's code |
-| [Modern Poses](https://github.com/Grihail/Modern-Poses) Last | Yes | Swimming, crawling, off hand, modern combat |
-| [ExtendedHeight](https://github.com/Grihail/extended-height) Last | No | 26.4 world generation at its full height (-64 to 319); without it the world is 0 to 255 |
-| NotEnoughItems (GTNH) | No | Recipes, villager trades, mob drops |
-| Angelica | No | Better performance and shaders |
+| Extended Height: the world from −64 to 319 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/extended-height/files) | `compat/Height`, `worldgen/platform` |
+| NotEnoughItems: recipes, trades, mob drops | [GitHub](https://github.com/GTNewHorizons/NotEnoughItems/releases) | `compat/nei` |
+| Angelica: performance, shaders | [GitHub](https://github.com/GTNewHorizons/Angelica/releases) | `compat/angelica`, `mixins/early/client/angelica` |
+| MobsInfo: drops of other mods' mobs | [GitHub](https://github.com/kuba6000/Mobs-Info/releases) | `compat/MobsInfo` |
 
-A new world of the **Default** type gets the 26.4 terrain; with ExtendedHeight, choose **Default (26.4)**. Other world types and the worlds you already have keep the 1.7.10 terrain.
+The build compiles against Angelica 2.2.35, but the mod has to work with its latest release too.
 
-Back up your world before adding the mod to it.
+## Where things are
+
+Code is in `src/main/java/com/futureold`; the mod starts in `FutureOld.java`.
+
+| Folder | What is there |
+| --- | --- |
+| `block`, `item`, `recipe`, `trade` | blocks, items, recipes, villager trades |
+| `entity` | mobs; `entity/ai` is their AI, ported from 26.4 |
+| `client` | rendering, models, particles, sounds; `client/menu` is the 26.4 menus |
+| `worldgen` | 26.4's world generation; `worldgen/platform` connects it to 1.7.10 |
+| `waterlog` | blocks that hold water |
+| `spectator` | spectator mode |
+| `advancement`, `command` | advancements, commands |
+| `network` | the mod's packets |
+| `compat` | other mods |
+| `mixins` | changes to Minecraft's code (`early`) and to other mods' code (`late`) |
+
+The lists of mixins are `src/main/resources/mixins.futureold.json` and `mixins.futureold.late.json`.
+
+## Don't edit by hand
+
+- everything in `src/main/resources/assets`: data, translations, textures, sounds;
+- the classes in `worldgen` that begin with `Ported from`.
+
+Tools that are not in this repository make them from Minecraft 26.4's files, and the next run overwrites any hand
+edits. If your change needs other data or a new text, write it in the issue or the pull request. A new text needs
+English, Russian and Simplified Chinese.
+
+## Rules
+
+- Code that runs on a server must not call client-only methods (`@SideOnly(Side.CLIENT)`): a dedicated server crashes
+  with `NoSuchMethodError`.
+- Don't write the world's height limits as numbers (`0`, `255`, `256`). Use `compat/Height`.
+- Other mods see an ordinary 1.7.10 world: old biomes, height from 0. The mod's own code gets 26.4's biome from
+  `worldgen/platform/Biomes3D` and converts the height with `Height.to26` and `Height.from26`.
+- Don't keep a world, an entity, a tile entity or the server in a static field after you are done with it.
+- "26.3" in class and file names is only the version the mod started from. The code follows 26.4.
+
+## Problems
+
+Open an [issue](https://github.com/Grihail/back-to-future/issues) with the crash report or
+`logs/fml-client-latest.log`.
 
 ## License
 
-The code is under [PolyForm Shield 1.0.0](https://github.com/Grihail/back-to-future/blob/main/LICENSE.md). Minecraft's textures, sounds and names belong to Mojang.
+[PolyForm Shield 1.0.0](LICENSE.md). Minecraft's textures, sounds and names belong to Mojang.
