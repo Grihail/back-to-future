@@ -90,13 +90,26 @@ public class BlockSeaPickle extends Block implements IGrowable, BakedModels.Hold
 
     @Override
     public int getLightValue(IBlockAccess world, int x, int y, int z) {
-        int meta = world.getBlockMetadata(x, y, z);
+        int meta = meta(world, x, y, z);
         return (meta & DEAD) != 0 ? 0 : 3 + 3 * count(meta);
     }
 
     @Override
     public int getLightOpacity(IBlockAccess world, int x, int y, int z) {
-        return (world.getBlockMetadata(x, y, z) & DEAD) == 0 ? 3 : 0;
+        return (meta(world, x, y, z) & DEAD) == 0 ? 3 : 0;
+    }
+
+    /**
+     * The meta there, or 0 (one living pickle, as generated ones are) while the chunk is not in the world: a chunk that
+     * is being made asks for its blocks' light opacity with the world (Chunk.generateSkylightMap), and the world would
+     * make that same chunk again, and again, to a StackOverflowError.
+     */
+    private static int meta(IBlockAccess world, int x, int y, int z) {
+        if (world instanceof World && !((World) world).getChunkProvider()
+            .chunkExists(x >> 4, z >> 4)) {
+            return 0;
+        }
+        return world.getBlockMetadata(x, y, z);
     }
 
     /** 26.3's shapes by count; entities stand on them. */
