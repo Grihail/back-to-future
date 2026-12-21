@@ -7,11 +7,24 @@ import org.spongepowered.asm.lib.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/** Mixin plugin: skips mixins that clash with ExtendedHeight or Dynamic Surroundings. */
+/** Mixin plugin: skips mixins that clash with ExtendedHeight or Dynamic Surroundings, and tells lwjgl3ify our enums. */
 public final class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
-    public void onLoad(String mixinPackage) {}
+    public void onLoad(String mixinPackage) {
+        makeExtensible("net.minecraft.client.settings.GameSettings$Options");
+    }
+
+    /** Lets lwjgl3ify extend the enum before it loads: the video settings add chunk fade and snowy leaves to it. */
+    private static void makeExtensible(String enumClassName) {
+        try {
+            Class.forName("me.eigenraven.lwjgl3ify.core.Config")
+                .getMethod("addExtensibleEnum", String.class)
+                .invoke(null, enumClassName);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            // No lwjgl3ify (Java 8): Forge extends any enum itself.
+        }
+    }
 
     @Override
     public String getRefMapperConfig() {
