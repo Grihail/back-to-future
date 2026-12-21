@@ -40,6 +40,12 @@ public final class ModConfig {
     /** A new world of the type "Default" is 26.4's, with ExtendedHeight too (worldgen/platform/WorldTypes26). */
     public static boolean newDefaultWorld = true;
 
+    /** Discord shows "Playing Back to Future" with the mod's icon (client/DiscordPresence). */
+    public static boolean discordPresence = true;
+
+    /** The game's window and taskbar show the mod's icon (client/ModBranding). */
+    public static boolean windowIcon = true;
+
     /** Max minutes between songs: 20 default, 10 frequent, 0 constant. */
     public static int musicFrequency = 20;
 
@@ -131,6 +137,16 @@ public final class ModConfig {
             "client",
             true,
             "Not 26.3: while looking through a spyglass the mouse wheel zooms it in and out (2x to 50x; 26.3's is 10x), with the spyglass's sounds; the hotbar does not scroll then.");
+        discordPresence = config.getBoolean(
+            "discordPresence",
+            "client",
+            true,
+            "Discord shows \"Playing Back to Future\" with the mod's icon and the time played, in any launcher (Discord's desktop app on this computer). false: nothing is sent to Discord.");
+        windowIcon = config.getBoolean(
+            "windowIcon",
+            "client",
+            true,
+            "The game's window and its taskbar button show the mod's icon. false: Minecraft's icon.");
         newDefaultWorld = config.getBoolean(
             "newDefaultWorld",
             "worldgen",

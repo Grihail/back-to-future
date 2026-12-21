@@ -549,6 +549,9 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init() {
         BlockRenderers.register();
+        DiscordPresence.start();
+        ModBranding.setWindowIcon();
+        MinecraftForge.EVENT_BUS.register(new ModBranding());
         com.futureold.client.advancement.ClientAdvancementEvents.register();
         com.futureold.client.menu.WorldOptions26.Events.register();
         RenderingRegistry.registerEntityRenderingHandler(EntityFallingSpike.class, new RenderFallingSpike());
