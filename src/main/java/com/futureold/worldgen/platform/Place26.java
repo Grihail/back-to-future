@@ -40,15 +40,7 @@ import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.Stru
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
-/**
- * The generation part of 26.3's PlaceCommand (command/PlaceCommand parses the arguments and answers): a feature, a
- * jigsaw, a structure or a template placed by 26.3's code into a loaded world ({@link LiveLevel26}), with the command's
- * checks and errors (26.3's keys; a CommandException). A feature, a jigsaw and a structure need the world's 26.3
- * generator (a world "Default (26.3)"; the mod's error elsewhere), a template does not.
- * <p>
- * What there is: the features of 26.3's data the mod carries whose type is ported (others are not found), the template
- * pools whose templates it has, the ported structures ({@link Structures26#PORTED_STRUCTURES}) and its templates.
- */
+/** Generation side of /place: features, jigsaws, structures and templates in a live world. */
 public final class Place26 {
 
     private static final Logger LOG = LogManager.getLogger("futureold-worldgen");

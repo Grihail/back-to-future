@@ -15,12 +15,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 
-/**
- * 26.3's GlowItemFrame on a wall: vanilla's item frame with its own sounds (MixinEntityItemFrame) and item, its frame
- * lit at least as by block light 5 and its item at full light (ItemFrameRenderer; client/RenderGlowItemFrame). On a
- * floor or under a ceiling it is the flat frame (EntityFlatFrame.glow). 1.7.10 spawns a mod's entity by FML's message:
- * its tile and side go with it.
- */
+/** Glow item frame: the item frame with its own sounds and item, drawn at full light. */
 public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAdditionalSpawnData {
 
     /** ItemFrameRenderer.GLOW_FRAME_BRIGHTNESS, as the lightmap's block coordinate. */

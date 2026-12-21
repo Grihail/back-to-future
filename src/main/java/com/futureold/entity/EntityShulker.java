@@ -37,23 +37,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's Shulker: a box stuck to a face of a block (its attach face, 1.7.10's side order, which is 26.3's), that never
- * moves by itself and is not pushed. It peeks out now and then (lid up 30%), opens wide (100%) to shoot its bullets
- * ({@link EntityShulkerBullet}) at a player within 20 or, in a team, at a monster; closed it has 20 armor and arrows
- * do nothing. When its place goes (no block to hold to, or something in it) it holds to another face there or
- * teleports within 8; hurt below half health it may teleport away, and hit by a shulker's bullet while open it
- * teleports and may leave a copy of itself (less likely the more shulkers there are). Its box grows with its lid (and
- * pushes what is in the way); its colors are those of the shulker box (16: none). It stays in peaceful (its bullets do
- * not).
- *
- * <p>
- * 1.7.10 has no armor attribute for mobs: the 20 armor of 26.3's modifier "covered" (put on when it shuts, off when it
- * opens, saved as "Covered") is its armor value, absorbed by 26.3's rules (CombatRules). Its sounds, its look control
- * (the head turns about its attach face), its body that never turns and its client side (the position set as it
- * comes, the box drawn sliding from the old place for 6 ticks after a teleport) are 26.3's. The shulker box opening
- * does not push entities in the mod, so it does not make shulkers teleport.
- */
+/** Shulker: sticks to a block face, peeks and shoots bullets, armored when closed, teleports when hurt. */
 public class EntityShulker extends EntityCreature implements IMob, AiMob {
 
     private static final int DATA_ATTACH_FACE_ID = 16;
@@ -273,10 +257,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         return isEntityAlive() ? this.boundingBox : null;
     }
 
-    /**
-     * move: what moves it (a piston) moves it, then it sits in the middle of its block again (setPos). The shulker
-     * box's push (which would teleport it) does not happen in the mod.
-     */
+    /** Moved by a piston, then re-centered in its block. */
     @Override
     public void moveEntity(double dx, double dy, double dz) {
         if (this.ridingEntity != null) {
@@ -299,10 +280,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
             z + this.boundingBox.minZ - minZ);
     }
 
-    /**
-     * setPos: in the middle of its block (but riding), its box by its face and lid; when its block changes, it is
-     * shut, and the client draws it coming from the old one.
-     */
+    /** Keeps it centered in its block with its box by face and lid; a new block shuts it. */
     @Override
     public void setPosition(double x, double y, double z) {
         if (this.dataWatcher == null) {
@@ -435,10 +413,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         return AxisAlignedBB.getBoundingBox(box[0] + x, box[1] + y, box[2] + z, box[3] + x, box[4] + y, box[5] + z);
     }
 
-    /**
-     * refreshDimensions: on the ground its height (and eyes) grow with the lid; and its box, pushing out of the way
-     * what is in the part it grew into (but shulkers) by as much as it grew.
-     */
+    /** Grows its box with the lid, pushing what is in the way. */
     private void onPeekAmountChange() {
         this.height = getAttachFace() == DOWN && this.currentPeekAmount > 0.0F ? 1.0F + this.currentPeekAmount : 1.0F;
         this.boundingBox.setBB(makeBoundingBox());
@@ -540,10 +515,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         return -1;
     }
 
-    /**
-     * canStayAt: nothing in the place, a loaded block on that side whose face toward it is full, and room to open
-     * wide.
-     */
+    /** Whether it can stay here: empty place, a full face to hold to, room to open. */
     private boolean canStayAt(int x, int y, int z, int face) {
         if (isPositionBlocked(x, y, z)) {
             return false;
@@ -570,10 +542,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         return !(block == Blocks.piston_extension && x == blockX() && y == blockY() && z == blockZ());
     }
 
-    /**
-     * Block.isFaceSturdy with SupportType.FULL (entityCanStandOnFace): the block's collision for the entity covers that
-     * face of its cell wholly.
-     */
+    /** Whether the block's collision fully covers that face of its cell. */
     public static boolean isFaceFull(World world, int x, int y, int z, int side, Entity entity) {
         Block block = world.getBlock(x, y, z);
         List<AxisAlignedBB> boxes = new ArrayList<>();
@@ -620,11 +589,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         return false;
     }
 
-    /**
-     * teleportSomewhere: five tries of a place within 8 (above the bottom) of air with room, with a face to hold to
-     * (not bedrock: shulker_does_not_teleport_to); there it gets off what it rides, with a sound, the particles from
-     * the old place, shut and without a target.
-     */
+    /** Tries five spots within 8 to teleport to. */
     protected boolean teleportSomewhere() {
         if (!isEntityAlive()) {
             return false;
@@ -676,10 +641,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
 
     // ------------------------------------------------------------------ hurt
 
-    /**
-     * hurtServer: shut, arrows do nothing; hurt below half health, one time in four it teleports, else a shulker's
-     * bullet makes it teleport (and maybe copy itself).
-     */
+    /** Arrows do nothing while shut; may teleport when below half health or hit by a shulker bullet. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (isClosed() && source.getSourceOfDamage() instanceof EntityArrow) {
@@ -700,10 +662,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         return true;
     }
 
-    /**
-     * hitByShulkerBullet: open, it teleports and, but for one chance in five a shulker more near where it was, a new
-     * one of its color takes its place.
-     */
+    /** Hit by a shulker bullet while open: teleports and may leave a copy of itself. */
     private void hitByShulkerBullet() {
         double x = this.posX;
         double y = this.posY;
@@ -800,10 +759,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
 
     // ------------------------------------------------------------------ goals and look
 
-    /**
-     * ShulkerLookControl: the head turns about the attach face (toward where it looks, in the plane of that face), the
-     * pitch kept level, never held to the body.
-     */
+    /** Look control that turns the head about the attach face. */
     private final class ShulkerLookControl extends LookControl {
 
         ShulkerLookControl() {
@@ -850,10 +806,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         }
     }
 
-    /**
-     * A vector turned by Direction.getRotation of a side: down X 180; north X 90, Z 180; south X 90; west X 90, Z 90;
-     * east X 90, Z -90 (rotationXYZ: Z first, then X).
-     */
+    /** Rotates a vector by the rotation of a side. */
     static double[] rotate(int side, double x, double y, double z) {
         double ax;
         double az;
@@ -890,11 +843,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         return new double[] { x1, y1 * cx - z * sx, y1 * sx + z * cx };
     }
 
-    /**
-     * ShulkerAttackGoal: with a target (not in peaceful) it opens wide and, while the target is within 20, shoots a
-     * bullet each 1 to 5.5 s (first after 1 s), not along the axis of its face; farther, it forgets it. Shut at the
-     * end.
-     */
+    /** Opens and shoots a bullet every 1-5.5 s at a target within 20. */
     private final class ShulkerAttackGoal extends Goal {
 
         private int attackTime;
@@ -991,10 +940,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         }
     }
 
-    /**
-     * ShulkerNearestAttackGoal: the nearest player in sight within the follow range, not in peaceful (its search box,
-     * flat along its face, is only for others than players: players are searched for by distance).
-     */
+    /** Targets the nearest visible player within follow range. */
     private final class ShulkerNearestAttackGoal extends Goals.NearestAttackablePlayer {
 
         ShulkerNearestAttackGoal() {
@@ -1007,10 +953,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
         }
     }
 
-    /**
-     * ShulkerDefenseAttackGoal: in a team, the nearest monster in sight within its search box: the follow range, but 4
-     * along the axis of its face.
-     */
+    /** In a team, targets the nearest visible monster. */
     private final class ShulkerDefenseAttackGoal extends Goals.NearestAttackableTarget {
 
         ShulkerDefenseAttackGoal() {

@@ -16,10 +16,7 @@ import com.futureold.content.Spec;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
-/**
- * Registers the blocks of blocks.json as {@code futureold:<name>}: one class per kind of block, the variants of a
- * block id told apart by meta (see {@link Variants}).
- */
+/** Registers the blocks of blocks.json as futureold:<name>, variants told apart by meta. */
 public final class ModBlocks {
 
     /** Mined best with a pickaxe, but drops without one (unlike {@link Material#rock}). */
@@ -77,10 +74,7 @@ public final class ModBlocks {
         return spec == null ? null : spec.kind;
     }
 
-    /**
-     * Whether the block at a position is one of the references (a tag's blocks, as the generator writes them); for the
-     * mod's blocks with variants the reference's meta is the variant.
-     */
+    /** Whether the block here is one of the references; for blocks with variants the meta is the variant. */
     public static boolean isAny(java.util.List<String> refs, IBlockAccess world, int x, int y, int z) {
         Block b = world.getBlock(x, y, z);
         int meta = world.getBlockMetadata(x, y, z);
@@ -238,8 +232,7 @@ public final class ModBlocks {
             index(block, spec);
             fire(block, spec);
             if (spec.kind.equals("vines") || spec.kind.equals("powder_snow")) {
-                // Their item is the glow berries, the powder snow bucket (as 26.3). Powder snow keeps an ItemBlock all
-                // the same: worlds have its item id, and FML will not load a world whose block lost its item
+                // their item is glow berries or the powder snow bucket; powder snow keeps an ItemBlock for old worlds
                 block.setCreativeTab(null);
             }
         }
@@ -263,10 +256,7 @@ public final class ModBlocks {
         Copper.load();
     }
 
-    /**
-     * One item per sign and hanging sign of a wood, flat; oak's sign is vanilla's (which places the mod's). One per bed
-     * (the red one vanilla's) and per banner.
-     */
+    /** Registers one flat item per sign, hanging sign, bed and banner (oak sign and red bed are vanilla's). */
     private static void registerSignItems() {
         for (Spec.BlockSpec spec : new java.util.ArrayList<>(SPECS.values())) {
             Spec.VariantSpec first = spec.variants.get(0);

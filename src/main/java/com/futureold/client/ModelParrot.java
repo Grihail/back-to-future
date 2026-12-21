@@ -7,11 +7,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityParrot;
 
-/**
- * 26.3's ParrotModel (32 by 32) and its poses (ParrotModel.Pose): standing (the legs walk), flying (legs tucked), on
- * a shoulder, sitting (lower, legs forward, tail up) and partying (the body circling, the head swaying); the wings beat
- * by the flap angle, the body bobbing with it but while sitting or partying.
- */
+/** Parrot model and its poses: standing, flying, on a shoulder, sitting and partying. */
 public class ModelParrot extends ModelBase {
 
     public enum Pose {

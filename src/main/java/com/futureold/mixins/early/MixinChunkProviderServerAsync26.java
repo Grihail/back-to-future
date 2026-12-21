@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.worldgen.platform.ChunkProvider26;
 
-/**
- * A new chunk a player is to see (Forge's loadChunk with a callback) of a world 26.4's generator makes without
- * ExtendedHeight comes when the worker threads have it (worldgen/platform/ChunkWorkers); the server does not wait.
- */
+/** Doesn't wait for new chunks of a 26.4 world without ExtendedHeight; worker threads deliver them. */
 @Mixin(ChunkProviderServer.class)
 public abstract class MixinChunkProviderServerAsync26 {
 

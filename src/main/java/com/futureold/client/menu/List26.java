@@ -5,15 +5,7 @@ import java.util.List;
 
 import net.minecraft.client.gui.GuiButton;
 
-/**
- * 26.4's ContainerObjectSelectionList (AbstractSelectionList, AbstractScrollArea) for the options screens: rows of
- * widgets the full width of the screen from top to bottom, the rows rowWidth wide in the middle, the first 2 under the
- * top; the list's background (menu_list_background, inworld_ in a world) scrolled with it, the separators over its top
- * and bottom, the scroll bar (6 wide, 2 right of the rows past its own width) when the rows are higher than the list.
- * The widgets are the screen's buttons (in its buttonList: 1.7.10 draws and clicks them), placed here by the scroll
- * and clipped to the list (Button26.clipTop, Slider26.clipTop); a row draws its own texts. The wheel scrolls half a
- * default row a notch; the scroller drags.
- */
+/** 26.4 scrolling list of widget rows for the options screens. */
 public class List26 {
 
     /** A row: its height, its widgets and its texts. */

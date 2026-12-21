@@ -7,12 +7,7 @@ import net.minecraft.util.DamageSource;
 
 import com.futureold.mixins.early.AccessorEntityLivingBase;
 
-/**
- * Damage that angers no one (26.3's LivingEntity.resolveMobResponsibleForDamage skipping DamageTypeTags.NO_ANGER, as a
- * goat's ram, and a wind charge's for no_anger_from_wind_charge mobs): 1.7.10 always takes the source's entity for the
- * last attacker (and a creature's target), so what the hurt one had is put back. Its own code that hears of the hurt
- * (a hoglin's brain, a piglin's) still does, as in 26.3.
- */
+/** Damage that angers no one: puts back the hurt mob's last attacker and target. */
 public final class NoAnger {
 
     private NoAnger() {}

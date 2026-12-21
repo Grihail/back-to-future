@@ -40,13 +40,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The crafter, as 26.3's CrafterBlock (meta: its orientation, FrontAndTop's order; triggered and crafting are its
- * tile's, which the clients get by block event 1): a rising redstone signal makes it, 4 ticks later, craft once from
- * its 3x3 grid, putting the result (and what the recipe leaves, as buckets) into the container before its front, else
- * throwing it out with its sound and white smoke; with no recipe it clicks. Slots can be turned off (an empty slot
- * clicked in its screen); hoppers fill the smallest stacks first. A comparator reads how many slots are taken or off.
- */
+/** Crafter: on a rising signal crafts once from its 3x3 grid into the container in front or onto the ground. */
 public class BlockCrafter extends Block implements ITileEntityProvider, BakedModels.Holder, BakedModels.Keyed {
 
     public static final int GUI = 6;
@@ -114,10 +108,7 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
 
     // ------------------------------------------------------------------ placing
 
-    /**
-     * getStateForPlacement: its front toward the placer (against the way it looks); facing down or up, its top the
-     * way the placer faces (down: against it), else up. Already powered, it is triggered.
-     */
+    /** Front toward the placer; facing up or down, its top points the way the placer faces. */
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
         int look = MathHelper.floor_double(placer.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
@@ -249,11 +240,7 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
         t.markDirty();
     }
 
-    /**
-     * dispenseItem: into the container before the front (one at a time into another crafter, or when more than it
-     * holds a stack of), what does not fit thrown out with the craft's sound and smoke, and then (only then, as 26.3's)
-     * crafter_recipe_crafted to the players about it, the recipe named by what it made.
-     */
+    /** Puts the result into the container in front, throws out the rest, then fires crafter_recipe_crafted. */
     private void dispense(World world, int x, int y, int z, Tile t, int front, ItemStack stack, ItemStack made) {
         int fx = x + Facing.offsetsXForSide[front];
         int fy = y + Facing.offsetsYForSide[front];
@@ -594,11 +581,7 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
         }
     }
 
-    /**
-     * CrafterMenu: the grid (slots off take nothing), the player's inventory, the result it would make (only shown);
-     * the screen turns slots on and off by enchantItem (slot * 2 + 1 on, + 0 off). Which slots are off and whether it
-     * is triggered go to the client as progress bars 0-8 and 9.
-     */
+    /** Crafter menu: grid, player inventory and preview; disabled slots and triggered state sync as progress bars. */
     public static class ContainerCrafter extends Container {
 
         public final Tile tile;

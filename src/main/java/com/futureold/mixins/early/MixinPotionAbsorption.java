@@ -9,11 +9,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.VanillaEffects;
 
-/**
- * AbsorptionMobEffect with its max_absorption: added, the absorption is at least 4 a level (1.7.10 adds 4 a level);
- * removed, none is left over the max of nothing (1.7.10 takes 4 a level away). Its end once the absorption is gone:
- * entity/VanillaEffects.
- */
+/** Absorption as 26.3: at least 4 a level when added, capped at 0 when removed. */
 @Mixin(PotionAbsoption.class)
 public abstract class MixinPotionAbsorption {
 

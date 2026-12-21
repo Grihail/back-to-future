@@ -5,12 +5,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's Pig on 1.7.10's EntityPig (MixinEntityPig; drawn by client/RenderPig26): its variant (PigVariants: temperate,
- * warm, cold; of its biome when it spawns, by the farm animals' tags as the chicken's, a parent's when bred) and its
- * sound variant (PigSoundVariants: classic, mini or big, at random when it spawns; a piglet's are the baby pig's), its
- * baby size (BABY_DIMENSIONS: 0.45 by 0.45, eyes at 0.40625). Its goals, food and saddle stay 1.7.10's.
- */
+/** 26.3 pig on vanilla's: biome variant, sound variant and baby size. */
 public final class Pigs {
 
     /** PigVariants in the order of the mod (the temperate first: the default). */
@@ -60,10 +55,7 @@ public final class Pigs {
             .updateObject(DATA_SOUND_VARIANT, (byte) variant);
     }
 
-    /**
-     * finalizeSpawn: the variant of its biome (VariantUtils.selectVariantToSpawn: warm or cold in the farm animals'
-     * tags, else temperate), the sounds at random (pickRandomSoundVariant).
-     */
+    /** Picks the biome variant and a random sound variant at spawn. */
     public static void finalizeSpawn(EntityPig p) {
         setVariant(p, TemperatureVariants.farmAnimalAt(p));
         setSoundVariant(p, p.getRNG()

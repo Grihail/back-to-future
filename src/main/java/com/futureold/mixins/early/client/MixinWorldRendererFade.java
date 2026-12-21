@@ -13,11 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.ChunkFade;
 
-/**
- * 26.3's chunk fade for 1.7.10's renderer of a section (client/ChunkFade): when it was first built in its place, once
- * its chunk is there (an unloaded chunk is built empty), forgotten when it moves; kept by its display lists for
- * client/TerrainShader, which draws them. Not under Angelica, whose renderer does not use these.
- */
+/** Records when a section was first built, for the chunk fade. */
 @Mixin(WorldRenderer.class)
 public abstract class MixinWorldRendererFade {
 

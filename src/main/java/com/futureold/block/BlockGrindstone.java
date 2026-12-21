@@ -29,11 +29,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The grindstone, as 26.3's: one enchanted item (or book) loses its enchantments and gives some of their experience
- * back (between half and all of their costs); two of the same damageable item make one with their durability summed
- * and 5% more, unenchanted. On a floor, a wall or a ceiling (meta: facing south, west, north, east | face << 2).
- */
+/** Grindstone: strips enchantments for some experience, or merges two damaged items; on floor, wall or ceiling. */
 public class BlockGrindstone extends Block implements BakedModels.Holder {
 
     public static final int GUI = 4;

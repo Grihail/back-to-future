@@ -16,12 +16,7 @@ import com.gtnewhorizons.angelica.glsm.ffp.FFPUniformBlock;
 import com.gtnewhorizons.angelica.glsm.ffp.Uniforms;
 import com.gtnewhorizons.angelica.glsm.states.FogState;
 
-/**
- * The fog uniforms of Angelica's emulated fixed pipeline (compat/angelica/FfpFog): 26.3's two fogs in the linear
- * fog's x/y and z/w while GL's fog is client/WorldFog's. It stages its fragment uniforms only when GL's fragment state
- * changes: a change of WorldFog's distances (rain, the dragon's fog) or of whether its fog is the one set restages
- * them too.
- */
+/** Passes 26.3's two fogs to Angelica's emulated pipeline uniforms. */
 @Pseudo
 @Mixin(value = Uniforms.class, remap = false)
 public abstract class MixinAngelicaFfpFog {

@@ -13,16 +13,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's bundle (BundleItem; Items.BUNDLE and DYED_BUNDLE): one to a stack, holding a mixed stack of items
- * (item/Bundles). In a screen it takes items in and gives them out by clicks (Container.slotClick), its tooltip shows
- * them and the wheel picks the one to give (client/BundleClient). Used, it empties itself: held 200 ticks, one stack
- * thrown the first tick and every second tick after the first ten. Its fullness bar is drawn by
- * client/BundleClient (1.7.10's durability bar has a fixed color). Burnt or blown up, its items fall out.
- * <p>
- * Not here: 26.3 draws the arm's swing transform while a bundle is used (ItemUseAnimation.BUNDLE); 1.7.10's first
- * person hand, which Modern Poses draws, shows no swing while an item is used.
- */
+/** Bundle: holds a mix of items, filled and emptied by clicks, emptied by using it. */
 public class ItemBundle extends Item {
 
     /** DyeColor's order; -1 for the plain bundle. */

@@ -28,13 +28,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Shelves of every wood, as 26.3's ShelfBlock: 4 per id (meta: variant << 2 | facing south, west, north, east), three
- * items on show. A click on the front swaps what is in hand with the item in the third clicked. Powered, a shelf joins
- * the powered shelves of the same facing beside it into one of up to three (SideChainPart: left, center, right, from
- * the viewer's left), and a click swaps all their slots with the hotbar at once. Power and joins live in the tile; the
- * client draws the parts they choose (Keyed) and the items (ContainerRenders).
- */
+/** Shelf: shows three items, clicks swap them with the hand, powered shelves join into rows of up to three. */
 public class BlockItemShelf extends BlockContainer
     implements ModBlocks.HasVariants, BakedModels.Holder, BakedModels.Keyed {
 
@@ -203,10 +197,7 @@ public class BlockItemShelf extends BlockContainer
             && t.powered;
     }
 
-    /**
-     * The joins of the row through (x, y, z): its powered shelves side by side, from the viewer's left, in threes;
-     * then the unpowered ones alone.
-     */
+    /** Recomputes the joins of the row through this shelf: powered ones in threes, unpowered alone. */
     static void rejoin(World world, int x, int y, int z) {
         int meta = world.getBlockMetadata(x, y, z);
         int f = meta & 3;
@@ -355,8 +346,7 @@ public class BlockItemShelf extends BlockContainer
             sound = "multi_swap";
         }
         player.inventory.markDirty();
-        // While a click on a block is handled, 1.7.10 does not send the player's other slots (isChangingQuantityOnly):
-        // the whole inventory goes, or the client keeps what went onto the shelf
+        // 1.7.10 doesn't resync other slots during a block click, so send the whole inventory
         if (player instanceof net.minecraft.entity.player.EntityPlayerMP) {
             ((net.minecraft.entity.player.EntityPlayerMP) player).sendContainerToPlayer(player.inventoryContainer);
         }

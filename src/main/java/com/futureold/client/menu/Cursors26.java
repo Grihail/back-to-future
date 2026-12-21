@@ -6,13 +6,7 @@ import java.util.function.BooleanSupplier;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.4's cursors (GuiGraphicsExtractor.requestCursor, Window.selectCursor): what the screen drew this frame asks for
- * a cursor (AbstractWidget.handleCursor: a pointing hand over an active widget, not-allowed over an inactive one), and
- * at the frame's end the window shows it, or the default one when nothing asked. The system cursors are SDL's, which
- * lwjgl3ify's window has (as its Mouse.setNativeCursor: SDLMouse, on its main thread through MainThreadExec); without
- * lwjgl3ify (LWJGL 2 has no system cursors) the cursor stays the default one.
- */
+/** 26.4's cursors (hand over active widgets, not-allowed over inactive), via SDL with lwjgl3ify only. */
 public final class Cursors26 {
 
     /** SDL_SystemCursor: SDL_SYSTEM_CURSOR_DEFAULT, NOT_ALLOWED, POINTER (CursorTypes.ARROW, NOT_ALLOWED, POINTING_HAND). */

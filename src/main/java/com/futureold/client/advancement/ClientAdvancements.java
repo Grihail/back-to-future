@@ -12,11 +12,7 @@ import com.futureold.advancement.Advancements;
 import com.futureold.advancement.Progress;
 import com.futureold.network.SignNet;
 
-/**
- * 26.3's ClientAdvancements: the advancements the server lets the player see (their data the client has itself:
- * advancement/Advancements) and their progress, a toast for each done now, the screen as listener and its selected tab.
- * Like 26.3's AdvancementTree, one whose parent is not seen is not either.
- */
+/** Advancements the server lets the player see, their progress, and toasts for newly done ones. */
 public final class ClientAdvancements {
 
     /** ClientAdvancements.Listener. */

@@ -5,10 +5,7 @@ import com.futureold.worldgen.nbt.CompoundTag;
 import com.futureold.worldgen.nbt.ListTag;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
-/**
- * Shim of 26.3's {@code BeehiveBlockEntity} at generation: the bees a tree's nest is made with (BeehiveDecorator), as
- * 26.3 saves them ({@code bees}); the game's tile is block/BlockBeehive (platform/BlockEntities26).
- */
+/** Shim of BeehiveBlockEntity: the bees a generated nest starts with. */
 public class BeehiveBlockEntity extends BlockEntity {
 
     private final ListTag stored = new ListTag();

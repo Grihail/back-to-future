@@ -9,12 +9,7 @@ import com.futureold.client.anim.KeyframeAnimation;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityFox;
 
-/**
- * 26.3's FoxModel with AdultFoxModel and BabyFoxModel: the walk (the adult's legs swing, the baby's walk is 26.3's
- * keyframes), crouching (the body tilts and wiggles, the head lower by the crouch), sleeping (on its side, legs
- * hidden, the head turned back and nodding), sitting and pouncing; the head follows the look unless it sleeps, lies
- * face down or crouches, and rolls with its interest.
- */
+/** 26.3's fox models, adult and baby: walking, crouching, sleeping, sitting and pouncing. */
 public class ModelFox extends ModelBase {
 
     private final boolean baby;

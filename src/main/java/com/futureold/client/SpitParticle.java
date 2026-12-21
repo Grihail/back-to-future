@@ -3,10 +3,7 @@ package com.futureold.client;
 import net.minecraft.client.particle.EntityExplodeFX;
 import net.minecraft.world.World;
 
-/**
- * 26.3's SpitParticle: ExplodeParticle (1.7.10's EntityExplodeFX: the generic sprites, its motion, color, size and
- * life) with a gravity of 0.5, falling where the other rises.
- */
+/** Llama spit particle: the explode particle with gravity 0.5, so it falls. */
 public class SpitParticle extends EntityExplodeFX {
 
     public SpitParticle(World world, double x, double y, double z, double vx, double vy, double vz) {

@@ -8,10 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import com.futureold.FutureOld;
 
-/**
- * Lava meeting water (LiquidBlock.fizz, level event 1501): 26.3's lava extinguish, not 1.7.10's random.fizz (which is
- * 26.3's fire extinguish), at the same volume and pitch.
- */
+/** Lava meeting water plays 26.3's lava extinguish sound. */
 @Mixin(BlockLiquid.class)
 public abstract class MixinBlockLiquidSounds {
 

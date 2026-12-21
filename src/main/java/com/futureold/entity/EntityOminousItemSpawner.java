@@ -23,14 +23,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's ominous item spawner (OminousItemSpawner), which an ominous trial spawner puts over a player or one of its
- * mobs: an item hanging there (shown growing and spinning, client/RenderOminousItemSpawner) for 3 to 6 s, its sound
- * 36 ticks before, then dropped: a projectile item shot down as a dispenser would (ProjectileItem's DispenseConfig:
- * potions 1.375 at uncertainty 3, arrows 1.1 at 6, fire and wind charges 1 at 6.67, with their dispensing events),
- * anything else as an item; then gone. It goes through blocks, takes no damage and is not pushed. 1.7.10's projectiles
- * have no owner but a living one: its are owned by none.
- */
+/** Ominous item spawner: hangs an item over a target for a few seconds, then drops or shoots it down. */
 public class EntityOminousItemSpawner extends Entity {
 
     private static final int DATA_ITEM = 10;
@@ -116,10 +109,7 @@ public class EntityOminousItemSpawner extends Entity {
         this.dataWatcher.updateObject(DATA_ITEM, null);
     }
 
-    /**
-     * spawnProjectile: ProjectileItem.asProjectile shot down (Projectile.shoot) by its DispenseConfig, with its
-     * dispense event; null for an item that is no projectile.
-     */
+    /** Shoots the item down as a dispenser would, or null if it is no projectile. */
     private Entity spawnProjectile(ItemStack item) {
         Random random = this.worldObj.rand;
         int bx = MathHelper.floor_double(this.posX);
@@ -148,8 +138,7 @@ public class EntityOminousItemSpawner extends Entity {
             return arrow;
         }
         if (item.getItem() == Items.fire_charge) {
-            // FireChargeItem.asProjectile: a small fireball the way down, spread by triangle(0.11485); event 1018,
-            // the blaze's shot (1.7.10's dispenser plays 1009 for it)
+            // small fireball straight down with a little spread, played as the blaze's shot (event 1018)
             double dx = 0.11485D * (random.nextDouble() - random.nextDouble());
             double dy = -1.0D + 0.11485D * (random.nextDouble() - random.nextDouble());
             double dz = 0.11485D * (random.nextDouble() - random.nextDouble());

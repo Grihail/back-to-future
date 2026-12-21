@@ -28,23 +28,7 @@ import com.futureold.entity.ai.PathType;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's ravager: a raider beast, 1.95 by 2.2, health 100, speed 0.3 (easing to 0.35 with a target, 0 while it bites,
- * is stunned or roars), knockback resistance 0.75, attack 12 with a knockback of 1.5 (half of it pushed along its
- * facing, its own motion slowed to 0.6 sideways: 1.7.10 has no such attribute), follow range 32, a step of a block, 20
- * experience. Its goals as 26.3's: floats, fights in melee (MeleeAttackGoal, its box 0.05 narrower), patrols
- * (EntityModRaider; never a leader), strolls at 0.4 away from water, looks at players within 6 and mobs within 8; it
- * answers what hurt it but raiders (1.7.10's witch too), calling the ravagers near on it, and targets players, villagers
- * but babies and iron golems. A mob on it steers it unless it is a raider (updateControlFlags).
- * <p>
- * Bumping into things with mobGriefing on, it breaks the leaves its box (grown 0.2) meets, else jumps; walking through
- * crops (CropBlock and PitcherCropBlock.entityInside: 1.7.10's BlockCrops and the mod's pitcher crop) it breaks them.
- * A bite stopped by a shield stuns it half the times (40 ticks, grey particles at its head, unable to see or move; the
- * defender and it pushed apart), else throws the defender off; out of its stun it roars (20 ticks): 10 ticks in,
- * everything living within 4 but ravagers (and armor stands without mobGriefing) is thrown off - players by their own
- * clients (entity event 69) - and all but illagers take 6. It drops a saddle. Its bite, stun and roar are entity events
- * 4, 39 and 69 for the clients' animations ("AttackTick", "StunTick", "RoarTick" saved).
- */
+/** Ravager: raider beast that bites, breaks leaves and crops, gets stunned by shields and roars. */
 public class EntityRavager extends EntityModRaider {
 
     private static final double BASE_MOVEMENT_SPEED = 0.3D;
@@ -151,10 +135,7 @@ public class EntityRavager extends EntityModRaider {
 
     // ------------------------------------------------------------------ ticks
 
-    /**
-     * aiStep: its speed eases toward 0.3, or 0.35 with a target (0 while immobile); with mobGriefing, bumping into
-     * things it breaks leaves or else jumps; the roar, bite and stun count down (on the clients too, for the model).
-     */
+    /** Speed easing, breaking leaves or jumping when stuck, and the roar, bite and stun timers. */
     @Override
     public void onLivingUpdate() {
         super.onLivingUpdate();
@@ -258,10 +239,7 @@ public class EntityRavager extends EntityModRaider {
 
     // ------------------------------------------------------------------ fighting
 
-    /**
-     * blockedByItem (entity/Shields): not while it roars; half the times it is stunned (its sound, entity event 39,
-     * the defender and it pushed apart), else it throws the defender off.
-     */
+    /** Blocked by a shield: stunned half the time, else throws the defender off. */
     public void blockedByItem(EntityLivingBase defender) {
         if (this.roarTick != 0) {
             return;
@@ -277,10 +255,7 @@ public class EntityRavager extends EntityModRaider {
         defender.velocityChanged = true;
     }
 
-    /**
-     * roar: everything living within 4 but ravagers (and armor stands without mobGriefing): all but illagers take 6 of
-     * its attack, all but players are thrown off (the players by their clients, entity event 69).
-     */
+    /** Roar: hurts and pushes back everything living nearby except ravagers. */
     private void roar() {
         if (!isEntityAlive() || this.worldObj.isRemote) {
             return;
@@ -311,10 +286,7 @@ public class EntityRavager extends EntityModRaider {
         entity.addVelocity(xd / dd * 4.0D, 0.2D, zd / dd * 4.0D);
     }
 
-    /**
-     * doHurtTarget: the bite (entity event 4, its sound), then Mob's: its attack as a mob's; hit, the extra knockback of
-     * its attribute (half of 1.5 along its facing, its own motion slowed sideways), the post attack enchantments.
-     */
+    /** Bite with extra knockback along its facing. */
     @Override
     public boolean attackEntityAsMob(Entity target) {
         this.attackTick = ATTACK_DURATION;

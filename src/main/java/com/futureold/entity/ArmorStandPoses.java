@@ -1,11 +1,6 @@
 package com.futureold.entity;
 
-/**
- * The armor stand's poses of Bedrock Edition (its resource pack's animation.armor_stand.*_pose), in their order: what a
- * sneaking use steps through and what a redstone signal sets. Each part's rotation in degrees, x, y, z, as Java
- * Edition's armor stand Rotations (the default pose is Java's default too); the body's turns the whole stand but the
- * base plate (its head, arms and legs are the body's children in Bedrock's model).
- */
+/** Bedrock armor stand poses in order, each part's rotation in degrees (x, y, z). */
 public final class ArmorStandPoses {
 
     public static final int COUNT = 13;

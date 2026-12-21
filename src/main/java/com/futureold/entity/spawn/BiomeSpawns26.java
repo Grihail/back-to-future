@@ -21,20 +21,12 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/**
- * 26.3's MobSpawnSettings of a biome by its name (worldgen/biome/*.json, the attribute gameplay/natural_mob_spawns:
- * every biome's is an overlay on the dimension's none), with creature_world_gen_spawn_probability, and the biome tags
- * spawning reads. A biome of 1.7.10 or another mod is 26.3's of its name (advancement/Biomes26); one 26.3 has none of
- * has no settings ({@link #of} null: its own 1.7.10 lists then).
- */
+/** A biome's natural mob spawns by its 26.3 name, or null for biomes 26.3 lacks. */
 public final class BiomeSpawns26 {
 
     private BiomeSpawns26() {}
 
-    /**
-     * A spawner's data (SpawnerData: equal by type and count, as a record): the mob of a 26.3 id, or another mod's of
-     * 1.7.10's list by its class.
-     */
+    /** A spawn entry: a 26.3 mob id or another mod's mob class. */
     public static final class Entry {
 
         /** 26.3's id without the namespace, or null for another mod's mob. */

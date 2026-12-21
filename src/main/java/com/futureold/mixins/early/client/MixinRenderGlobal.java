@@ -17,10 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.client.EffectParticles;
 import com.futureold.client.RenderCulling;
 
-/**
- * The mod's level events (entity/Potions: a potion's splash, the dragon's breath, a teleport), drawn as 26.3's. An
- * entity is drawn as 26.3's shouldRender would (client/RenderCulling): a boat with its riders, a lead with its holder.
- */
+/** The mod's level events, and entity culling as 26.3's shouldRender (boat riders, lead holders). */
 @Mixin(RenderGlobal.class)
 public abstract class MixinRenderGlobal {
 

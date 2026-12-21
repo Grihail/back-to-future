@@ -12,10 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.entity.ContainerNautilus;
 import com.futureold.entity.EntityModNautilus;
 
-/**
- * 26.3's NautilusInventoryScreen: nautilus.png's background, the saddle and armor slots of a tamed adult (canUseSlot)
- * with their icons while empty, the nautilus following the mouse; its name and the player's inventory.
- */
+/** Nautilus inventory screen: saddle and armor slots and the nautilus following the mouse. */
 final class NautilusGui extends GuiContainer {
 
     private static final ResourceLocation BG = WorkstationGuis.texture("gui/container/nautilus");

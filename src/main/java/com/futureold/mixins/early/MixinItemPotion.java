@@ -14,10 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.FutureOld;
 import com.futureold.entity.Potions;
 
-/**
- * SplashPotionItem.use: its throw sound, thrown as 26.3 throws it (Potions.shoot). A potion 1.7.10's bits cannot hold is
- * named by its potion (item/ModPotions).
- */
+/** Splash potions use 26.3's throw and sound; mod potions get their names. */
 @Mixin(ItemPotion.class)
 public abstract class MixinItemPotion {
 

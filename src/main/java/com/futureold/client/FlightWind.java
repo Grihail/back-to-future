@@ -24,20 +24,7 @@ import paulscode.sound.SoundSystem;
 import paulscode.sound.SoundSystemConfig;
 import paulscode.sound.codecs.CodecJOrbis;
 
-/**
- * The rush of air past blocks in free flight on elytra (not 26.3's): the glide's own wind, louder from the side where
- * blocks pass near, so a cliff passed on the right is heard on the right.
- * <ul>
- * <li>Each tick two rings of rays across the flight (at the player and 2 blocks ahead), 6 blocks long, find the
- * surfaces near; the nearer and the faster the flight, the louder.</li>
- * <li>The hits split by the camera's right (its roll too) into a left and a right voice: each the elytra's wind loop
- * at the hits' weighted middle, so the sound library pans it. The loop is stereo, which no library pans: it is decoded
- * once and mixed down to mono into the sound system's buffers.</li>
- * <li>Loudness and place ease each tick and are set each frame between the ticks' values, so they glide.</li>
- * <li>The volume is the wind's (0.6), the players' category's and {@link ModConfig#elytraWindVolume}.</li>
- * </ul>
- * The listener turns with the flight's frame, roll too (MixinSoundManager).
- */
+/** Wind sound in elytra free flight, louder on the side where blocks pass close. */
 public class FlightWind {
 
     private static final double RANGE = 6.0D;

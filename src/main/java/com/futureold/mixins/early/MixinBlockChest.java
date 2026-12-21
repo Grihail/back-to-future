@@ -10,10 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.EntityCat;
 
-/**
- * ChestBlock.isCatSittingOnChest: the mod's cat sitting on a chest keeps it shut, as 1.7.10's ocelot does. Opening it
- * angers the piglins about that see it (ChestBlock.useWithoutItem: PiglinAi.angerNearbyPiglins).
- */
+/** A cat sitting on a chest keeps it shut; opening a chest angers nearby piglins. */
 @Mixin(BlockChest.class)
 public abstract class MixinBlockChest {
 

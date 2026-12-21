@@ -31,16 +31,7 @@ import com.futureold.network.SignNet;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.4's WorldOptionsScreen, opened by World Options... of the pause menu (1.7.10's Open to LAN, button 7:
- * WorldOptions26.Events): the title, then a column (8 apart, 8 around each part) of General — the world's default game
- * mode and the owner's own (308 wide), Allow Commands and the difficulty with its lock (26.4's DifficultyButtons) —
- * and, with an integrated server, Multiplayer — LAN on or off and its port, the guests' command access and the forced
- * game mode; Apply Changes (with the changes, and a valid port while LAN is wanted; a lock asks first, Popup26) and
- * Cancel. No Game Rules or Restrictions: 1.7.10 has neither. The host's changes go to its server (client/LanServer
- * on the server's thread); on another server only the difficulty is shown, unchangeable (the client does not know if
- * it is an operator). The default game mode has no spectator: the mod's spectator is no game type of the world.
- */
+/** World Options screen from the pause menu: game modes, commands, difficulty and LAN. */
 public final class WorldOptions26 extends OptionsSub26 {
 
     private static final ResourceLocation LOCKED = Menu26.sprite("locked_button"),

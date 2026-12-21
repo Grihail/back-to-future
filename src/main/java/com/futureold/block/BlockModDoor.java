@@ -14,10 +14,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Doors: vanilla's, with their own sprites ({@code <texture>_upper}, {@code _lower}) and item. Copper doors are of
- * metal yet open by hand.
- */
+/** Doors with their own upper and lower sprites and item; copper doors open by hand. */
 public class BlockModDoor extends BlockDoor {
 
     private final boolean hand;
@@ -36,10 +33,7 @@ public class BlockModDoor extends BlockDoor {
         return this.hand || this.blockMaterial != Material.iron;
     }
 
-    /**
-     * DoorBlock.setOpen of a copper door (opened by hand though of metal): the open bit and its sound, as its
-     * opening by hand; the rest are 1.7.10's (func_150014_a).
-     */
+    /** Whether this is a copper door, which opens by hand though it's metal. */
     public boolean isCopperLike() {
         return this.hand && this.blockMaterial == Material.iron;
     }
@@ -82,10 +76,7 @@ public class BlockModDoor extends BlockDoor {
         return true;
     }
 
-    /**
-     * neighborChanged: a copper door a signal opens or closes plays its own sound (DoorBlock.playSound of its set
-     * type), not 1.7.10's wooden one (event 1003).
-     */
+    /** A copper door toggled by a signal plays its own sound instead of the wooden one. */
     @Override
     public void func_150014_a(World world, int x, int y, int z, boolean open) {
         if (!isCopperLike()) {

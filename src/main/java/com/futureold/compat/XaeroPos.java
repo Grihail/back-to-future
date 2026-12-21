@@ -4,10 +4,7 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 
-/**
- * The coordinates of a position of Xaero's World Map (its own BlockPos, getX/getY/getZ) for the mixins into it
- * (mixins/late), which see it only as an Object: Xaero's classes are not on the mod's classpath.
- */
+/** Reads x/y/z of Xaero's BlockPos, which mixins only see as Object. */
 public final class XaeroPos {
 
     private static volatile Holder holder;

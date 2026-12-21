@@ -16,12 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.item.ItemMace;
 import com.futureold.item.Maces;
 
-/**
- * A mob's melee attack with a mace (26.3's Mob.doHurtTarget): the weapon's damage source (mace_smash while it can
- * smash), its damage bonus after the enchantments', and its hurtEnemy before the enchantments' effects after the
- * attack (func_151385_b: Wind Burst). A mob's hit costs the mace no use and does not end its fall (26.3 calls no
- * postHurtEnemy for mobs).
- */
+/** Mob mace hits use the mace's damage source, bonus and hurtEnemy. */
 @Mixin(EntityMob.class)
 public abstract class MixinEntityMob {
 

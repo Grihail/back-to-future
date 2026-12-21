@@ -21,10 +21,7 @@ import com.futureold.block.BlockPowderSnow;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * What powder snow does to the screen, as 26.3: the frost around the edges (as strong as the player is frozen), the
- * frozen hearts once fully frozen, and the white fog with the eyes in the snow.
- */
+/** Powder snow screen effects: frost overlay, frozen hearts and white fog. */
 public final class FrostRender {
 
     private static final ResourceLocation OUTLINE = new ResourceLocation(
@@ -80,10 +77,7 @@ public final class FrostRender {
         }
     }
 
-    /**
-     * The hearts of health turn frozen (not absorption ones; poison and wither come first), drawn over vanilla's at
-     * the places GuiIngameForge.renderHealth gave them, its jitter included.
-     */
+    /** Draws frozen hearts over vanilla's health hearts. */
     @SubscribeEvent
     public void onHealthPost(RenderGameOverlayEvent.Post event) {
         EntityPlayer p = this.mc.thePlayer;
@@ -159,10 +153,7 @@ public final class FrostRender {
         }
     }
 
-    /**
-     * Thick as in lava (1.7.10's: exponential, density 2) in milk, lighter in powder snow. A cancelled event
-     * only sets the density, so the mode is set here too.
-     */
+    /** Thick fog in milk, lighter in powder snow. */
     @SubscribeEvent
     public void onFogDensity(EntityViewRenderEvent.FogDensity event) {
         if (event.block instanceof BlockPowderSnow || event.block instanceof BlockMilk) {

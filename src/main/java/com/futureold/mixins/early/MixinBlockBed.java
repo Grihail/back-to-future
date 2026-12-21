@@ -13,12 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.Villagers;
 
-/**
- * AbstractBedBlock.useWithoutItem with an occupied bed: kickVillagerOutOfBed — the first villager sleeping in its head
- * block (entity/Villagers) wakes up, and the player does not lie down (with no villager, 1.7.10's: a sleeping player's
- * bed is "occupied", else it is freed). 1.7.10 frees an occupied bed no player sleeps in and lets the player into it,
- * which would put the player in the villager's bed; its own beds (BlockModBed) are BlockBed's.
- */
+/** Clicking an occupied bed wakes the sleeping villager instead of letting the player lie down. */
 @Mixin(BlockBed.class)
 public abstract class MixinBlockBed {
 

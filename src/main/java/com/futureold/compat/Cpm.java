@@ -8,13 +8,7 @@ import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.entity.RendererLivingEntity;
 import net.minecraft.entity.Entity;
 
-/**
- * Customizable Player Models (modid {@code customplayermodels}, not a dependency): its coremod turns every
- * {@code ModelBase.render} of {@code RendererLivingEntity.doRender} (the armor passes) into its own static
- * {@code CPMASMClientHooks.renderPass(model, entity, 6 floats, renderer, pass)}. The trim's redirects
- * (mixins/early/client/MixinRendererLivingEntity) then wrap that call, which this calls on; no CPM class is
- * compiled against.
- */
+/** Calls through Customizable Player Models' armor render hook without compiling against it. */
 public final class Cpm {
 
     public static final String HOOKS = "com/tom/cpmcore/CPMASMClientHooks";

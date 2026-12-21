@@ -16,21 +16,7 @@ import net.minecraft.world.World;
 import com.futureold.compat.Height;
 import com.futureold.worldgen.platform.Place26;
 
-/**
- * 26.3's /place (PlaceCommand), level 2: a feature, a jigsaw, a structure or a template put into the world by 26.3's
- * generation (worldgen/platform/Place26), its arguments, checks and messages 26.3's.
- * <ul>
- * <li>feature &lt;feature&gt; [pos]: the chunks around loaded;
- * <li>jigsaw &lt;pool&gt; &lt;target&gt; &lt;max_depth 1–20&gt; [pos]: the pool's start piece at its jigsaw named target,
- * its pieces to the depth, 128 blocks out at most;
- * <li>structure &lt;structure&gt; [pos]: the structure in the place's chunk whatever its biome, the chunks of its box
- * loaded;
- * <li>template &lt;template&gt; [pos [rotation [mirror [integrity [seed [strict]]]]]].
- * </ul>
- * feature, jigsaw and structure only in a world "Default (26.3)" (its generator), template in any. Ids by 26.3's names,
- * only what the mod carries (an inline feature of 26.3, a JSON or SNBT argument, is not taken). A position typed is
- * 1.7.10's coordinates (~ relative, no ^); it must be loaded and in the world.
- */
+/** 26.3's /place: puts a feature, jigsaw, structure or template into the world. */
 public final class PlaceCommand extends CommandBase {
 
     private static final List<String> KINDS = List.of("feature", "jigsaw", "structure", "template");
@@ -104,11 +90,7 @@ public final class PlaceCommand extends CommandBase {
         return typed.indexOf(':') < 0 ? "minecraft:" + typed : typed;
     }
 
-    /**
-     * The position: the sender's block if the arguments end at {@code at} (BlockPos.containing(source.getPosition())),
-     * else x y z there (BlockPosArgument.getLoadedBlockPos: loaded and in the world); more arguments than {@code max}, or
-     * a part of a position, are a wrong usage. Its y is 26.3's (Coords: a world kept above it, Height.shift).
-     */
+    /** The position from the arguments, or the sender's block if they end at {@code at}; y is 26.3's. */
     private static int[] position(ICommandSender sender, World world, String[] args, int at, int max) {
         double[] base = base(sender);
         if (args.length == at) {

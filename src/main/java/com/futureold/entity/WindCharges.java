@@ -48,24 +48,7 @@ import com.futureold.network.SignNet;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's wind burst of a wind charge (ServerLevel.explode with ExplosionInteraction.TRIGGER: ServerExplosion and
- * SimpleExplosionDamageCalculator, no damage, no fire), the wind charge's hit, the projectiles a breeze turns back
- * (deflects_projectiles, ProjectileDeflection.REVERSE) and the fall a player's own burst sends it on.
- * <p>
- * A burst finds its blocks as any explosion (the rays from the middle, each block's resistance, bedrock and the barrier
- * never: 26.3's blocks_wind_charge_explosions) but breaks none (TRIGGER_BLOCK): it toggles doors,
- * trapdoors (not iron ones) and fence gates that are not powered, presses buttons, pulls levers, rings bells and puts
- * out candles (onExplosionHit); a breeze's only when mobs may grief. It pushes away the entities within twice its radius (not
- * items, armor stands, frames and paintings, nor boats and minecarts from a breeze's when mobs may not grief), as much
- * as they are seen from it, less their blast protection (explosion_knockback_resistance, 0.15 a level of each piece);
- * a fireball or wind charge in it becomes the charge's owner's. Each player within 64 blocks gets the burst (its gust
- * particles and sound) and the push it took (ClientboundExplodePacket: {@link SignNet}).
- * <p>
- * A player pushed by a player's wind charge takes fall damage only from below where the burst found it (26.3's
- * currentImpulseImpactPos), until it lands or lands in liquid or climbs, after 40 ticks of grace (the impulse context,
- * kept in the player's entity data under 26.3's keys).
- */
+/** Wind charge burst: toggles doors and levers, pushes entities, breaks nothing. */
 public final class WindCharges {
 
     /** SimpleExplosionDamageCalculator's resistance of an immune block. */
@@ -78,27 +61,18 @@ public final class WindCharges {
 
     // ------------------------------------------------------------------ the burst
 
-    /**
-     * ServerLevel.explode with ExplosionInteraction.TRIGGER (server): at the place, of the radius, by the charge (its
-     * owner the indirect source), pushing by the multiplier (none: 1, ExplosionDamageCalculator's).
-     */
+    /** Wind burst by a charge at a place. */
     public static void burst(EntityAbstractWindCharge charge, double x, double y, double z, float radius,
         Float knockbackMultiplier, boolean breeze) {
         burst(charge.worldObj, charge, charge.getOwner(), x, y, z, radius, knockbackMultiplier, breeze);
     }
 
-    /**
-     * The same burst by no entity (the source and its owner null: an enchantment's explode effect, Wind Burst's,
-     * which does not attribute it to the user): it pushes everything in it, the user too.
-     */
+    /** Wind burst with no source entity, pushing everyone including the user. */
     public static void burst(World world, double x, double y, double z, float radius, Float knockbackMultiplier) {
         burst(world, null, null, null, x, y, z, radius, knockbackMultiplier, false, true);
     }
 
-    /**
-     * WindChargedMobEffect.onMobRemoved's burst (ExplosionInteraction.TRIGGER, a mob's: it works on blocks whatever
-     * mobGriefing, the mob its source and so not pushed; the breeze's sound and particles).
-     */
+    /** Wind burst when a mob's Wind Charged effect ends. */
     public static void burstOfMob(EntityLivingBase mob, double x, double y, double z, float radius) {
         burst(mob.worldObj, null, mob, mob, x, y, z, radius, null, true, true);
     }
@@ -255,10 +229,7 @@ public final class WindCharges {
         return hitPlayers;
     }
 
-    /**
-     * Entity.ignoreExplosion for a wind burst (shouldAffectBlocklikeEntities false): items, armor stands, hanging
-     * things; vehicles from a mob's burst when mobs may not grief; a warden digging or emerging.
-     */
+    /** Entities a wind burst does not push. */
     private static boolean ignoreExplosion(Entity e, Entity owner, boolean breeze) {
         if (e instanceof EntityItem || e instanceof EntityHanging
             || e instanceof EntityArmorStand
@@ -317,11 +288,7 @@ public final class WindCharges {
         return (float) hits / count;
     }
 
-    /**
-     * BlockState.onExplosionHit with TRIGGER_BLOCK (when the burst may trigger blocks): a lit candle put out, a
-     * button pressed, a lever pulled, a bell rung, a door (its lower half), trapdoor or fence gate that is not powered
-     * toggled (not iron ones: BlockSetType.canOpenByWindCharge). Nothing breaks.
-     */
+    /** Wind burst on a block: puts out candles, presses buttons, pulls levers, rings bells, toggles unpowered doors. */
     private static void onExplosionHit(World world, int x, int y, int z, boolean canTrigger) {
         if (!canTrigger) {
             return;
@@ -344,8 +311,7 @@ public final class WindCharges {
         } else if (block instanceof BlockLever) {
             block.onBlockActivated(world, x, y, z, null, 0, 0.0F, 0.0F, 0.0F);
         } else if (block instanceof BlockDoor) {
-            // the lower half; 1.7.10's doors keep no powered bit: whether either half gets power now
-            // (an iron one does nothing: 1.7.10's use, as the mod's iron ones; the copper ones open)
+            // lower half, unpowered only; iron doors do nothing
             if ((meta & 8) == 0 && !world.isBlockIndirectlyGettingPowered(x, y, z)
                 && !world.isBlockIndirectlyGettingPowered(x, y + 1, z)) {
                 block.onBlockActivated(world, x, y, z, null, 0, 0.0F, 0.0F, 0.0F);
@@ -365,10 +331,7 @@ public final class WindCharges {
 
     // ------------------------------------------------------------------ the hit
 
-    /**
-     * DamageSources.windCharge: 1.7.10's mob kind (death.attack.mob), a projectile, its owner the attacker, 0.1
-     * exhaustion. Its scaling (when_caused_by_living_non_player) is 26.3's own: {@link #scaled}.
-     */
+    /** Wind charge damage source, with the owner as the attacker. */
     public static DamageSource damage(Entity charge, Entity owner) {
         return new EntityDamageSourceIndirect("mob", charge, owner) {
 
@@ -384,10 +347,7 @@ public final class WindCharges {
         }.setProjectile();
     }
 
-    /**
-     * Player.hurtServer's difficulty scaling of a source that scales (when_caused_by_living_non_player): none in
-     * peaceful, min(d / 2 + 1, d) easy, 1.5 d hard. 1.7.10's easy is d / 2 + 1 (1.5 for the charge's 1).
-     */
+    /** Difficulty scaling of wind charge damage from a non-player mob. */
     public static float scaled(Entity target, Entity owner, float damage) {
         if (!(target instanceof EntityPlayer) || !(owner instanceof EntityLivingBase) || owner instanceof EntityPlayer) {
             return damage;
@@ -402,10 +362,7 @@ public final class WindCharges {
         return difficulty == EnumDifficulty.HARD ? damage * 3.0F / 2.0F : damage;
     }
 
-    /**
-     * Hurts the target by a wind charge: no_anger_from_wind_charge mobs do not take its owner for their last attacker
-     * (LivingEntity.resolveMobResponsibleForDamage): what they had is put back. Whether it was hurt.
-     */
+    /** Hurts the target with a wind charge, keeping some mobs from getting angry at its owner. */
     public static boolean hurt(Entity target, Entity charge, Entity owner, float damage) {
         if (target instanceof EntityLivingBase && EntityTags.is(target, "no_anger_from_wind_charge")) {
             return NoAnger.hurt(target, damage(charge, owner), scaled(target, owner, damage));
@@ -421,11 +378,7 @@ public final class WindCharges {
             && !(projectile instanceof EntityAbstractWindCharge);
     }
 
-    /**
-     * Projectile.hitTargetOrDeflectSelf for an entity that deflects (server): the first time from it, it turns back
-     * (ProjectileDeflection.REVERSE, with the breeze's deflect sound), and it does not hit it. Whether it deflects
-     * (the projectile goes on without hitting).
-     */
+    /** Turns a projectile back off an entity that deflects it; true if it deflected. */
     public static boolean deflected(Entity projectile, Entity target) {
         if (!deflects(target, projectile)) {
             return false;
@@ -458,10 +411,7 @@ public final class WindCharges {
 
     // ------------------------------------------------------------------ a player's fall after its own burst
 
-    /**
-     * ServerPlayer.onExplosionHit: a player's wind charge (WIND_CHARGE) sets the impulse context there, with 40
-     * ticks of grace; a breeze's, or a burst by no entity (Wind Burst), ends the grace and keeps the place.
-     */
+    /** A player's own wind charge starts ignoring fall damage above the impact spot. */
     private static void onExplosionHit(EntityPlayerMP player, EntityAbstractWindCharge charge) {
         com.futureold.advancement.AdvancementEvents.explosionHit(player, charge);
         if (charge instanceof EntityWindCharge) {
@@ -472,10 +422,7 @@ public final class WindCharges {
         }
     }
 
-    /**
-     * LivingEntity.setIgnoreFallDamageFromCurrentImpulse(true, pos): falls count only below the place, with 40 ticks of
-     * grace.
-     */
+    /** Ignores fall damage above the given spot, with 40 ticks of grace. */
     public static void ignoreFallFrom(EntityPlayer player, double x, double y, double z) {
         NBTTagCompound data = player.getEntityData();
         data.setInteger(GRACE, Math.max(data.getInteger(GRACE), 40));
@@ -511,10 +458,7 @@ public final class WindCharges {
         }
     }
 
-    /**
-     * LivingEntity.causeFallDamage while ignoring the impulse's fall: only the fall below the impact counts; landed
-     * above it, the context ends, else it ends when the grace is over; a fall that hurts ends it.
-     */
+    /** Counts only the fall below the wind charge impact. */
     @SubscribeEvent
     public void onFall(LivingFallEvent event) {
         if (!(event.entityLiving instanceof EntityPlayerMP)) {
@@ -541,10 +485,7 @@ public final class WindCharges {
         }
     }
 
-    /**
-     * The grace's count down (LivingEntity.aiStep), and the context tried to end on the ground, in liquid, on a
-     * ladder or gliding (ServerGamePacketListenerImpl.handleMovePlayer, after the fall).
-     */
+    /** Counts down the grace and ends it on ground, in liquid, on a ladder or gliding. */
     @SubscribeEvent
     public void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.player.worldObj.isRemote) {

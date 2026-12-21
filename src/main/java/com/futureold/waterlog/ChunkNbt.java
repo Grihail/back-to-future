@@ -13,16 +13,7 @@ import com.futureold.waterlog.data.ChunkMask;
 import com.futureold.waterlog.data.MaskCodec;
 import com.futureold.waterlog.data.SectionMask;
 
-/**
- * The state in the chunk NBT, next to the vanilla "Level" tag:
- *
- * <pre>
- * Waterlogging: { V: 1, Fluids: ["water", ...], Sections: [{ Y: int, Bits: byte[512], Keys: byte[4096]? }] }
- * </pre>
- *
- * {@code Keys} index {@code Fluids}; without it every cell holds {@code Fluids[0]}. Y is the section index
- * ({@code y >> 4}), negative for extended heights.
- */
+/** Waterlogging state saved in the chunk NBT next to the Level tag. */
 public final class ChunkNbt {
 
     public static final String TAG = "Waterlogging";

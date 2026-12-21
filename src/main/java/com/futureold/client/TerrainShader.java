@@ -11,15 +11,7 @@ import org.lwjgl.opengl.GL20;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's terrain.vsh/fsh for 1.7.10's own chunk renderer (not under Angelica, whose Celeritas has its own, patched by
- * compat/angelica): the sections' display lists drawn by a program doing what GL's fixed pipeline did (texture,
- * lightmap, vertex color; the alpha test stays GL's) and 26.3's two fogs ({@link WorldFog}) and chunk fade
- * ({@link ChunkFade}). The sections' lists are drawn one by one (MixinRenderListFade, in place of 1.7.10's
- * glCallLists), each with its section's first build time as a uniform (MixinWorldRendererFade keeps it by list), which
- * the program turns into its fade. Where GL's fog is not the world's (water, lava, blindness...), GL's own fog is
- * drawn, by its mode. Without GLSL, or if the program fails, the lists are drawn as in 1.7.10; the log says which.
- */
+/** Terrain shader for the vanilla chunk renderer: 26.3 fog and chunk fade; falls back to 1.7.10 without GLSL. */
 public final class TerrainShader {
 
     private static final String VSH = "#version 120\n"

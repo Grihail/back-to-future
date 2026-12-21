@@ -4,26 +4,7 @@ import org.embeddedt.embeddium.impl.render.shader.ShaderLoader;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's chunk fade and fog in Angelica's terrain program (Celeritas's blocks/block_layer_opaque, read through
- * ShaderLoader.getShaderSource — MixinCeleritasShaderLoader). Celeritas has the fade already (its sections' load times,
- * celeritas_ChunkAges), off until CHUNK_FADE_IN_DURATION_MS is defined: defined here, the fade time a uniform (the
- * slider changes it with no new program) and 26.3's clear 16 blocks around the eye (terrain.vsh) added. The fog: in
- * its linear branch, when the world's fog is 26.3's in the open (client/WorldFog), the larger of the environment's
- * spherical and the render distance's cylindrical; any other linear fog (water, lava, blindness...) linear by the
- * spherical distance, as GL's (and 26.3's) and as Angelica's emulated fixed pipeline draws the entities with: Celeritas's
- * _linearFog is a smoothstep, near the eye far thinner, and under water the entities stood out in the fog's blue
- * against the terrain. The uniforms are set by MixinCeleritasShaderInterface. If a text
- * the patch looks for is not there (another Angelica), the shader is left as it is. On old GL (GLSL 1.20, Celeritas's
- * LEGACY) no fade: its 256 ages may not fit the uniforms there, and then no terrain is drawn at all.
- * <p>
- * Two texts: up to Angelica 2.2.35 the vertex shader passes the section's age (celeritas_ChunkAges, v_ChunkAgeMs) and
- * the fade is on by CHUNK_FADE_IN_DURATION_MS; from 2.2.56 (at least) Celeritas passes its progress, age / the pass's
- * chunkFadeInDurationMs (celeritas_ChunkFade, v_ChunkFade), on by USE_CHUNK_FADE_IN, which it defines when that
- * duration is above 0: the passes are given {@link #FADE_SPAN_MS} (MixinCeleritasTerrainRenderPass), the age is the
- * progress times it. The fragment shader is patched only together with a vertex shader of the same text: else its
- * inputs futureold_Sph/Cyl would come from nowhere.
- */
+/** Patches Angelica's terrain shader with 26.3 chunk fade and fog; leaves it alone if the text is unknown. */
 public final class CeleritasShaders {
 
     /** The longest fade (client/ChunkFade.STEPS of 50 ms): Celeritas's progress in 2.2.56 is the age over it. */

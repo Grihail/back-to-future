@@ -31,11 +31,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Copper chests, as 26.3's CopperChestBlock: 4 per id (meta: variant << 2 | facing south, west, north, east), single
- * or two side by side of the same copper (left and right, kept by the tile; sneaking keeps a new one single). They age,
- * are waxed and scraped as copper (Copper keeps their contents). A block on top keeps them shut, as vanilla's.
- */
+/** Copper chests: single or double, they age and get waxed like copper; a block on top keeps them shut. */
 public class BlockCopperChest extends BlockContainer implements ModBlocks.HasVariants {
 
     static final int SINGLE = 0;
@@ -221,10 +217,7 @@ public class BlockCopperChest extends BlockContainer implements ModBlocks.HasVar
         return new InventoryLargeChest("container.chestDouble", left, right);
     }
 
-    /**
-     * ChestBlock.getContainer(.., false) (the copper golem's): what the chest shows, none when it or its other half is
-     * blocked.
-     */
+    /** The chest's inventory as the copper golem sees it, or null when it or its other half is blocked. */
     public static IInventory container(World world, int x, int y, int z) {
         Tile o = other(world, x, y, z);
         if (blocked(world, x, y, z) || o != null && blocked(world, o.xCoord, o.yCoord, o.zCoord)) {
@@ -239,12 +232,7 @@ public class BlockCopperChest extends BlockContainer implements ModBlocks.HasVar
         return o == null ? null : new int[] { o.xCoord, o.yCoord, o.zCoord };
     }
 
-    /**
-     * CopperChestBlock.getFromCopperBlock (the copper golem built on a copper block): the copper chest of that copper's
-     * age (unwaxed) facing so (south, west, north, east), joined to a single copper chest of the same facing on its
-     * left, else on its right (ChestBlock.getChestType); joined, both are the less aged of the two, unwaxed
-     * (getLeastOxidizedChestOfConnectedBlocks, and the other's updateShape taking the new one's block).
-     */
+    /** Turns a copper block into a copper chest of its age, joining a matching single chest beside it. */
     public static void placeFromCopperBlock(World world, int x, int y, int z, int stage, int facing) {
         Block plain = ModBlocks.get("copper_chest");
         int[] fam = Copper.of(plain, ModBlocks.metaOf("copper_chest"));

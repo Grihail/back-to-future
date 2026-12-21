@@ -9,11 +9,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.futureold.content.Refs;
 import com.futureold.content.Spec;
 
-/**
- * The smithing table's recipes (26.3's smithing_transform, recipes.json): a template, a base and an addition make the
- * result, which keeps the base's data (SmithingTransformRecipe.assemble: base.transmuteCopy) — its damage,
- * enchantments, name and repair cost.
- */
+/** Smithing table recipes: template, base and addition; the result keeps the base's data. */
 public final class Smithing {
 
     /** A smithing_transform recipe; ingredients are items or ore dictionary names. */

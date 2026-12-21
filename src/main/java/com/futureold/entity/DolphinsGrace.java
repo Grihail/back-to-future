@@ -10,13 +10,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's dolphin's grace (MobEffects.DOLPHINS_GRACE: beneficial, color 8954814), which 1.7.10 lacks: a dolphin gives
- * it to a player swimming near. It acts in LivingEntity.travelInWater only: the water's drag is 0.96 instead of 0.8
- * (0.9 sprinting) sideways. So a nautilus, whose travelInWater is its own, does not feel it, nor does a rider (they do
- * not travel). Its drag is applied with Depth Strider's, on 1.7.10's water move and on Modern Poses' swimming
- * (entity/WaterMovement). Its id (FixedIds) is the first free one after the breath of the nautilus's.
- */
+/** Dolphin's Grace: lowers water drag to 0.96 for swimming. */
 public final class DolphinsGrace extends Potion {
 
     public static Potion GRACE;

@@ -12,13 +12,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
-/**
- * 26.3's last death location of a player (Player.lastDeathLocation, which the recovery compass points to): set where
- * it dies (ServerPlayer.die: its dimension and block position), saved with it (LastDeathLocation) and kept on
- * respawning (restoreFrom) — in the persisted part of its entity data, which Forge copies to the respawned player. Its
- * own client learns of it when it joins, respawns or changes dimension (26.3's CommonPlayerSpawnInfo), and only it:
- * other players' are not sent.
- */
+/** The player's last death location, saved and sent to its own client for the recovery compass. */
 public final class DeathLocations {
 
     private static final String KEY = "LastDeathLocation";

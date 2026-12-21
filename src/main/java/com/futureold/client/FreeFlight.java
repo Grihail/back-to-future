@@ -13,29 +13,7 @@ import com.futureold.entity.Elytra;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Free flight on elytra (not 26.3's; as the mod Do a Barrel Roll): while the own player glides, it turns in its own
- * frame, not in yaw and pitch held level, so it can loop, roll and fly upside down, and the camera rolls with it.
- * <ul>
- * <li>The orientation is a frame of two unit vectors, forward and up; the mouse turns it about the player's own axes
- * (EntityRenderer.updateCameraAndRender's setAngles, MixinEntityRenderer): up and down — pitch, left and right — yaw
- * (or roll, {@link ModConfig#elytraMouseRoll}), the strafing keys — the other one, eased in and out over a few
- * ticks.</li>
- * <li>The mouse's turn is smoothed: each frame takes a share of what the mouse moved and has not turned yet, by the
- * frame's time ({@link ModConfig#elytraSmoothing}).</li>
- * <li>Mouse yawing: the camera leans into the turn by how fast it turns (only the camera); the roll stays as the
- * player left it.</li>
- * <li>Mouse rolling: a rolled glider turns toward its lower wing about the world's vertical, as a plane's lift does,
- * more the more it is rolled and the less it climbs or dives ({@link ModConfig#elytraBanking}).</li>
- * <li>The player's yaw and pitch are the frame's forward direction (pitch stays in -90..90: over the top of a loop
- * the yaw turns half round and the roll with it), so the glide's physics, the server and other players see the
- * direction as before; the roll is the client's own, for its camera (orientCamera, MixinEntityRenderer).</li>
- * <li>Sneak held: the frame rolls back to level and the camera's lean goes, eased over a few ticks. It does nothing
- * else in the glide, as in 26.3 (the ground is skimmed with it too: entity/Elytra.skim; the server checks the move
- * without backing off an edge: MixinNetHandlerPlayServer).</li>
- * <li>When the glide ends the camera's roll comes back to level over a few ticks.</li>
- * </ul>
- */
+/** Free elytra flight: the player turns in its own frame so it can loop and roll, and the camera rolls too. */
 public final class FreeFlight {
 
     /** Degrees a tick the strafing keys turn (yaw) or roll at full input. */
@@ -93,10 +71,7 @@ public final class FreeFlight {
         up[2] = uz * cr + rz * sr;
     }
 
-    /**
-     * Yaw (the nearest to {@code nearYaw} of its turns), pitch and roll of a frame. Looking straight up or down the
-     * yaw is {@code nearYaw}'s and the roll takes the rest.
-     */
+    /** Yaw, pitch and roll of a frame; straight up or down the yaw stays near nearYaw. */
     private static float[] toAngles(double[] fw, double[] up, float nearYaw) {
         double fy = Math.max(-1.0D, Math.min(1.0D, fw[1]));
         float pitch = (float) Math.toDegrees(-Math.asin(fy));
@@ -186,10 +161,7 @@ public final class FreeFlight {
         return toAngles(fw, up, nearYaw);
     }
 
-    /**
-     * The frame between the tick's start and now, forward then up (6 numbers), or null when not in free flight: the
-     * sound's listener (MixinSoundManager) and the wind's sides (client/FlightWind).
-     */
+    /** Frame interpolated for this frame (forward then up), or null when not in free flight. */
     public static double[] frame(float partial) {
         if (!active) {
             return null;
@@ -231,10 +203,7 @@ public final class FreeFlight {
 
     // ------------------------------------------------------------------ hooks
 
-    /**
-     * The mouse's turn of a frame (EntityRenderer.updateCameraAndRender: Entity.setAngles with the mouse's movement);
-     * false lets vanilla's setAngles have it.
-     */
+    /** Turns the frame by the mouse; false lets vanilla's setAngles handle it. */
     public static boolean mouse(EntityPlayerSP p, float dx, float dy) {
         if (!active || p != Minecraft.getMinecraft().thePlayer) {
             return false;
@@ -345,10 +314,7 @@ public final class FreeFlight {
     private static float sentRoll;
     private static int sinceSent;
 
-    /**
-     * The body's roll to the server for the players who see this one (client/FlightRolls): when it changed by half a
-     * degree, or every half second (for those who came near), or at once when the glide ends.
-     */
+    /** Sends the body roll to the server when it changes, every half second, or when the glide ends. */
     private static void sendRoll(float roll, boolean now) {
         sinceSent++;
         if (now || Math.abs(MathHelper.wrapAngleTo180_float(roll - sentRoll)) > 0.5F || sinceSent >= 10) {
@@ -371,10 +337,7 @@ public final class FreeFlight {
     /** The saved angles of the view entity while the camera is set up. */
     private static float[] saved;
 
-    /**
-     * EntityRenderer.orientCamera, first: the camera's roll, and the view's yaw and pitch between the tick's frames
-     * (both of the player's yaw and pitch, its previous and now, set to them until {@link #endCamera}).
-     */
+    /** Sets the camera's roll and the interpolated yaw and pitch until endCamera. */
     public static void beginCamera(float partial) {
         Minecraft mc = Minecraft.getMinecraft();
         EntityLivingBase view = mc.renderViewEntity;

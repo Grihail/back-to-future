@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.block.Pistons;
 
-/**
- * Pistons move as 26.3's (block/Pistons): what they push and pull is found as PistonStructureResolver finds it, slime
- * and honey dragging what sticks to them; 1.7.10's moved one line and pulled one block.
- */
+/** Pistons push and pull as in 26.3, with slime and honey dragging their neighbors. */
 @Mixin(BlockPistonBase.class)
 public abstract class MixinBlockPistonBase {
 

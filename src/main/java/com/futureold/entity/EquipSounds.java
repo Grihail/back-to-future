@@ -11,13 +11,7 @@ import com.futureold.FutureOld;
 import com.futureold.item.ItemElytra;
 import com.futureold.item.ItemModArmor;
 
-/**
- * 26.3's LivingEntity.onEquipItem: an item put into the equipment slot it is made for (its Equippable) sounds its
- * equip sound at the entity, on the server, not on the entity's first tick. 1.7.10's armor (ArmorMaterials: leather,
- * chainmail, iron, gold, diamond), the mod's (copper, netherite, turtle), elytra, and the heads and the carved pumpkin
- * (the generic one). Called where 1.7.10 sees a slot change to send it to the clients (EntityLivingBase.onUpdate,
- * MixinEntityLivingBaseEquipSounds), so durability lost in place is not a change, as 26.3's setItemSlot is not called.
- */
+/** Plays an item's equip sound when it's put into its armor slot (server side, not on the first tick). */
 public final class EquipSounds {
 
     private EquipSounds() {}

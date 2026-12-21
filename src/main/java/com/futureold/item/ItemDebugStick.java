@@ -22,19 +22,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's debug stick (DebugStickItem): for a creative operator (canUseGameMasterBlocks), attacking a block selects
- * the next property of its block, using it on a block sets the selected property to its next value (sneaking: the
- * previous ones), without updating the neighbours (flags 2, 26.3's 18); what it did shows above the hotbar
- * (sendOverlayMessage: 1.7.10's line of the record playing, by {@link SignNet#overlay}). It never breaks a block
- * (canDestroyBlock). The selected property of each block is in its tag ({@code DebugProperty}: block -> property, 26.3's
- * DEBUG_STICK_STATE).
- * <p>
- * 1.7.10's blocks have no properties: {@link DebugStates} reads them from the meta, for every block of every mod (one
- * whose metas are unknown has one property, {@value DebugStates#META}, 0 to 15). A stack of one, epic, with the glint;
- * the stick's sprite (its model's layer0 is item/stick). 26.3 keeps it in the operators' tab only: here it is in no tab
- * (NEI, /give).
- */
+/** Debug stick: cycles a block's properties from its meta, for creative operators. */
 public class ItemDebugStick extends Item {
 
     private static final String TAG = "DebugProperty";

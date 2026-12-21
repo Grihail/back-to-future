@@ -21,15 +21,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 
-/**
- * 26.3's LlamaSpit (0.25 by 0.25): shot by a llama, it falls by 0.06 a tick and slows by 0.99; it hurts what it hits
- * by 1 (the "spit" damage, of the "mob" death message, scaled by difficulty as its owner is a mob), and is gone on a
- * block, in water or once anything but air is in its box. It does not hit its llama until it is clear of it
- * (Projectile.leftOwner), and goes on through what it hit (26.3's LlamaSpit stops only on blocks). Its client shows
- * seven spit particles on its spawn and moves it itself (26.3 sends it no movement after: dontTrackDeltas).
- * <p>
- * Its owner is saved by UUID ("Owner", 26.3's four ints) and found again among the loaded entities when it is needed.
- */
+/** Llama spit: a small falling projectile that hurts what it hits and vanishes on blocks or water. */
 public class EntityLlamaSpit extends Entity implements IEntityAdditionalSpawnData {
 
     private Entity owner;
@@ -81,10 +73,7 @@ public class EntityLlamaSpit extends Entity implements IEntityAdditionalSpawnDat
         return this.owner != null && this.owner.isDead && !this.worldObj.isRemote ? null : this.owner;
     }
 
-    /**
-     * Projectile.shoot: along the direction, off by the uncertainty (triangle(0, 0.0172275 * uncertainty) on each
-     * axis), at the power; facing its way.
-     */
+    /** Aims along a direction with some random spread and sets the speed. */
     public void shoot(double xd, double yd, double zd, float pow, float uncertainty) {
         double len = Math.sqrt(xd * xd + yd * yd + zd * zd);
         if (len < 1.0E-4D) {
@@ -188,10 +177,7 @@ public class EntityLlamaSpit extends Entity implements IEntityAdditionalSpawnDat
         return ra == rb;
     }
 
-    /**
-     * ProjectileUtil.getHitResultOnMoveVector: the block along its move (by collision), then the nearest entity it can
-     * hit whose box (grown by the margin: none at first, up to 0.3 a second on) the move crosses before that.
-     */
+    /** What the move hits first: a block along the way, or the nearest entity crossed before it. */
     private MovingObjectPosition hitOnMoveVector(double mx, double my, double mz) {
         Vec3 from = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
         Vec3 to = Vec3.createVectorHelper(this.posX + mx, this.posY + my, this.posZ + mz);
@@ -247,10 +233,7 @@ public class EntityLlamaSpit extends Entity implements IEntityAdditionalSpawnDat
         return b.addCoord(x, y, z);
     }
 
-    /**
-     * Projectile.onHit: the entity or block, then where it landed heard (PROJECTILE_LAND); a breeze turns it back
-     * unhit (hitTargetOrDeflectSelf).
-     */
+    /** Hits the entity or block and plays the landing sound; a breeze deflects it. */
     private void onHit(MovingObjectPosition hit) {
         if (hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
             && WindCharges.deflected(this, hit.entityHit)) {
@@ -319,10 +302,7 @@ public class EntityLlamaSpit extends Entity implements IEntityAdditionalSpawnDat
         return false;
     }
 
-    /**
-     * The spit damage type: the "mob" death message by its owner; its scaling when_caused_by_living_non_player
-     * (1.7.10 scales an indirect source by its direct entity, the spit, which never would).
-     */
+    /** Spit damage: "mob" death message, scaled by difficulty because its owner is a mob. */
     public static final class SpitDamage extends EntityDamageSourceIndirect {
 
         SpitDamage(Entity spit, Entity owner) {

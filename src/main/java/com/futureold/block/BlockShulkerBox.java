@@ -32,11 +32,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Shulker boxes, as 26.3's ShulkerBoxBlock: 2 colors per id (meta: variant << 3 | facing, vanilla's side order, the way
- * the lid opens: the face it was put against). 27 slots that take anything but shulker boxes; the lid needs room to
- * rise. Broken, it drops itself with what it holds (an empty one broken in creative drops nothing).
- */
+/** Shulker boxes: 2 colors per id, meta = variant << 3 | facing; drop themselves with their contents. */
 public class BlockShulkerBox extends BlockContainer implements ModBlocks.HasVariants {
 
     public static final int GUI = 0;

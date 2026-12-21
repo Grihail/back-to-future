@@ -10,12 +10,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's breath of the nautilus (MobEffects.BREATH_OF_THE_NAUTILUS: beneficial, color 65518), which 1.7.10 lacks: a
- * nautilus gives it to its rider. Under water its holder's air neither runs out (MobEffectUtil.hasWaterBreathing:
- * MixinEntityLivingBase.decreaseAirSupply) nor fills (shouldEffectsRefillAirsupply), as 1.7.10's water breathing
- * keeps it. Its id (FixedIds) is the first free one after darkness's; its icon is 26.3's sprite.
- */
+/** Breath of the Nautilus effect: air neither runs out nor refills under water. */
 public final class BreathOfTheNautilus extends Potion {
 
     public static Potion BREATH;

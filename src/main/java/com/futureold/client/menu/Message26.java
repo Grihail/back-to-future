@@ -6,13 +6,7 @@ import java.util.List;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 
-/**
- * 26.4's ConfirmScreen and AlertScreen over a 1.7.10 message screen with one or two buttons (the stream's
- * GuiStreamUnavailable, from the end of its initGui). Two buttons, as ConfirmScreen: the title, the message and the
- * row of buttons in a block in the middle of the screen, the action (id 1, yes) left of Cancel (id 0, no). One
- * button, as AlertScreen: the title at 70, the message from 90, the button under it. The buttons keep 1.7.10's ids,
- * texts and actions.
- */
+/** 26.4 confirm or alert layout over a 1.7.10 message screen. */
 public class Message26 extends Screen26 {
 
     /** ConfirmScreen's message lines at most. */

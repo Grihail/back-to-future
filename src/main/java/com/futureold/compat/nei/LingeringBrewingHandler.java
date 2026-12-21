@@ -16,16 +16,7 @@ import com.futureold.item.ModPotions;
 import codechicken.nei.NEIServerUtils;
 import codechicken.nei.recipe.BrewingRecipeHandler;
 
-/**
- * The brewing of lingering potions (mixins/early/MixinTileEntityBrewingStand): dragon's breath turns a splash potion
- * into the lingering potion of the same damage, and the other ingredients brew lingering potions as splash ones (the
- * stand takes them as vanilla potions). The recipes join NEI's brewing list, which its brewing tab shows; this handler
- * answers what NEI's skips: lookups of the mod's lingering potions and of dragon's breath.
- * <p>
- * 26.3's brewing of the potions 1.7.10's bits cannot hold (item/ModPotions; MixinTileEntityBrewingStand), and dragon's
- * breath on their splash potions, are this handler's own list (NEI's list matches potions by damage, which theirs
- * share): looked up by their potion (ModPotions.potionOf), and their reagents.
- */
+/** NEI handler for lingering potions and the mod's own potions that 1.7.10's potion bits can't hold. */
 public class LingeringBrewingHandler extends BrewingRecipeHandler {
 
     private static Item lingering;

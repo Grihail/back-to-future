@@ -24,12 +24,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Corals, coral fans and coral fans on a wall, alive and dead, as 26.3's BaseCoralPlantTypeBlock: they stand on a
- * full top face (a wall fan on the face of the block behind it); a living one with no water in or next to it dies 3 to
- * 5 seconds later. Silk touch takes them, else they drop nothing. Plants are crossed planes; fans are drawn from their
- * 26.3 models. Wall fans: meta = variant << 2 | facing (south, west, north, east), the way the fan points.
- */
+/** Corals and coral fans, alive and dead: die without water nearby; wall fan meta = variant << 2 | facing. */
 public class BlockCoral extends Block implements ModBlocks.HasVariants, BakedModels.Holder {
 
     /** Facing (south, west, north, east) -> its direction, and the side of the block behind it. */

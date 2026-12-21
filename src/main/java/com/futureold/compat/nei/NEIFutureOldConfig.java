@@ -12,10 +12,7 @@ import codechicken.nei.api.API;
 import codechicken.nei.api.IConfigureNEI;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
-/**
- * The mod's NEI plugin, found by NEI by its name (NEI*Config): recipe tabs for the workstations whose recipes are the
- * mod's own (the crafting table's and the furnace's NEI shows itself). The tabs' looks — compat/Nei.
- */
+/** The mod's NEI plugin: recipe tabs for its workstations. */
 public class NEIFutureOldConfig implements IConfigureNEI {
 
     @Override

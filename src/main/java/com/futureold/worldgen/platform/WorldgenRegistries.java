@@ -17,11 +17,7 @@ import com.futureold.worldgen.world.level.levelgen.material.condition.MaterialCo
 import com.futureold.worldgen.world.level.levelgen.material.rule.MaterialRule;
 import com.futureold.worldgen.world.level.levelgen.synth.NormalNoise;
 
-/**
- * The registries of 26.3's world generation, by key: the data ones (read from 26.3's data files with the codecs of
- * 26.3's {@code RegistryDataLoader.WORLDGEN_REGISTRIES}) and the built-in ones ({@link BuiltInRegistries}). The same
- * for every world: the data does not change while the game runs.
- */
+/** 26.3 worldgen registries by key, data-driven and built-in. */
 public final class WorldgenRegistries {
 
     private static final Map<ResourceKey<?>, Supplier<Registry<?>>> FACTORIES = new ConcurrentHashMap<>();

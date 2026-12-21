@@ -52,21 +52,7 @@ import com.google.gson.reflect.TypeToken;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Rabbit. It moves only by hops: its move control keeps it still on the ground unless it jumps, and its AI
- * step makes it hop toward where it wants to go once it has waited after landing (10 ticks, 3 when it runs); a hop's
- * strength comes from its speed and the place it goes (higher with its path going up). It panics, breeds and is
- * tempted with carrots, golden carrots and dandelions, flees players, wolves and monsters, eats the grown carrots of
- * farmland (a stage at a time, the last taking it; with mob griefing) and climbs out of powder snow, on which it walks.
- * Its coat comes from its biome (white in the snowy ones, gold in the desert), the same for a group, which spawns one
- * adult and babies; a baby takes a parent's coat (one in 20 its biome's). The evil one (the Killer Bunny, type 99:
- * only by its data) attacks players and wolves with 8 damage and 8 armor. Drops: a hide (0-1), rabbit (cooked when
- * burning), and killed by a player a rabbit's foot 1 time in 10.
- * <p>
- * 1.7.10's ways: a jump does not fire LivingJumpEvent (its block jump factor is the jump power's own, as 26.3's); its
- * sounds are of 1.7.10's one entity category (26.3 plays the evil one's as hostile); the Killer Bunny's name is not a
- * stored custom name but shown while it has none.
- */
+/** Rabbit: hops toward its goal, coat by biome, raids carrots; the Killer Bunny is type 99. */
 public class EntityRabbit extends EntityModAnimal {
 
     public static final String[] VARIANTS = { "brown", "white", "black", "white_splotched", "gold", "salt" };
@@ -130,10 +116,7 @@ public class EntityRabbit extends EntityModAnimal {
         EntityRegistry.registerModEntity(EntityRabbit.class, "rabbit", 7, mod, 128, 3, true);
     }
 
-    /**
-     * Wolf's NonTameRandomTargetGoal of its prey (sheep, rabbits, foxes): untamed wolves hunt rabbits and foxes as
-     * 1.7.10's do sheep (the same goal and chance).
-     */
+    /** Lets untamed wolves hunt rabbits and foxes as they do sheep. */
     public static final class WolfPrey {
 
         @SubscribeEvent
@@ -256,8 +239,7 @@ public class EntityRabbit extends EntityModAnimal {
         if (this.isCollidedHorizontally || this.ai.jumping && this.moveControl.getWantedY() > this.posY + 0.5D) {
             baseJumpPower = 0.5F;
         }
-        // LivingEntity.getJumpPower(baseJumpPower / 0.42): the jump strength (0.42) times it, the block's factor,
-        // jump boost
+        // jump power times the block's jump factor, plus jump boost
         return baseJumpPower * BlockSticky.factor(this, true) + jumpBoostPower();
     }
 
@@ -265,10 +247,7 @@ public class EntityRabbit extends EntityModAnimal {
         return isPotionActive(Potion.jump) ? 0.1F * (getActivePotionEffect(Potion.jump).getAmplifier() + 1.0F) : 0.0F;
     }
 
-    /**
-     * jumpFromGround: up by its jump power; moving, if hardly at all sideways, a push forward (and up) besides; the
-     * clients told to play the hop (event 1).
-     */
+    /** Jumps by its jump power, with a forward push while moving, and tells clients to play the hop. */
     @Override
     protected void jump() {
         float jumpPower = getJumpPower();
@@ -680,10 +659,7 @@ public class EntityRabbit extends EntityModAnimal {
     @Override
     protected void func_145780_a(int x, int y, int z, Block block) {}
 
-    /**
-     * The loot table: a hide (0 or 1, plus 0 to looting), rabbit (cooked when it burns; plus 0 to looting), and when
-     * a player killed it a rabbit's foot (10%, with looting 13% and 3% a level more).
-     */
+    /** Drops hide, rabbit (cooked when burning) and sometimes a rabbit's foot. */
     @Override
     protected void dropFewItems(boolean killedByPlayer, int looting) {
         int hides = this.rand.nextInt(2) + Math.round(looting * this.rand.nextFloat());
@@ -805,10 +781,7 @@ public class EntityRabbit extends EntityModAnimal {
         }
     }
 
-    /**
-     * RaidGardenGoal: wanting more food (after 40 ticks or so of its last), it goes to farmland under grown carrots
-     * within 16 and eats them a stage at a time (the last stage taking them, without a drop).
-     */
+    /** Goes to grown carrots within 16 and eats them a stage at a time. */
     private final class RaidGardenGoal extends Goals.MoveToBlock {
 
         private boolean wantsToRaid;

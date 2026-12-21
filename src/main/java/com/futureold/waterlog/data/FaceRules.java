@@ -5,12 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * The {@code faceOverrides} config list: entries {@code modid:name[:meta]=faces}, where faces are the letters of the
- * faces the fluid may pass ({@code d} down, {@code u} up, {@code n} north, {@code s} south, {@code w} west, {@code e}
- * east), {@code all} or {@code none}. Without an entry, the faces follow the collision boxes of the block. The first
- * matching entry wins.
- */
+/** The {@code faceOverrides} config list: {@code modid:name[:meta]=faces}; first match wins, else collision boxes. */
 public final class FaceRules {
 
     /** Open-face mask of {@link #openFaces}: no entry for the block. */

@@ -14,10 +14,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.block.BlockCrafter;
 
-/**
- * 26.3's CrafterScreen: the grid, slots that are off drawn so (an empty slot clicked turns it off, clicked again or
- * with an item turns it on, with a click), the redstone arrow lit while it is triggered, the result it would make.
- */
+/** Crafter screen: toggleable slots, the redstone arrow and the result preview. */
 final class CrafterGui extends GuiContainer {
 
     private static final ResourceLocation BG = WorkstationGuis.texture("gui/container/crafter");

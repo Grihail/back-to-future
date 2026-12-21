@@ -7,12 +7,7 @@ import org.spongepowered.asm.lib.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/**
- * mixins.futureold.json's plugin: the mixins of the package "pointbiome" (vanilla code reads 26.4's biome at a point)
- * only without ExtendedHeight, which has the same ones; the rain's sound and biome at a point (in addRainParticles and
- * renderRainSnow) only without Dynamic Surroundings, which overwrites both. Asked before mods are known: by their
- * classes.
- */
+/** Mixin plugin: skips mixins that clash with ExtendedHeight or Dynamic Surroundings. */
 public final class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
@@ -28,8 +23,7 @@ public final class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".pointbiome.") && has("io/github/extendedheight/api/ExtendedHeight.class")) {
             return false;
         }
-        // Dynamic Surroundings overwrites addRainParticles and renderRainSnow (its own rain, splashes and sound) at
-        // priority 1001, and an injector of a lower priority into a method so merged stops the game
+        // Dynamic Surroundings overwrites these rain methods, and our lower-priority injectors would crash
         return !mixinClassName.endsWith(".MixinEntityRendererRainSound") && !mixinClassName.endsWith(".MixinRainBiomeAt")
             || !has("org/blockartistry/mod/DynSurround/mixins/early/MixinEntityRenderer.class");
     }

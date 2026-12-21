@@ -16,12 +16,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's soul fire (SoulFireBlock): the fire that burns on soul sand and soul soil (tag soul_fire_base_blocks), any
- * fire put there becoming it (BaseFireBlock.getState: MixinBlockFire); light 10, drawn as vanilla's fire with its own
- * sprites. It neither spreads nor burns out, and goes when its base does; a punch puts it out (MixinWorld). 26.3's
- * double fire damage is 1.7.10's single one (one fire damage for any fire block).
- */
+/** Soul fire: burns on soul sand and soul soil, light 10, never spreads or burns out. */
 public class BlockSoulFire extends BlockFire {
 
     @SideOnly(Side.CLIENT)
@@ -47,10 +42,7 @@ public class BlockSoulFire extends BlockFire {
         return base(world, x, y - 1, z);
     }
 
-    /**
-     * updateShape to air: destroyed (destroyBlock), heard as its sound type's breaking, 26.4's block.fire.extinguish (no
-     * particles: MixinBlockFireParticles).
-     */
+    /** Breaks with the fire extinguish sound when its base goes. */
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
         if (!canBlockStay(world, x, y, z)) {

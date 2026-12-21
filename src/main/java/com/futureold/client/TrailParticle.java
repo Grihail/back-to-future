@@ -32,10 +32,7 @@ final class TrailParticle extends EntityFX {
         return new TrailParticle(world, x, y, z, tx, ty, tz, color, lifetime);
     }
 
-    /**
-     * 26.3's EyeblossomBlock.Type.spawnTransformParticle: from the middle of the block up and out, half a block to a
-     * block and a half, orange when it opens, grey when it closes.
-     */
+    /** Eyeblossom open/close particle trail: orange when opening, grey when closing. */
     static TrailParticle eyeblossom(World world, int x, int y, int z, boolean open) {
         Random r = world.rand;
         double cx = x + 0.5D;

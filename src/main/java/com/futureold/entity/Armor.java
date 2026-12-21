@@ -16,26 +16,12 @@ import com.futureold.item.ItemElytra;
 import com.futureold.item.ItemModArmor;
 import com.futureold.item.ItemModHorseArmor;
 
-/**
- * 26.3's armor for every living thing: CombatRules.getDamageAfterAbsorb with armor toughness (diamond 2, netherite 3:
- * ArmorMaterials), the armor worn hurt by a quarter of the damage (at least 1) a piece whatever it absorbed
- * (LivingEntity.doHurtEquipment; mobs' too, which 1.7.10 never wears out; not by fire for fire-resistant pieces),
- * knockback scaled by the knockback resistance (netherite's 0.1 a piece added to the attribute) instead of 1.7.10's
- * chance of none. Sources that bypass armor are 1.7.10's unblockable ones.
- * <p>
- * Players' damage goes through Forge's ArmorProperties.ApplyArmor (MixinArmorProperties), mobs' through
- * applyArmorCalculations (MixinEntityLivingBase). Another mod's ISpecialArmor worn by a player keeps Forge's own way.
- * Protection's points are Modern Poses' (combat.armor), the other effects of the protections item/VanillaEnchantments';
- * a weapon's armor effectiveness (Breach) is 26.3's.
- */
+/** Armor by 26.3's formula with toughness, armor wear and scaled knockback resistance. */
 public final class Armor {
 
     private Armor() {}
 
-    /**
-     * CombatRules.getDamageAfterAbsorb: the armor's fraction changed by the weapon's armor_effectiveness (Breach:
-     * item/Maces), kept within 0..1.
-     */
+    /** Damage left after armor, with the weapon's armor effectiveness (Breach) applied. */
     public static float afterAbsorb(float damage, float armor, float toughness, DamageSource source) {
         float t = 2.0F + toughness / 4.0F;
         float real = MathHelper.clamp_float(armor - damage / t, armor * 0.2F, 20.0F);
@@ -104,10 +90,7 @@ public final class Armor {
         return r;
     }
 
-    /**
-     * LivingEntity.knockback at a power (1.7.10's own is 0.4): scaled by 1 - its knockback resistance, half its motion
-     * kept, pushed away from (x, z) and up (to 0.4 at most).
-     */
+    /** Knockback scaled by knockback resistance, pushing away from (x, z) and up. */
     public static void knockback(EntityLivingBase self, double power, double x, double z) {
         power *= 1.0D - knockbackResistance(self);
         if (power <= 0.0D) {

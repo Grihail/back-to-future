@@ -29,16 +29,7 @@ import com.futureold.worldgen.tags.BlockTags;
 import com.futureold.worldgen.world.entity.MobCategory;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
-/**
- * 26.3's entity types of the mobs natural spawning makes, by their ids: what EntityTypes registers of them (category,
- * size, fireImmune, immuneTo, canSpawnFarFromPlayer, notInPeaceful), SpawnPlacements' placement, heightmap and spawn
- * predicate, and what of the mob NaturalSpawner asks after making it (getMaxSpawnClusterSize, isMaxGroupSizeReached,
- * checkSpawnRules - PathfinderMob's walk target value - and checkSpawnObstruction). A mob of the mod whose
- * getCanSpawnHere is its 26.3 rules ported (with its obstruction test) has the predicate {@link #MOB}: asked after it
- * is made. The mob itself: 1.7.10's by its class, the mod's (and 1.7.10's kinds of horse and skeleton) by its spawn
- * egg ({@link #create}); {@link #finish} makes 1.7.10's onSpawnWithEgg 26.3's (no zombie villager, no Nether wither
- * skeleton, no donkey in a horse's herd). tools/mobs/spawns.py checks this table against 26.3's.
- */
+/** 26.3 entity types for natural spawning: category, size, placement and spawn rules. */
 public final class MobTypes26 {
 
     private MobTypes26() {}
@@ -279,12 +270,7 @@ public final class MobTypes26 {
         return e instanceof EntityLiving ? (EntityLiving) e : null;
     }
 
-    /**
-     * After 1.7.10's onSpawnWithEgg: the type's own kind again (a horse's, a wither skeleton's: the egg's), and what
-     * 1.7.10 makes of the mob that 26.3's type does not: a zombie villager of a zombie (26.3 spawns those as their own
-     * type), a wither skeleton of a skeleton in the Nether (with its stone sword: a bow again), a donkey in a horse's
-     * herd.
-     */
+    /** Undoes what 1.7.10's onSpawnWithEgg adds that 26.3 doesn't. */
     public static void finish(String id, EntityLiving mob) {
         String path = strip(id);
         ItemModSpawnEgg egg = ItemModSpawnEgg.ofMob(path);
@@ -604,8 +590,7 @@ public final class MobTypes26 {
         reg("zombified_piglin", MO, 0.6F, 1.95F, "fireImmune notInPeaceful", null);
 
         Placement W = Placement.IN_WATER, G = Placement.ON_GROUND, N = Placement.NO_RESTRICTIONS;
-        // SpawnPlacements: 1.7.10's mobs by 26.3's predicates, the mod's by their getCanSpawnHere (MOB) but the fish's
-        // (1.7.10's EntityLiving.getCanSpawnHere wants no liquid)
+// Placements: vanilla mobs by 26.3 rules, the mod's by getCanSpawnHere except fish
         Rule surfaceWater = (w, x, y, z, r) -> surfaceWater(w, x, y, z);
         place("axolotl", W, false, MOB);
         place("cod", W, false, surfaceWater);

@@ -24,12 +24,7 @@ import com.google.gson.Gson;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The creative tabs of 26.3 (building, colored, natural, functional, redstone blocks, tools, combat, food, ingredients,
- * spawn eggs) in place of vanilla's ten, with their items in 26.3's order (creative.json, made by
- * tools/blocks/generate.py from 26.3's CreativeModeTabs). What those lists do not name, of vanilla, this mod or other
- * mods that use vanilla's tabs, comes after them, in the tab that stands for its old one.
- */
+/** 26.3 creative tabs in place of vanilla's, with items in 26.3's order and the rest after them. */
 public final class CreativeOrder {
 
     /** Vanilla's tab places taken: all but search (5) and the inventory (11). */
@@ -104,8 +99,7 @@ public final class CreativeOrder {
         Set<String> listed = new HashSet<>();
         // The items any tab lists (in any form): their other forms (other NBT) are not added again
         Set<Item> listedItems = java.util.Collections.newSetFromMap(new IdentityHashMap<Item, Boolean>());
-        // Where each tab takes what its list does not name: before its trailing generated groups (26.3 ends the
-        // ingredients with the enchanted books, the food with the potions, the combat tab with the tipped arrows)
+        // Where each tab inserts unlisted items: before its trailing generated groups
         int[] restAt = new int[file.tabs.size()];
         int tabIndex = 0;
         for (TabFile t : file.tabs) {
@@ -122,8 +116,7 @@ public final class CreativeOrder {
                 List<ItemStack> add = new ArrayList<>();
                 switch (ref) {
                     case "@potions":
-                        // 26.3's generatePotionEffectTypes: each potion of its registry (item/ModPotions), then the
-                        // splash ones, then the lingering ones
+                        // Every potion of the registry, then the splash ones, then the lingering ones
                         for (String container : new String[] { "potion", "splash_potion", "lingering_potion" }) {
                             ModPotions.addAll(container, add);
                         }
@@ -228,10 +221,7 @@ public final class CreativeOrder {
             out.add(list);
             tabIndex++;
         }
-        // The rest: what the old tabs held (vanilla's, other mods' items in vanilla's tabs). The mod's items are all in
-        // 26.3's lists: one listed there shows no other kind (the tipped arrows' and lingering potions' damages of
-        // 1.7.10's splash potions 26.3 has not, a stack's other NBT); one in no list (the debug stick) goes to the
-        // tools, not to the building blocks the mod's tab stands at
+        // The rest: vanilla's and other mods' items from the old tabs; unlisted mod items go to tools
         for (Object o : Item.itemRegistry) {
             Item item = (Item) o;
             CreativeTabs old = item.getCreativeTab();

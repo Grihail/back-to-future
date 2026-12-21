@@ -37,23 +37,7 @@ import com.futureold.trade.TradeStats;
 import com.futureold.trade.Trades;
 import com.google.gson.Gson;
 
-/**
- * 26.3's villager (Villager, AbstractVillager, VillagerData, VillagerType, VillagerProfession) on 1.7.10's
- * EntityVillager (MixinEntityVillager): its type (the biome's where it first is, as finalizeSpawn's; a baby's of the
- * biome or a parent's), profession and level, synced in its watcher; its trades of 26.3 (trade/Trades) made on first
- * use, their uses, demand and restocking at its job site twice a day; its experience and levels (each level adds its
- * set's trades; Regeneration for 10 s); its gossip (trade/Gossips: trading, hurting, killing a villager in sight,
- * curing) and the prices it gives each player by it; its trading screen (trade/ContainerMerchant,
- * client/MerchantGui), its sounds and name (its profession's), struck by lightning a witch; its inventory (8) and
- * food (bread 4, carrots, potatoes, beetroots 1: breeding needs 12), items it picks up, its sleep in a bed (the sleeping
- * pose in its watcher), gossip passed on to other villagers, iron golems it calls with others, gifts for a hero. Its
- * brain, 26.3's, in place of 1.7.10's AI: entity/VillagerAi.
- * <p>
- * A villager saved before the mod (its Profession, no VillagerData) is upgraded as 26.3's VillagerDataFix and
- * VillagerRebuildLevelAndXpFix upgrade old villagers: plains, its profession by 1.7.10's (farmer, librarian, cleric,
- * armorer, butcher), its level from its trades' number (half, 1 to 5) and the experience of that level, its trades
- * kept. A villager another mod gives a profession of its own (VillagerRegistry, 5 and up) stays 1.7.10's.
- */
+/** 26.3 villager data and behavior on 1.7.10's villager: type, profession, level, trades, gossip, sleep. */
 public final class Villagers {
 
     /** The watcher's VillagerData: type | profession << 4 | level << 10 | finalized << 13 | another mod's << 14. */
@@ -341,10 +325,7 @@ public final class Villagers {
         set(baby, packed(type, NONE, 1, true, false));
     }
 
-    /**
-     * The first server tick of a villager made this session and not spawned by an egg (a structure's, a command's):
-     * another mod's profession (5 and up) keeps it 1.7.10's; else unemployed of the biome's type, as 26.3's villages'.
-     */
+    /** First tick of a villager not from an egg: unemployed of its biome's type, unless another mod's. */
     private static void initialize(EntityVillager v) {
         State s = state(v);
         s.initialized = true;
@@ -364,8 +345,7 @@ public final class Villagers {
     /** tick: the head shake counts down; the gossip decays daily (server). */
     public static void onUpdate(EntityVillager v) {
         if (v.worldObj.isRemote) {
-            // its frustum check is by its box (0.2 over the pillow), but asleep it lies along the whole bed: drawn
-            // whenever in range (26.3 culls by its box grown 0.5, still short of the feet)
+            // Asleep it lies along the whole bed, so draw it whenever in range
             v.ignoreFrustumCheck = isSleeping(v);
             return;
         }
@@ -484,10 +464,7 @@ public final class Villagers {
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * mobInteract: a baby shakes its head; a villager with no offers too (the main hand's); else it trades. A spawn
-     * egg (its own: item/ItemModSpawnEgg.OnMob) and a named name tag do theirs (Mob.interact's before).
-     */
+    /** Right-click: a baby or a villager with no offers shakes its head, else it trades. */
     public static boolean interact(EntityVillager v, EntityPlayer player) {
         ItemStack held = player.getCurrentEquippedItem();
         if (held != null && (held.getItem() == Items.spawn_egg
@@ -540,10 +517,7 @@ public final class Villagers {
         }
     }
 
-    /**
-     * setTradingPlayer: 1.7.10's customer; when it leaves, the special prices go (also when 1.7.10's trading task let
-     * the customer go first: EntityAITradePlayer).
-     */
+    /** Sets the trading player and clears special prices when the player leaves. */
     public static void setTradingPlayer(EntityVillager v, EntityPlayer player) {
         v.setCustomer(player);
         if (player == null) {
@@ -671,10 +645,7 @@ public final class Villagers {
             || s.numberOfRestocksToday < 2 && v.worldObj.getTotalWorldTime() > s.lastRestockGameTime + 2400L;
     }
 
-    /**
-     * shouldRestock: half a day since its last restock, or a new day (the overworld clock's), begins a new count of
-     * two (the missed demand caught up).
-     */
+    /** Whether it may restock: half a day since the last, or a new day. */
     public static boolean shouldRestock(EntityVillager v) {
         State s = state(v);
         long gameTime = v.worldObj.getTotalWorldTime();
@@ -730,10 +701,7 @@ public final class Villagers {
         }
     }
 
-    /**
-     * updateSpecialPrices: each offer's price less the player's reputation times its multiplier, and a hero's 0.3 and
-     * 0.0625 a level above I of the first cost (at least 1: entity/HeroOfTheVillage), sent to the player trading.
-     */
+    /** Adjusts prices by the player's reputation and hero discount and sends them. */
     private static void updateSpecialPrices(EntityVillager v, EntityPlayer player) {
         resetSpecialPrices(v);
         int reputation = state(v).gossips.getReputation(player.getUniqueID());
@@ -804,10 +772,7 @@ public final class Villagers {
         }
     }
 
-    /**
-     * die: the villagers that see it (its nearest visible living entities: 16 around) hear who killed it; its job site
-     * is free.
-     */
+    /** On death, nearby villagers remember the killer and its job site is freed. */
     public static void onDeath(EntityVillager v, DamageSource source) {
         if (v.worldObj.isRemote) {
             return;
@@ -864,10 +829,7 @@ public final class Villagers {
         return p != null && v.worldObj.getBlock(p[0], p[1], p[2]) instanceof net.minecraft.block.BlockBed;
     }
 
-    /**
-     * startSleeping: on the bed (its middle, its 9 pixels and 2 more: setPosToBed), the bed occupied, the sleeping pose
-     * (0.2 by 0.2).
-     */
+    /** Lies down on the bed and marks it occupied. */
     public static boolean startSleeping(EntityVillager v, int x, int y, int z) {
         if (!(v.worldObj.getBlock(x, y, z) instanceof net.minecraft.block.BlockBed)) {
             return false;
@@ -886,10 +848,7 @@ public final class Villagers {
         return true;
     }
 
-    /**
-     * stopSleeping: the bed free, the villager stood beside it facing it (1.7.10's bed's way out; else above it); Villager
-     * remembers when it woke.
-     */
+    /** Frees the bed and stands the villager beside it. */
     public static void stopSleeping(EntityVillager v) {
         int[] p = sleepingPos(v);
         World world = v.worldObj;
@@ -1361,8 +1320,7 @@ public final class Villagers {
         }
         tag.setTag("Inventory", inv);
         tag.setTag("Brain", brain(v).save());
-        // LivingEntity's sleeping_pos: without it a villager saved asleep woke on load with its bed still occupied,
-        // which no villager could sleep in or take again
+        // Without the saved bed a villager loaded asleep left its bed occupied for good
         int[] bed = sleepingPos(v);
         if (bed != null) {
             tag.setIntArray("sleeping_pos", bed);
@@ -1375,10 +1333,7 @@ public final class Villagers {
         return id.substring(id.indexOf(':') + 1);
     }
 
-    /**
-     * readAdditionalSaveData; a villager of before (no VillagerData): 26.3's upgrade of old villagers, or another
-     * mod's villager left 1.7.10's.
-     */
+    /** Reads the save; old villagers are upgraded, other mods' left alone. */
     public static void read(EntityVillager v, NBTTagCompound tag) {
         State s = state(v);
         s.loaded = true;
@@ -1423,8 +1378,7 @@ public final class Villagers {
         // readAdditionalSaveData: its brain made of its saved memories, then refreshed
         s.brain = null;
         brain(v).load(tag.getCompoundTag("Brain"));
-        // LivingEntity.readAdditionalSaveData: asleep again where it slept (it wakes as 26.3's, by WakeUp in the
-        // morning or its bed gone)
+        // Back asleep where it slept
         int[] bed = tag.getIntArray("sleeping_pos");
         net.minecraft.entity.DataWatcher w = v.getDataWatcher();
         if (bed.length == 3) {

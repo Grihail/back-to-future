@@ -23,27 +23,7 @@ import com.futureold.network.SignNet;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's gliding on elytra (fall flying), for players.
- * <ul>
- * <li>The state is 26.3's shared entity flag 7: bit 7 of the entity's flags byte (the data watcher's 0; 1.7.10 uses
- * bits 0 to 5), so the server and every client that sees the player know it, as in 26.3.</li>
- * <li>Start: the own client, when jump is pressed in the air (not held from before, not as creative flight is toggled,
- * not on a ladder), with elytra on that are not about to break, not in water or lava, not riding, flying or under
- * levitation (LocalPlayer.aiStep, Player.tryToStartFallFlying); it sets the flag and asks the server, which sets it
- * too or, if it disagrees, sends the flag back cleared (ServerGamePacketListenerImpl: START_FALL_FLYING).</li>
- * <li>The server ends it when the player cannot glide any more (on the ground, riding, flying, levitating, elytra
- * off or worn out) and wears the elytra down by 1 every 20 ticks of gliding (LivingEntity.updateFallFlying).</li>
- * <li>Movement (LivingEntity.travelFallFlying, after water and lava, which keep their own): the own client's, as
- * 1.7.10's clients move their players. A ladder ends the glide. Flying into a wall hurts (the speed lost times 10,
- * less 3); the client measures it, as only it moves the player, and the server deals it.</li>
- * <li>The fall distance is kept at 1 while the glide does not fall faster than 0.5 a tick
- * (checkFallDistanceAccumulation:
- * on the server per movement packet, MixinEntityPlayerMP).</li>
- * </ul>
- * 1.7.10's servers kick players that hover without flight allowed; a glider is not kicked (MixinNetHandlerPlayServer),
- * as 26.3 skips that check while fall flying.
- */
+/** Elytra gliding for players: start on jump, client-side movement, wall damage and durability loss. */
 public final class Elytra {
 
     /** 26.3's shared flag of fall flying. */
@@ -69,10 +49,7 @@ public final class Elytra {
             .updateObject(0, (byte) (on ? b | FLAG : b & ~FLAG));
     }
 
-    /**
-     * Ends the glide (26.3's stopFallFlying, which sets the flag on and off to send it again): on the server the flags
-     * go to the clients even if they did not change, so a client that started on its own learns the server did not.
-     */
+    /** Stops gliding and resends the flags so a client that started on its own gets corrected. */
     public static void stop(EntityLivingBase e) {
         setFlying(e, false);
         if (!e.worldObj.isRemote) {
@@ -100,8 +77,7 @@ public final class Elytra {
 
     /** Player.tryToStartFallFlying. */
     public static boolean tryToStart(EntityPlayer p) {
-        // 26.3's isInWater is any touch of water; 1.7.10's needs water 0.4 above the feet, so a player jumping out of
-        // shallow water started gliding over it and fell back into it in the glide's pose
+        // 1.7.10's water check needs deeper water, so check any touch, or players glide right out of shallow water
         if (!isFlying(p) && canGlide(p)
             && !p.isInWater()
             && !p.handleLavaMovement()
@@ -114,10 +90,7 @@ public final class Elytra {
 
     // ------------------------------------------------------------------ the own client
 
-    /**
-     * EntityPlayerSP.onLivingUpdate, after creative flight was toggled (LocalPlayer.aiStep): jump pressed this tick
-     * starts the glide and tells the server.
-     */
+    /** Jump pressed in mid-air starts gliding and tells the server. */
     public static void clientJump(EntityPlayer p, boolean wasJumping, boolean jumping, boolean toggledFlight) {
         if (jumping && !wasJumping && !toggledFlight && !p.isOnLadder()) {
             if (tryToStart(p)) {
@@ -129,10 +102,7 @@ public final class Elytra {
         }
     }
 
-    /**
-     * EntityLivingBase.moveEntityWithHeading of the own player while gliding (LivingEntity.travelFallFlying); true if
-     * it moved the player (vanilla's travel is then skipped). Water, lava and creative flight keep vanilla's.
-     */
+    /** Moves the own player while gliding; returns true if vanilla movement should be skipped. */
     public static boolean travel(EntityLivingBase e) {
         if (!e.worldObj.isRemote || !(e instanceof EntityPlayer) || !isFlying(e) || !FutureOld.proxy.isOwnPlayer(e)) {
             return false;
@@ -152,8 +122,7 @@ public final class Elytra {
         glide(p);
         p.moveEntity(p.motionX, p.motionY, p.motionZ);
         skim(p);
-        // A hit is the tick it meets the wall: pressed against it (by a rocket, by flying on into it) it is not hit
-        // again each tick
+        // only the first tick of touching a wall hurts, not every tick pressed against it
         boolean wasAgainstWall = againstWall;
         againstWall = p.isCollidedHorizontally;
         if (p.isCollidedHorizontally && !wasAgainstWall) {
@@ -175,12 +144,7 @@ public final class Elytra {
     /** Horizontal speed a tick above which a free-flying glider skims the ground instead of landing. */
     private static final double SKIM_SPEED = 0.25D;
 
-    /**
-     * Free flight's skimming (elytraControls=realistic, not 26.3's): a glider that touches the ground fast flies on:
-     * the ground stops its fall but is not reported (the server ends a glide on the ground), so flying low and level
-     * does not stand the player up. Slower, it lands as in 26.3. Sneak does not land it: in free flight it only levels
-     * the roll (client/FreeFlight), and it is often held low over the ground.
-     */
+    /** Realistic mode: a fast glider touching the ground keeps flying instead of landing. */
     private static void skim(EntityPlayer p) {
         if (!p.onGround || !com.futureold.ModConfig.elytraFreeFlight) {
             return;
@@ -231,11 +195,7 @@ public final class Elytra {
         p.motionZ = mz * 0.99F;
     }
 
-    /**
-     * A firework rocket used while gliding (FireworkRocketItem.use, MixinItemFirework): fired stuck to the player
-     * (EntityModFirework), the leashes the player holds dropped (a fence rope too), one rocket used up (none in
-     * creative).
-     */
+    /** Firework used while gliding: boosts the player, drops held leashes, uses up one rocket. */
     public static ItemStack useRocket(ItemStack stack, World world, EntityPlayer p) {
         if (world.isRemote) {
             return stack;
@@ -274,11 +234,7 @@ public final class Elytra {
         }
     }
 
-    /**
-     * The server's checkFall, from a player's move (EntityPlayerMP.handleFalling): 26.3 looks at the speed before the
-     * move, the server sees only how far the player moved. The move that lands is cut short by the ground: it keeps
-     * the fall distance as it was (else a fast landing would hurt nothing).
-     */
+    /** Server-side fall check for a gliding player; a landing move keeps the fall distance. */
     public static void serverCheckFall(EntityPlayerMP p, double dy, boolean onGround) {
         if (!onGround) {
             checkFall(p, dy);

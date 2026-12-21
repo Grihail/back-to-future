@@ -4,11 +4,7 @@ import java.lang.reflect.Method;
 
 import net.minecraft.world.chunk.Chunk;
 
-/**
- * A chunk's column biome ids (index z << 4 | x). EndlessIDs keeps them in its own short array, and
- * {@code Chunk.getBiomeArray} then throws ("A mod that is incompatible with EndlessIDs has tried to access the biome
- * array"): with it, its {@code ChunkBiomeHook} array, which is the chunk's live one.
- */
+/** A chunk's column biome ids, read through EndlessIDs when it is installed. */
 public final class ChunkBiomes {
 
     private static final Method SHORTS = shorts();

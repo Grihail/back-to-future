@@ -14,10 +14,7 @@ import org.lwjgl.opengl.GL12;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockCopperGolemStatue;
 
-/**
- * 26.3's CopperGolemStatueBlockRenderer: the statue's pose model (CopperGolemStatueModel, entityCutout) with the
- * golem's texture of its age, at the bottom middle of its block turned to face its way.
- */
+/** Copper golem statue renderer: the pose model with the golem's texture, facing its way. */
 public final class CopperGolemStatueRender extends TileEntitySpecialRenderer {
 
     private static ModelCopperGolem[] models;
@@ -66,11 +63,7 @@ public final class CopperGolemStatueRender extends TileEntitySpecialRenderer {
         GL11.glPopMatrix();
     }
 
-    /**
-     * The statue's item (items/copper_golem_statue.json: the special model of the item's pose, translated 0.5, 1.5,
-     * 0.5 and scaled 1, -1, -1; template_copper_golem_statue's display). In a slot and on the ground as 26.3 draws it
-     * (gui, ground); held, as 1.7.10 holds a block (about its middle).
-     */
+    /** The statue's item renderer: in slots and on the ground as 26.3, held like a block. */
     public static final class Item implements IItemRenderer {
 
         /** template_copper_golem_statue's gui and ground: rotation, translation (pixels), scale. */

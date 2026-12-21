@@ -4,10 +4,7 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.settings.GameSettings;
 
-/**
- * 26.4's font settings (FontOptionsScreen) from the language screen (Language26): of its options only Force Unicode
- * Font, which 1.7.10 has (its own switch: GameSettings turns the font's Unicode on and off itself).
- */
+/** Font settings screen with only the Force Unicode Font option. */
 public final class Font26 extends OptionsSub26 {
 
     public static GuiScreen create(GuiScreen parent) {

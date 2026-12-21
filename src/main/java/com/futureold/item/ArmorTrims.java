@@ -29,19 +29,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's armor trims (ArmorTrim, TrimPattern, TrimMaterial, SmithingTrimRecipe) and dyeing (DyeRecipe, DyedItemColor):
- * <ul>
- * <li>a smithing table puts a template's pattern in a material on a piece of armor ({@code Trim}: pattern, material
- * by 26.3's names; the same trim again makes nothing);</li>
- * <li>drawn over the armor on whoever wears it (MixinRendererLivingEntity) and over its item (MixinItemArmor), in the
- * material's palette, its darker one on armor of that material (26.3's equipment trim_overrides): the textures baked
- * from 26.3's paletted permutations by the generator;</li>
- * <li>its tooltip: "Upgrade:", the pattern in the material's color, the material;</li>
- * <li>dyeing (crafting_dye, in place of 1.7.10's RecipesArmorDyes): leather armor, leather horse armor and wolf armor
- * with 26.3's #dyes, by their texture colors averaged, the brightness kept as 26.3's.</li>
- * </ul>
- */
+/** Armor trims from the smithing table and armor dyeing as in 26.3. */
 public final class ArmorTrims {
 
     public static final class Data {
@@ -248,10 +236,7 @@ public final class ArmorTrims {
         return StatCollector.translateToLocal(FutureOld.MOD_ID + "." + key);
     }
 
-    /**
-     * The material's color as a chat color (1.7.10's text has only the sixteen): the nearest of them. 26.3 draws the
-     * exact color.
-     */
+    /** The nearest of the 16 chat colors to the material's color. */
     private static EnumChatFormatting nearest(String hex) {
         int c = Integer.parseInt(hex.substring(1), 16);
         int[][] palette = { { 0, 0x000000 }, { 1, 0x0000AA }, { 2, 0x00AA00 }, { 3, 0x00AAAA }, { 4, 0xAA0000 },
@@ -328,10 +313,7 @@ public final class ArmorTrims {
             .setInteger("color", color);
     }
 
-    /**
-     * DyedItemColor.applyDyes of a stack: a dyeable item (one of it) dyed the colors of the dyes (DyeColor's order,
-     * 0 white to 15 black), with its own; another item unchanged.
-     */
+    /** Dyes a dyeable item with these colors; other items stay unchanged. */
     public static ItemStack applyDyes(ItemStack stack, List<Integer> dyeColors) {
         if (!isDyeable(stack)) {
             return stack;

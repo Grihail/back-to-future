@@ -11,13 +11,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.ModBlocks;
 import com.futureold.compat.Height;
 
-/**
- * 26.3's lodestone compass: 1.7.10's compass (a plain Item, so its methods are hooked in MixinItem) with a
- * LodestoneTracker. Used on a lodestone it locks on it (CompassItem.useOn); its name and glint are the tracker's
- * (CompassItem.getName, isFoil); in an inventory its target is dropped once the lodestone is gone
- * (LodestoneTracker.tick). The tracker is kept in the stack's tag as 26.3's component: {@code LodestoneTracker}
- * {target: {dimension, pos: [x, y, z]}, tracked}. The needle is drawn by client/CompassNeedles.
- */
+/** Lodestone compass on vanilla's compass, with its tracker kept in the stack's tag. */
 public final class Compasses {
 
     public static final String TRACKER = "LodestoneTracker";
@@ -63,11 +57,7 @@ public final class Compasses {
             .setTag(TRACKER, tracker);
     }
 
-    /**
-     * CompassItem.useOn: on a lodestone the compass locks on it, with its sound; a single compass (not in creative)
-     * becomes the lodestone compass, else one of the stack does and goes to the inventory (or is dropped). True when
-     * the block is a lodestone (the client only swings).
-     */
+    /** Locks the compass on a lodestone; true if the block is a lodestone. */
     public static boolean useOn(ItemStack stack, EntityPlayer player, World world, int x, int y, int z) {
         if (world.getBlock(x, y, z) != ModBlocks.get("lodestone")) {
             return false;
@@ -101,11 +91,7 @@ public final class Compasses {
         return true;
     }
 
-    /**
-     * LodestoneTracker.tick (server, each tick in an inventory): a tracked target in this dimension with no lodestone
-     * there any more is dropped (the needle spins). 26.3 asks its points of interest, saved apart from the chunk;
-     * 1.7.10 has only the block, so a target in an unloaded chunk is kept.
-     */
+    /** Drops the target once the lodestone is gone; unloaded chunks keep it. */
     public static void tick(ItemStack stack, World world) {
         if (world.isRemote || !isLodestoneCompass(stack)) {
             return;

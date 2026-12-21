@@ -9,11 +9,7 @@ import net.minecraft.world.World;
 import com.futureold.entity.EntityFlatFrame;
 import com.futureold.entity.EntityGlowItemFrame;
 
-/**
- * 26.3's glow item frame (an ItemFrameItem of GLOW_ITEM_FRAME): placed as vanilla's ItemHangingEntity places its frame
- * on a wall (entity/EntityGlowItemFrame), and on a floor or under a ceiling as the flat frame (EntityFlatFrame.glow),
- * with its place sound.
- */
+/** Glow item frame item: places a glow frame on a wall, floor or ceiling. */
 public class ItemGlowItemFrame extends Item {
 
     @Override

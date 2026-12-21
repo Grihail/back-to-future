@@ -55,25 +55,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Armadillo, run by its brain (ArmadilloAi): 0.7 by 0.65, eyes at 0.26 (a baby 0.6 of it, eyes at 0.21875),
- * health 12, speed 0.14. It strolls, follows a player with a spider eye (armadillo_food) and is bred and grown with
- * it, a baby follows an adult 5 to 16 away. Every 5 ticks, unless it panics, is in a liquid, leashed, riding or ridden,
- * it looks for a scare 7 about and 2 up and down of its box: the undead, what last hurt it, a sprinting or riding
- * player; one (or being hurt by something living) is a danger for 4 s, and on the ground it rolls up into its shell
- * (10 ticks rolling, then scared) and stays so while the danger lasts: it peeks out now and then (50 ticks and 5 to
- * 20 s more between) while the danger is near (over 75 ticks of it left), starts unrolling when it is almost gone
- * (under 30) and unrolls when it is. Rolled up it takes (damage - 1) / 2, does not move, eat or breed; environmental
- * damage (panic_environmental_causes: fire, lava, cactus, a hot floor, freezing) makes it unroll and panic. An adult
- * sheds a scute every 5 to 10 minutes (gameplay/armadillo_shed) and a brush (16 of its uses) or a dispenser of one
- * brushes one off it (brush/armadillo). Spiders and cave spiders flee one that is not rolled up ({@link SpiderAvoid}).
- * <p>
- * The wiki has the land sound at 0.8 to 1.2 and poison unrolling it: 26.3's code plays the land sound at 1 (playSound
- * of its event alone) and its magic damage is not of panic_environmental_causes. 1.7.10's ways: no world border nor
- * NoAI; the state goes as a byte of the DataWatcher (its change, not onSyncedDataUpdated, starts the client's count);
- * the baby (0.39 high) sees water by 26.3's test ({@link Goals#touchesWater}), 1.7.10's leaving it out. Natural spawns:
- * entity/spawn.
- */
+/** Armadillo: rolls up into its shell when scared, sheds scutes, scares spiders. */
 public class EntityArmadillo extends EntityModAnimal implements BrainMob {
 
     public static final float BABY_SCALE = 0.6F;
@@ -463,10 +445,7 @@ public class EntityArmadillo extends EntityModAnimal implements BrainMob {
         }
     }
 
-    /**
-     * ArmadilloBallUp: on the ground and out of liquids it rolls up for up to 5 minutes, while threatened; rolled, it
-     * is scared (its landing sound on the ground); scared, it peeks while the danger is near and unrolls as it goes.
-     */
+    /** Rolls up when threatened, peeks out while danger is near, unrolls when it's gone. */
     private static final class ArmadilloBallUp extends Behavior<EntityArmadillo> {
 
         private static final int BALL_UP_STAY_IN_STATE = 5 * 60 * 20;
@@ -542,10 +521,7 @@ public class EntityArmadillo extends EntityModAnimal implements BrainMob {
         }
     }
 
-    /**
-     * customServerAiStep: the brain, its activity (ArmadilloAi.updateActivity), then an adult's shed scute when its
-     * time comes (its sound, a vibration; doMobLoot).
-     */
+    /** Runs the brain, then sheds a scute when it's time. */
     @Override
     protected void customServerAiStep() {
         this.brain.tick(this.worldObj, this);
@@ -684,10 +660,7 @@ public class EntityArmadillo extends EntityModAnimal implements BrainMob {
         return super.attackEntityFrom(source, amount);
     }
 
-    /**
-     * actuallyHurt: alive after it, hurt by something living it is in danger (4 s) and rolls up if it may stay so;
-     * by fire, lava, a cactus, a hot floor or freezing it rolls out.
-     */
+    /** Hurt by something living it rolls up; environmental damage makes it unroll. */
     @Override
     protected void damageEntity(DamageSource source, float amount) {
         super.damageEntity(source, amount);
@@ -706,10 +679,7 @@ public class EntityArmadillo extends EntityModAnimal implements BrainMob {
 
     // ------------------------------------------------------------------ interaction and breeding
 
-    /**
-     * mobInteract: a brush brushes a scute off an adult (16 of its uses); scared, nothing else (the item's own use
-     * goes on); else Animal's.
-     */
+    /** A brush takes a scute off an adult; scared, it ignores everything else. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack held = player.inventory.getCurrentItem();
@@ -773,10 +743,7 @@ public class EntityArmadillo extends EntityModAnimal implements BrainMob {
         return groupData;
     }
 
-    /**
-     * checkArmadilloSpawnRules (on armadillo_spawnable_on, its light over 8), with Mob's: nothing in its place, not in
-     * a liquid.
-     */
+    /** Spawns on armadillo_spawnable_on in enough light, with room to stand. */
     @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(this.posX);
@@ -813,10 +780,7 @@ public class EntityArmadillo extends EntityModAnimal implements BrainMob {
         this.limbSwing += this.limbSwingAmount;
     }
 
-    /**
-     * In water by 26.3's test for a baby (1.7.10's, which takes 0.4 off the box's height, misses one 0.39 high), with
-     * the splash of getting in; an adult's 1.7.10's.
-     */
+    /** Uses 26.3's water check for a baby, since 1.7.10's misses one this short. */
     @Override
     public boolean handleWaterMovement() {
         if (!isChild() || !Goals.touchesWater(this)) {
@@ -929,14 +893,7 @@ public class EntityArmadillo extends EntityModAnimal implements BrainMob {
 
     // ------------------------------------------------------------------ spiders
 
-    /**
-     * Spider's AvoidEntityGoal (priority 2, before its leap and attack) of armadillos that are not scared: one it sees
-     * within 6 (3 up and down) makes it run to a place 16 off (7 up and down) farther from it, at its speed (1.2 times
-     * it within 7). 1.7.10's spiders (cave spiders too) have the old AI, so this runs in place of
-     * EntityCreature.updateEntityActionState (MixinEntityCreature): checked every other tick as by the goal selector,
-     * the place by 1.7.10's RandomPositionGenerator (DefaultRandomPos' forebear), the path followed as that method
-     * follows its own; the spider keeps its target and goes for it again after.
-     */
+    /** Spiders flee armadillos that are not rolled up. */
     public static final class SpiderAvoid {
 
         private static final float MAX_DIST = 6.0F;

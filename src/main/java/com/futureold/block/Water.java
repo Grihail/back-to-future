@@ -37,10 +37,7 @@ public final class Water {
         return false;
     }
 
-    /**
-     * 26.3's ConcretePowderBlock.touchesLiquid: water on some side whose face towards the powder is not full (water
-     * blocks have none; a waterlogged slab may).
-     */
+    /** True if water touches the block on a side that is not a full face. */
     public static boolean touches(World world, int x, int y, int z) {
         for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
             int nx = x + d.offsetX;

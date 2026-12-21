@@ -13,12 +13,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.waterlog.Waterlog;
 
-/**
- * 26.3's SpongeBlock for vanilla's sponge (MixinBlockSponge): put down by water, or water coming next to it, it soaks
- * up the water around, 6 steps out and 64 blocks at most (sources and flowing alike, the water of waterlogged blocks,
- * and the kelp and seagrass in it, dropped), and becomes wet. The neighbors are told (as 26.3's flags 3), so the water
- * around flows back into what is left.
- */
+/** Sponge as in 26.3: soaks up water within 6 steps and turns wet. */
 public final class Sponge {
 
     private Sponge() {}

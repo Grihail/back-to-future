@@ -48,31 +48,7 @@ import com.grihail.modernposes.api.ModernPoses;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's enchantments of armor and durability 1.7.10 lacks (data/minecraft/enchantment: their levels, costs, weights,
- * supported items and exclusive sets), and what they do but Frost Walker's ({@link FrostWalker}) and Depth Strider's
- * (entity/WaterMovement):
- * <ul>
- * <li>Mending (weight 2, 1 level, cost 25 to 75; enchantable/durability): an experience orb a player takes repairs a
- * random damaged item of its equipment that carries it, 2 durability a point, before the rest goes to the player
- * (ExperienceOrb.repairPlayerItems; Forge's PlayerPickupXpEvent). Exclusive with Infinity (exclusive_set/bow).</li>
- * <li>Curse of Binding (weight 1, cost 25 to 50; enchantable/equippable): what wears it in an armor slot cannot take
- * it off but in creative (ArmorSlot.mayPickup: {@link #canTakeArmor}, MixinSlot).</li>
- * <li>Curse of Vanishing (weight 1, cost 25 to 50; enchantable/vanishing): it is gone when the player dies and drops
- * its inventory (Player.destroyVanishingCursedItems before Inventory.dropAll: MixinInventoryPlayer), and a mob never
- * drops it (Mob.dropCustomDeathLoot: MixinEntityLiving).</li>
- * <li>Swift Sneak (weight 1, 3 levels, cost 25 + 25 a level to 75 + 25; leg armor): sneaking and crawling, the own
- * player's input is scaled by its sneaking speed 0.3 + 0.15 a level instead of 0.3 (LocalPlayer.modifyInput:
- * {@link #sneakingSpeed}, client MixinEntityPlayerSP).</li>
- * <li>Depth Strider (weight 2, 3 levels, cost 10 + 10 a level to 25 + 10; boots): water movement efficiency a third a
- * level; exclusive with Frost Walker (exclusive_set/boots).</li>
- * <li>Frost Walker (weight 2, 2 levels, cost 10 + 10 a level to 25 + 10; boots).</li>
- * </ul>
- * All but Depth Strider are treasures: not from the enchanting table (nor on its books), but from trades (tradeable,
- * Swift Sneak not) and random loot (on_random_loot: chests' and fishing's enchanted books and items,
- * {@link #enchantRandomLoot}; Swift Sneak not, it is the ancient cities' only). Max-level-1 ones are named without a
- * level, curses in red (Enchantment.getFullname). Their ids (FixedIds) are the first free ones from 90, after the mace's.
- */
+/** Armor and durability enchantments 1.7.10 lacks: Mending, curses, Swift Sneak, Depth Strider, Frost Walker. */
 public final class ModEnchantments {
 
     public static Enchantment FROST_WALKER;
@@ -225,11 +201,7 @@ public final class ModEnchantments {
         return stack.getItem() instanceof ItemArmor && ((ItemArmor) stack.getItem()).armorType == type;
     }
 
-    /**
-     * enchantable/durability: armor (the four armor tags), elytra, shield, swords, axes, pickaxes, shovels, hoes, bow,
-     * crossbow, trident, flint and steel, shears, brush, fishing rod, carrot and warped fungus on a stick, mace,
-     * spears. 1.7.10 asks what takes damage (the same items, and other mods' tools).
-     */
+    /** True for items that take durability damage. */
     private static boolean durability(ItemStack stack) {
         return stack.getItem()
             .isDamageable() || stack.getItem() instanceof ItemArmor
@@ -262,10 +234,7 @@ public final class ModEnchantments {
 
     private static List<Enchantment> randomLoot;
 
-    /**
-     * on_random_loot (enchantments.json), and other mods' enchantments 1.7.10 puts on books (theirs is none of 26.3's
-     * names: they keep their place in random loot).
-     */
+    /** Enchantments for random loot, including other mods' book enchantments. */
     private static List<Enchantment> randomLoot() {
         if (randomLoot == null) {
             Data data;
@@ -287,11 +256,7 @@ public final class ModEnchantments {
         return randomLoot;
     }
 
-    /**
-     * EnchantWithLevelsFunction of on_random_loot, in place of 1.7.10's EnchantmentHelper.addRandomEnchantment (the
-     * enchanting table's): fishing's treasures (WeightedRandomFishable.func_150708_a), some chests' books
-     * ({@link #chestBook}). The stack is changed in place, a book becoming an enchanted book.
-     */
+    /** Enchants random loot with levels, turning a book into an enchanted book. */
     public static ItemStack enchantRandomLoot(Random random, ItemStack stack, int levels) {
         List<EnchantmentData> list = Enchantments26.selectEnchantment(random, stack, levels, randomLoot());
         if (stack.getItem() == Items.book) {
@@ -303,12 +268,7 @@ public final class ModEnchantments {
         return stack;
     }
 
-    /**
-     * A chest's enchanted book (Forge's ChestGenHooks: Item.getChestGenBase of 1.7.10's book): the dungeon's, the
-     * mineshaft's and the desert pyramid's are enchant_randomly of on_random_loot (one of them at a random level), the
-     * jungle temple's and the stronghold's enchant_with_levels 30 of it ({@link #enchantRandomLoot}); other chests'
-     * books (other mods') too.
-     */
+    /** Enchanted book for a chest's loot. */
     public static WeightedRandomChestContent chestBook(ChestGenHooks chest, Random random,
         WeightedRandomChestContent original) {
         ItemStack book = new ItemStack(Items.book);
@@ -372,18 +332,12 @@ public final class ModEnchantments {
 
     // ------------------------------------------------------------------ Swift Sneak
 
-    /**
-     * Attributes.SNEAKING_SPEED of the own player: 0.3, and 0.15 a level of Swift Sneak on its leggings (at most 1).
-     */
+    /** Sneaking speed with Swift Sneak. */
     public static float sneakingSpeed(EntityPlayer p) {
         return Math.min(1.0F, 0.3F + 0.15F * level(SWIFT_SNEAK, p.getEquipmentInSlot(2)));
     }
 
-    /**
-     * LocalPlayer.modifyInput while moving slowly (isMovingSlowly: crouching or crawling): the sneaking speed in place
-     * of the 0.3 the movement input already took (1.7.10's sneak key; Modern Poses' crawl out of water and forced
-     * sneak). Called after the input is read (client MixinEntityPlayerSP).
-     */
+    /** Applies Swift Sneak to the movement input while sneaking or crawling. */
     public static void scaleSneakInput(EntityPlayer p, net.minecraft.util.MovementInput input) {
         float speed = sneakingSpeed(p);
         if (speed == 0.3F) {
@@ -399,11 +353,7 @@ public final class ModEnchantments {
 
     // ------------------------------------------------------------------ Mending
 
-    /**
-     * ExperienceOrb.repairPlayerItems: a random item of the player's equipment (hands, armor) that is damaged and
-     * carries Mending takes 2 durability a point of the orb; what is left repairs the next, and the rest goes to the
-     * player. Runs last, unless another handler took the orb.
-     */
+    /** Mending repairs a random damaged item from picked up experience. */
     public static final class Events {
 
         @SubscribeEvent(priority = EventPriority.LOWEST)

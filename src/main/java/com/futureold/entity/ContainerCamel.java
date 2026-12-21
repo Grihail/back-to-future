@@ -8,11 +8,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-/**
- * 26.3's HorseInventoryMenu of a camel: its saddle slot at 8, 18 (of a grown one: canUseSlot), one saddle; no chest
- * columns; its body slot is never active for a camel (not can_wear_horse_armor) and is left out. The player's
- * inventory at 8, 84. Usable while the camel lives and the player is within 4 of reach.
- */
+/** Camel inventory: a saddle slot and the player's inventory, no chest or body slot. */
 public class ContainerCamel extends Container {
 
     private final EntityCamel camel;
@@ -49,10 +45,7 @@ public class ContainerCamel extends Container {
         return dx * dx + dy * dy + dz * dz < 7.0D * 7.0D;
     }
 
-    /**
-     * AbstractMountInventoryMenu.quickMoveStack: the saddle to the player's (from the end); the player's to the saddle
-     * slot if it takes it and is empty, else between inventory and hotbar.
-     */
+    /** Shift-click: the saddle to the player, the player's saddle into the slot, else inventory and hotbar. */
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         ItemStack clicked = null;

@@ -1,13 +1,6 @@
 package com.futureold.waterlog.data;
 
-/**
- * The waterlogged cells of one 16x16x16 chunk section: one bit per cell (index {@code y << 8 | z << 4 | x}, the layout
- * of the vanilla block arrays) and, only when a cell holds a fluid other than the default one, a byte per cell with
- * the fluid key (0 is the default fluid, water).
- * <p>
- * Written on one thread (the server thread, or the client thread), read by others (the chunk meshing threads of
- * Angelica): the arrays are never shrunk or replaced while in use, a reader sees either the old or the new bit.
- */
+/** Waterlogged cells of a chunk section: a bit per cell plus optional fluid bytes. */
 public final class SectionMask {
 
     public static final int CELLS = 4096;

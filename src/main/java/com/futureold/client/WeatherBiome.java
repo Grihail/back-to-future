@@ -9,14 +9,7 @@ import net.minecraftforge.client.IRenderHandler;
 import com.futureold.compat.Height;
 import com.futureold.worldgen.platform.Biomes3D;
 
-/**
- * Rain and snow that a dimension's own weather renderer draws (Forge's WorldProvider.getWeatherRenderer, in place of
- * EntityRenderer.renderRainSnow; any mod's: HBM's draws every one of its dimensions', the overworld too) see 26.3's
- * biome where they fall, as renderRainSnow does (pointbiome/MixinRainBiomeAt, ExtendedHeight's): while it draws, the
- * client world's getBiomeGenForCoords of a world "Default (26.3)" is 26.3's biome at the precipitation height, not
- * the vanilla pair (a meadow is Extreme Hills Edge's, which snows), so the flakes agree with the splashes and the
- * sound. Only the thread that draws (MixinEntityRendererWeatherBiome, MixinWorldWeatherBiome).
- */
+/** Lets a dimension's own weather renderer see 26.3's biome where rain and snow fall, on its thread only. */
 public final class WeatherBiome {
 
     private WeatherBiome() {}

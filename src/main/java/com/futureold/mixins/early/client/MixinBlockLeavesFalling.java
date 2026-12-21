@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.FallingLeaves;
 
-/**
- * Vanilla's leaves drop 26.3's falling leaves in their tint (TintedParticleLeavesBlock, 1 in 100), all but spruce's
- * (a plain LeavesBlock in 26.3); other mods' leaves are left as they are.
- */
+/** Vanilla leaves (all but spruce) drop tinted falling leaves. */
 @Mixin(BlockLeaves.class)
 public abstract class MixinBlockLeavesFalling {
 

@@ -21,13 +21,7 @@ import com.futureold.item.ModItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The chorus plant, as 26.3's ChorusPlantBlock (a PipeBlock of 10 pixels): its six arms are its neighbours' (another
- * plant or a chorus flower, below also what it stands on: supports_chorus_plant), so 1.7.10 reads them from the world
- * for its model (keyed '<side>/on' or '/off'), its shape and its collision. It stands on itself or end stone, or hangs
- * off a plant that does, with nothing above and below it then; else it breaks a tick later, dropping 0 or 1 chorus
- * fruit.
- */
+/** Chorus plant: arms connect to neighbours, it breaks without a proper support. */
 public class BlockChorusPlant extends Block implements BakedModels.Holder, BakedModels.Keyed {
 
     /** 1.7.10's sides, in CHORUS_SIDES' order of the keyed models. */

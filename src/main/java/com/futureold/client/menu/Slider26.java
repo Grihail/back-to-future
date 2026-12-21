@@ -9,16 +9,7 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.input.Keyboard;
 
-/**
- * 26.4's slider (AbstractSliderButton, OptionInstance's slider) in place of 1.7.10's GuiOptionSlider of the same option
- * and id: widget/slider (highlighted while focused from the keyboard without changing the value), its handle
- * widget/slider_handle (highlighted under the mouse, or while the keyboard changes the value) 8 wide, the label as a
- * button's; a click or a drag sets the value from the mouse (4 in from each side), the click sounds on release;
- * Enter or Space switches the arrows between moving the focus and changing the value (a step of a pixel), which a
- * focus by the mouse or Tab starts with. The value is the game setting's, as 1.7.10's slider sets it; a slider of
- * something else (the sound levels) takes its value and label from its subclass, which applies the value (apply). The
- * cursor over it is AbstractWidget.handleCursor's (Cursors26).
- */
+/** 26.4 slider in place of GuiOptionSlider, with mouse and keyboard control. */
 public class Slider26 extends GuiOptionSlider {
 
     /** null for a slider not of a game setting (the subclass's apply sets the value). */
@@ -43,10 +34,7 @@ public class Slider26 extends GuiOptionSlider {
         this.displayString = mc.gameSettings.getKeyBinding(option);
     }
 
-    /**
-     * A slider not of a game setting: its normalized value and label; apply sets them. (GuiOptionSlider needs an
-     * option: any float one, whose value it reads and nothing else.)
-     */
+    /** A slider not bound to a game setting; apply sets its value and label. */
     protected Slider26(int id, int x, int y, int width, float value, String label) {
         super(id, x, y, GameSettings.Options.SENSITIVITY);
         this.width = width;

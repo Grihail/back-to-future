@@ -20,15 +20,7 @@ import com.futureold.client.menu.Button26;
 import com.futureold.client.menu.Menu26;
 import com.futureold.worldgen.platform.WorldTypes26;
 
-/**
- * The drop-down list of world types under the world type button of the world creation screen, in place of 1.7.10's
- * cycling (not 26.3: its button cycles too). The screen keeps its button; the list only opens from it, draws over the
- * screen and takes the clicks while open (`MixinGuiCreateWorld`). Order: 26.3's type first, then the others by id, each
- * as 1.7.10 lists them (present and to be made). Its rows are the game's buttons (26.4's, client/menu/Button26, or
- * 1.7.10's with ModConfig.modernInterface false), as wide as the type button and right under it (over it when there
- * is more room there), the current type's inactive; rows past the screen scroll with the wheel, beside 26.4's scroll
- * bar.
- */
+/** Drop-down list of world types under the world type button, in place of cycling through them. */
 public final class WorldTypeMenu {
 
     private static final int ROW = 20, BAR = 6;

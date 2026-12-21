@@ -14,12 +14,7 @@ import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The cauldron of lava, as 26.3's LavaCauldronBlock: full of lava (light 15 from its spec, 3 to a comparator), it burns
- * what is in
- * the lava; an empty bucket takes the lava, a lava, water or powder snow bucket fills it anew (Cauldrons). Drawn as
- * vanilla's cauldron with lava in it by the client.
- */
+/** Lava cauldron: burns what is inside, buckets fill or empty it. */
 public class BlockLavaCauldron extends BlockCauldron {
 
     /** Render type of the client's renderer (set by the client). */

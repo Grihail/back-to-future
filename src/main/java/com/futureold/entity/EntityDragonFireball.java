@@ -16,12 +16,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 
-/**
- * 26.3's DragonFireball (MixinEntityDragon shoots it): a fireball that doesn't burn, trailing dragon's breath
- * (MixinEntityFireball), which where it hits leaves the dragon's breath: a cloud of instant damage II of radius 3
- * growing to 7 in 30 s, on the first one hit within 4 blocks, with its burst of breath and sound. It passes through its
- * dragon's parts in its first 25 ticks (1.7.10's EntityFireball, for 26.3's leftOwner), then hits them as anything.
- */
+/** Dragon fireball: leaves a growing cloud of harming dragon's breath where it hits. */
 public class EntityDragonFireball extends EntityFireball implements IEntityAdditionalSpawnData {
 
     public EntityDragonFireball(World world) {

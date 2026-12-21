@@ -14,13 +14,7 @@ import com.futureold.network.SignNet;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 
-/**
- * Waterlogging (once the mod of that name, which turns itself off beside this one): a waterlogged block holds a fluid
- * source in its cell, water by default. 1.7.10 has no block state to keep it in, so it is kept per cell beside the
- * blocks ({@link WaterlogState}), saved with the chunk ({@link ChunkNbt}) and sent to the clients. What may hold it —
- * {@link Waterloggables}. This class is what the rest of the mod, and other mods, call. Coordinates are the world's;
- * any y is taken.
- */
+/** Waterlogging API: a waterlogged block holds a fluid source, kept per cell beside the blocks. */
 public final class Waterlog {
 
     public static final Logger LOG = LogManager.getLogger("futureold-waterlog");
@@ -80,18 +74,12 @@ public final class Waterlog {
         return setFluid(world, x, y, z, water ? FluidRegistry.WATER : null, FLAGS_DEFAULT);
     }
 
-    /**
-     * Puts a fluid in the block there, or takes it out (null). Fails (false) on the client, for air and fluid blocks,
-     * for fluids the config has not and, without {@link #FLAG_FORCE}, for blocks that cannot hold it.
-     */
+    /** Puts a fluid in the block or takes it out; false if it can't. */
     public static boolean setFluid(World world, int x, int y, int z, Fluid fluid, int flags) {
         return WaterlogState.setFluid(world, x, y, z, fluid, flags);
     }
 
-    /**
-     * World generation: water in a block of a chunk not in the world yet (x, z local, y the world's). No check, no
-     * neighbours told, no packet: the chunk is sent with it.
-     */
+    /** Waterlogs a block during world generation, without checks or packets. */
     public static void setWaterlogged(Chunk chunk, int x, int y, int z) {
         WaterlogState.setFluid(chunk, x, y, z, FluidRegistry.WATER);
     }

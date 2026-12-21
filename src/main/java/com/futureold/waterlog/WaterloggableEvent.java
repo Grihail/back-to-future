@@ -6,14 +6,7 @@ import net.minecraftforge.fluids.Fluid;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
-/**
- * Posted on {@code MinecraftForge.EVENT_BUS} when a block at a position is about to be waterlogged by the game (placed
- * into a source, filled with a bucket, {@link Waterlog#canWaterlog(World, int, int, int, Fluid)}). Not posted
- * for the flow of water, which only reads the stored state.
- * <p>
- * Result: {@code DEFAULT} keeps the normal decision ({@link #isAllowedByDefault()}), {@code ALLOW} and {@code DENY}
- * override it.
- */
+/** Fired before the game waterlogs a block; DEFAULT keeps the decision, ALLOW or DENY override it. */
 @Event.HasResult
 public class WaterloggableEvent extends Event {
 

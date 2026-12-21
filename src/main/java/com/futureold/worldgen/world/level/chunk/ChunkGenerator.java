@@ -4,10 +4,7 @@ import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.world.level.biome.Biome;
 import com.futureold.worldgen.world.level.biome.BiomeGenerationSettings;
 
-/**
- * Shim of 26.3's {@code ChunkGenerator} (an abstract class there, with structures): what the ported classes ask of a
- * generator. The decoration (26.3's applyBiomeDecoration) is the platform's Terrain26.
- */
+/** Generation shim of ChunkGenerator. */
 public interface ChunkGenerator {
 
     int getMinY();
@@ -26,10 +23,7 @@ public interface ChunkGenerator {
         return biome.value().getGenerationSettings();
     }
 
-    /**
-     * 26.4's (NoiseBasedChunkGenerator's): the column from the noise alone (platform/Terrain26). The structures that
-     * stand on the surface need it (villages; ruined portals stand on 3 of 4 corners).
-     */
+    /** Noise-only base column for structures that sit on the surface. */
     default com.futureold.worldgen.world.level.levelgen.NoiseColumn getBaseColumn(final int x, final int z,
         final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
         throw new UnsupportedOperationException("futureold: NoiseBasedChunkGenerator.getBaseColumn is not ported yet");

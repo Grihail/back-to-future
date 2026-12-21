@@ -35,15 +35,7 @@ import net.minecraftforge.event.world.WorldEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's vibrations (game events and VibrationSystem), from what 1.7.10 lets the mod see: each event has its
- * frequency (1 a step or a swim, 2 a fall, 3 an item used, 6 an entity touched, 7 a hurt, 8 eating and drinking, 9 a
- * container, door, trapdoor or gate closed, 10 one opened or a lever or button used, a note played, 11 a block changed,
- * 12 a block
- * broken or a fluid taken, 13 a block put, 14 an entity put or a lightning, 15 a death or an explosion). Sculk sensors
- * within their range hear the nearest of a tick unless wool lies between; what steps or falls while sneaking, or on
- * wool or carpet, makes none.
- */
+/** 26.3 vibrations: game events with frequencies that sculk sensors hear unless wool is between. */
 public final class Vibrations {
 
     /** The steps an entity made (1.7.10's step sounds: one per whole distance walked). */
@@ -199,10 +191,7 @@ public final class Vibrations {
         }
     }
 
-    /**
-     * 26.3's BLOCK_OPEN (10) and BLOCK_CLOSE (9) of a door, trapdoor or gate, by hand or by redstone (a sensor's
-     * power too, which lets sensors with trapdoors beside them pass vibrations on).
-     */
+    /** Block open/close vibration of a door, trapdoor or gate, by hand or by redstone. */
     public static void toggled(World world, int x, int y, int z, Entity source) {
         Block b = world.getBlock(x, y, z);
         int meta = world.getBlockMetadata(x, y, z);

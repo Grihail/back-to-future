@@ -19,10 +19,7 @@ import com.futureold.FutureOld;
 import com.futureold.network.SignNet;
 import com.futureold.spectator.GameModeChoice;
 
-/**
- * 26.3's GameModeSwitcherScreen: F3 + F4 opens it on the mode before the current one, every further F4 selects the
- * next, letting F3 go (or a click on a mode) takes the selected one.
- */
+/** F3 + F4 game mode switcher: F4 cycles, releasing F3 or clicking picks. */
 public final class GameModeSwitcher extends GuiScreen {
 
     private static final int WIDTH = 125;

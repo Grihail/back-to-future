@@ -25,18 +25,7 @@ import com.futureold.item.ModItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's PitcherCropBlock (meta: age 0 to 4 | 8 the upper half), drawn from its models: planted by its pod on farmland
- * (supports_crops) where the light is 8, one block until age 3, when it grows its upper half. A random tick of the
- * lower half grows it one age one time in (25 / CropBlock.getGrowthSpeed + 1), where its light is 8, the world goes on
- * above it and, from age 3, the place above is free; bone meal does too, on either half. A young bulb is 6 pixels
- * across, the rest 10; it stands 4, 15, 17, 28 and 32 pixels high, from a pixel down in the farmland, and is walked on
- * 3 (a bulb) or 5 pixels up. The lower half drops its pod, grown the pitcher plant; the upper none, but breaking it
- * breaks the lower (dropping it, as 26.3's updateShape destroys it), in creative without drops
- * (preventDropFromBottomPart). A bee does not grow it (it is no CropBlock).
- * <p>
- * 1.7.10's ways: its neighbors' changes, not updateShape of one side, check the halves; no ravager tramples it.
- */
+/** Pitcher crop: two-block crop from a pod on farmland that grows into a pitcher plant. */
 public class BlockPitcherCrop extends BlockBush implements IGrowable, BakedModels.Holder {
 
     public static final int MAX_AGE = 4;
@@ -168,10 +157,7 @@ public class BlockPitcherCrop extends BlockBush implements IGrowable, BakedModel
         return world.getBlock(x, y, z) == this && isUpper(world.getBlockMetadata(x, y, z));
     }
 
-    /**
-     * updateShape: grown double, a half without its other one goes, as does a lower one that can't stay; young, it
-     * goes where it can't stay. Gone, it drops what it drops (Block.updateOrDestroy's destroyBlock).
-     */
+    /** Drops a half without its other half, or one that can no longer stay. */
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
         int meta = world.getBlockMetadata(x, y, z);

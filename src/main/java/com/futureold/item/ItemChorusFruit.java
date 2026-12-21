@@ -14,13 +14,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.compat.Height;
 
-/**
- * The chorus fruit, as 26.3's: food (4, 0.3) eaten even when full, that then teleports the eater
- * (TeleportRandomlyConsumeEffect: up to 16 tries within 8 blocks each way, LivingEntity.randomTeleport: down to the
- * first block that stops movement, where it fits out of liquids), with its sound and particles, and is cooled down
- * for a second (useCooldown). 1.7.10 has no cooldowns: the time is kept in the player's data, both sides (the client
- * so as not to start eating), and not drawn over the item. A fox eats it too (entity/MobFood), with its own sound.
- */
+/** Chorus fruit: edible when full, teleports the eater, one second cooldown. */
 public class ItemChorusFruit extends ItemFood {
 
     private static final String COOLDOWN = FutureOld.MOD_ID + ":chorus_fruit_cooldown";
@@ -54,10 +48,7 @@ public class ItemChorusFruit extends ItemFood {
         teleportRandomly(player);
     }
 
-    /**
-     * TeleportRandomlyConsumeEffect.apply: up to 16 tries, getting off what it rides; once teleported, the sound
-     * (a fox's own, entity.fox.teleport), the particles from the old place and no fall.
-     */
+    /** Teleports randomly within 8 blocks, up to 16 tries, with sound and particles. */
     public static void teleportRandomly(EntityLivingBase user) {
         World world = user.worldObj;
         if (world.isRemote) {

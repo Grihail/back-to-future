@@ -12,11 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.ModBlocks;
 
-/**
- * 26.4's LiquidBlock.shouldSpreadLiquid: water (still or flowing) with blue ice beside it (a horizontal neighbour)
- * turns into brittle ice (block/BlockBrittleIce), when placed or when a neighbour changes. 1.7.10 checks there, in
- * func_149805_n, only lava meeting water; its caller then goes on only while the block is still the liquid.
- */
+/** Water next to blue ice turns into brittle ice. */
 @Mixin(BlockLiquid.class)
 public abstract class MixinBlockLiquidBrittleIce {
 

@@ -18,17 +18,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.item.ModItems;
 
-/**
- * The armor stand, as 26.3's ArmorStand with Bedrock Edition's arms and poses: it wears armor and holds items in
- * its hands (any item that is not worn goes to the hand of the half clicked, swapping what it held; an empty hand
- * takes it back from there; the player's off hand's item goes to its off hand when there is nothing to take). A sneaking use steps to its next pose, and a
- * redstone signal at its feet sets the pose of its strength when it changes (Bedrock's 13 poses,
- * entity/ArmorStandPoses). Using armor on it puts it on (swapping what it wore); an empty hand takes off the piece at the height
- * clicked (feet, legs, chest, head, else the held item). Two hits in quick succession break it, dropping it and what
- * it had; the first only shakes it. Fire wears it down; arrows and explosions break it, /kill removes it, and
- * nothing else does: it is not alive (no effects, no death by health: other mods' radiation and digamma).
- * Equipment: 0 the hand, 1 feet, 2 legs, 3 chest, 4 head.
- */
+/** Armor stand: wears armor, holds items, switches Bedrock poses, breaks after two quick hits. */
 public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
 
     private static final int DATA_POSE = 20;
@@ -247,11 +237,7 @@ public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
         return dx * MathHelper.cos(yaw) + dz * MathHelper.sin(yaw) > 0.0D;
     }
 
-    /**
-     * 26.3's swapItem: what a slot holding {@code worn} gets of the player's {@code stack}, and what the player's hand
-     * keeps then; null if nothing changes (more than one in hand while the slot holds something). In creative mode
-     * an empty slot takes a copy of one.
-     */
+    /** Swaps an item between the player's hand and a slot; null if nothing changes. */
     private static ItemStack[] put(EntityPlayer player, ItemStack worn, ItemStack stack) {
         if (player.capabilities.isCreativeMode && worn == null) {
             ItemStack one = stack.copy();
@@ -317,11 +303,7 @@ public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
         return true;
     }
 
-    /**
-     * Not alive: only what breaks it above (and /kill) removes it. Other mods that kill by setting the health to 0
-     * and calling onDeath, or cut the max health by an attribute (NTM's radiation over 1000 and digamma), do nothing
-     * to it: its health stays at its max, it does not die, and it is "alive" while it is in the world.
-     */
+    /** Not alive: ignores health-based kills from other mods and never dies. */
     @Override
     public void setHealth(float health) {
         super.setHealth(getMaxHealth());

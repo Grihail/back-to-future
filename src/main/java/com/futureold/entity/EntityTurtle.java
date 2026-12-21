@@ -40,29 +40,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Turtle: 30 health, speed 0.25, a step of 1; 1.2 by 0.4, a baby 0.3 of that. It walks slowly and swims
- * (AmphibiousPathNavigation; TurtleMoveControl: slower on land, in water half as fast far from home and a third as a
- * baby, rising a little as it goes; travelInWater: its input at 0.1, slowed to 0.9, sinking 0.005 unless it has a target
- * or goes home within 20). Its home is where it came into the world (finalizeSpawn, its egg, saved "home_pos"). Its
- * goals: panic at 1.2 (to water within 7 first), breeding and laying, tempted at 1.1 by seagrass (turtle_food), to water
- * within 24 (a baby on land always; an adult not going home and without an egg), home (with an egg always, else one
- * time in 350 when farther than 64), travelling far in water (512 about, not above the sea), looking at players, and
- * strolling on land. Bred, one of the pair carries an egg ("has_egg"): it goes home and, within 9 of it, digs in sand
- * by it (the sand's particles every 5 ticks) for 200 ticks and lays 1 to 4 eggs (block/BlockTurtleEgg). A baby grown
- * up drops a turtle scute (gameplay/turtle_grow). It breathes under water, is not pushed by currents, cannot be leashed,
- * and lightning kills it. Drops: 0 to 2 seagrass (looting more), a bowl when lightning kills it. Sounds: breathing on
- * land (adults; one in 200 ticks), hurt and death (a baby's own), its shamble every 0.15 walked at 0.15, its swim at
- * 1.5 times.
- * <p>
- * Who hunts its babies on land: zombies, husks, drowned (they stamp on its eggs too), skeletons, strays, bogged,
- * parched, wither skeletons, wild ocelots and wolves, stray cats ({@link TurtlePredators}, the mod's mobs' goals).
- * <p>
- * 1.7.10's ways: the step and swim sounds are its own (26.3's nextStep of 0.15; 1.7.10 sounds a step a block), so
- * canTriggerWalking is off and Vibrations counts its walking as 1.7.10's; its swim goal's speed is 1 (26.3's reads
- * isBaby in the constructor, before any age). Lightning's damage (lightningBolt, is_lightning) is the mod's own: 1.7.10
- * sets what lightning strikes on fire.
- */
+/** Turtle: walks slowly, swims, returns home to lay eggs on sand; babies drop a scute when grown. */
 public class EntityTurtle extends EntityModAnimal {
 
     private static final int DATA_HAS_EGG = 16;
@@ -343,10 +321,7 @@ public class EntityTurtle extends EntityModAnimal {
 
     // ------------------------------------------------------------------ movement
 
-    /**
-     * travel: only the server moves it (the clients follow); in water travelInWater (its input at 0.1, slowed to 0.9,
-     * sinking 0.005 without a target unless it goes home within 20), else 1.7.10's; then its movement's sounds.
-     */
+    /** Only the server moves it; slow swimming in water, then movement sounds. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -410,11 +385,7 @@ public class EntityTurtle extends EntityModAnimal {
         return false;
     }
 
-    /**
-     * Entity.applyMovementEmissionAndPlaySound: its walked distance (0.6 of the move; all of it climbing); past the
-     * next step, over something, on the ground (or climbing) its step sound, else in water its swim sound; the next
-     * step 0.15 on (nextStep). 1.7.10's walked distance for Vibrations, as the squid's.
-     */
+    /** Plays step or swim sounds every 0.15 blocks walked. */
     private void movementEmission(double dx, double dy, double dz) {
         float moved = (float) Math.sqrt(dx * dx + dy * dy + dz * dz) * 0.6F;
         float horizontal = (float) Math.sqrt(dx * dx + dz * dz) * 0.6F;
@@ -444,10 +415,7 @@ public class EntityTurtle extends EntityModAnimal {
         }
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: in water by 26.3's test ({@link Goals#touchesWater}): 1.7.10 takes
-     * 0.4 off the box's height, more than a turtle's; not pushed by the water (isPushedByFluid), the splash of getting in.
-     */
+    /** Water check using 26.3's touch test; the turtle is not pushed by currents. */
     @Override
     public boolean handleWaterMovement() {
         if (!Goals.touchesWater(this)) {
@@ -556,10 +524,7 @@ public class EntityTurtle extends EntityModAnimal {
         return sound("swim");
     }
 
-    /**
-     * The loot table: 0 to 2 seagrass (plus 0 to 1 a level of looting, rounded); killed by lightning, a bowl. A baby
-     * drops nothing (1.7.10's onDeath, as 26.3's).
-     */
+    /** Drops 0-2 seagrass, a bowl if killed by lightning; babies drop nothing. */
     @Override
     protected void dropFewItems(boolean killedByPlayer, int looting) {
         int count = this.rand.nextInt(3) + Math.round(looting * this.rand.nextFloat());
@@ -599,11 +564,7 @@ public class EntityTurtle extends EntityModAnimal {
 
     // ------------------------------------------------------------------ controls and goals
 
-    /**
-     * TurtleMoveControl: in water a little up each tick, half the speed far from home (0.08 at least), a third as a
-     * baby (0.06); on the ground half (0.06). Going somewhere along a path it turns there (90 a tick), eases its speed
-     * toward its own (an eighth a tick) and rises or sinks toward it; else it stops.
-     */
+    /** Turtle movement: slower on land and far from home, rising a little in water. */
     private final class TurtleMoveControl extends MoveControl {
 
         TurtleMoveControl() {
@@ -722,10 +683,7 @@ public class EntityTurtle extends EntityModAnimal {
         }
     }
 
-    /**
-     * TurtleLayEggGoal: with an egg within 9 of home, to sand with air over it within 16; there, out of water, it digs
-     * (laying) for 200 ticks, then lays 1 to 4 eggs where it stands (their sound at 0.3), and is in love for 600.
-     */
+    /** With an egg near home, digs into sand for 200 ticks and lays 1 to 4 eggs. */
     private final class TurtleLayEggGoal extends Goals.MoveToBlock {
 
         TurtleLayEggGoal(double speedModifier) {
@@ -782,10 +740,7 @@ public class EntityTurtle extends EntityModAnimal {
         }
     }
 
-    /**
-     * TurtleGoToWaterGoal: water blocks two under its feet within 24 (MoveToBlockGoal, verticalSearchStart -1); gives up
-     * after 1200 ticks, its path again every 160.
-     */
+    /** Heads for water within 24 blocks. */
     private final class TurtleGoToWaterGoal extends Goals.MoveToBlock {
 
         TurtleGoToWaterGoal(double speedModifier) {
@@ -819,10 +774,7 @@ public class EntityTurtle extends EntityModAnimal {
         }
     }
 
-    /**
-     * TurtleGoHomeGoal: an adult with an egg, or one time in 350 one farther than 64 from home; it heads there in
-     * steps (16 toward it, then 8 more widely; out of 16 of it, by water), until within 7, stuck, or 600 ticks near.
-     */
+    /** Heads home when carrying an egg, or now and then when far away. */
     private final class TurtleGoHomeGoal extends Goal {
 
         private final double speedModifier;
@@ -891,10 +843,7 @@ public class EntityTurtle extends EntityModAnimal {
         }
     }
 
-    /**
-     * TurtleTravelGoal: in water, not going home and without an egg, it picks a place up to 512 away (4 up or down,
-     * not above the sea) and heads there in steps while the chunks 34 around the next are loaded.
-     */
+    /** Travels far through water when not heading home. */
     private final class TurtleTravelGoal extends Goal {
 
         private final double speedModifier;

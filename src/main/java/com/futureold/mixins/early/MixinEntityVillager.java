@@ -27,13 +27,7 @@ import com.futureold.trade.Merchant;
 import com.futureold.trade.MerchantOffer;
 import com.futureold.trade.MerchantOffers;
 
-/**
- * 26.3's villager on 1.7.10's (entity/Villagers): its VillagerData and head shake in its watcher, its trading with 26.3's
- * screen in place of 1.7.10's (Merchant), its save, its sounds and name, its gossip of being hurt (1.7.10's angry
- * particles only with 26.3's), what it tells when dying, a bred or egg-spawned villager's data, lightning's witch. Not a
- * villager of another mod's profession, which stays 1.7.10's. Its size and eyes: MixinEntityAgeable,
- * MixinEntityLivingBase; its brain (26.3's, 1.7.10's tasks gone): entity/VillagerAi.
- */
+/** 26.3 villager data, trading, saving, sounds and gossip on vanilla villagers. */
 @Mixin(EntityVillager.class)
 public abstract class MixinEntityVillager extends EntityAgeable implements Villagers.Holder, Merchant,
     com.futureold.entity.ai.AiMob, com.futureold.entity.ai.brain.BrainMob,
@@ -65,10 +59,7 @@ public abstract class MixinEntityVillager extends EntityAgeable implements Villa
         return this.futureold$state;
     }
 
-    /**
-     * Its AI of the port (AbstractVillager, Villager: a path may open doors and swim, 48 long; fire beside a path costs
-     * 16, fire is not walked into).
-     */
+    /** Sets up the ported AI and navigation. */
     @Inject(method = "<init>(Lnet/minecraft/world/World;I)V", at = @At("RETURN"))
     private void futureold$init(World world, int profession, CallbackInfo ci) {
         com.futureold.entity.ai.MobAi ai = new com.futureold.entity.ai.MobAi(this);
@@ -99,19 +90,13 @@ public abstract class MixinEntityVillager extends EntityAgeable implements Villa
         return Villagers.wantsToPickUp(futureold$self(), stack);
     }
 
-    /**
-     * Villager's setCanPickUpLoot(true), for GoToWantedItem; 1.7.10's flag stays off, its items picked up into its
-     * inventory by Villagers.pickUpItems.
-     */
+    /** Lets it pick up items into its own inventory. */
     @Override
     public boolean picksUpLoot() {
         return true;
     }
 
-    /**
-     * Mob.serverAiStep with its brain (customServerAiStep) in place of 1.7.10's tasks, then 1.7.10's village keeping
-     * (its home area let go: 26.3's villagers keep to the village by their brain); asleep, it does not move.
-     */
+    /** Runs the brain instead of 1.7.10's tasks; doesn't move while asleep. */
     @Override
     protected void updateAITasks() {
         if (Villagers.foreign(this)) {

@@ -14,12 +14,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityPanda;
 
-/**
- * 26.3's PandaRenderer (an AgeableMobRenderer, shadow 0.9, halved for a baby): the adult or baby model and texture of
- * its personality; rolling it turns over forward in four quarters, sitting it rises onto its back (scared, shaking),
- * on its back it lies over; PandaHoldsItemLayer: what it holds before its mouth while it sits (not scared), bobbing
- * as it eats, drawn as a ground item (ItemDisplayContext.GROUND: half size, 2 up).
- */
+/** Panda renderer: personality texture, roll, sit and lie poses, and the item it eats. */
 public class RenderPanda extends RenderLiving {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[EntityPanda.Gene.values().length];

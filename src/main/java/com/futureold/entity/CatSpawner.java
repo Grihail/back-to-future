@@ -15,13 +15,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's CatSpawner, the overworld's (with mob spawning on): once a minute, at a random player's height 8 to 31 away
- * from them (where a creature could stand), a cat near a village (CustomSpawners26.isCloseToVillage) with more than 4
- * homes within 48 (occupied beds of entity/Pois; in 1.7.10's village with fewer, its doors) and fewer than 5 cats
- * within 48 (8 up and down), or in a swamp hut with no cat within 16 (kept). As in 26.3, the cat's coat is chosen before it is
- * put in its place.
- */
+/** Cat spawner: once a minute a cat near a village with enough beds or in a swamp hut. */
 public final class CatSpawner {
 
     private int nextTick;
@@ -108,10 +102,7 @@ public final class CatSpawner {
         world.spawnEntityInWorld(cat);
     }
 
-    /**
-     * In a swamp hut (cats_spawn_in): 26.3's in the world "Default (26.3)", else where the world spawns only witches
-     * (1.7.10's scattered feature's list).
-     */
+    /** Whether the spot is in a swamp hut. */
     public static boolean inSwampHut(World world, int x, int y, int z) {
         if (world.isRemote) {
             return false;

@@ -20,14 +20,7 @@ import net.minecraftforge.client.event.sound.PlaySoundEvent17;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's RidingEntitySoundInstance (LocalPlayer.startRiding, no attenuation): the sound of its rider's ride, 5 times its
- * speed (clamped to 1) once it moves at 0.01, silent at rest or out of its medium, until they get off. A nautilus's
- * (getRidingSound: entity.nautilus.riding, a zombie nautilus's entity.zombie_nautilus.riding) plays under water only, a happy ghast's (entity.happy_ghast.riding, from any of its places)
- * out of water only. A minecart's (RidingMinecartSoundInstance) is 0.75 times its horizontal speed, entity.minecart.inside
- * while its rider's eyes are out of water, entity.minecart.inside.underwater while in: they stand for 1.7.10's
- * MovingSoundMinecartRiding, which is not played. 1.7.10 starts no sound at volume 0: it starts at 1e-4.
- */
+/** The rider's riding sound by vehicle speed: nautilus under water, happy ghast out of it, minecart. */
 public final class RidingEntitySound extends MovingSound {
 
     private final EntityPlayer player;

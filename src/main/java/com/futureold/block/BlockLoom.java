@@ -25,11 +25,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The loom, as 26.3's LoomBlock and LoomMenu: a banner, a dye and maybe a pattern item; the pattern chosen (from those
- * needing no item, or the pattern item's) is added as a layer in the dye's color, up to 6. Taking the result uses the
- * banner and the dye, not the pattern item. Meta: facing south, west, north, east.
- */
+/** Loom: adds a banner pattern layer in the dye's color, up to 6; meta is the facing. */
 public class BlockLoom extends Block implements BakedModels.Holder {
 
     public static final int GUI = 5;

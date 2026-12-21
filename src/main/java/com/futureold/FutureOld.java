@@ -448,8 +448,7 @@ public class FutureOld {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        // 26.3's copper horse armor in the chests (vanilla's tables are filled by now)
-        // (the nether fortress's: MixinNetherBridgePiece)
+        // 26.3's copper horse armor in vanilla's chest loot (the nether fortress's is MixinNetherBridgePiece).
         com.futureold.item.ItemModHorseArmor.addLoot(
             ModItems.stack("copper_horse_armor", 1)
                 .getItem());

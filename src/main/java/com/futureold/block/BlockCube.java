@@ -29,11 +29,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Full blocks: up to 16 per id, each with its own sprite per face (down, up, north, south, west, east). Glazed
- * terracotta holds 4 per id, the low 2 bits of the meta being its facing (south, west, north, east), with the sprites
- * of each facing turned in advance by the generator.
- */
+/** Full blocks, up to 16 per id, with a sprite per face; glazed terracotta packs 4 facings per id. */
 public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable {
 
     private final Variants variants;
@@ -107,10 +103,7 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
         return this.variants.get(meta).id.endsWith("coral_block");
     }
 
-    /**
-     * 26.3's animateTick of crying obsidian (a tear 1 time in 5) and wet sponge: a drop on a random face but the top,
-     * where nothing full covers it.
-     */
+    /** Crying obsidian and wet sponge drip from a random uncovered side face. */
     @Override
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
     public void randomDisplayTick(World world, int x, int y, int z, Random random) {
@@ -171,11 +164,7 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
         }
     }
 
-    /**
-     * 26.3's useItemOn: dust on the client, lit on the server. 26.3 lets the item act only when it places a block (a
-     * BlockItem); 1.7.10's items that place one are not all ItemBlock (redstone, repeaters, signs, doors...), so an
-     * item always acts, as on 1.7.10's redstone ore; only an empty hand takes the click (and swings).
-     */
+    /** Redstone ore: any item still gets used; an empty hand lights the ore and swings. */
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
         float hitY, float hitZ) {
@@ -353,8 +342,7 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
         return super.getCollisionBoundingBoxFromPool(world, x, y, z);
     }
 
-    // ------------------------------------------------------------------ see-through blocks (copper grate, tinted
-    // glass)
+    // see-through blocks (copper grate, tinted glass)
 
     @Override
     public boolean isOpaqueCube() {

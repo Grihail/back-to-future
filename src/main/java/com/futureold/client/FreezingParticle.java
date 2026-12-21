@@ -10,11 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.4's FreezingParticle (opaque, alpha-cut): one of the freezing_0 to 5 sprites, 0.81 of a particle's size; it drifts
- * off slowly, falls (0.003 a tick, 0.14 at most), spins less and less (its roll by pi times its spin speed twice a
- * tick, e^(-age / 8) of it), lives 32 / (0.2 to 1) ticks times 0.9 (10 at least), landed 20 ticks more.
- */
+/** Freezing particle: a small snowflake that drifts, falls slowly and spins down. */
 final class FreezingParticle extends EntityFX {
 
     private static ResourceLocation[] sprites;

@@ -25,12 +25,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Sea pickles, as 26.3's SeaPickleBlock: 1 to 4 in a block (meta: count - 1); in water they shine (light 6, 9, 12,
- * 15), out of it they are dead and dark (meta | 4, kept up to date from the water in its cell, waterlog/Waterlog). Using
- * one on them adds one; bone meal on living ones on a coral block makes four of them and spreads more over the coral
- * blocks around. They stand on anything with a top face and drop as many as they are.
- */
+/** Sea pickles: 1 to 4 per block, glow in water, spread on coral with bone meal. */
 public class BlockSeaPickle extends Block implements IGrowable, BakedModels.Holder {
 
     static final int DEAD = 4;
@@ -99,11 +94,7 @@ public class BlockSeaPickle extends Block implements IGrowable, BakedModels.Hold
         return (meta(world, x, y, z) & DEAD) == 0 ? 3 : 0;
     }
 
-    /**
-     * The meta there, or 0 (one living pickle, as generated ones are) while the chunk is not in the world: a chunk that
-     * is being made asks for its blocks' light opacity with the world (Chunk.generateSkylightMap), and the world would
-     * make that same chunk again, and again, to a StackOverflowError.
-     */
+    /** Meta at the spot, or 0 while the chunk is still generating, to avoid regenerating it recursively. */
     private static int meta(IBlockAccess world, int x, int y, int z) {
         if (world instanceof World && !((World) world).getChunkProvider()
             .chunkExists(x >> 4, z >> 4)) {
@@ -257,10 +248,7 @@ public class BlockSeaPickle extends Block implements IGrowable, BakedModels.Hold
             super(block);
         }
 
-        /**
-         * The sea pickles one more goes to: the ones clicked, else the ones beside the face clicked (as 26.3, where the
-         * place of a click on the block under them is theirs); null when neither has room.
-         */
+        /** Where one more pickle goes: the clicked ones, else beside the clicked face; null if no room. */
         private int[] target(World world, int x, int y, int z, int side) {
             Block pickle = this.field_150939_a;
             if (world.getBlock(x, y, z) == pickle) {
@@ -274,10 +262,7 @@ public class BlockSeaPickle extends Block implements IGrowable, BakedModels.Hold
                 : null;
         }
 
-        /**
-         * The client asks this before sending a click on a block: vanilla's would look for room beside the sea pickles
-         * (there is none on top of them), and the click would not reach the server.
-         */
+        /** Lets the client send a click on sea pickles to the server, as vanilla finds no room on top of them. */
         @Override
         @SideOnly(Side.CLIENT)
         public boolean func_150936_a(World world, int x, int y, int z, int side, EntityPlayer player, ItemStack stack) {

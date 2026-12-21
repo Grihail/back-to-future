@@ -25,13 +25,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's vault (VaultBlock): a full block drawn from its model by facing, state and ominous (meta: facing south,
- * west, north, east | state << 2; ominous its tile's, so its models are keyed), facing whoever placed it; its light the
- * state's, strength 50, its own sound type; it drops nothing. Used with an item in hand while awake it tries that item
- * as its key ({@link Vault#tryInsertKey}). Its item of damage 1 is the ominous vault (the trial chambers' ominous
- * one: its key the ominous trial key, its loot reward_ominous), which 26.3 has only as a block in the world.
- */
+/** Vault: meta = facing | state << 2, ominous kept in the tile; using a key item tries to unlock it. */
 public class BlockVault extends Block implements BakedModels.Holder, BakedModels.Keyed {
 
     private final String name;

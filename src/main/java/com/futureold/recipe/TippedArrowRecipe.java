@@ -9,11 +9,7 @@ import net.minecraft.world.World;
 import com.futureold.item.ItemLingeringPotion;
 import com.futureold.item.ModItems;
 
-/**
- * 26.3's ImbueRecipe as recipe/tipped_arrow.json makes it (crafting_imbue): a full 3x3 grid, the lingering potion in
- * the middle (source), arrows all round (material), gives 8 tipped arrows of the potion (its damage, item/
- * ItemTippedArrow). The potion is used up (it has no remainder).
- */
+/** Tipped arrow recipe: eight arrows around a lingering potion. */
 public class TippedArrowRecipe implements IRecipe {
 
     @Override

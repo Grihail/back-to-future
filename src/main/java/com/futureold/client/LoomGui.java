@@ -20,11 +20,7 @@ import com.futureold.block.BannerPatterns;
 import com.futureold.block.BlockBanner;
 import com.futureold.block.BlockLoom;
 
-/**
- * The loom's screen, as 26.3's LoomScreen: the slots' empty pictures, the patterns (4 x 4, scrolled; each a flag's
- * front with the pattern white on gray, named in the dye's color), the result's flag, or the error sign when the banner
- * has all its layers.
- */
+/** Loom screen: pattern grid, result banner, or an error when the banner has all its layers. */
 final class LoomGui extends GuiContainer {
 
     private static final ResourceLocation BG = WorkstationGuis.texture("gui/container/loom");

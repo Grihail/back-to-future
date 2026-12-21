@@ -14,10 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.VanillaSounds;
 
-/**
- * 26.3's hurt and death sounds of 1.7.10's mobs and players where the server plays them (entity/VanillaSounds; the
- * client's own — MixinEntityLivingBaseSoundsClient), and the iron golem's cracking (IronGolem.hurtServer).
- */
+/** 26.3 hurt and death sounds for vanilla mobs and players on the server, plus iron golem cracking. */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBaseSounds {
 

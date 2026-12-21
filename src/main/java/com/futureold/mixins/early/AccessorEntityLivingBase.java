@@ -5,10 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-/**
- * EntityLivingBase's last hurt-by mob and its time (26.3's lastHurtByMob and lastHurtByMobTimestamp): damage that
- * angers no one puts them back (entity/NoAnger: a goat's ram, a wind charge's for no_anger_from_wind_charge mobs).
- */
+/** Accessor for the last mob that hurt this entity and when. */
 @Mixin(EntityLivingBase.class)
 public interface AccessorEntityLivingBase {
 

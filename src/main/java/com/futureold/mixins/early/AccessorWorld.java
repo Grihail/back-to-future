@@ -5,10 +5,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-/**
- * World.spawnHostileMobs: 26.3's level.isSpawningMonsters (the server's spawn-monsters, off in peaceful); its unloaded
- * entities (entity/DuplicateGuard).
- */
+/** Accessor for World's spawnHostileMobs and unloaded entities. */
 @Mixin(World.class)
 public interface AccessorWorld {
 

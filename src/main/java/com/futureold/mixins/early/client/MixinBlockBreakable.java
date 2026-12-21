@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.block.BlockBrittleIce;
 import com.futureold.block.BlockFrostedIce;
 
-/**
- * 26.4's IceBlock.skipRendering for 1.7.10's ice: no face against face_occluding_ice_blocks (ice, brittle ice, frosted
- * ice). Ice against ice 1.7.10 already hides (BlockBreakable); brittle and frosted ice are the mod's.
- */
+/** Ice hides its faces against other face_occluding_ice_blocks (brittle and frosted ice). */
 @Mixin(BlockBreakable.class)
 public abstract class MixinBlockBreakable {
 

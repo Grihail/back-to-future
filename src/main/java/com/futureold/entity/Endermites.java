@@ -6,11 +6,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
-/**
- * Where the endermite meets 1.7.10's game: ThrownEnderpearl's 1 in 20 endermite where the thrower stood (mixin
- * EntityEnderPearl.onImpact), and the enderman's NearestAttackableTargetGoal of endermites (mixin
- * EntityEnderman.findPlayerToAttack).
- */
+/** Endermite hooks into vanilla: spawning from ender pearls and endermen hunting them. */
 public final class Endermites {
 
     /** Enderman's follow range in 26.3 (createAttributes). */
@@ -18,10 +14,7 @@ public final class Endermites {
 
     private Endermites() {}
 
-    /**
-     * ThrownEnderpearl.onHit, before the player is moved: 5% of the time, while monsters may spawn (the server's
-     * spawn-monsters, not peaceful), an endermite at the thrower's place and look.
-     */
+    /** 5% chance to spawn an endermite where the pearl's thrower stood. */
     public static void fromPearl(World world, EntityLivingBase thrower, boolean spawnMonsters) {
         if (world.isRemote || !(thrower instanceof EntityPlayerMP)) {
             return;
@@ -38,12 +31,7 @@ public final class Endermites {
         }
     }
 
-    /**
-     * The enderman's NearestAttackableTargetGoal(Endermite, mustSee) when it has no player to attack: one check in 10
-     * (the goal's random interval, its every other tick by the old AI's every tick), the nearest live endermite in its
-     * box grown by 64 that it sees, within 64 of it. 1.7.10's enderman keeps a target until it is lost, so a player
-     * it stares at does not take the place of an endermite it hunts (26.3's goal of players comes first).
-     */
+    /** The nearest visible endermite within 64 for an enderman with no player to attack. */
     public static EntityEndermite target(EntityEnderman enderman) {
         if (enderman.getRNG()
             .nextInt(10) != 0) {

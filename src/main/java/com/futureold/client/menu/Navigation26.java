@@ -3,16 +3,7 @@ package com.futureold.client.menu;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 26.4's keyboard focus between a screen's elements (ContainerEventHandler.handleTabNavigation and
- * handleArrowNavigation, with ScreenRectangle's bounds), over the rectangles {x, y, w, h} of the elements in the
- * screen's order and whether each can take the focus now (AbstractWidget.nextFocusPath: visible and active). Tab goes
- * to the next that can, Shift+Tab to the one before, round (Screen clears the focus and starts again). An arrow looks
- * from the focused element's edge (ScreenRectangle.getBorder: the line of pixels just past it; without a focus, past
- * the screen's opposite edge) first at those that overlap it across the arrow and lie after it, nearest first and then
- * the leftmost (topmost for left and right), then at any whose near side lies after it, by the distance between the
- * sides' middles; none: the focus stays.
- */
+/** Keyboard focus movement between a screen's elements with Tab and the arrows, as in 26.4. */
 final class Navigation26 {
 
     static final int UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3;

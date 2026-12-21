@@ -15,11 +15,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.futureold.waterlog.client.ClientIndex;
 import com.futureold.waterlog.FluidKeys;
 
-/**
- * Vanilla chunk rendering (without Angelica): the fluid of a waterlogged cell is drawn in the translucent pass (1)
- * together with the block. The loop of {@code updateRenderer} reads each block once ({@code ChunkCache.getBlock});
- * the position is kept from there for the checks that follow. Client thread only.
- */
+/** Draws waterlogged fluid in the vanilla chunk renderer's translucent pass. */
 @Mixin(WorldRenderer.class)
 public abstract class MixinWorldRenderer {
 

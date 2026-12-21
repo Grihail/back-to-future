@@ -33,26 +33,7 @@ import com.futureold.entity.Glowing;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's bell: its stand drawn from its block models (BakedModels: bell_floor, bell_ceiling, bell_wall,
- * bell_between_walls), its body by its tile (client/BellRender), its item flat. Meta: facing (south, west, north,
- * east) | attachment << 2 (floor, ceiling, single wall, double wall); powered - which a meta has no room for - is the
- * tile's.
- * <ul>
- * <li>placed (getStateForPlacement): on a floor or under a ceiling turned to the placer; on a wall facing it, between
- * two walls when the other side holds too; where that does not stand, on the floor below or the ceiling;</li>
- * <li>it stands (canSurvive) on its support's face (a ceiling's middle); a wall that goes leaves it on the other
- * one of two, one that comes makes it between two; without support it drops (updateShape);</li>
- * <li>rung (attemptToRing: block.bell.use at 2, a block change vibration) by a hand or a projectile hitting its body
- * from a side it swings to (isProperHit: below 13/16 of the block, floor bells across their bar, wall bells along it,
- * hanging ones from any side), by a rising redstone signal and by a wind burst (TRIGGER_BLOCK);</li>
- * <li>ringing (BellBlockEntity): it swings 50 ticks; villagers within 32 hear it (HEARD_BELL_TIME of their
- * brains: entity/VillagerAi); with raiders within 32 it resonates (block.bell.resonate) and 40 ticks on the raiders within 48
- * glow 3 s (the clients see particles toward them);</li>
- * <li>a piston breaks it (PushReaction.POPPED); mobs path round it.</li>
- * </ul>
- * 1.7.10 has no bell-ringing statistic (Stats.BELL_RING) nor crumbling drawn on a tile's model.
- */
+/** Bell: stand from block models, swinging body from its tile; meta is facing | attachment << 2. */
 public class BlockBell extends BlockContainer implements BakedModels.Holder {
 
     public static final int FLOOR = 0, CEILING = 1, SINGLE_WALL = 2, DOUBLE_WALL = 3;
@@ -179,10 +160,7 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
         }
     }
 
-    /**
-     * getStateForPlacement on a side of a block (a horizontal facing for floors and ceilings, the placer's, set after
-     * by onBlockPlacedBy), or -1 where it cannot be placed.
-     */
+    /** Placement meta for the clicked side, or -1 if the bell cannot go there. */
     private static int placement(World world, int x, int y, int z, int side, int lookFacing) {
         if (side < 2) {
             int m = meta(lookFacing, side == 0 ? CEILING : FLOOR);
@@ -222,11 +200,7 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
         }
     }
 
-    /**
-     * updateShape (any neighbor: 1.7.10 does not say which) and neighborChanged: a lost support drops it (not a bell
-     * between two walls: it keeps to the other); between two walls with one gone it hangs on the other; on one wall
-     * with the far side now holding, between the two. A rising signal rings it; powered is kept.
-     */
+    /** Drops the bell without support, re-attaches it to walls and rings it on a rising signal. */
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, net.minecraft.block.Block neighbor) {
         if (world.isRemote) {
@@ -269,10 +243,7 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
 
     // ------------------------------------------------------------------ ringing
 
-    /**
-     * isProperHit: on a side, below 13/16 of it; a floor bell from across its bar, a wall bell from along it, a
-     * hanging one from any side.
-     */
+    /** True if the hit lands on a side the bell swings to. */
     private static boolean isProperHit(int meta, int side, double clickY) {
         if (side < 2 || clickY > 0.8124F) {
             return false;
@@ -337,10 +308,7 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
         attemptToRing(world, x, y, z, -1, null);
     }
 
-    /**
-     * attemptToRing (server): the tile swings toward the side hit (none: its facing's), block.bell.use at 2 and 1,
-     * a block change vibration by who rang it.
-     */
+    /** Rings the bell toward the hit side with sound and a vibration. */
     public static boolean attemptToRing(World world, int x, int y, int z, int side, Entity ringer) {
         TileEntity te = world.getTileEntity(x, y, z);
         if (world.isRemote || !(te instanceof Tile)) {
@@ -355,11 +323,7 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
 
     // ------------------------------------------------------------------ shapes
 
-    /**
-     * getShape: the bell (8 across 4 to 6 up, 6 across 6 to 13 up) and its holder: a floor's stand (whole across its
-     * bar, 8 deep), a ceiling's rod (2 across, 13 up), a wall's arm (2 across, 13 to 15 up, from the wall to 13 out)
-     * or a bar between the walls.
-     */
+    /** Collision boxes of the bell and its holder for a meta. */
     private static float[][] boxes(int meta) {
         float[][] bell = { { 4, 4, 4, 12, 6, 12 }, { 5, 6, 5, 11, 13, 11 } };
         int f = facing(meta);
@@ -520,10 +484,7 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
             return dx * dx + dy * dy + dz * dz < dist * dist;
         }
 
-        /**
-         * updateEntities: the living things within 48 (looked for again 60 ticks after the last time); on the server,
-         * those within 32 hear the bell (HEARD_BELL_TIME of their brains: villagers hide, entity/VillagerAi).
-         */
+        /** Finds living things nearby; on the server those within 32 hear the bell. */
         @SuppressWarnings("unchecked")
         private void updateEntities() {
             long now = this.worldObj.getTotalWorldTime();
@@ -558,10 +519,7 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
             return e.isEntityAlive() && closer(e, HIGHLIGHT_RAIDERS_RADIUS) && EntityTags.is(e, "raiders");
         }
 
-        /**
-         * showBellParticles (client): toward each raider within 48, a block out at the bell's middle height, 3 to 15
-         * colored effect swirls (fewer the more entities are near), their color going up by 5 from 0xFED639.
-         */
+        /** Draws colored swirls toward each raider near the ringing bell. */
         private void showBellParticles() {
             int color = 16700985;
             int nearbyRaiderCount = 0;

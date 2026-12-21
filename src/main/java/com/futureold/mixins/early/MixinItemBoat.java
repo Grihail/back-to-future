@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.item.ItemModBoat;
 
-/**
- * Vanilla's boat item is the oak boat: it puts the mod's oak boat as 26.3's BoatItem does (facing as the player, not
- * turned to the nearest side of the world as 1.7.10's ItemBoat does).
- */
+/** The vanilla boat item places the mod's oak boat facing the player. */
 @Mixin(ItemBoat.class)
 public abstract class MixinItemBoat {
 

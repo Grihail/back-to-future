@@ -24,18 +24,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 
-/**
- * 26.3's Raids: the raids of a dimension (its "raids" saved data, as 26.3's raids.dat: raids - each with its id -,
- * next_id, tick), ticked with it; the raids game rule (26.3's; on by default, added to a world that has it not) stops
- * them all. A raid is started or made stronger by a player's raid omen (createOrExtendRaid: at the middle of the
- * occupied places of the village within 64, else where the player was; not in the nether, whose dimension type cannot
- * start raids); it is the raid of a place within 96 blocks of its center (getRaidAt).
- * <p>
- * A village (ServerLevel.isVillage) is 26.3's - a section within 1 of one holding an occupied place of entity/Pois - or,
- * where the mod's villagers keep none (1.7.10's generated villages have no beds nor job sites), 1.7.10's
- * (VillageCollection) with villagers, within its radius. The statistics raid_trigger and raid_win are 26.3's among
- * 1.7.10's general ones.
- */
+/** The raids of a dimension, saved and ticked with it; the raids game rule stops them. */
 public final class Raids extends WorldSavedData {
 
     public static final String NAME = "raids";
@@ -166,10 +155,7 @@ public final class Raids extends WorldSavedData {
             .isEntityAlive() && raider.canJoinRaid() && raider.getNoActionTime() <= Raid.MAX_NO_ACTION_TIME;
     }
 
-    /**
-     * createOrExtendRaid: the raid at the middle of the occupied places of the village within 64 (else at the place),
-     * the one already there or a new one; before it starts or below level 5 it absorbs the player's raid omen.
-     */
+    /** Starts or extends the raid at the village near the player, absorbing their raid omen. */
     public Raid createOrExtendRaid(EntityPlayerMP player, int x, int y, int z) {
         World world = player.worldObj;
         if (!raidsEnabled(world) || world.provider.dimensionId == -1
@@ -231,10 +217,7 @@ public final class Raids extends WorldSavedData {
         return getRaidAt(world, x, y, z) != null;
     }
 
-    /**
-     * ServerLevel.isVillage: 26.3's (entity/Pois.isVillage), or 1.7.10's village with villagers within its radius
-     * (see the class).
-     */
+    /** True if this is a village by 26.3's POIs or a 1.7.10 village with villagers. */
     public static boolean isVillage(World world, int x, int y, int z) {
         if (Pois.isVillage(world, x, y, z)) {
             return true;

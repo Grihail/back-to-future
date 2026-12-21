@@ -16,12 +16,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.EntityWanderingTrader;
 import com.futureold.entity.Villagers;
 
-/**
- * 26.3's VillagerRenderer (1.7.10's villager: its base skin, a baby's own model and skin, the type, profession and level
- * layers of client/VillagerLayers, half the shadow for a baby) and WanderingTraderRenderer (its skin), both with
- * CrossedArmsItemLayer: what it holds drawn in its crossed arms as on the ground. A villager of another mod's
- * profession is drawn by 1.7.10's renderer.
- */
+/** Villager and wandering trader renderer with type, profession and level layers and the crossed-arms item. */
 public class RenderVillager26 extends RenderLiving {
 
     private static final ResourceLocation VILLAGER = texture("villager/villager");

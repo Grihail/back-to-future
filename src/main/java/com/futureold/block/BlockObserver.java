@@ -19,11 +19,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The observer, as 26.3's ObserverBlock (meta: facing, 1.7.10's sides | 8 powered): a change of the block before its
- * face (any change the clients are told of: {@link #changed}) makes it, 2 ticks later, give strong power out of its
- * back for 2 ticks. Placed, it faces the way the placer looks. A full block that does not conduct power.
- */
+/** Observer: a change in front of its face gives a 2-tick strong pulse from its back 2 ticks later. */
 public class BlockObserver extends Block implements BakedModels.Holder {
 
     private static final int POWERED = 8;
@@ -88,10 +84,7 @@ public class BlockObserver extends Block implements BakedModels.Holder {
 
     // ------------------------------------------------------------------ watching
 
-    /**
-     * A block changed (the server tells its clients: Vibrations' world listener): the observers facing it start their
-     * signal, unless powered or already about to (1.7.10 schedules a block's tick once).
-     */
+    /** A block changed: observers facing it start their pulse unless already powered or scheduled. */
     public static void changed(World world, int x, int y, int z) {
         for (int f = 0; f < 6; f++) {
             int ox = x - Facing.offsetsXForSide[f];
@@ -111,11 +104,7 @@ public class BlockObserver extends Block implements BakedModels.Holder {
         }
     }
 
-    /**
-     * Set down by a piston (MixinTileEntityPiston) with the meta it moved with: 26.3 places a moved block through
-     * updateFromNeighbourShapes, whose updateShape from its face starts an observer's signal, as flying machines need;
-     * one that moved powered starts none (it is put out on landing instead, onBlockAdded).
-     */
+    /** Set down by a piston: starts the pulse like 26.3 does, unless it moved powered. */
     public static void landed(World world, int x, int y, int z, int movedMeta) {
         Block b = world.getBlock(x, y, z);
         if (b instanceof BlockObserver && (movedMeta & POWERED) == 0) {
@@ -181,10 +170,7 @@ public class BlockObserver extends Block implements BakedModels.Holder {
         return isProvidingWeakPower(world, x, y, z, side);
     }
 
-    /**
-     * Redstone dust leads only into its back (shouldRedstoneWireConnectTo): side is where the observer lies from the
-     * dust, as 1.7.10's Direction (0 south, 1 west, 2 north, 3 east), the observer's facing that way.
-     */
+    /** Redstone dust connects only to its back. */
     @Override
     public boolean canConnectRedstone(IBlockAccess world, int x, int y, int z, int side) {
         return side >= 0 && side < 4 && new int[] { 3, 4, 2, 5 }[side] == facing(world.getBlockMetadata(x, y, z));

@@ -24,13 +24,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The ender dragon's head and the piglin's, as 26.3's skulls of the dragon and the piglin (SkullBlock,
- * PiglinWallSkullBlock): on a floor in 16 turns (meta), on a wall (meta: facing south, west, north, east); powered by
- * redstone the dragon opens and shuts its mouth, the piglin flaps its ears (the {@link Tile} counts the ticks). The
- * piglin's is wider (10 by 8, on a wall 10 wide). Drawn by the client's block entity renderer; worn on the head; over a
- * note block it imitates its mob (block/NoteBlocks).
- */
+/** Ender dragon and piglin heads: on floor or wall, animate when powered, worn on the head, imitated by note blocks. */
 public class BlockDragonHead extends Block implements ITileEntityProvider {
 
     private final boolean wall;
@@ -90,8 +84,7 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
     @Override
     public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
         float p = 1.0F / 16;
-        // SkullBlock: 8 wide (the piglin's 10: SHAPE_PIGLIN), 8 high; on a wall 8 wide and high from its middle (the
-        // piglin's 10 wide), 8 out from the wall
+        // head size: 8 wide (piglin 10), 8 high; on a wall 8 out from it
         float a = (this.piglin ? 3 : 4) * p;
         float b = 1.0F - a;
         if (!this.wall) {
@@ -145,10 +138,7 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
         public boolean animating;
         public int ticks;
 
-        /**
-         * The head reaches past its block (its jaw a block and a half long): drawn while any of it is in view, not only
-         * the block (vanilla's box for a tile), else it vanishes when the block leaves the screen.
-         */
+        /** The head reaches past its block, so it stays drawn while any part of it is in view. */
         @Override
         @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
         public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
@@ -176,10 +166,7 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
         }
     }
 
-    /**
-     * The item (of either head): on a floor it turns to face the player (16 turns), against a side it hangs on the
-     * wall; it is worn on the head.
-     */
+    /** Head item: faces the player on a floor, hangs on a wall, worn on the head. */
     public static class ItemDragonHead extends ItemBlock {
 
         /** Clicked side (north, south, west, east) -> the wall head's facing (south 0, west 1, north 2, east 3). */

@@ -12,16 +12,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 
-/**
- * 26.4's options screen (OptionsScreen: HeaderAndFooterLayout 61 and 33) over 1.7.10's GuiOptions
- * (MixinGuiOptions): its buttons, ids and actions stay. The header has the title and, 8 under it, 26.4's row of
- * 150-wide buttons (8 apart) with only the field of view slider (Slider26), in the middle: 1.7.10 has no Online...,
- * and its difficulty is hidden (the world's own is the world options', WorldOptions26, as 26.4); the contents, 30 under the header (or higher when the screen is
- * short), are 26.4's grid of two columns (150-wide buttons, 4 to each side and 4 under) with 1.7.10's buttons in
- * their 26.4 places — Super Secret Settings in Skin Customization's, Broadcast Settings in Accessibility's, Snooper
- * Settings in Telemetry's, Credits' empty; Done (200) in the footer. Escape saves the options and goes back to the
- * screen before (in a world, the pause menu), as 26.4.
- */
+/** 26.4's options screen over GuiOptions: its buttons laid out in 26.4's places. */
 public final class Options26 extends Screen26 {
 
     private static final int HEADER = 61, FOOTER = 33;

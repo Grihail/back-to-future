@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.entity.Elytra;
 import com.futureold.item.ItemSpear;
 
-/**
- * Jump pressed in the air starts gliding on elytra (LocalPlayer.aiStep): checked after the creative flight's toggle
- * (right before the horse's jump), with the jump key and the flight as they were at the start of the tick.
- */
+/** Jump in the air starts elytra gliding, checked after the creative flight toggle. */
 @Mixin(EntityPlayerSP.class)
 public abstract class MixinEntityPlayerSP {
 
@@ -32,10 +29,7 @@ public abstract class MixinEntityPlayerSP {
         this.futureold$wasFlying = self.capabilities.isFlying;
     }
 
-    /**
-     * Swift Sneak (LocalPlayer.modifyInput: the sneaking speed while moving slowly), once the movement input is read
-     * (item/ModEnchantments.scaleSneakInput).
-     */
+    /** Applies Swift Sneak to the movement input. */
     @Inject(
         method = "onLivingUpdate",
         at = @At(
@@ -47,11 +41,7 @@ public abstract class MixinEntityPlayerSP {
         com.futureold.item.ModEnchantments.scaleSneakInput(self, self.movementInput);
     }
 
-    /**
-     * A spear's charge neither slows its holder nor stops the sprint (26.3's spears: UseEffects(canSprint true, speed
-     * multiplier 1)): onLivingUpdate's checks of the item in use (the slowdown to 0.2, the sprint's start) do not see
-     * it. The charge's damage comes from the speed, which 1.7.10's slowdown kept under every threshold.
-     */
+    /** A spear's charge does not slow its holder or stop sprinting. */
     @Redirect(
         method = "onLivingUpdate",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;isUsingItem()Z"))
@@ -75,10 +65,7 @@ public abstract class MixinEntityPlayerSP {
             this.futureold$wasFlying != self.capabilities.isFlying);
     }
 
-    /**
-     * A saddled nautilus and camel are ridden with 1.7.10's horse jump bar (26.3's PlayerRideableJumping): its charge, shown in
-     * place of the experience bar, is sent on letting go (action 6: the dash, MixinNetHandlerPlayServer).
-     */
+    /** A saddled nautilus or camel uses the horse jump bar for its dash. */
     @Inject(method = "isRidingHorse", at = @At("HEAD"), cancellable = true)
     private void futureold$nautilusJump(
         org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {

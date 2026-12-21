@@ -20,18 +20,7 @@ import com.futureold.block.Vibrations;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's leads (Leashable, Entity.interact) beyond 1.7.10's, all entities':
- * <ul>
- * <li>a sneaking player's click on a mob that may be leashed (alive, not a baby) ties to it the mobs and boats
- * ({@link EntityModBoat}) leashed to the player within 32 that may be (within their snap distance), with the lead's
- * tied sound;</li>
- * <li>shears on an entity cut every lead to and from it (dropping them, the shears' snip) before anything else;</li>
- * <li>the elastic lead ({@link Elastic}, the happy ghast's): pulled back by a spring past its elastic distance less both
- * widths, broken past its snap distance (MixinEntityCreature puts it in place of 1.7.10's pull).</li>
- * </ul>
- * Other mobs keep 1.7.10's lead (pulled past 6, broken past 10).
- */
+/** Lead mechanics beyond 1.7.10's: tying leashed mobs to a mob, cutting with shears, elastic leads. */
 public final class Leashes {
 
     /** Leashable's elastic lead, the mob's own distances. */
@@ -66,10 +55,7 @@ public final class Leashes {
         return e instanceof EntityHappyGhast;
     }
 
-    /**
-     * canBeLeashed: 1.7.10's allowLeashing, which is false for one already leashed; such a one by 26.3's rule (not a
-     * monster).
-     */
+    /** Whether it can be leashed, allowing an already leashed non-monster. */
     static boolean canBeLeashed(EntityLiving e) {
         return e.getLeashed() ? !(e instanceof net.minecraft.entity.monster.IMob) : e.allowLeashing();
     }
@@ -134,8 +120,7 @@ public final class Leashes {
                 return;
             }
         }
-        // Not 26.3's: the other way round, a happy ghast the player leads tied to the boat clicked, the player's lead
-        // passing to the boat (the nearest within the boat's snap distance to it)
+        // Not 26.3: sneak-clicking a boat ties the happy ghast the player leads to it
         if (!target.worldObj.isRemote && player.isSneaking() && target instanceof EntityModBoat
             && !(((EntityModBoat) target).leashHolder() instanceof EntityPlayer)) {
             EntityModBoat boat = (EntityModBoat) target;
@@ -229,11 +214,7 @@ public final class Leashes {
     private static final double[] ENTITY_ATTACHMENT_POINT = { 0.0D, 0.5D, 0.5D };
     private static final double[] LEASHER_ATTACHMENT_POINT = { 0.0D, 0.5D, 0.0D };
 
-    /**
-     * Leashable.tickLeash of an elastic one (after 1.7.10's own, which keeps or drops a lead whose holder is gone):
-     * past its snap distance the lead breaks (its sound at the holder); past its elastic distance less both widths the
-     * spring pulls it (and turns it); its turn slows.
-     */
+    /** Elastic lead tick: breaks past snap distance, a spring pulls it past elastic distance. */
     public static void tickElastic(EntityLiving entity) {
         Elastic elastic = (Elastic) entity;
         Entity holder = entity.getLeashedToEntity();
@@ -270,10 +251,7 @@ public final class Leashes {
         return e.isInWater() || e.handleLavaMovement() ? 0.8F : 0.91F;
     }
 
-    /**
-     * getKnownMovement: a player's by its moves (the client moves it), others' their motion; a knot none. On a client
-     * (a boat its own player steers) another entity's by its moves too: the server sends where it is, not its motion.
-     */
+    /** Known movement of an entity, by its moves for players and remote entities, else its motion. */
     private static double[] knownMovement(Entity e) {
         if (e instanceof EntityLeashKnot) {
             return new double[3];
@@ -295,10 +273,7 @@ public final class Leashes {
     private static final double[][] SHARED_QUAD_ATTACHMENT_POINTS = { { -0.5D, 0.5D, 0.5D }, { -0.5D, 0.5D, -0.5D },
         { 0.5D, 0.5D, -0.5D }, { 0.5D, 0.5D, 0.5D } };
 
-    /**
-     * checkElasticInteractions: the damped spring's force and torque of each connection (four between a quad leashed
-     * one and a quad holder, their sum then a quarter), added to its motion and turn.
-     */
+    /** Applies the elastic lead's spring force and torque to the leashed entity. */
     static boolean checkElasticInteractions(Entity entity, Elastic elastic, Entity holder) {
         boolean quad = supportQuadLeashAsHolder(holder) && supportQuadLeash(entity);
         double[][] mine = quad ? SHARED_QUAD_ATTACHMENT_POINTS : new double[][] { ENTITY_ATTACHMENT_POINT };

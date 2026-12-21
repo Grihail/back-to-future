@@ -12,12 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityGlowSquid;
 
-/**
- * 26.3's SquidRenderer and GlowSquidRenderer for 1.7.10's squid and the glow squid: the adult's model or the baby's
- * (AgeableMobRenderer), their textures (entity/squid/[glow_]squid[_baby]), shadow 0.7 (a baby's half: MobRenderer's
- * age scale); setupRotations: the body turned, tipped by xBodyRot and spun by zBodyRot about its middle, no death
- * fall (1.7.10's squidPitch and squidYaw). A glow squid's light is its own (EntityGlowSquid.getBrightnessForRender).
- */
+/** Squid and glow squid renderer, adult and baby. */
 public class RenderSquid extends RenderLiving {
 
     private static final ResourceLocation SQUID = texture("squid");

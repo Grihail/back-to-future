@@ -4,11 +4,7 @@ import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's level event 1505 (PARTICLES_AND_SOUND_PLANT_GROWTH): bone meal that took, by a player, a dispenser or a
- * farmer, shows 1.7.10's growth particles (its event 2005, which the mod also uses for particles alone: the composter,
- * the bee, the turtle egg) and sounds item.bone_meal.use at the block's middle.
- */
+/** Bone meal growth particles plus the bone meal sound. */
 public final class BoneMealSounds {
 
     private BoneMealSounds() {}

@@ -17,19 +17,7 @@ import com.futureold.compat.Height;
 
 import cpw.mods.fml.common.Loader;
 
-/**
- * 26.3's chunk fade (Options.chunkSectionFadeInTime, SectionRenderDispatcher.RenderSection.getVisibility): a section
- * of the world is drawn mixed into the fog's color when it is first built, clear in the set time (0.75 s; 0 — at
- * once), counted from its first build in its place (built again, it does not fade again). Within 16 blocks of the
- * eye it is always clear, from 16 to 32 the fade comes in (terrain.vsh). Entities and block entities of a section are
- * drawn once it is 0.3 clear (LevelExtractor.isEntityVisible, extractVisibleBlockEntities), those above and below the
- * world always.
- *
- * <p>
- * The drawing: without Angelica the mod's terrain program ({@link TerrainShader}, sections' times put in their display
- * lists — MixinWorldRenderer); with it Celeritas's own chunk fade (its sections' load times), switched on by the
- * mod's patch of its shaders (compat/angelica). Both tell this class when a section was built, for the entities.
- */
+/** Chunk fade: a newly built section fades in from the fog color over the set time. */
 public final class ChunkFade {
 
     /** 26.3's slider: 0..40 steps of 1/20 s. */
@@ -50,10 +38,7 @@ public final class ChunkFade {
         return angelica;
     }
 
-    /**
-     * The option of the vanilla video settings (GuiVideoSettings, MixinGameSettingsChunkFade): its own
-     * GameSettings.Options, made when first asked for (vanilla's switches never see it: the mixin answers first).
-     */
+    /** The chunk fade option in the vanilla video settings. */
     public static final class Option {
 
         public static final GameSettings.Options OPTION = EnumHelper.addEnum(
@@ -135,10 +120,7 @@ public final class ChunkFade {
         BUILT.clear();
     }
 
-    /**
-     * How clear a section is (26.3's getVisibility), 1 for one the mod knows nothing of (26.3 hides what is not built;
-     * here a section another renderer never told about stays drawn).
-     */
+    /** How clear a section is, 1 for one the mod knows nothing of. */
     public static float visibility(int sectionX, int sectionY, int sectionZ) {
         Long when = BUILT.get(key(sectionX, sectionY, sectionZ));
         float fade = fadeMs();

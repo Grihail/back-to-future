@@ -16,11 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.item.FireResistant;
 
-/**
- * 26.3's fire-resistant items (item/FireResistant) lying in the world: immune to fire and lava (ItemEntity.fireImmune),
- * not burning, and in lava they rise slowly with its drag (setUnderLavaMovement: 0.95 across, +0.0005 up while slower
- * than 0.06) instead of falling, without 1.7.10's hop and fizz out of lava.
- */
+/** Fire-resistant items don't burn and float up in lava. */
 @Mixin(EntityItem.class)
 public abstract class MixinEntityItem extends Entity {
 

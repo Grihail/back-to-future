@@ -9,13 +9,7 @@ import net.minecraft.client.resources.I18n;
 
 import org.lwjgl.input.Keyboard;
 
-/**
- * 26.4's TelemetryInfoScreen over 1.7.10's snooper settings (GuiSnooper, from the end of its initGui): a header of 81
- * with the title and the description in a block in its middle, a scroll area (AbstractTextAreaWidget: text_field
- * nine_slice, highlighted when focused, 4 inside, the scroll bar right of it) with 1.7.10's keys and values, and the
- * footer's row: 1.7.10's sending toggle on the place of 26.4's Show Data and Done. The buttons keep 1.7.10's ids, texts
- * and actions.
- */
+/** 26.4-style telemetry screen on top of 1.7.10's snooper settings. */
 public class Snooper26 extends Screen26 {
 
     private static final int HEADER = 81, FOOTER = 33, PADDING = 4, ROW = 10, SCROLL_RATE = 9;
@@ -38,10 +32,7 @@ public class Snooper26 extends Screen26 {
         this.values = values;
     }
 
-    /**
-     * initGui's end: 1.7.10's toggle (id 1) and Done (id 2) made 26.4's in the footer. Returns the new toggle, whose
-     * text 1.7.10's actionPerformed updates.
-     */
+    /** Moves 1.7.10's toggle and Done buttons into the footer; returns the new toggle. */
     @SuppressWarnings("unchecked")
     public GuiButton init(List<GuiButton> buttons, int width, int height) {
         this.buttons = buttons;

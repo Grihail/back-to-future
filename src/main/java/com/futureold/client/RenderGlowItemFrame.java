@@ -12,12 +12,7 @@ import com.futureold.entity.EntityGlowItemFrame;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The glow item frame: vanilla's renderer with the back of 26.3's glow_item_frame (the wood is birch planks in both);
- * its item at full light, a map at 15728850 (ItemFrameRenderer.getLightCoords: the lightmap's block 210, sky 240),
- * flat ones too (client/RenderFlatFrame draws them with this). The frame's own light is the entity's
- * (EntityGlowItemFrame.getBrightnessForRender).
- */
+/** Glow item frame: the glow back texture and its item drawn at full light. */
 public final class RenderGlowItemFrame extends RenderItemFrame {
 
     @Override

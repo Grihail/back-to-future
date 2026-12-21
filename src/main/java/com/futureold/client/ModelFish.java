@@ -52,10 +52,7 @@ final class ModelFish {
         }
     }
 
-    /**
-     * SalmonModel, at a size (the small and large ones: MeshTransformer.scaling, the whole scaled about its feet):
-     * its back half wags (more and faster out of water).
-     */
+    /** Salmon model at a size; its back half wags, more out of water. */
     static final class Salmon extends ModelBase {
 
         private final ModelPart root;

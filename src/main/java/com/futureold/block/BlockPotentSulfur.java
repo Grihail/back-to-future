@@ -26,12 +26,7 @@ import com.futureold.content.Spec;
 import com.futureold.entity.EntityModBoat;
 import com.futureold.worldgen.world.level.levelgen.XoroshiroRandomSource;
 
-/**
- * 26.3's PotentSulfurBlock and PotentSulfurBlockEntity. Its state (dry, wet, dormant, erupting, continuous) is the meta:
- * dry the variant's, the others each a row of its own ({@code special} "potent_sulfur:<state>", no item). With a water
- * source above it lets out bubbles and, out of the water, noxious gas that gives nausea; over a magma block it erupts
- * by a countdown from the world's seed and its place, over a lava source all the time, lifting the entities above.
- */
+/** Potent sulfur: state in meta; bubbles and nausea gas under water, geyser over magma or lava. */
 public class BlockPotentSulfur extends BlockCube {
 
     public static final int DRY = 0, WET = 1, DORMANT = 2, ERUPTING = 3, CONTINUOUS = 4;
@@ -165,8 +160,7 @@ public class BlockPotentSulfur extends BlockCube {
     @Override
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
     public void randomDisplayTick(World world, int x, int y, int z, Random random) {
-        // The client makes a block's tile entity when something asks for it (the chunk's renderer does, but not
-        // every renderer): its tickers are the gas and the plume
+        // asking for the tile makes the client create it, so its gas and plume tickers run
         world.getTileEntity(x, y, z);
         if (state(world, x, y, z) == DRY || !waterSource(world, x, y + 1, z)) {
             return;
@@ -213,11 +207,7 @@ public class BlockPotentSulfur extends BlockCube {
             || b.getCollisionBoundingBoxFromPool(world, x, y, z) == null;
     }
 
-    /**
-     * findNoxiousGasSourceBlock: the first place above that is not water, through at most 4 water sources, if the
-     * gas gets out there (air or passable); {@link Integer#MIN_VALUE} if none. Only the height: x and z are the
-     * block's.
-     */
+    /** Height of the first non-water place above (through up to 4 sources) the gas can escape to, or MIN_VALUE. */
     public static int gasSource(World world, int x, int y, int z) {
         int maxY = y + 4 + 1;
         for (int yy = y + 1; yy <= maxY; yy++) {
@@ -233,10 +223,7 @@ public class BlockPotentSulfur extends BlockCube {
         return Integer.MIN_VALUE;
     }
 
-    /**
-     * canBeReachedByNoxiousGas: the place is passable, within 3 of the source's middle, over a water source, which a
-     * line from under the source reaches unblocked.
-     */
+    /** Whether the gas from this source reaches the place: passable, within 3, over water, with a clear line. */
     public static boolean reachedByGas(World world, int sx, int sy, int sz, double px, double py, double pz) {
         int bx = MathHelper.floor_double(px), by = MathHelper.floor_double(py), bz = MathHelper.floor_double(pz);
         if (!passable(world, bx, by, bz)) {
@@ -366,11 +353,7 @@ public class BlockPotentSulfur extends BlockCube {
             }
         }
 
-        /**
-         * SERVER_WAITING_COUNTDOWN_TICKER: every second; out of time, a dormant geyser waits 15 to 30 s and 10 more
-         * for each water block above it past the first, an erupting one erupts 1 or 2 s and one more for each; at 0
-         * it turns.
-         */
+        /** Geyser countdown each second: dormant waits, erupting erupts, longer for more water above. */
         private void countdownTicker(BlockPotentSulfur block, int state) {
             World world = this.worldObj;
             if (world.getTotalWorldTime() % 20L != 0L) {
@@ -406,12 +389,7 @@ public class BlockPotentSulfur extends BlockCube {
             }
         }
 
-        /**
-         * LAUNCH_ENTITY_TICKER: the entities in the column above, as high as nothing blocks it (6 for each water
-         * block), go up 0.2 a tick while slower than 0.3 and 0.1 for each water block; a fall in it counts from 1
-         * block. Each side moves its own (canSimulateMovement): the server mobs and things, a client its player and
-         * the boat it steers.
-         */
+        /** Lifts the entities in the column above; each side moves its own: server mobs, client its player and boat. */
         private void launchTicker(boolean client) {
             World world = this.worldObj;
             int x = this.xCoord, y = this.yCoord, z = this.zCoord;

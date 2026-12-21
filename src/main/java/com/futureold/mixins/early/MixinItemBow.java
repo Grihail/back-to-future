@@ -18,11 +18,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.Arrows;
 
-/**
- * 26.3's bow (BowItem with Player.getProjectile, entity/Arrows): it draws with any arrow (the off hand's, else the
- * first in the inventory), shoots that arrow (a spectral one, a tipped one with its potion), and infinity spares only
- * plain arrows.
- */
+/** Bow uses any arrow (off hand first), shoots that arrow type, and Infinity only saves plain arrows. */
 @Mixin(ItemBow.class)
 public abstract class MixinItemBow {
 

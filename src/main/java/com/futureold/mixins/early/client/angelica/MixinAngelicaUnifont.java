@@ -13,11 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.client.Fonts26;
 import com.gtnewhorizons.angelica.client.font.FontProviderUnicode;
 
-/**
- * Unifont in Angelica's text (client/Fonts26): a letter takes a whole number of pixels, as 26.4's UnihexProvider and as
- * FontRenderer measures it (Angelica drew half a pixel more, so a long line came out wider than measured: past the
- * edge of a book's page), and glyph_sizes.bin is read to its end.
- */
+/** Unifont glyphs in Angelica take whole pixels, as FontRenderer measures them. */
 @Pseudo
 @Mixin(value = FontProviderUnicode.class, remap = false)
 public abstract class MixinAngelicaUnifont {

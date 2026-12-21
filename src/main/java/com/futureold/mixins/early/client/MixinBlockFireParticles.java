@@ -10,10 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * Fire and soul fire have no terrain particles (26.4's noTerrainParticles): their destroying (level event 2001, which
- * 26.4 plays for them, sounding block.fire.extinguish) shows no pieces. Forge's hook, not remapped.
- */
+/** Fire and soul fire break without block particles. */
 @Mixin(Block.class)
 public abstract class MixinBlockFireParticles {
 

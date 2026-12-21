@@ -11,11 +11,7 @@ import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.block.state.StateDefinition;
 import com.futureold.worldgen.world.level.block.state.properties.Property;
 
-/**
- * Shim of 26.3's {@code BlockStateParser} (a command argument; Brigadier is not in 1.7.10): the block state of a
- * string like {@code minecraft:oak_stairs[facing=east,half=bottom]} (a jigsaw's final state). Bad input throws
- * IllegalArgumentException (26.3: CommandSyntaxException).
- */
+/** Shim of 26.3's BlockStateParser: parses a block state string, throwing on bad input. */
 public final class BlockStateParser {
 
     private BlockStateParser() {}

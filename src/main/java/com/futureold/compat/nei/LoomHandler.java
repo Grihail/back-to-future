@@ -18,11 +18,7 @@ import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
-/**
- * The loom (block/BlockLoom): a banner, a dye and maybe a pattern item (kept) give the banner with a layer of the
- * pattern in the dye's color, up to BannerPatterns.MAX layers. A pattern is one group, its banners and dyes the
- * members.
- */
+/** NEI loom recipes: banner + dye (+ pattern item) gives a new layer; one group per pattern. */
 public class LoomHandler extends TemplateRecipeHandler {
 
     static final String ID = "futureold.loom";

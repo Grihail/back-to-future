@@ -20,13 +20,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockEndGateway;
 import com.futureold.compat.Height;
 
-/**
- * 26.3's TheEndGatewayRenderer: the beam (BeaconRenderer.submitBeaconBeam with end_gateway_beam: magenta while it
- * appears, up to the top of the world, purple and 50 high while it cools down, both ways from the gateway, its size by
- * sin(progress * pi)) and the faces it shows, in 1.7.10's end portal look (RenderEndPortal: 16 layers of the end sky
- * and the portal's stars, projected from the camera), each face the way 1.7.10 draws the portal's top, along its own
- * axis.
- */
+/** End gateway renderer: its beam and its faces in the end portal look. */
 public class EndGatewayRender extends TileEntitySpecialRenderer {
 
     private static final ResourceLocation BEAM = new ResourceLocation(FutureOld.MOD_ID,
@@ -148,10 +142,7 @@ public class EndGatewayRender extends TileEntitySpecialRenderer {
         GL11.glEnable(GL11.GL_CULL_FACE);
     }
 
-    /**
-     * RenderEndPortal's 16 layers on one face: the vertical of 1.7.10's top is the face's normal (flipped for a side
-     * facing down an axis, so that the camera looks at it from its positive side), its x and z the face's two axes.
-     */
+    /** The end portal's 16 layers on one face of the gateway. */
     private void face(int side, double x, double y, double z) {
         int[] axes = AXES[side];
         int a = axes[0], u = axes[1], v = axes[2];

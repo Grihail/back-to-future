@@ -14,11 +14,7 @@ import java.util.Set;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/**
- * 26.3's AdvancementProgress and CriterionProgress: when each criterion was obtained (epoch milliseconds; absent:
- * not), tested against the advancement's requirements. Saved as 26.3 saves it (criteria by name with their date,
- * "done").
- */
+/** An advancement's progress: when each criterion was done, saved as 26.3 saves it. */
 public final class Progress {
 
     /** 26.3's OBTAINED_TIME_FORMAT. */

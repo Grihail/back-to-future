@@ -27,20 +27,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's evoker: a spellcasting illager, 0.6 by 1.95, health 24, speed 0.5, follow range 12, 10 experience. Its goals
- * as 26.3's: floats, casts (standing, looking at its target or the sheep it charms), flees players and creakings within
- * 8, summons vexes (fewer than a random 1 to 8 within 16: three, about it, bound there, living 30 to 119 s, on its
- * team), sends fangs (a line of 16 toward the target, or two rings about itself when the target is within 3), charms
- * a blue sheep within 16 red when it fights nothing (mobGriefing), patrols (EntityModRaider), strolls at 0.6, looks
- * at players within 3 and mobs within 8; it answers what hurt it but raiders (1.7.10's witch too), calling the evokers
- * near on it, and targets players and villagers (kept 15 s out of sight) and iron golems. Its vexes, whose root owner
- * it or an ally of its is, are its allies (their fangs and theirs spare one another).
- * <p>
- * It drops a totem of undying always and, killed by a player, 0 to 1 emerald (looting 0 to 1 more a level); a captain
- * its banner (no ominous bottle: 26.3 gives only the pillager's captain one). It spawns in woodland mansions and raids
- * (another mod's, and not in the mod yet); raid buffs it has none.
- */
+/** Evoker: casts vex summons, fangs and wololo; drops a totem. */
 public class EntityEvoker extends EntitySpellcasterIllager {
 
     private static final int BLUE = 11;
@@ -116,10 +103,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
 
     // ------------------------------------------------------------------ loot
 
-    /**
-     * Its loot table: a totem of undying; killed by a player, 0 to 1 emerald, looting 0 to 1 more a level (its banner
-     * as a captain's equipment).
-     */
+    /** Drops a totem, and emeralds when killed by a player. */
     @Override
     protected void dropFewItems(boolean recentlyHit, int looting) {
         net.minecraft.item.ItemStack totem = ModItems.stack("totem_of_undying", 1);
@@ -214,11 +198,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
         }
     }
 
-    /**
-     * EvokerAttackSpellGoal: casting 40 ticks, again after 100; fangs from the lower of its and the target's feet to a
-     * block above the higher: within 3 of it a ring of 5 at 1.5 and one of 8 at 2.5 (3 ticks later), else 16 in a line
-     * 1.25 apart toward it, a tick later each.
-     */
+    /** Fangs in a line toward the target, or two rings around itself when the target is close. */
     private static final class AttackSpell extends UseSpell {
 
         AttackSpell(EntityEvoker mob) {
@@ -276,10 +256,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
             }
         }
 
-        /**
-         * createSpellEntity: down from the top until a block's top face below is sturdy (1.7.10's solid side), on the
-         * collision box of the block there; none below a block under the lower feet.
-         */
+        /** Places a fang on the first sturdy top face going down; none if there is none. */
         private void createSpellEntity(double x, double z, double minY, double maxY, float angle, int delayTicks) {
             World world = this.mob.worldObj;
             int bx = MathHelper.floor_double(x);
@@ -318,11 +295,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
         }
     }
 
-    /**
-     * EvokerSummonSpellGoal: when the vexes within 16 (seen or not) are fewer than a random 1 to 8; casting 100 ticks,
-     * again after 340: three vexes a block up, within 2 about it, its own, bound there, on its team, living 30 to 119
-     * s.
-     */
+    /** Summons three vexes when there are fewer than a random 1 to 8 nearby. */
     private static final class SummonSpell extends UseSpell {
 
         SummonSpell(EntityEvoker mob) {
@@ -393,10 +366,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
         }
     }
 
-    /**
-     * EvokerWololoSpellGoal: fighting nothing, not casting, its interval past and mobGriefing on, a random blue sheep it
-     * sees within 16 (4 up and down); warmup 40, casting 60, again after 140; the sheep, alive, turns red.
-     */
+    /** Turns a random blue sheep within 16 red when idle and mob griefing is on. */
     private static final class WololoSpell extends UseSpell {
 
         WololoSpell(EntityEvoker mob) {

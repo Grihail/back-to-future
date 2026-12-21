@@ -7,11 +7,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.entity.EntityVex;
 
-/**
- * 26.3's VexModel (createBodyLayer, 32 x 32): the root 2.5 up holding the head and the body, the body its arms and
- * wings; setupAnim: the head at the look, the arms bobbing out, the body leaning 9 degrees but while charging (then
- * the arms forward, the one with an item raised over the head), the wings flapping 16.2 degrees each way.
- */
+/** Vex model: bobbing arms, flapping wings, arms forward while charging. */
 public class ModelVex extends ModelBase {
 
     private static final float PI = (float) Math.PI;

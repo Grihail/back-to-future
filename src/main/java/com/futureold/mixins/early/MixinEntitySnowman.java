@@ -18,11 +18,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import com.futureold.FutureOld;
 import com.futureold.entity.SnowGolems;
 
-/**
- * 26.3's snow golem: its pumpkin (entity/SnowGolems; "Pumpkin" in its save) shorn off — Forge's shears and
- * dispensers (entity/ShearsDispensing) shear an IShearable — with its sound, dropping the carved pumpkin (1.7.10's
- * pumpkin, shearing/snow_golem). Without it the renderer leaves the head bare (MixinRenderSnowMan).
- */
+/** Shears take the snow golem's pumpkin off, dropping a carved pumpkin. */
 @Mixin(EntitySnowman.class)
 public abstract class MixinEntitySnowman extends EntityGolem implements IShearable {
 

@@ -35,10 +35,6 @@ public final class BlockEvents {
     /** 26.3's stalagmite: falling on the tip of one. */
     public static final DamageSource STALAGMITE = new DamageSource("stalagmite");
 
-    /**
-     * Magma blocks burn what stands on them, every tick as in 26.3 (Block.onEntityWalking comes only with step
-     * sounds), unless it sneaks or does not burn.
-     */
     /** What the mod's blocks keep of a world goes with it. */
     @SubscribeEvent
     public void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload event) {
@@ -54,6 +50,7 @@ public final class BlockEvents {
         }
     }
 
+    /** Magma blocks burn what stands on them every tick, unless it sneaks or is fire-immune. */
     @SubscribeEvent
     public void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
         EntityLivingBase e = event.entityLiving;
@@ -69,10 +66,7 @@ public final class BlockEvents {
         }
     }
 
-    /**
-     * 26.3's createWitherRose: what the wither kills (players too) leaves a wither rose where it died, or drops one
-     * when it cannot be put there or mob griefing is off.
-     */
+    /** What the wither kills leaves a wither rose, or drops one if it cannot be placed. */
     @SubscribeEvent
     public void onDeath(LivingDeathEvent event) {
         EntityLivingBase e = event.entityLiving;
@@ -102,13 +96,7 @@ public final class BlockEvents {
         world.spawnEntityInWorld(item);
     }
 
-    /**
-     * 26.3's BoneMealItem.growWaterPlant: bone meal on a solid face that looks into a water source grows seagrass
-     * around it, 128 tries each a random walk of up to 8 steps that stops at a full block; a try lands where seagrass
-     * can live (a source on a solid top that is not magma), or 1 time in 10 makes tall seagrass of seagrass already
-     * there. A plant that takes bone meal itself is left to it (grass under water does not: 26.3 wants air above it).
-     * 1.7.10 has no warm ocean, so no corals.
-     */
+    /** Bone meal on a face into a water source grows seagrass around it. */
     @SubscribeEvent
     public void onBoneMeal(PlayerInteractEvent event) {
         EntityPlayer player = event.entityPlayer;
@@ -176,11 +164,7 @@ public final class BlockEvents {
         }
     }
 
-    /**
-     * 26.3's stripping: an axe on a log, wood, stem, hyphae or bamboo block makes it the stripped one, its axis kept
-     * (vanilla's logs of 1.7.10 too: their wood, all bark, is a log with meta 12). The mod's pillars keep vanilla's
-     * layout: the kind in bits 0-1, the axis in 2-3.
-     */
+    /** An axe strips logs, wood, stems, hyphae and bamboo blocks, keeping their axis. */
     @SubscribeEvent
     public void onStrip(PlayerInteractEvent event) {
         EntityPlayer player = event.entityPlayer;
@@ -235,10 +219,7 @@ public final class BlockEvents {
         }
     }
 
-    /**
-     * 26.3's shovel (BlockTransformers.SHOVEL): a block of turns_into_dirt_path with air over it, clicked on any face
-     * but its bottom, becomes a dirt path (grass, dirt, coarse dirt and podzol, mycelium, rooted dirt).
-     */
+    /** A shovel turns grass and dirt-like blocks with air above into a dirt path. */
     @SubscribeEvent
     public void onFlatten(PlayerInteractEvent event) {
         EntityPlayer player = event.entityPlayer;

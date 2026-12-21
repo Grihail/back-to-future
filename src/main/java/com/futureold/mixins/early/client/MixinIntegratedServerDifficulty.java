@@ -10,10 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.WorldDifficulty;
 
-/**
- * The singleplayer world opens with its own difficulty (WorldDifficulty), not the game setting; a world saved before
- * the mod takes the game setting once, and keeps it from then on.
- */
+/** The singleplayer world opens with its own difficulty, not the game setting. */
 @Mixin(IntegratedServer.class)
 public abstract class MixinIntegratedServerDifficulty {
 

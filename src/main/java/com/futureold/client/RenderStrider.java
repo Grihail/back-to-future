@@ -10,11 +10,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityStrider;
 
-/**
- * 26.3's StriderRenderer: the adult or the baby model (shadow 0.5, halved for a baby), strider or strider_cold (and
- * their babies') by its cold; cold, it shivers (isShaking: its body turned by cos(age * 3.25) * 0.4 pi, degrees as
- * 26.3 adds them); the saddle's SimpleEquipmentLayer (entity/equipment/strider_saddle on the adult's mesh).
- */
+/** Strider: adult or baby model, cold texture and shivering, saddle layer. */
 public class RenderStrider extends RenderLiving {
 
     private static final ResourceLocation STRIDER = texture("strider");

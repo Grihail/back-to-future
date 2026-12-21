@@ -10,10 +10,7 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
-/**
- * 26.3's ShulkerBulletRenderer and ShulkerBulletModel: three crossed plates spinning about, fully lit, inside a glow
- * of themselves half again as big (white, about 15% opaque).
- */
+/** Shulker bullet: three crossed spinning plates inside a faint glow. */
 public class RenderShulkerBullet extends Render {
 
     private static final ResourceLocation TEXTURE = ContainerRenders.texture("entity/shulker/spark");

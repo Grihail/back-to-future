@@ -24,19 +24,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's compass needle (CompassAngleState with its wobble, NeedleDirectionHelper) for the compasses that point
- * elsewhere than 1.7.10's spawn: the lodestone compass (target lodestone) and the recovery compass (target recovery,
- * the local player's last death: other players' are not known). One state per target, as 26.3 keeps one per item
- * model; the angle picks one of 32 sprites as the model's range_dispatch (scale 32, sprite 16 at 0).
- * <p>
- * Who holds it (26.3's ItemOwner): a player's hand passes the player (EntityPlayer.getItemIcon); an item frame being
- * drawn is set by MixinRenderItemFrame (its visual rotation with the item's turn in it, 90 degrees a step in 1.7.10);
- * anything else (slots, the ground) is the local player's, as 1.7.10's own compass on the ground.
- * <p>
- * The lodestone compass's sprites are the 32 frames of 1.7.10's compass sprite (textures/items/compass.png of the
- * resource packs), so it looks as the compass it is.
- */
+/** 26.3 wobbling needle for lodestone and recovery compasses, picking one of 32 sprites. */
 @SideOnly(Side.CLIENT)
 public final class CompassNeedles {
 

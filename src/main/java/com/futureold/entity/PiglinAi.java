@@ -48,34 +48,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's PiglinAi and PiglinBruteAi, and the piglins' sensors (PiglinSpecificSensor, PiglinBruteSpecificSensor):
- * <ul>
- * <li>core: looks and walks, opens doors, a baby avoids its nemesis (a wither skeleton, the wither) and any avoids a
- * zombified piglin or zoglin within 6 (5 to 7 s); stops holding what it no longer admires, starts admiring a loved
- * item it sees (119 ticks), celebrates its dead target 300 ticks (dancing one time in 10 if a hoglin), stops being
- * angry at a dead one;</li>
- * <li>idle: looks at a player holding a loved item (14), attacks (adults: whom it is angry at, a player under
- * universal anger, its nemesis, a player without gold armor), hunts hoglins (none of the piglins about hunted lately),
- * walks off from repellents (soul fire, torches, lanterns, a lit soul campfire within 8 across and 4 up and down), a
- * baby rides a baby hoglin now and then (every 10 to 40 s, for 10 to 30 s), looks and strolls about, meets players;</li>
- * <li>admire: walks to the loved item within 9 (giving up after 200 ticks, then not for 200);</li>
- * <li>fight: backs off at 5 with a crossbow, walks in reach, charges with a spear, hits (20 ticks apart), shoots the
- * crossbow, remembers a killed hoglin, gives up near a zombified one;</li>
- * <li>celebrate, avoid (12 away; from hoglins until they no longer outnumber), ride.</li>
- * </ul>
- * A loved item is taken (a player's gold ingot by hand, or picked up), held in the off hand and admired 119 ticks; then
- * an adult barters a gold ingot (gameplay/piglin_bartering, thrown at the nearest player it sees, else about), keeps
- * another loved item (equipped or in its inventory); a baby holds it in its hand. Hurt, it stops admiring (by a player
- * not again for 400 ticks), a baby flees 5 s and tells the others, an adult outnumbered by hoglins retreats, else it
- * fights back with the piglins about (with universal anger, at the nearest player). Players opening chests, barrels,
- * shulker boxes, ender chests or chest boats, or breaking guarded_by_piglins (gold blocks and ores, those containers),
- * anger the idle piglins within 16 (those that see them, for containers).
- * <p>
- * 1.7.10's ways: the zombified piglin is 1.7.10's zombie pigman; gamerules universalAnger and forgiveDeadPlayers are
- * read when set (26.3's defaults otherwise: off, on); wither skeletons are 1.7.10's skeleton of type 1, which gets
- * WitherSkeleton's goal to attack piglins.
- */
+/** Piglin and piglin brute brain: admiring gold, bartering, hunting hoglins and fighting. */
 public final class PiglinAi {
 
     private static final int ANGER_DURATION = 600;
@@ -332,10 +305,7 @@ public final class PiglinAi {
             1);
     }
 
-    /**
-     * createIdleMovementBehaviors: a stroll (2), to a piglin within 8 (2), to what it looks at unless it sees a player
-     * with a loved item (2), or 30 to 60 ticks of nothing (1).
-     */
+    /** Idle movement: stroll, walk to a piglin, to what it looks at, or wait. */
     private static GateBehavior<EntityPiglin> createIdleMovementBehaviors() {
         return GateBehavior.<EntityPiglin>runOne(
             Collections.emptyMap(),
@@ -418,10 +388,7 @@ public final class PiglinAi {
             });
     }
 
-    /**
-     * StartHuntingHoglin: an adult that sees a hoglin it may hunt, not angry and not hunted lately (nor any piglin it
-     * sees), gets angry at it, tells the others, and none of them hunts again for a while.
-     */
+    /** Starts a hoglin hunt with nearby piglins. */
     private static OneShot<EntityPiglin> startHuntingHoglin() {
         return OneShot.create(
             Behaviors.mem(
@@ -491,10 +458,7 @@ public final class PiglinAi {
             });
     }
 
-    /**
-     * StopAdmiringIfTiredOfTryingToReachItem: an empty off hand counts the ticks it tries to reach the item; past the
-     * most, the admiring ends and its walking to admire is off a while.
-     */
+    /** Stops admiring an item it cannot reach in time. */
     private static OneShot<EntityPiglin> stopAdmiringIfTiredOfTryingToReachItem(int maxTimeToReachItem,
         int disableTime) {
         return OneShot.create(
@@ -539,10 +503,7 @@ public final class PiglinAi {
             .setMemoryWithExpiry(Memory.HUNTED_RECENTLY, Boolean.TRUE, timeBetweenHunts(body.getRNG()));
     }
 
-    /**
-     * updateActivity: admire, fight, avoid, celebrate, ride or idle; a change of activity makes its sound; aggressive
-     * with a target; a baby riding a baby gets off without a ride target; dancing only while celebrating.
-     */
+    /** Switches the piglin's activity and plays its sound on change. */
     static void updateActivity(EntityPiglin body) {
         Brain<EntityPiglin> brain = body.piglinBrain();
         Activity oldActivity = brain.getActiveNonCoreActivity()
@@ -576,10 +537,7 @@ public final class PiglinAi {
 
     // ------------------------------------------------------------------ items
 
-    /**
-     * pickUpItem: walking stopped; gold nuggets taken whole, else one; a loved item held in the off hand and admired, a
-     * food eaten if it has not lately, else equipped or put in its inventory.
-     */
+    /** Picks up an item: admires loved items, eats food, equips or stores the rest. */
     static void pickUpItem(EntityPiglin body, EntityItem itemEntity) {
         stopWalking(body);
         ItemStack taken;
@@ -619,11 +577,7 @@ public final class PiglinAi {
         body.holdInOffHand(stack);
     }
 
-    /**
-     * stopHoldingOffHandItem: the off hand emptied; an adult barters a gold ingot (if bartering) or keeps another item
-     * (equipped, else in its inventory); a baby equips it or holds it in its main hand (the main hand's loved item to
-     * its inventory, else thrown).
-     */
+    /** Ends admiring: an adult barters or keeps the item, a baby holds it. */
     static void stopHoldingOffHandItem(EntityPiglin body, boolean barteringEnabled) {
         ItemStack stack = body.getOffhand();
         body.setOffhand(null);
@@ -754,11 +708,7 @@ public final class PiglinAi {
             && new Random(body.worldObj.getTotalWorldTime()).nextFloat() < PROBABILITY_OF_CELEBRATION_DANCE;
     }
 
-    /**
-     * wantsToPickup: not leather for a baby, nor a repellent, nor anything while admiring is off and it fights; a gold
-     * ingot only with no loved item in the off hand; nuggets and food (not eaten lately) with room; a loved item with
-     * no loved one held and room; else what it would equip.
-     */
+    /** True if the piglin wants to pick up this item. */
     static boolean wantsToPickup(EntityPiglin body, ItemStack stack) {
         if (body.isBaby() && matches(data().ignored_by_babies, stack)) {
             return false;
@@ -808,11 +758,7 @@ public final class PiglinAi {
 
     // ------------------------------------------------------------------ hurt and anger
 
-    /**
-     * wasHurtBy (not by a piglin): what it held drops (no bartering), celebrating, dancing and admiring end (a player
-     * stops its admiring 400 ticks), a different avoid target forgotten; a baby flees 5 s and tells the others; an
-     * adult outnumbered by hoglins retreats with the others; else it may fight back.
-     */
+    /** Reacts to being hurt: drops what it held, flees, retreats or fights back. */
     static void wasHurtBy(EntityPiglin body, EntityLivingBase attacker) {
         if (attacker instanceof EntityPiglin) {
             return;
@@ -845,10 +791,7 @@ public final class PiglinAi {
         }
     }
 
-    /**
-     * maybeRetaliate: not while avoiding; one it may attack, not much further than its target: a player under
-     * universal anger angers it and every piglin about at the nearest player, else it is angry at it with the others.
-     */
+    /** Gets angry at the attacker together with nearby piglins. */
     static void maybeRetaliate(EntityModPiglin body, EntityLivingBase attacker) {
         if (Brain.of(body)
             .isActive(Activity.AVOID)) {
@@ -885,10 +828,7 @@ public final class PiglinAi {
         }
     }
 
-    /**
-     * setAngerTarget: angry 600 ticks at one it may attack; a hoglin means no more hunting a while, a player under
-     * universal anger its universal anger.
-     */
+    /** Gets angry at a target for 600 ticks. */
     static void setAngerTarget(EntityModPiglin body, EntityLivingBase target) {
         if (!Sensor.isEntityAttackableIgnoringLineOfSight(body, target)) {
             return;
@@ -951,10 +891,7 @@ public final class PiglinAi {
         return nearest.isPresent() && nearest.get() == target;
     }
 
-    /**
-     * findNearestValidAttackTarget: none near a zombified one; the one it is angry at (if attackable), a player under
-     * universal anger, its nemesis, or a player without gold armor it may attack.
-     */
+    /** Picks the nearest valid attack target. */
     static Optional<EntityLivingBase> findNearestValidAttackTarget(EntityPiglin body) {
         Brain<EntityPiglin> brain = body.piglinBrain();
         if (isNearZombified(body)) {
@@ -1350,11 +1287,7 @@ public final class PiglinAi {
         return e instanceof EntitySkeleton && ((EntitySkeleton) e).getSkeletonType() == 1 || e instanceof EntityWither;
     }
 
-    /**
-     * PiglinSpecificSensor: the nearest repellent; of the living it sees, the first baby hoglin, the adult hoglins (the
-     * first huntable), the adult piglins and brutes, the first player without gold armor it may attack and the first
-     * holding a loved item, the first nemesis, the first zombified one; the adult piglins about.
-     */
+    /** Piglin sensor: repellents, hoglins, piglins, players and nemesis nearby. */
     public static final class SpecificSensor extends Sensor<EntityPiglin> {
 
         @Override
@@ -1464,11 +1397,7 @@ public final class PiglinAi {
 
     // ------------------------------------------------------------------ events
 
-    /**
-     * Breaking a guarded_by_piglins block angers the idle piglins about (Block.playerWillDestroy); a wither skeleton
-     * gets WitherSkeleton's goal to attack piglins (priority 3, seen ones; 1.7.10's skeleton is a wither skeleton by its
-     * type, which may change after it joins).
-     */
+    /** Breaking guarded blocks angers piglins; wither skeletons attack piglins. */
     public static final class Events {
 
         @SubscribeEvent

@@ -23,15 +23,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The sculk sensor and the calibrated one, as 26.3's: a vibration within 8 blocks (16 for the calibrated one, which
- * hears only the frequency of the redstone power it gets from its front, any with none) reaches it after a tick a
- * block, unless wool lies between; it then clicks, is active for 30 ticks (10) giving 15 less a fifteenth of the
- * range a block away (at least 1; strongly to the block below), a comparator reading the vibration's frequency, then
- * cools down for 10 ticks. Stepped on, it is active at 15. Active, it makes amethyst blocks next to it resonate and
- * the shriekers within 8 hear its clicking. Meta: (calibrated) facing south, west, north, east | phase << 2 (inactive,
- * active, cooldown); the sensor's phase alone.
- */
+/** Sculk sensor and calibrated sensor: hear vibrations and give a redstone signal by distance. */
 public class BlockSculkSensor extends Block implements BakedModels.Holder, ITileEntityProvider {
 
     static final int INACTIVE = 0;
@@ -276,10 +268,7 @@ public class BlockSculkSensor extends Block implements BakedModels.Holder, ITile
             return this.worldObj.getTotalWorldTime();
         }
 
-        /**
-         * As 26.3's block ticks then VibrationSystem.Ticker: the phase ends at its tick (active 30, cooldown 10); a
-         * vibration offered in an earlier tick starts its way and arrives a tick a block after it was made.
-         */
+        /** Ends the phase on its tick and delivers a vibration a tick per block after it was made. */
         @Override
         public void updateEntity() {
             if (this.worldObj.isRemote) {

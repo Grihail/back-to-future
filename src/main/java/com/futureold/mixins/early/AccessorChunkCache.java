@@ -6,10 +6,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-/**
- * The world of a ChunkCache: its getBiomeGenForCoords is client-only (@SideOnly), and a dedicated server's path
- * finder reads biomes through one ({@code Biomes3D.point}).
- */
+/** Accessor for ChunkCache's world, since its biome getter is client-only. */
 @Mixin(ChunkCache.class)
 public interface AccessorChunkCache {
 

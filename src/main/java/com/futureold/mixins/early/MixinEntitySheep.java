@@ -10,11 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.Sheeps;
 
-/**
- * 26.3's sheep on 1.7.10's (entity/Sheeps): the wool color it spawns with is SheepColorSpawnRules' of its biome, not
- * 1.7.10's one list (getRandomFleeceColor, which its onSpawnWithEgg sets after EntityLiving's, so MixinEntityLiving's
- * variants would be overwritten). Its eyes: MixinEntityLivingBase.
- */
+/** A spawning sheep's wool color by its biome, set after vanilla's own pick. */
 @Mixin(EntitySheep.class)
 public abstract class MixinEntitySheep {
 

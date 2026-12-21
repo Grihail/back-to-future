@@ -23,12 +23,7 @@ import com.futureold.trade.ContainerMerchant;
 import com.futureold.trade.MerchantOffer;
 import com.futureold.trade.MerchantOffers;
 
-/**
- * 26.3's MerchantScreen: the offers' list (seven at a time, scrolled by the wheel or the scroller), each a button whose
- * costs and result show their tooltips; a discounted first cost drawn as its old count struck through and the new one;
- * a used-up offer's red arrow; the merchant's level in the title and its experience bar, with what the selected trade
- * would add; the restock tooltip on a used-up selected offer.
- */
+/** Villager trading screen: scrolling offer list, discounts, level and experience bar. */
 public final class MerchantGui extends GuiContainer {
 
     private static final ResourceLocation VILLAGER_LOCATION = WorkstationGuis.texture("gui/container/villager");

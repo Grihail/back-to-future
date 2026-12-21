@@ -10,10 +10,7 @@ public interface AiMob {
         return 0.0F;
     }
 
-    /**
-     * LivingEntity.canStandOnFluid of lava (the strider's): its paths start on the lava's top, and a source's top half
-     * holds it (MixinWorld.getCollidingBoundingBoxes).
-     */
+    /** Whether it stands on lava like a strider. */
     default boolean standsOnLava() {
         return false;
     }
@@ -28,18 +25,12 @@ public interface AiMob {
         return 75;
     }
 
-    /**
-     * The passenger steering it (Mob.getControllingPassenger); a mob that gives it steers it with its goals
-     * ({@link MobAi#updateControlledVehicle}). None by default: 26.3's mobs of the port that riders steer say so.
-     */
+    /** The passenger steering it, or null. */
     default net.minecraft.entity.EntityLivingBase getControllingPassenger() {
         return null;
     }
 
-    /**
-     * Mob.updateControlFlags' noController: no mob on it steers it, so its goals may move, jump and look (the ravager
-     * lets a raider on it leave them on).
-     */
+    /** True when no mob on it steers it, so its own goals may run. */
     default boolean noController() {
         return !(((net.minecraft.entity.Entity) this).riddenByEntity instanceof net.minecraft.entity.EntityLiving);
     }

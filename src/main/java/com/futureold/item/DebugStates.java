@@ -22,14 +22,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-/**
- * The block states the debug stick sees (26.3's StateDefinition of a block). 1.7.10's blocks have no properties, only a
- * meta, so the generator's debug_stick.json says which 26.3 state each meta stands for: of vanilla's blocks by 26.3's
- * own table of 1.12's metas (BlockStateData; 1.12 kept 1.7.10's), of the mod's blocks by their code. A property is
- * what changes between the metas of one 26.3 block; what 1.7.10 keeps elsewhere (a tile's, a neighbour's) is not one.
- * A block of another mod whose class is one of vanilla's (stairs, doors, logs...) reads that vanilla block's metas; any
- * other block has one property of its own, its meta (0 to 15).
- */
+/** Block states the debug stick sees, mapped from metas by the generator's debug_stick.json. */
 public final class DebugStates {
 
     /** The property of a block of unknown metas. */
@@ -100,11 +93,7 @@ public final class DebugStates {
             return false;
         }
 
-        /**
-         * cycleState: the meta of the next (or previous) value of a property. 1.7.10 may keep fewer states than 26.3:
-         * a value no meta has is skipped, and of the metas with the value the one keeping most of the other
-         * properties is taken (of those, the lowest).
-         */
+        /** The meta for the next or previous value of a property, skipping values no meta has. */
         public int cycle(State s, String property, boolean backward) {
             List<String> vals = this.values.get(s.name)
                 .get(property);
@@ -192,8 +181,7 @@ public final class DebugStates {
         } catch (Exception e) {
             FutureOld.LOGGER.error("debug_stick.json", e);
         }
-        // Vanilla's classes of blocks with properties, for other mods' blocks of those classes (the first block of a
-        // class stands for it), and the abstract ones other mods extend
+        // Vanilla block classes with properties, for other mods' blocks of those classes
         for (Object o : Block.blockRegistry) {
             Block b = (Block) o;
             Object name = Block.blockRegistry.getNameForObject(b);
@@ -218,10 +206,7 @@ public final class DebugStates {
         }
     }
 
-    /**
-     * A block's table from its layout ({slots: one per 26.3 name, [[property, [values in 26.3's order]], ...]; rows:
-     * [meta, slot, the index of each property's value]}) and the 26.3 name of each slot.
-     */
+    /** Builds a block's state table from its layout and slot names. */
     private static Table table(JsonObject layout, JsonArray names) {
         Table t = new Table(false);
         JsonArray slots = layout.getAsJsonArray("slots");

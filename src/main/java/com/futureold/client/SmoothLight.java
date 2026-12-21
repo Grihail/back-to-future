@@ -4,14 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.util.Facing;
 import net.minecraft.world.IBlockAccess;
 
-/**
- * Smooth lighting of a baked model's quad, as vanilla's renderStandardBlockWithAmbientOcclusion lights a block: at
- * each corner of the face the light of the four places around it (zeros, as inside opaque blocks, taken as the
- * middle's) and their occlusion (0.2 for a normal cube), the corners blended where a vertex lies inside the face. A
- * face on the block's side looks at the places beyond it, one inside the block at the block's own layer. Flat light
- * gave a model one light for all of it, so that one under a roof or by a wall was lit otherwise than the blocks
- * round it.
- */
+/** Smooth lighting of a baked model quad, like vanilla ambient occlusion. */
 final class SmoothLight {
 
     /** The two axes along each face (down, up, north, south, west, east): x = 0, y = 1, z = 2. */

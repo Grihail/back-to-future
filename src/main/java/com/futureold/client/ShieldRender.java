@@ -22,12 +22,7 @@ import com.futureold.entity.Shields;
 import com.futureold.item.ItemShield;
 import com.grihail.modernposes.api.HeldModel;
 
-/**
- * 26.3's shield: ShieldModel (a plate of 12 x 22 x 1 and a handle of 2 x 6 x 6, 64 x 64) as ShieldSpecialRenderer
- * draws it (the base, then the base color and the banner's layers over the plate, the glint), with the display
- * transforms of models/item/shield.json and shield_blocking.json. In the hands by Modern Poses (HeldModel), elsewhere
- * as a Forge item renderer.
- */
+/** Shield model with its banner layers and glint, drawn in hand and as an item. */
 public final class ShieldRender implements IItemRenderer, HeldModel {
 
     private static final ResourceLocation BASE = texture("shield_base");

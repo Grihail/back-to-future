@@ -4,11 +4,7 @@ import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 
-/**
- * 26.3's SulfurCubeModel and SmallSulfurCubeModel: one cube each, of the outer layer (an adult's 18 pixels a side on a
- * 128 texture, a small one's 10 on a 64 one) and of the inner one (16 at 0, 36; 8 at 0, 20). The renderer draws
- * both (client/RenderSulfurCube).
- */
+/** Sulfur cube models: an outer and an inner cube for adult and small sizes. */
 public class ModelSulfurCube extends ModelBase {
 
     private final ModelRenderer outer;
@@ -27,10 +23,7 @@ public class ModelSulfurCube extends ModelBase {
         this.innerSmall.addBox(-4.0F, -4.0F, -4.0F, 8, 8, 8);
     }
 
-    /**
-     * Nothing: the renderer draws the layers itself (client/RenderSulfurCube), its red overlay too; 1.7.10 calls this
-     * only for its own red pass, untextured, which would leave spots on the see-through cube.
-     */
+    /** Empty on purpose: the renderer draws all layers itself, including the red hurt overlay. */
     @Override
     public void render(Entity entity, float limbSwing, float limbAmount, float age, float headYaw, float headPitch,
         float scale) {}

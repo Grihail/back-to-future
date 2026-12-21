@@ -15,11 +15,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import com.futureold.waterlog.LiquidHooks;
 
-/**
- * Entities in waterlogged cells are in water: swimming, drag, no fall damage, fire put out and the splash (through
- * the vanilla code of {@code handleWaterMovement}), and air, drowning and the underwater fog ({@code
- * isInsideOfMaterial}). No current: the fluid of a waterlogged cell is always a source.
- */
+/** Entities in waterlogged cells count as in water. */
 @Mixin(Entity.class)
 public abstract class MixinEntity {
 

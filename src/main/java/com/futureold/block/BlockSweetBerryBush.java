@@ -26,11 +26,7 @@ import com.futureold.item.ModItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The sweet berry bush, as 26.3's SweetBerryBushBlock (meta: age 0 to 3): it grows on a random tick 1 time in 5 where
- * the light above is 9 or more, and by bone meal; at age 2 and 3 it gives 1 to 2 berries (2 to 3 at 3) to a hand and
- * goes back to age 1. What walks into it is held (0.8, 0.75) and, past its first age, pricked when it moves.
- */
+/** Sweet berry bush: grows to age 3, gives berries when ripe and pricks what moves through it. */
 public class BlockSweetBerryBush extends Block implements IGrowable {
 
     /** 26.3's sweetBerryBush damage. */

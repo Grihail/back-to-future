@@ -14,10 +14,7 @@ import com.futureold.worldgen.serialization.DataResult;
 import com.futureold.worldgen.tags.TagKey;
 import com.google.gson.JsonElement;
 
-/**
- * Shim of 26.3's {@code RegistryCodecs}: an entry is an id (a reference into the registry, {@link
- * WorldgenRegistries}) or, where allowed, the value inline; a set is "#tag", one id or a list.
- */
+/** Shim of 26.3's RegistryCodecs: an entry is an id or an inline value, a set is "#tag", one id or a list. */
 public final class RegistryCodecs {
 
     private RegistryCodecs() {}

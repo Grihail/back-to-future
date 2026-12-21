@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.item.ModEnchantments;
 
-/**
- * Player.dropEquipment: the items with Curse of Vanishing are gone before the inventory drops (destroyVanishingCursedItems;
- * 1.7.10 drops it on death only without keepInventory, as 26.3), the off hand's too (Modern Poses drops it after).
- */
+/** Items with Curse of Vanishing vanish before the inventory drops, off hand too. */
 @Mixin(InventoryPlayer.class)
 public abstract class MixinInventoryPlayer {
 

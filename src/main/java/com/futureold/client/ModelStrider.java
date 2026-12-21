@@ -6,12 +6,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's StriderModel: AdultStriderModel (64 by 128: two legs, the body with three bristles a side; the saddle's layer
- * is the same mesh) and BabyStriderModel (32 by 32: three bristles on top). The body turns with its look unless
- * ridden and rolls with the walk, the legs swing and lift, the body bobs, the bristles flow with the walk and wave
- * with its age.
- */
+/** Strider model, adult and baby, with swinging legs and flowing bristles. */
 public class ModelStrider extends ModelBase {
 
     private final boolean baby;
@@ -148,10 +143,7 @@ public class ModelStrider extends ModelBase {
         this.root.render(scale);
     }
 
-    /**
-     * animateBristle: the first, second and third from {@code from} turned (about z, a baby's about x) by the flow at
-     * 0.6, 1.2 and 1.3 and their waves with age.
-     */
+    /** Turns three bristles by the walk and waves them with age. */
     private void animateBristle(float ageInTicks, float bristleFlow, int from, boolean xAxis) {
         float[] add = {
             bristleFlow * 0.6F + 0.1F * MathHelper.sin(ageInTicks * 0.4F),

@@ -10,12 +10,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityHoglin;
 
-/**
- * 26.3's AbstractHoglinRenderer with HoglinRenderer and ZoglinRenderer: the adult or the baby model (shadow 0.7,
- * halved for a baby), the hoglin's or the zoglin's texture (textures/entity/hoglin); a hoglin turning into a zoglin
- * shakes (LivingEntityRenderer.setupRotations' isShaking: its body turned by cos(age * 3.25) * 0.4 pi, degrees as 26.3
- * adds them).
- */
+/** Hoglin and zoglin renderer; a hoglin turning into a zoglin shakes. */
 public class RenderHoglin extends RenderLiving {
 
     private final ResourceLocation adultTexture;

@@ -13,10 +13,7 @@ import com.futureold.network.SignNet;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * The bee stingers left in players (26.3's LivingEntity stinger count, drawn on players only): one falls out every
- * (30 - count) seconds. The server counts them and tells the clients that see the player.
- */
+/** Bee stingers stuck in players; the server counts them and tells the clients. */
 public final class Stingers {
 
     /** The server's count and time to the next falling out, per player. */

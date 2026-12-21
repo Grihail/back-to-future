@@ -14,15 +14,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import com.futureold.entity.EntityThrownTrident;
 import com.futureold.entity.ai.AiMob;
 
-/**
- * The mod's mobs are sent to clients once they moved or turned by a step (1/32 of a block, 1/256 of a turn), not 4:
- * slow ones (the frog walks 0.02 a tick) would else move by jerks, 26.3's finer positions keeping them smooth.
- *
- * <p>
- * The thrown trident's first position goes out as an arrow's does: 1.7.10 sends none on the entry's first tick but to
- * arrows, yet takes it as sent, so a trident that hit a block on its first tick (thrown at a wall or the ground near
- * by) stayed for clients where it was thrown, in the air, stopped there by its velocity and in-ground data.
- */
+/** Sends the mod's mobs on finer moves, and a thrown trident's first position. */
 @Mixin(EntityTrackerEntry.class)
 public abstract class MixinEntityTrackerEntry {
 

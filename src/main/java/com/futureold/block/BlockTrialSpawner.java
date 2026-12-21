@@ -18,12 +18,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's trial spawner (TrialSpawnerBlock): a full block drawn from its model (its outer and inner faces) by its state
- * and ominous, its meta ({@link TrialSpawner#state}, 8 ominous); its light the state's (TrialSpawnerState.lightLevel),
- * strength 50, its own sound type; it drops nothing (its loot table has no pools) and gives no experience. Its tile
- * ({@link TrialSpawner}) does the rest. A spawn egg used on it sets its mob ({@link TrialSpawners.Eggs}).
- */
+/** Trial spawner block: lit by its state, drops nothing; its tile does the work. */
 public class BlockTrialSpawner extends Block implements BakedModels.Holder {
 
     private final String name;

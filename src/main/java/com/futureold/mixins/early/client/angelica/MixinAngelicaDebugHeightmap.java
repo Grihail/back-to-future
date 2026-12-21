@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import com.futureold.compat.Height;
 
-/**
- * Angelica's F3 "Top Section" and "Height" (2.2.44: PositionEntries.heightmap) in heights of 26.3, as
- * MixinAngelicaDebugPosition.
- */
+/** Angelica's F3 heightmap lines in 26.3 heights. */
 @Pseudo
 @Mixin(targets = "com.gtnewhorizons.angelica.debug.screen.entries.PositionEntries", remap = false)
 public abstract class MixinAngelicaDebugHeightmap {

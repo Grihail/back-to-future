@@ -19,11 +19,7 @@ import com.futureold.item.SoulSpeed;
 import codechicken.nei.NEIServerUtils;
 import codechicken.nei.recipe.GuiRecipe;
 
-/**
- * Piglin bartering (gameplay/piglin_bartering, entity/PiglinAi): a gold ingot given to a piglin, and each thing it may
- * throw back, with its chance (its weight of all), its count and, for Soul Speed's book and boots, a random level.
- * Its tab's item is the piglin's spawn egg.
- */
+/** NEI piglin bartering: a gold ingot and everything a piglin may throw back, with chances. */
 public class BarteringHandler extends OneToOneHandler {
 
     static final String ID = "futureold.bartering";

@@ -16,11 +16,7 @@ import org.lwjgl.opengl.GL12;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityLingeringPotion;
 
-/**
- * The renders of the potions' things: the thrown lingering potion (its sprite over its potion's colored overlay, as
- * vanilla's thrown potion), the cloud (only its particles), the dragon's fireball (26.3's DragonFireballRenderer:
- * its texture facing the camera, twice the size, at full light).
- */
+/** Renderers for the thrown lingering potion, its cloud and the dragon's fireball. */
 final class RenderPotions {
 
     private RenderPotions() {}

@@ -43,22 +43,7 @@ import com.grihail.modernposes.api.ModernPoses;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Dolphin (an AgeableWaterCreature, 0.9 by 0.6; a baby 0.65 of it, eyes at 0.09375): a water creature of the
- * oceans (1 or 2, from 13 under the sea's level to it; 1 in 10 after the first a baby) with 4800 air that it comes up
- * for (under 140), drying out on land without water or rain (2400 ticks, then 1 a tick) where it flops toward water.
- * It swims about, jumps out of the water now and then, follows boats and nautiluses steered by players, swims with a
- * player swimming within 10 (giving them dolphin's grace, 5 s, renewed now and then), plays with items in water
- * (taking one in its mouth and tossing it), and hurt it calls its pod to attack (3, at 1.2; not a baby). Fed fish, a
- * baby grows a tenth of what it has left, a grown one is "given a fish" to lead to treasure. It never breeds. It keeps
- * 8 away from guardians and does not answer their hits. Drops 0 or 1 cod (looting more; cooked if it burns), 1 to 3
- * experience; leashed or ridden it stays.
- * <p>
- * 1.7.10's ways: a fed dolphin finds treasure (dolphin_located: shipwrecks, ocean ruins) only where the world's
- * generators start those structures (command/StructureLocators: the world "Default (26.3)"), elsewhere it is stuck
- * at once (it forgets the fish); no bubble columns to breathe in; a player swims by Modern Poses' pose ("swim"
- * is 26.3's isSwimming); the item in its mouth is drawn as 1.7.10's dropped item.
- */
+/** Dolphin: swims, needs air, gives dolphin's grace, plays with items and leads players to treasure. */
 public class EntityDolphin extends EntityAgeable implements AiMob {
 
     public static final int TOTAL_AIR_SUPPLY = 4800;
@@ -267,10 +252,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
 
     // ------------------------------------------------------------------ air, water, moisture
 
-    /**
-     * LivingEntity's air with getMaxAirSupply 4800: down in water (it drowns at its end), at once back to 4800 out of
-     * it (increaseAirSupply).
-     */
+    /** 4800 air that drops in water and refills at once out of it. */
     @Override
     public void onEntityUpdate() {
         super.onEntityUpdate();
@@ -279,10 +261,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         }
     }
 
-    /**
-     * tick: wet (water or rain) its moistness is full, else it dries a tick at a time and is hurt 1 by drying out at
-     * the end; on the ground it flops (up 0.5, a turn). In water and moving, the dolphin particles behind it (client).
-     */
+    /** Dries out and flops on land; leaves particles while swimming. */
     @Override
     public void onUpdate() {
         super.onUpdate();
@@ -348,10 +327,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         }
     }
 
-    /**
-     * travel: only the server moves it; in water travelInWater (its speed, slowed to 0.9, sinking 0.005 without a
-     * target), else 1.7.10's.
-     */
+    /** Swims in water; only the server moves it. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -405,10 +381,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
 
     // ------------------------------------------------------------------ items
 
-    /**
-     * Mob.aiStep's picking up (canPickUpLoot, mob griefing; reach 1 sideways), with pickUpItem: any item, into an
-     * empty mouth (a guaranteed drop).
-     */
+    /** Picks up any item into an empty mouth. */
     @Override
     public void onLivingUpdate() {
         super.onLivingUpdate();
@@ -503,10 +476,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         return Refs.matchesAny(data().fishes, stack);
     }
 
-    /**
-     * mobInteract: a fish heard eaten; a baby that may grow grows a tenth of what it has left (forced), else it got a
-     * fish (to lead to treasure). Then AgeableMob's (1.7.10's spawn eggs).
-     */
+    /** Fish grows a baby or makes an adult ready to lead to treasure. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();
@@ -616,10 +586,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         return type == EnumCreatureType.waterCreature;
     }
 
-    /**
-     * canBeLeashed (Dolphin: true); 1.7.10's lead (pulled beyond 6, broken beyond 10), and within its slack
-     * PathfinderMob.closeRangeLeashBehaviour: it swims up to 2 from the holder (followLeashSpeed 1).
-     */
+    /** Can be leashed and swims close to the holder. */
     @Override
     protected void updateLeashedState() {
         super.updateLeashedState();
@@ -722,12 +689,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         return dx * dx + dy * dy + dz * dz < 144.0D;
     }
 
-    /**
-     * DolphinSwimToTreasureGoal: given a fish, with 100 air, it looks for the nearest dolphin_located structure
-     * (shipwrecks, ocean ruins) within 50 chunks and swims there by steps toward it (1.3), happy now and then; there
-     * or stuck, it forgets the fish. Found as /locate finds them (command/StructureLocators: the world "Default
-     * (26.3)"); where none are generated it is stuck at once.
-     */
+    /** With a fish, swims toward the nearest shipwreck or ocean ruin within 50 chunks. */
     private final class SwimToTreasureGoal extends Goal {
 
         private boolean stuck;
@@ -772,10 +734,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
             }
         }
 
-        /**
-         * ServerLevel.findNearestMapStructure(dolphin_located, its block, 50, false): the structure's locate position
-         * (y 0, as 26.3's StructurePlacement.getLocatePos), or null.
-         */
+        /** Nearest treasure structure position, or null. */
         private int[] findTreasure() {
             if (worldObj.isRemote) {
                 return null;
@@ -836,11 +795,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         return p.ridingEntity == null && "swim".equals(ModernPoses.poseName(p));
     }
 
-    /**
-     * DolphinSwimWithPlayerGoal: the nearest player within 10 (seen or not) that swims, and is not its target: it gives
-     * them dolphin's grace (5 s) and follows them (at 4, stopping within 2.5), giving it again one tick in 6 while they
-     * swim, until they stop or are 16 away.
-     */
+    /** Swims along with a nearby swimming player and gives them dolphin's grace. */
     private final class SwimWithPlayerGoal extends Goal {
 
         private final double speedModifier;
@@ -888,11 +843,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         }
     }
 
-    /**
-     * DolphinJumpGoal: one time in (interval / 2), with water clear (water) and two blocks of air above at 0, 1, 4,
-     * 5, 6 and 7 ahead of its facing, it leaps (0.6 ahead, 0.7 up); its pitch follows its flight (back to level near
-     * the top), its jump heard as it breaches the water; until it is level in water again or on the ground.
-     */
+    /** Leaps out of the water now and then when there's room ahead. */
     private final class JumpGoal extends Goal {
 
         private final int[] stepsToCheck = { 0, 1, 4, 5, 6, 7 };
@@ -973,10 +924,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         }
     }
 
-    /**
-     * MoveToItemGoal: once its cooldown is over, to the first item in water within 8 (1.2, its play sound); when it
-     * stops, its item is tossed and it waits up to 5 s more.
-     */
+    /** Swims to an item in water and plays with it. */
     private final class MoveToItemGoal extends Goal {
 
         private int cooldown;

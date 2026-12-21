@@ -13,17 +13,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.AgeLock;
 
-/**
- * AgeableMob's age lock (the golden dandelion's, entity/AgeLock): a locked baby doesn't grow up (canAgeUp), kept as
- * "AgeLocked".
- */
+/** Golden dandelion age lock: a locked baby never grows up. */
 @Mixin(EntityAgeable.class)
 public abstract class MixinEntityAgeable implements AgeLock.Lockable {
 
-    /**
-     * A chicken's, a pig's and a cow's baby size is 26.3's BABY_DIMENSIONS, not half the adult's (entity/Chickens,
-     * entity/Pigs, entity/Cows).
-     */
+    /** Chicken, pig and cow babies use 26.3 baby sizes. */
     @Inject(method = "setScaleForAge", at = @At("HEAD"), cancellable = true)
     private void futureold$chickenSize(boolean child, CallbackInfo ci) {
         if ((Object) this instanceof EntityChicken) {

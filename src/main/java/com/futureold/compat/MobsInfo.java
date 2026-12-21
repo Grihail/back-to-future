@@ -8,11 +8,7 @@ import com.kuba6000.mobsinfo.api.event.PreMobRegistrationEvent;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * MobsInfo (a soft dependency, modid {@code mobsinfo}; its API from libs/mobsinfo-0.6.2-api.jar): it shows other mods'
- * mobs, while vanilla's and the mod's are the mod's own NEI tab's (compat/nei/MobDropsHandler, which knows the mod's
- * drops exactly and what it changes in vanilla's), so MobsInfo leaves those out.
- */
+/** MobsInfo soft dependency: it shows other mods' mobs; vanilla's and ours are in our own NEI tab. */
 public final class MobsInfo {
 
     private MobsInfo() {}

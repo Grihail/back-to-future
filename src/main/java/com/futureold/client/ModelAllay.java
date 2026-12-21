@@ -7,13 +7,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.entity.EntityAllay;
 
-/**
- * 26.3's AllayModel (createBodyLayer, 32 x 32): the root 23.5 down holding the head and the body, the body its arms and
- * wings. setupAnim: the wings flap by the age and the walk; standing it bobs (9 degrees a tick), its arms swaying out;
- * flying it leans forward up to 45 degrees (the walk speed over 0.3) and its wings fold back; holding an item its arms
- * rise (-60 to -65 degrees by the flight) and turn in; dancing it sways and tilts its head, spinning twice round in
- * the first 15 ticks of each 55; else the head at the look. Partial ticks are the renderer's (setLivingAnimations).
- */
+/** Allay model: flapping wings, bobbing, leaning in flight, raised arms when holding an item, dancing. */
 public class ModelAllay extends ModelBase {
 
     private static final float PI = (float) Math.PI;

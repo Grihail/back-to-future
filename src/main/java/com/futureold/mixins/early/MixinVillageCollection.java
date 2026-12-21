@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.Monsters;
 
-/**
- * Villages are found by the mod's wooden doors too (1.7.10's look only for the oak door; a door's facing is read from
- * its metadata, alike for every door).
- */
+/** Villages count the mod's wooden doors too. */
 @Mixin(VillageCollection.class)
 public abstract class MixinVillageCollection {
 

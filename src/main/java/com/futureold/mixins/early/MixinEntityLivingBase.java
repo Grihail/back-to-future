@@ -20,27 +20,14 @@ import com.futureold.block.BlockScaffolding;
 import com.futureold.entity.Elytra;
 import com.futureold.entity.Levitation;
 
-/**
- * Air runs out under milk as under water: only the air check of onEntityUpdate (not the water overlay or fog); it
- * comes back by 4 a tick, as 26.3.
- * Levitation (entity/Levitation) in the air: the travel's gravity becomes its lift, and it keeps the fall distance at
- * 0 (LivingEntity.aiStep and travelInAir; where the client has no chunk under it, 1.7.10's fall is kept); a mob's
- * levitation, put on, changed or taken off, goes to the clients that see it, whose travel moves it too. Climbing as
- * 26.3: up while jumping too (handleRelativeFrictionAndCalculateMovement: horizontalCollision or jumping), and a
- * sneaking player goes on down in scaffolding (handleOnClimbable; block/BlockScaffolding). A wither skeleton takes no
- * Wither, immune_to_freezing no freezing (entity/Freezing; its color is left out of the swirls by
- * MixinEntityLivingBasePotionColor); a hit by an ice ball pushes the way it flew (entity/EntityIceBall).
- */
+/** Living entity tweaks: air in milk, levitation, climbing like 26.3, effect immunities, ice ball knockback. */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase {
 
     @Shadow
     protected boolean isJumping;
 
-    /**
-     * Attributes.STEP_HEIGHT 0.6 for every living entity, as 26.3 (1.7.10 sets 0.5): from a dirt path (15/16) up onto
-     * a bottom stair or slab is 9/16. Entities that set their own step height in their constructor keep it.
-     */
+    /** Step height 0.6 for every living entity, as in 26.3; entities that set their own keep it. */
     @Inject(method = "<init>", at = @At("TAIL"))
     private void futureold$stepHeight(CallbackInfo ci) {
         EntityLivingBase self = (EntityLivingBase) (Object) this;
@@ -49,10 +36,7 @@ public abstract class MixinEntityLivingBase {
         }
     }
 
-    /**
-     * WitherSkeleton.canBeAffected: no Wither (entity/VanillaEffects); LivingEntity.canBeAffected: no freezing for
-     * immune_to_freezing (entity/Freezing).
-     */
+    /** No Wither for wither skeletons, no freezing for immune_to_freezing. */
     @Inject(method = "isPotionApplicable", at = @At("HEAD"), cancellable = true)
     private void futureold$immune(PotionEffect effect, CallbackInfoReturnable<Boolean> cir) {
         if (com.futureold.entity.VanillaEffects.immune((EntityLivingBase) (Object) this, effect)
@@ -82,10 +66,7 @@ public abstract class MixinEntityLivingBase {
         }
     }
 
-    /**
-     * EntityTypes' eye height of 1.7.10's mobs that 26.3 changed: the chicken's (entity/Chickens), a piglet's
-     * (entity/Pigs), the cow's (entity/Cows), the sheep's (entity/Sheeps), the villager's.
-     */
+    /** 26.3 eye heights of chickens, piglets, cows, sheep and villagers. */
     @Inject(method = "getEyeHeight", at = @At("HEAD"), cancellable = true)
     private void futureold$eyeHeight(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float> cir) {
         if ((Object) this instanceof net.minecraft.entity.passive.EntityChicken) {
@@ -102,8 +83,7 @@ public abstract class MixinEntityLivingBase {
             cir.setReturnValue(
                 com.futureold.entity.Sheeps.eyeHeight((net.minecraft.entity.passive.EntitySheep) (Object) this));
         } else if ((Object) this instanceof net.minecraft.entity.passive.EntityVillager) {
-            // the villager's 1.62, its baby's 0.63
-            // the sleeping pose's 0.2
+            // the villager's 1.62, its baby's 0.63, asleep 0.2
             cir.setReturnValue(
                 com.futureold.entity.Villagers.isSleeping((net.minecraft.entity.Entity) (Object) this) ? 0.2F
                     : ((net.minecraft.entity.passive.EntityVillager) (Object) this).isChild() ? 0.63F : 1.62F);
@@ -111,10 +91,7 @@ public abstract class MixinEntityLivingBase {
     }
 
 
-    /**
-     * Getting off a boat: AbstractBoat.getDismountLocationForPassenger (beside it, not on it); off a happy ghast, on
-     * its top (from any of its places); off a camel, beside it (AbstractHorse's).
-     */
+    /** Dismount spot: beside a boat or camel, on top of a happy ghast. */
     @Inject(method = "dismountEntity", at = @At("HEAD"), cancellable = true)
     private void futureold$boatDismount(net.minecraft.entity.Entity vehicle, CallbackInfo ci) {
         if (vehicle instanceof com.futureold.entity.EntityBoatSeat) {
@@ -221,8 +198,7 @@ public abstract class MixinEntityLivingBase {
             || com.futureold.block.WaterEvents.breathes(self)) {
             return false;
         }
-        // LivingEntity.baseTick: who cannot drown (water breathing, creative) gets its air back under water too, but
-        // by the breath of the nautilus alone (MobEffectUtil.shouldEffectsRefillAirsupply)
+        // Who can't drown still refills air under water, but only with the breath of the nautilus
         if (self.getAir() < 300) {
             boolean breathing = self.isPotionActive(net.minecraft.potion.Potion.waterBreathing);
             boolean safe = breathing || self.canBreatheUnderwater()
@@ -236,10 +212,7 @@ public abstract class MixinEntityLivingBase {
         return true;
     }
 
-    /**
-     * LivingEntity.increaseAirSupply: out of the water (and in a bubble column) the air comes back by 4 a tick, not at
-     * once. A mob with more air than 300 (the dolphin) keeps it.
-     */
+    /** Out of water (and in a bubble column) air comes back by 4 a tick; a mob with more than 300 keeps it. */
     @ModifyArg(
         method = "onEntityUpdate",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;setAir(I)V", ordinal = 2))
@@ -249,10 +222,7 @@ public abstract class MixinEntityLivingBase {
     }
 
     /** 26.3's armor for mobs (entity/Armor); players' is Forge's ApplyArmor (MixinArmorProperties). */
-    /**
-     * Breath of the nautilus and conduit power (MobEffectUtil.hasWaterBreathing): under water the air does not run
-     * out; with conduit power it fills up by 4 a tick (shouldEffectsRefillAirsupply, increaseAirSupply).
-     */
+    /** Breath of the nautilus and conduit power keep air from running out; conduit power refills it. */
     @Inject(method = "decreaseAirSupply", at = @At("HEAD"), cancellable = true)
     private void futureold$nautilusBreath(int air,
         org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> cir) {
@@ -264,10 +234,7 @@ public abstract class MixinEntityLivingBase {
         }
     }
 
-    /**
-     * LivingEntity.getModifiedSwingDuration: conduit power swings as haste, by the greater level of the two
-     * (MobEffectUtil.hasDigSpeed, getDigSpeedAmplification).
-     */
+    /** Conduit power speeds the arm swing like haste, by the greater level of the two. */
     @Inject(method = "getArmSwingAnimationEnd", at = @At("HEAD"), cancellable = true)
     private void futureold$conduitSwing(
         org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> cir) {
@@ -283,10 +250,7 @@ public abstract class MixinEntityLivingBase {
         cir.setReturnValue(com.futureold.entity.Armor.absorbMob((EntityLivingBase) (Object) this, source, damage));
     }
 
-    /**
-     * LivingEntity.hurtServer's checkTotemDeathProtection: dying (the last getHealth, before the death or hurt sound),
-     * a totem in a hand saves it - no sound, no death (item/ItemTotem).
-     */
+    /** A totem in a hand saves a dying entity before the death sound. */
     @Inject(
         method = "attackEntityFrom",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;getHealth()F", ordinal = 2),
@@ -299,10 +263,7 @@ public abstract class MixinEntityLivingBase {
         }
     }
 
-    /**
-     * LivingEntity.knockback's resistance: it scales the push (1 - resistance, the worn armor's added; none at 1)
-     * instead of 1.7.10's chance of none. The push is 1.7.10's.
-     */
+    /** Knockback resistance scales the push instead of 1.7.10's chance of none. */
     @Inject(method = "knockBack", at = @At("HEAD"), cancellable = true)
     private void futureold$knockback(net.minecraft.entity.Entity attacker, float unused, double x, double z,
         CallbackInfo ci) {

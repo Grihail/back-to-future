@@ -12,11 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.item.ModEnchantments;
 
-/**
- * ArmorSlot.mayPickup: what wears Curse of Binding in a player's armor slot stays there but in creative
- * (item/ModEnchantments). 1.7.10's armor slots are Slot's own canTakeStack; clicking, shift-clicking and number keys
- * all ask it.
- */
+/** Curse of Binding keeps armor in its slot outside creative. */
 @Mixin(Slot.class)
 public abstract class MixinSlot {
 

@@ -5,11 +5,7 @@ import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.nbt.CompoundTag;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
-/**
- * Shim of 26.3's {@code TheEndGatewayBlockEntity} at generation: a gateway's exit (EndGatewayFeature), kept as 26.3's
- * saved data ({@code exit_portal}, {@code ExactTeleport}) for the game's tile (block/BlockEndGateway.Tile; through
- * platform/BlockEntities26).
- */
+/** Shim of TheEndGatewayBlockEntity: a generated gateway's exit. */
 public class TheEndGatewayBlockEntity extends BlockEntity {
 
     private @Nullable BlockPos exitPortal;

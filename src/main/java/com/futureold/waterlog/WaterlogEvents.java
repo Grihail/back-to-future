@@ -76,12 +76,7 @@ public final class WaterlogEvents {
         Spreader.unload(event.world);
     }
 
-    /**
-     * Buckets (both sides: the client predicts the same result, the server's packet confirms it). A filled bucket
-     * waterlogs the block it is used on, or, if that one cannot hold the fluid (or the player sneaks), the
-     * waterloggable block on the clicked side of it, as modern buckets do. An empty bucket takes the fluid out of the
-     * waterlogged block it is used on.
-     */
+    /** Buckets waterlog or drain the clicked block, or the waterloggable block on the clicked side. */
     @SubscribeEvent
     public void onFillBucket(FillBucketEvent event) {
         MovingObjectPosition hit = event.target;
@@ -131,10 +126,7 @@ public final class WaterlogEvents {
             && forBuckets(world.getBlock(x, y, z), player);
     }
 
-    /**
-     * Whether a bucket fills and empties the block: a barrier only for a creative player (BarrierBlock), kelp and
-     * seagrass never (no BucketPickup). The player null: a dispenser.
-     */
+    /** Whether buckets work on the block: barriers only in creative, never kelp or seagrass. */
     private static boolean forBuckets(Block block, EntityPlayer player) {
         return !(block instanceof BlockSeaPlant)
             && (!(block instanceof BlockBarrier) || player != null && player.capabilities.isCreativeMode);
@@ -189,11 +181,7 @@ public final class WaterlogEvents {
         return key >= 0 && BlockHooks.change(world, x, y, z, key, Waterlog.FLAGS_DEFAULT);
     }
 
-    /**
-     * BucketItem.emptyContents of a place without a player's look (a dispenser's, or the cell beside the one clicked:
-     * MixinItemBucketWaterlog): a block that holds the fluid takes it, whether it holds some already or not. Null:
-     * vanilla's way (no such block there).
-     */
+    /** Empties a bucket into a block that holds the fluid; null for vanilla behavior. */
     public static Boolean emptyInto(World world, int x, int y, int z, Fluid fluid) {
         if (!WaterlogConfig.bucket || fluid == null) {
             return null;

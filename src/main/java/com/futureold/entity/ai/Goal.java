@@ -1,9 +1,6 @@
 package com.futureold.entity.ai;
 
-/**
- * 26.3's Goal: what a mob may do, with the controls it takes (MOVE, LOOK, JUMP, TARGET as bits). Goals tick every
- * other tick unless they ask for every one; adjustedTickDelay halves their delays to match.
- */
+/** AI goal with the controls it takes; ticks every other tick unless it needs every one. */
 public abstract class Goal {
 
     public static final int MOVE = 1;

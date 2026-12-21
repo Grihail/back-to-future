@@ -5,14 +5,7 @@ import java.lang.reflect.Method;
 
 import net.minecraft.client.renderer.Tessellator;
 
-/**
- * Angelica's lighting of the blocks drawn from baked models. With its smooth lighting on, Angelica lights vanilla's
- * blocks itself (ambient occlusion, the shade of each side) and takes the light and color a renderer gives as they
- * are for the rest: the mod's models, shaded flat by the renderer, looked otherwise than the vanilla blocks around
- * them. Their quads are marked as vanilla's lit ones (its "applied AO" state), drawn white, and Angelica lights them
- * as it lights vanilla's. Without Angelica, or with its smooth lighting off, nothing changes. Angelica is reached by
- * reflection: the mod does not depend on it.
- */
+/** Marks the mod's baked model quads so Angelica's smooth lighting lights them like vanilla blocks. */
 final class AngelicaLight {
 
     private static boolean looked;

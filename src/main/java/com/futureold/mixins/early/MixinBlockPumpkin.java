@@ -25,18 +25,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.Vibrations;
 import com.futureold.entity.EntityCopperGolem;
 
-/**
- * CarvedPumpkinBlock.trySpawnGolem's copper golem (after the snow and iron golems, which 1.7.10 builds itself): a
- * pumpkin or jack o'lantern put next to a copper block builds one (EntityCopperGolem.trySpawnFromPumpkin). 1.7.10 turns
- * a placed pumpkin to face the player only after onBlockAdded (ItemBlock's onBlockPlacedBy), and the new copper chest
- * takes its facing: so the golem is built a tick later, by a scheduled tick, once the pumpkin faces its way.
- */
-/**
- * 26.3's uncarved pumpkin is 1.7.10's pumpkin of meta 4 and up, which has no face (its item: damage 4,
- * MixinItemBlockPumpkin): it builds no golem, stays faceless when put down, drops itself, and shears carve it
- * (PumpkinBlock.useItemOn: four seeds out of the carved face, block.pumpkin.carve), the carved one then building golems
- * as CarvedPumpkinBlock.onPlace does. The jack o'lantern is always carved.
- */
+/** Uncarved pumpkin (meta 4+) carved by shears; a pumpkin next to a copper block builds a copper golem a tick later. */
 @Mixin(BlockPumpkin.class)
 public abstract class MixinBlockPumpkin extends BlockDirectional {
 
@@ -79,8 +68,7 @@ public abstract class MixinBlockPumpkin extends BlockDirectional {
         if (world.isRemote) {
             return true;
         }
-        // The face: the clicked side, or toward the player on the top and bottom (1.7.10's metas south, west, north,
-        // east)
+        // Face the clicked side, or the player on top and bottom
         int facing;
         switch (side) {
             case 2:

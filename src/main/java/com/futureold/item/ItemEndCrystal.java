@@ -12,10 +12,7 @@ import com.futureold.block.Vibrations;
 import com.futureold.entity.DragonFight;
 import com.futureold.entity.EndCrystal;
 
-/**
- * 26.3's EndCrystalItem: put on obsidian or bedrock with room over it (no block, no entity within the two blocks
- * over), a crystal without its base; in the End it may start the dragon's respawn (entity/DragonFight). It glints.
- */
+/** End crystal item: placed on obsidian or bedrock, may start the dragon respawn. */
 public class ItemEndCrystal extends Item {
 
     @Override

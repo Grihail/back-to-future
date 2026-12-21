@@ -16,11 +16,7 @@ import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.guihook.GuiContainerManager;
 import codechicken.nei.guihook.IContainerTooltipHandler;
 
-/**
- * A bundle's tooltip in NEI's tooltips (NEI draws the tooltips of container screens itself): the grid of its items
- * (client/BundleClient) is a line of its own after the name, as 26.3 puts a tooltip's image; and over a bundle the
- * tooltip shows while an item is carried (26.3's showTooltipWithItemInHand; NEI shows none then).
- */
+/** Shows a bundle's item grid in NEI tooltips, also while an item is carried. */
 public class BundleTooltipHandler implements IContainerTooltipHandler {
 
     @Override

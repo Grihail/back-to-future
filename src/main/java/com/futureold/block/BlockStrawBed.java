@@ -17,16 +17,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import com.futureold.FutureOld;
 import com.futureold.content.Spec;
 
-/**
- * 26.3's StrawBedBlock (an AbstractBedBlock, the bed of 'color' straw for BlockModBed): 4 high, the head with a pillow
- * 5 high over its outer half; no bounce nor softer fall. Its rule (dimension types' gameplay/straw_bed_rule, default
- * DESTROY_ON_LEAVE): in the overworld one sleeps in it when dark, it never sets the spawn point and goes away (its
- * break_leave sound) when its sleeper wakes (MixinEntityPlayer: wakeUpPlayer, setSpawnChunk); in the End it goes away
- * when used (DESTROY_ON_USE); in the Nether, whose time is fixed, it is never dark ("You can sleep only at night"),
- * and so in another dimension that is not a surface world (1.7.10 has no rule of its own for them). It drops itself
- * from its head, as its loot table; a half losing the other goes with the destroy particles and no sound (level event
- * 2014, client/EffectParticles). Villagers and cats leave it alone (not in the tag beds).
- */
+/** Straw bed: never sets spawn and goes away when its sleeper wakes; in the End it goes away when used. */
 public class BlockStrawBed extends BlockModBed {
 
     /** LevelEvent 2014 (Block.spawnDestroyParticles): the breaking's pieces without its sound; data id | meta << 12. */

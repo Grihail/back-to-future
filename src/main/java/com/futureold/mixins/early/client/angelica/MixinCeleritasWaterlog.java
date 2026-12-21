@@ -20,18 +20,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.futureold.waterlog.client.ClientIndex;
 import com.futureold.waterlog.FluidKeys;
 
-/**
- * Angelica (Celeritas) meshing: after a waterlogged block is rendered, its fluid is rendered in the cell as a block of
- * its own, through the same {@code renderBlock} (translucent layer, the fluid context of the shader packs). Exactly
- * once per block: with the pass-1 render of the block, or with its pass-0 render if it has no pass 1. Runs on the
- * meshing threads (and for deferred blocks on the client thread); reads only {@link ClientIndex}.
- * <p>
- * Angelica up to 2.2.35 renders blocks in {@code execute} and its deferred ones (renderers that are not thread-safe)
- * in {@code completeDeferred}; 2.2.44 has no {@code completeDeferred}: it captures deferred blocks through its own
- * {@code drawBlock} and encodes them later as the block's material, so a deferred waterlogged block shows no water
- * there; 2.2.56 renders a block's passes in its own {@code renderBlockPasses}, called by {@code execute}. One call is
- * required, so every version loads.
- */
+/** Renders a waterlogged block's fluid once per block in Angelica's meshing, across its versions. */
 @Pseudo
 @Mixin(value = AngelicaChunkBuilderMeshingTask.class, remap = false)
 public abstract class MixinCeleritasWaterlog {

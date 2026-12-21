@@ -16,11 +16,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.WolfArmor;
 import com.futureold.entity.Wolves;
 
-/**
- * 26.3's wolf on 1.7.10's: its armor (entity/WolfArmor: its watcher slot, its save as body_armor_item, the armor's
- * damage sound for a hurt it took), its variant and sound variant (entity/Wolves: watcher, save, a bred pup's), the
- * sounds of its set. Its variant on spawning: MixinEntityLiving.
- */
+/** Wolf armor, variants and sound variants on vanilla's wolf. */
 @Mixin(EntityWolf.class)
 public abstract class MixinEntityWolf {
 

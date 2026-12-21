@@ -5,12 +5,7 @@ import java.util.Locale;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-/**
- * 26.3's name of the biome at a place: 1.7.10's biomes by their ids (26.3's DataFixers' renames: advancements.json);
- * another generating mod's by its own name in 26.3's form ("Cherry Grove" is cherry_grove), so that a biome of
- * 26.3 another mod adds counts as that one; 26.3's own of a world "Default (26.3)" (worldgen/platform/LegacyBiome) by
- * theirs.
- */
+/** The 26.3 name of the biome at a place, for vanilla, other mods' and the 26.3 world's biomes. */
 public final class Biomes26 {
 
     private Biomes26() {}

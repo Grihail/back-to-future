@@ -28,12 +28,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * A button, as 26.3's ButtonBlock: on a wall, a floor or a ceiling (meta: floor facing north or east, ceiling north
- * or east, wall facing north, south, west, east; | 8 pressed). Pressed it gives 15 (strongly to its block) for 30
- * ticks, a stone one 20; a wooden one is pressed by arrows and kept down while one is in it. The mod's oak and stone
- * buttons are vanilla's on floors and ceilings: vanilla's items put them there, and they drop vanilla's.
- */
+/** Button on a wall, floor or ceiling (bit 8 pressed); wooden ones are pressed by arrows. */
 public class BlockModButton extends Block implements BakedModels.Holder {
 
     static final int PRESSED = 8;

@@ -20,11 +20,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's entity type tags the mod follows, by 1.7.10's entity names (entity_tags.json; immune_to_freezing: entity/Freezing,
- * block/BlockPowderSnow, sensitive_to_impaling: item/Tridents): fall_damage_immune takes no
- * fall damage (LivingEntity.causeFallDamage does nothing for them).
- */
+/** 26.3 entity type tags by 1.7.10 entity names, from entity_tags.json. */
 public final class EntityTags {
 
     private static Map<String, List<String>> tags;
@@ -45,11 +41,7 @@ public final class EntityTags {
             .contains(name);
     }
 
-    /**
-     * 26.3's id of a mob (its EntityType's), for what goes by entity type (the happy ghast's followable_friendly_mobs,
-     * the parrot's imitations): 1.7.10's by their names and kinds (a wither skeleton, a zombie villager, the horses),
-     * the mod's by theirs; null for one 26.3 has no type of.
-     */
+    /** 26.3's entity type id of a mob, or null if 26.3 has no such type. */
     public static String typeId(Entity e) {
         if (e instanceof EntityHorse) {
             return new String[] { "horse", "donkey", "mule", "zombie_horse", "skeleton_horse" }[Math

@@ -16,14 +16,7 @@ import com.futureold.worldgen.platform.LegacyBiome;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's biome particles in the air (attribute visual/ambient_particles of the Nether's biomes: ash in soul sand valleys,
- * white ash in basalt deltas, crimson and warped spores in their forests) in a world "Default (26.3)", whose biomes are
- * 26.3's ({@link LegacyBiome}): ClientLevel.doAnimateTick's, a client tick when the game is not paused, at 667 random
- * blocks within 16 and 667 within 32 (not a full collision block), each particle by its chance, at a random point of
- * the block (26.3: within 32 of the camera; fewer and none by the particle setting, as LevelRenderer's). The particles
- * are 26.3's AshParticle, WhiteAshParticle and SuspendedParticle's spores (their sprite generic_0 is 1.7.10's particle 0).
- */
+/** Nether biome particles in the air (ash, white ash, spores) in a "Default (26.3)" world. */
 public final class AmbientParticles {
 
     private final Random random = new Random();

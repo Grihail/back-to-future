@@ -29,13 +29,7 @@ import com.futureold.trade.Trades;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's PoiManager and PoiTypes of the villagers: the job sites (a profession's block: 1 ticket, valid within 1),
- * homes (a bed's head: 1, 1) and meeting points (a bell: 32, 6) of the loaded chunks, each with its free tickets. They
- * are found when a chunk loads and kept as blocks change (the world listener of block/Vibrations, and population), and
- * their tickets are kept with the chunk ("futureold:Pois": pos, type, free_tickets, 26.3's PoiRecord). A village is
- * where they are taken (sectionsToVillage: the sections, 16 cubed, that hold an occupied one, and the 6 about them).
- */
+/** Villager points of interest: job sites, beds and bells with free tickets, saved per chunk. */
 public final class Pois {
 
     /** PoiTypes.MEETING: a bell. */
@@ -187,10 +181,7 @@ public final class Pois {
         return WORLDS.computeIfAbsent(world, w -> new HashMap<>());
     }
 
-    /**
-     * Whether a section's raw id arrays may be read. EndlessIDs (its block module) keeps the ids elsewhere and throws
-     * from {@code getBlockLSBArray}, so with it the scan goes by the block of each position.
-     */
+    /** False with EndlessIDs, which keeps block ids elsewhere; then the scan reads blocks one by one. */
     private static final boolean RAW_IDS = !cpw.mods.fml.common.Loader.isModLoaded("endlessids")
         && !cpw.mods.fml.common.Loader.isModLoaded("endlessids_blockitem");
 
@@ -293,10 +284,7 @@ public final class Pois {
         }
     }
 
-    /**
-     * An ExtendedHeight cubic world: its column shows other mods only 0…255, so its places are found by cube
-     * ({@link #scanCube}). The column's saved places are taken as they were until their cube is loaded and scanned.
-     */
+    /** Restores a cubic world column's saved places until their cube is scanned. */
     private static void restoreCubic(World world, int cx, int cz) {
         long k = key(cx, cz);
         Map<Long, NBTTagList> saved = SAVED.get(world);
@@ -320,10 +308,7 @@ public final class Pois {
         }
     }
 
-    /**
-     * A cube of an ExtendedHeight cubic world loaded (compat/HeightEvents): its places found, as a chunk's in another
-     * world; those of before within it keep their tickets.
-     */
+    /** Scans a loaded cube of a cubic world for places. */
     public static void scanCube(World world, int cx, int cy, int cz) {
         if (world.isRemote) {
             return;
@@ -521,10 +506,7 @@ public final class Pois {
 
     // ------------------------------------------------------------------ villages
 
-    /**
-     * sectionsToVillage: how many sections (each way, diagonals too) from one holding a place of the village (any of
-     * these types) that is taken; 7 for none within 6.
-     */
+    /** Sections from the nearest occupied village place; 7 if none within 6. */
     public static int sectionsToVillage(World world, int sx, int sy, int sz) {
         Map<Long, List<Poi>> w = WORLDS.get(world);
         if (w == null || w.isEmpty()) {

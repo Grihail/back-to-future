@@ -16,10 +16,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Stairs. Vanilla's stairs take everything from a base block; here the base only gives the material, and the
- * sprites (bottom, top, side), strength and sound are the stairs' own.
- */
+/** Stairs with their own sprites, strength and sound; the base block only gives the material. */
 public class BlockModStairs extends BlockStairs {
 
     /** Vanilla's stairs in the world; the item drawn by BlockRenderers.Stairs. */

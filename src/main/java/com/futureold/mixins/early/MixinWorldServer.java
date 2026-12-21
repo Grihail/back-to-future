@@ -13,11 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import com.futureold.block.BlockLightningRod;
 import com.futureold.block.Cauldrons;
 
-/**
- * A thunderstorm's lightning strikes the nearest lightning rod within 128 blocks instead (26.3's findLightningRod). The
- * block under the precipitation gets it where the biome snows too, as 26.3's tickPrecipitation (handlePrecipitation
- * of any precipitation): cauldrons fill with powder snow ({@link Cauldrons#precipitation}).
- */
+/** Lightning hits the nearest lightning rod; snow also fills cauldrons with powder snow. */
 @Mixin(WorldServer.class)
 public abstract class MixinWorldServer {
 

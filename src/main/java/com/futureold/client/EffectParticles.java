@@ -23,13 +23,7 @@ import com.futureold.entity.Potions;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's particles of potions and of the things around them, with its sprites: a thrown potion's splash (level events
- * 2002 and 2007, with its sound), the dragon's breath (DragonBreathParticle; 2006, the fireball's burst), the chorus
- * fruit's teleport (2017 and the eater's 46), and the golden dandelion's glints (SimpleVerticalParticle, AgeableMob's
- * makeAgeLockedParticle: one each 2 ticks for 2 s over the baby). The server sends them as the mod's level events
- * (Potions, drawn through MixinRenderGlobal) and, for the glints, a message.
- */
+/** Potion and related particles from the mod's level events: splashes, dragon breath, chorus teleports, glints. */
 public final class EffectParticles {
 
     private static final ResourceLocation GLINT = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/glint.png");
@@ -69,11 +63,7 @@ public final class EffectParticles {
         Minecraft.getMinecraft().effectRenderer.addEffect(new ReversePortal(world, x, y, z, vx, vy, vz));
     }
 
-    /**
-     * ReversePortalParticle (a PortalParticle): purple, of the generic sprites (1.7.10's particle sheet, as its
-     * portal particle), 1.5 times a portal particle's size shrinking with age, moving by its speed times its age's part,
-     * 60-61 ticks; it lights itself up as it ages (getLightCoords).
-     */
+    /** Reverse portal particle: purple, shrinks with age, lights itself up as it ages. */
     private static final class ReversePortal extends net.minecraft.client.particle.EntityFX {
 
         ReversePortal(World world, double x, double y, double z, double vx, double vy, double vz) {
@@ -155,11 +145,7 @@ public final class EffectParticles {
         Minecraft.getMinecraft().effectRenderer.addEffect(new Sneeze(world, x, y, z, vx, vy, vz));
     }
 
-    /**
-     * PlayerCloudParticle of the SneezeProvider: green (0.22, 1, 0.53), 0.4 opaque, 1.875 of a particle's size growing
-     * in, a tenth of a random push and the sneeze's speed, 2.5 times 8 / (0.3..1.1) ticks, through blocks, slowed to
-     * 0.96, its sprite by age (generic_7 to _0); over a player within 2 it sinks toward their feet.
-     */
+    /** Sneeze particle: a green puff that grows in and drifts. */
     private static final class Sneeze extends net.minecraft.client.particle.EntityFX {
 
         Sneeze(World world, double x, double y, double z, double xa, double ya, double za) {
@@ -222,10 +208,7 @@ public final class EffectParticles {
         Minecraft.getMinecraft().effectRenderer.addEffect(new EndRod(world, x, y, z, vx, vy, vz));
     }
 
-    /**
-     * The mod's global events (MixinRenderGlobal.broadcastSound): 1038, END_PORTAL_SPAWN, heard 2 blocks from the
-     * camera on its way to the portal. Whether it was one.
-     */
+    /** Handles the mod's global level events; returns whether it was one. */
     public static boolean globalEvent(World world, int type, int x, int y, int z) {
         if (type != 1038) {
             return false;
@@ -248,10 +231,7 @@ public final class EffectParticles {
     /** LevelEventHandler's 3003 to 3005: wax on, wax off and a scrape of copper's weathering. */
     public static final int WAX_ON = 3003, WAX_OFF = 3004, SCRAPE = 3005;
 
-    /**
-     * ParticleUtils.spawnParticlesOnBlockFaces: on each face of the block 3 to 5 glints, their speed random
-     * (-0.5 to 0.5), kept to the face's plane, from 0.55 out of the middle.
-     */
+    /** Spawns 3-5 glints on each face of the block. */
     private static void waxParticles(World world, int x, int y, int z, int kind, Random random) {
         int[][] faces = { { 0, -1, 0 }, { 0, 1, 0 }, { 0, 0, -1 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 } };
         for (int[] f : faces) {
@@ -470,22 +450,19 @@ public final class EffectParticles {
                 smashAttack(world, x, y, z, data, random);
                 return true;
             case 1005:
-                // LevelEventHandler's JUKEBOX_START_PLAY (1.7.10's record event; 0 the disc taken out): the parrots
-                // within 3 hear it; 1.7.10 plays the record after
+                // Jukebox start/stop: parrots within 3 dance or stop
                 com.futureold.entity.EntityParrot.recordPlayingNearby(world, x, y, z, data != 0);
                 return false;
             case com.futureold.block.Jukebox.STOP_PLAY:
                 com.futureold.entity.EntityParrot.recordPlayingNearby(world, x, y, z, false);
                 return true;
             case com.futureold.block.Jukebox.NOTE:
-                // JukeboxSongPlayer.spawnMusicParticles: a note 1.2 over the jukebox's middle, its color random
-                // (data & 3), a block higher under a chest (26.4's shouldEmitParticlesHigher, data & 4)
+                // A music note over the jukebox, one block higher when it sits under a chest
                 world.spawnParticle("note", x + 0.5D, y + 1.2D + ((data & 4) != 0 ? 1.0D : 0.0D), z + 0.5D,
                     (data & 3) / 24.0D, 0.0D, 0.0D);
                 return true;
             case com.futureold.item.ItemTotem.TOTEM_EVENT: {
-                // ClientPacketListener's entity event 35: totem particles out of it for 30 ticks, its sound, and the
-                // totem before the eyes of its own player (findTotem: one in a hand, else a new one)
+                // Totem: particles for 30 ticks, its sound, and the totem in front of the own player's eyes
                 Entity e = world.getEntityByID(data);
                 if (e != null) {
                     Minecraft mc = Minecraft.getMinecraft();
@@ -529,10 +506,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * A decorated pot broken cracked (SoundType.DECORATED_POT_CRACKED): the shatter sound for its break. Others'
-     * breakings come cracked from the server; the player's own is told by the tool it breaks with.
-     */
+    /** Plays the shatter sound when a decorated pot breaks cracked. */
     private static boolean potShatters(World world, int x, int y, int z, int data) {
         net.minecraft.block.Block b = net.minecraft.block.Block.getBlockById(data & 4095);
         if (!(b instanceof com.futureold.block.BlockDecoratedPot)) {
@@ -561,10 +535,7 @@ public final class EffectParticles {
         return true;
     }
 
-    /**
-     * DustPlumeParticle (a BaseAshSmokeParticle): rising grey dust of the smoke's sprites (generic_7 to _0 by age),
-     * 0.75 of a particle's size growing in, 7 ticks / (0.2..1), its gravity and drag lessening each tick.
-     */
+    /** Dust plume particle: rising grey dust that slows each tick. */
     private static final class DustPlume extends net.minecraft.client.particle.EntityFX {
 
         private float gravity = 0.5F;
@@ -614,10 +585,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * ParticleUtils.spawnSmashAttackParticles: dust pillars of the block over its middle, a third of the count around
-     * it and two thirds on a ring of 3.5.
-     */
+    /** Mace smash: dust pillars around the block. */
     private static void smashAttack(World world, int x, int y, int z, int count, Random random) {
         net.minecraft.block.Block block = world.getBlock(x, y, z);
         int meta = world.getBlockMetadata(x, y, z);
@@ -632,10 +600,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * TerrainParticle.DustPillarProvider: the block's terrain particle (none of air), its speed gaussian / 30 across
-     * and the given rise plus gaussian / 2 up, living 20 to 39 ticks.
-     */
+    /** A dust pillar particle of the block's terrain texture. */
     private static void dustPillar(World world, net.minecraft.block.Block block, int meta, int bx, int by, int bz,
         double x, double y, double z, double rise, Random random) {
         if (block.getMaterial() == net.minecraft.block.material.Material.air
@@ -798,8 +763,7 @@ public final class EffectParticles {
                 .getTextureManager()
                 .bindTexture(texture());
             GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
-            // Drawn among the lit particles, where vanilla leaves the items' lighting on: a flat quad would be shaded
-            // by it, darker than 26.3's; blended as 26.3's translucent ones
+            // Turn lighting off so the flat quad isn't shaded darker, and blend it as translucent
             boolean lighting = GL11.glIsEnabled(GL11.GL_LIGHTING);
             boolean blend = GL11.glIsEnabled(GL11.GL_BLEND);
             GL11.glDisable(GL11.GL_LIGHTING);
@@ -841,10 +805,7 @@ public final class EffectParticles {
         return com.futureold.item.ModItems.stack("totem_of_undying", 1);
     }
 
-    /**
-     * TrackingEmitter: unseen, for its life each tick 16 tries of a point in a ball (those inside it), a quarter of
-     * the entity's size about its middle, a particle out along it (0.2 more up).
-     */
+    /** Invisible emitter that sprays totem particles out of an entity for its life. */
     private static final class TotemEmitter extends EntityFX {
 
         private final Entity entity;
@@ -882,11 +843,7 @@ public final class EffectParticles {
         public void renderParticle(Tessellator t, float partial, float rx, float rxz, float rz, float ryz, float rxy) {}
     }
 
-    /**
-     * TotemParticle (a SimpleAnimatedParticle): green, one in 4 yellow, three quarters the size, 60-71 ticks, the
-     * glitter sprites by age, gravity 1.25, 0.6 of its speed kept, stopped by the first block it lands on (Particle's
-     * collisions); fading after half its life, full bright.
-     */
+    /** Totem particle: green or yellow glitter that falls, bounces off the first block and fades. */
     private static final class Totem extends Own {
 
         private boolean stoppedByCollision;
@@ -1065,10 +1022,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * ParticleUtils.spawnParticlesOnBlockFaces of egg crack (LevelEvent.PARTICLES_EGG_CRACK): on each face 3 to 6,
-     * 0.55 off the middle, anywhere across it, moving along it by -0.5 to 0.5 each way.
-     */
+    /** Spawns egg crack particles on each face of the block. */
     private static void eggCrack(World world, int x, int y, int z, Random random) {
         int[][] faces = { { 0, -1, 0 }, { 0, 1, 0 }, { 0, 0, -1 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 } };
         for (int[] f : faces) {
@@ -1092,11 +1046,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * SuspendedTownParticle of EggCrackProvider: the glint sprite, white, 0.5 to 1.1 of a particle's size; the speed
-     * given spread as a particle's (Particle's constructor) and slowed to 0.02 of it, then by 0.99 a tick, through
-     * blocks and without gravity, for 20 / (0.2..1) ticks.
-     */
+    /** Egg crack particle: a white glint drifting slowly without gravity. */
     private static final class EggCrack extends Own {
 
         EggCrack(World world, double x, double y, double z, double xa, double ya, double za) {
@@ -1156,10 +1106,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * SonicBoomParticle (a HugeExplosionParticle): 16 ticks, its sprite by age, 1.5 across, a grey of 0.4 to 1,
-     * fully lit.
-     */
+    /** Sonic boom particle: a grey animated ring, fully lit. */
     private static final class SonicBoom extends Own {
 
         private static final ResourceLocation[] SPRITES = new ResourceLocation[16];
@@ -1204,10 +1151,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * FireflyParticle: 10 to 15 s, three quarters the size, drifting (a new random way now and then), slowed by 0.96
-     * a tick, gone in a block; it fades in and out, and so does its light.
-     */
+    /** Firefly particle: drifts randomly and fades its glow in and out. */
     private static final class Firefly extends Own {
 
         private static final ResourceLocation TEXTURE = new ResourceLocation(
@@ -1279,15 +1223,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * EndRodParticle (SimpleAnimatedParticle): 3 to 3.6 s, three quarters the size, falling a little (gravity 0.0125),
-     * slowing by 0.91 a tick, through blocks, fully lit; its sprite by age, and past half its life fading out toward
-     * 0xF2DEC9.
-     */
-    /**
-     * FlyTowardsPositionParticle of the nautilus sprite (ParticleTypes.NAUTILUS, a conduit's): from (x, y, z) + d to
-     * (x, y, z) over 30 to 39 ticks, dropping 1.2 at the end; grey-blue, lit up the more the older (its block light).
-     */
+    /** Particle flying from an offset into a point, like the conduit's nautilus particles. */
     private static final class FlyTowardsPosition extends Own {
 
         private final double xStart;
@@ -1409,10 +1345,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * DragonBreathParticle: purple, three quarters the size, growing in at first, slowing by 0.96 a tick; on the ground
-     * it rises slowly; its sprite by age (generic_5 to 7). Its power sets its speed out (Particle.setPower).
-     */
+    /** Dragon breath particle: purple, slows down, rises slowly on the ground. */
     private static final class DragonBreath extends Own {
 
         private boolean hitGround;
@@ -1471,11 +1404,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * SquidInkParticle (a SimpleAnimatedParticle without gravity): black (glow ink: 0.2, 0.8, 0.6), half a block across,
-     * 6 to 30 ticks, its speed as sent (Squids.inkParticles), slowing by 0.92 a tick, through blocks, fully lit; its
-     * sprite by age (generic_7 to _0: 1.7.10's sheet), fading out past half its life; in air it sinks.
-     */
+    /** Squid ink particle: black or glowing puff that slows down and sinks in air. */
     private static final class SquidInk extends net.minecraft.client.particle.EntityFX {
 
         SquidInk(World world, double x, double y, double z, double vx, double vy, double vz, boolean glow) {
@@ -1533,10 +1462,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * GlowParticle: the glow sprite, 0.75 of a particle's size, through blocks, drag 0.96 (speeding up sideways
-     * when its y motion is blocked), its light rising with its age.
-     */
+    /** Glow particle base: glow sprite, through blocks, getting brighter with age. */
     private abstract static class GlowParticle extends Own {
 
         GlowParticle(World world, double x, double y, double z) {
@@ -1578,12 +1504,7 @@ public final class EffectParticles {
         }
     }
 
-    /**
-     * GlowParticle of GlowSquidProvider: a pale green or a dark teal glint, three quarters the size, 8 to 40 ticks,
-     * drifting a little (Particle's random speed from (0.5 - r, 0, 0.5 - r), a fifth of it up, a tenth across), slowing
-     * by 0.96 a tick (faster across when it stops rising), through blocks; it lights itself up as it ages
-     * (addSmoothBlockEmission).
-     */
+    /** Glow squid glint: pale green or dark teal, drifting and getting brighter. */
     private static final class GlowSquidGlow extends GlowParticle {
 
         GlowSquidGlow(World world, double x, double y, double z) {

@@ -10,10 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
 
-/**
- * Sculk's particles with 26.3's sprites (drawn by themselves, in 1.7.10's layer for that): the vibration going to a
- * sensor, the shrieker's rings rising, the catalyst's soul.
- */
+/** Sculk particles: vibrations, shrieker rings and the catalyst's soul. */
 final class SculkParticles {
 
     private SculkParticles() {}
@@ -267,11 +264,7 @@ final class SculkParticles {
     }
 
 
-    /**
-     * 26.3's EmissiveRisingParticle of the soul sprites (not glowing: lit by its place): Particle's random push of its
-     * speed, then RisingParticle's (a hundredth of it plus the given one, 0.05 of jitter, friction 0.96, 4 + 8 / (0.2
-     * to 1) ticks), 1.5 times its size, its 11 sprites by age, on the ground slowed sideways.
-     */
+    /** Rising soul particle of the sculk catalyst. */
     private static final class SoulRising extends Own {
 
         private final float size;

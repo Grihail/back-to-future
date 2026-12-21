@@ -14,10 +14,7 @@ import com.futureold.worldgen.annotations.Nullable;
 import com.futureold.worldgen.core.registries.BuiltInRegistries;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
-/**
- * What a 26.3 block state is in the game: a block and meta of 1.7.10, by the mod's table ({@link LegacyTable}) and the
- * blocks of the flattening it has not ({@link #special}). A state the mod has not is air, written to the log once.
- */
+/** Maps a 26.3 block state to a 1.7.10 block and meta; unknown states become air with one log line. */
 public final class LegacyStates {
 
     static {
@@ -83,10 +80,7 @@ public final class LegacyStates {
         return new Legacy(block, match.meta);
     }
 
-    /**
-     * The plants of a potted 26.3 block that 1.7.10's flower pot holds, by meta - 1 (the pot's meta: its tile entity gets
-     * the plant when made, BlockEntities26). 1.12's table has no potted blocks (1.12 kept the plant in the tile entity).
-     */
+    /** 26.3 potted plants that the vanilla flower pot can hold, indexed by meta - 1. */
     private static final String[][] POTTED = { { "poppy", "red_flower", "0" }, { "dandelion", "yellow_flower", "0" },
         { "oak_sapling", "sapling", "0" }, { "spruce_sapling", "sapling", "1" }, { "birch_sapling", "sapling", "2" },
         { "jungle_sapling", "sapling", "3" }, { "acacia_sapling", "sapling", "4" }, { "dark_oak_sapling", "sapling", "5" },
@@ -106,11 +100,7 @@ public final class LegacyStates {
         return item == null ? null : new net.minecraft.item.ItemStack(item, 1, Integer.parseInt(p[2]));
     }
 
-    /**
-     * The 26.3 blocks of the flattening that 1.12's table has not: a potted plant (a flower pot, the plant by meta), the
-     * empty flower pot, a water cauldron (1.7.10's cauldron keeps its level in meta) and the pumpkin without a face (1.7.10's meta 4: no side
-     * is its face; 1.12's pumpkin is 26.3's carved one), a stem attached to its fruit (1.7.10's ripe stem).
-     */
+    /** 26.3 blocks the 1.12 table lacks: potted plants, pots, water cauldrons, faceless pumpkins, attached stems. */
     private static Legacy special(String id, Map<String, String> values) {
         if (id.startsWith("minecraft:potted_")) {
             String plant = id.substring("minecraft:potted_".length());
@@ -143,10 +133,7 @@ public final class LegacyStates {
 
     private static final Map<net.minecraft.block.Block, BlockState[]> STATES = new java.util.IdentityHashMap<>();
 
-    /**
-     * The 26.3 state of a 1.7.10 block and meta ({@link LegacyTable#back}); air for air, null when the table has no row
-     * (another mod's block, a meta the block does not use).
-     */
+    /** 26.3 state of a 1.7.10 block and meta; null if the table has no row. */
     public static @Nullable BlockState state(net.minecraft.block.Block block, int meta) {
         if (block == Blocks.air) {
             return com.futureold.worldgen.world.level.block.Blocks.AIR.defaultBlockState();

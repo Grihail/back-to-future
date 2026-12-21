@@ -9,10 +9,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.block.BlockLectern;
 
-/**
- * 26.3's LecternRenderer: a lectern with a book shows the enchanting table's book open on it (BookModel at time 0, its
- * pages 0.1 and 0.9 turned, open 1.2), turned to its facing's clockwise side and tilted 67.5 degrees.
- */
+/** Draws the open book on a lectern that has one. */
 public class LecternRender extends TileEntitySpecialRenderer {
 
     private static final ResourceLocation BOOK = new ResourceLocation("textures/entity/enchanting_table_book.png");

@@ -10,13 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.entity.EntityCat;
 
-/**
- * 26.3's AdultCatModel (AdultFelineModel's mesh, scaled to 0.8) and BabyCatModel (BabyFelineModel's), with their
- * animation: a crouching or running cat holds its tail out, a sitting one sits up, a lying one rolls onto its side
- * (the renderer turns it) with its legs and tail stretched, a relaxing one looks up. The collar is the same mesh grown
- * a little. The ocelot's AdultOcelotModel and BabyOcelotModel are the same meshes unscaled, never sitting or lying
- * (client/RenderOcelot26).
- */
+/** 26.3's cat models, adult and baby, with their poses; the ocelot uses the same meshes unscaled. */
 public class ModelCat extends ModelBase {
 
     private static final float PI = (float) Math.PI;
@@ -43,9 +37,6 @@ public class ModelCat extends ModelBase {
     private float lieDownTail;
     private float relax;
 
-    /**
-     * @param collar the collar's copy: the adult's mesh grown by 0.01 (CubeDeformation), the baby's scaled to 1.01
-     */
     public ModelCat(boolean baby, boolean collar) {
         this(baby, collar, false);
     }

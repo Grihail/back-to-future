@@ -28,17 +28,7 @@ import com.futureold.network.SignNet;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Signs, as 26.3's: standing ({@code sign}, meta the turn of 16), on a wall ({@code wall_sign}), hanging from a
- * ceiling by a chain or the like ({@code hanging_sign}, any of 16 turns), hanging under a full face
- * ({@code hanging_loose}, 4 turns) and hanging from a wall by a bracket ({@code wall_hanging_sign}); the last three
- * kinds hold 4 woods each, variant << 2 | the way they face (south, west, north, east). The body is drawn from the 26.3
- * model, the text by the client (SignRender) from a TileModSign.
- * <p>
- * A click edits the side the player faces (unless waxed); a dye colors that side's text, a glow ink sac makes it glow
- * and an ink sac stops it (1.7.10's ink sac is the black dye too: it stops the glow first, else colors black; bone meal
- * is the white dye), honeycomb waxes the sign.
- */
+/** Signs of all five 26.3 kinds; a click edits the facing side, dyes color it, honeycomb waxes it. */
 public class BlockModSign extends BlockContainer implements ModBlocks.HasVariants, BakedModels.Holder {
 
     /** The items of the signs, by the 26.3 name of the block they place (oak's sign: vanilla's). */
@@ -225,12 +215,7 @@ public class BlockModSign extends BlockContainer implements ModBlocks.HasVariant
         return new TileModSign();
     }
 
-    /**
-     * 26.3's isFacingFrontText: the player is in front of the sign's front (within 90 degrees), seen from
-     * getSignHitboxCenterPosition: a wall sign's is its board's middle against the wall, 7/16 behind the block's
-     * (else one clicking its edge from beside it stood behind the block's middle and edited the back, hidden in the
-     * wall).
-     */
+    /** True if the player is in front of the sign's front. */
     public boolean facesFront(EntityPlayer player, int x, int y, int z, int meta) {
         double cx = x + 0.5D, cz = z + 0.5D;
         if (isWall()) {
@@ -287,8 +272,7 @@ public class BlockModSign extends BlockContainer implements ModBlocks.HasVariant
                 sound = "item.glow_ink_sac.use";
             } else if (held.getItem() == Items.dye && (held.getItemDamage() & 15) != 15
                 || held.getItem() != Items.dye && BannerPatterns.dyeColor(held) >= 0) {
-                    // Bone meal is no dye in 26.3: white is the white dye's; the mod's dyes (white, blue, black,
-                    // brown) by their dye names
+                    // bone meal is no dye in 26.3; the mod's dyes go by their dye names
                     int color = held.getItem() == Items.dye ? 15 - (held.getItemDamage() & 15)
                         : BannerPatterns.dyeColor(held);
                     if (color == TileModSign.BLACK && text.glowing) {

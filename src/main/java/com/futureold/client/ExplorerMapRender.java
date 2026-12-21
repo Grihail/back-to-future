@@ -18,11 +18,7 @@ import com.futureold.FutureOld;
 import com.futureold.item.ExplorerMaps;
 import com.futureold.item.ItemExplorerMap;
 
-/**
- * An explorer map's look (item/ItemExplorerMap): 1.7.10's map and its icons, then the stack's marks (26.3's
- * MapRenderer for a decoration: its sprite textures/map/decorations/<asset>, 8 by 8 at its map place, turned by its
- * rotation) - in the hand (Forge's FIRST_PERSON_MAP) and in a frame (only those a frame shows: MixinRenderItemFrame).
- */
+/** Explorer map: 1.7.10's map plus the stack's marks, in hand and in frames. */
 public final class ExplorerMapRender implements IItemRenderer {
 
     private static final Map<String, ResourceLocation> SPRITES = new HashMap<>();

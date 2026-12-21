@@ -28,14 +28,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The music discs 1.7.10 lacks (26.4's snapshot's JukeboxSongs): played by 1.7.10's jukebox as a record named
- * {@code records.<name>}, its sound the mod's {@code music_disc.<name>} (streamed), its song's name
- * item.record.[name].desc; uncommon (four rare), one to a stack. Its comparator signal is the song's (discs.json,
- * MixinBlockJukebox; 1.7.10 counts records by their item ids). Where they come from besides the world's chests:
- * {@link Drops} (a ghast killed by its own fireball: tears; a chicken jockey's baby zombie: lava chicken), and 1.7.10's
- * own dungeon, stronghold and mineshaft chests as 26.4's (otherside, otherside, bounce).
- */
+/** Music discs 1.7.10 lacks, played by the vanilla jukebox; also added to some vanilla chests and mob drops. */
 public class ItemModRecord extends ItemRecord {
 
     public static final class Song {
@@ -70,10 +63,7 @@ public class ItemModRecord extends ItemRecord {
     /** Of another mod's disc whose sound file is not found: about 26.4's discs' mean. */
     private static final float UNKNOWN_LENGTH = 180.0F;
 
-    /**
-     * JukeboxSong.lengthInSeconds of a disc: 26.4's (discs.json), another mod's by its sound's file (1.7.10's discs
-     * tell no length, and a jukebox under a chest takes the next disc by it).
-     */
+    /** Song length in seconds: from discs.json, or from the sound file for other mods' discs. */
     public static float length(ItemStack stack) {
         ItemRecord disc = (ItemRecord) stack.getItem();
         Song song = song(disc.recordName);
@@ -94,10 +84,7 @@ public class ItemModRecord extends ItemRecord {
         return length;
     }
 
-    /**
-     * Another mod's disc's sound: GTNHLib's MusicRecordMetadataProvider.getMusicRecordResource(ItemStack), of an item
-     * that is several discs by its damage or tag (by name: GTNHLib is not needed), else Forge's getRecordResource.
-     */
+    /** Sound of another mod's disc, via GTNHLib's provider if present, else Forge's getRecordResource. */
     private static ResourceLocation sound(ItemStack stack, ItemRecord disc) {
         try {
             Object sound = disc.getClass()
@@ -164,11 +151,7 @@ public class ItemModRecord extends ItemRecord {
         }
     }
 
-    /**
-     * 26.4's discs in 1.7.10's own chests, weighed as 26.4 weighs them against an item both tables have: the dungeon's
-     * otherside (2 to the 15 of disc 13), the stronghold corridor's otherside (as the golden apple), the mineshaft's
-     * bounce (half the rail).
-     */
+    /** Adds Otherside and Bounce discs to vanilla dungeon, stronghold and mineshaft chests. */
     public static void addLoot() {
         add(ChestGenHooks.DUNGEON_CHEST, "otherside", Items.record_13, 2.0F / 15.0F);
         add(ChestGenHooks.STRONGHOLD_CORRIDOR, "otherside", Items.golden_apple, 1.0F);

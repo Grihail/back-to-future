@@ -37,18 +37,7 @@ import com.futureold.entity.ai.brain.Sensor;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Zoglin: the undead hoglin, a monster (gone in peaceful), 1.3965 by 1.4 (a baby 0.75 by 0.85, never growing
- * up), fire-proof, breathing under water, health 40, speed 0.3, knockback resistance 0.6, a hit of 3 to 8 that throws
- * the target (a baby's 0.5, no throw), every 2 s (a baby's every 0.75 s), 5 experience (none from a baby). Its brain:
- * it goes for the nearest living thing it sees that it may attack, but zoglins and creepers (and, as any mob's, not
- * ghasts), angry 10 s at what hurt it; strolls at 0.4 otherwise. A baby one time in 5. Its loot: 1 to 3 rotten flesh
- * (0 to 1 more a level of looting), not from babies. Hoglins turn into it out of the Nether ({@link EntityHoglin}).
- * <p>
- * 26.3's undead tags (undead, zombies, sensitive_to_smite, ignores_poison_and_regen, inverted_healing_and_harm,
- * wither_friends) are 1.7.10's undead creature attribute; can_breathe_under_water is its own. The wiki's "does not
- * pursue its leash holder" is not in 26.3's code.
- */
+/** Zoglin: undead hoglin that attacks anything nearby except zoglins and creepers. */
 public class EntityZoglin extends EntityMob implements AiMob, BrainMob, HoglinBase, Behaviors.MeleeMob {
 
     private static final int DATA_BABY_ID = 16;
@@ -274,10 +263,7 @@ public class EntityZoglin extends EntityMob implements AiMob, BrainMob, HoglinBa
         }
     }
 
-    /**
-     * hurtServer: what hurt it, if it may attack it and it is not much further than its target, is its target for
-     * 10 s.
-     */
+    /** Targets what hurt it for 10 s if it may attack it. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         boolean wasHurt = super.attackEntityFrom(source, amount);

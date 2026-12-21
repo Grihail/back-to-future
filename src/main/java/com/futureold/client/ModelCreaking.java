@@ -8,11 +8,7 @@ import com.futureold.client.anim.KeyframeAnimation;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityCreaking;
 
-/**
- * 26.3's CreakingModel, 64x64: its head follows its look, its walk (only while it may move), attack, sway when hurt
- * bound and twitch are 26.3's keyframes (client/anim). The eyes' model (createEyesLayer) is the whole one with the
- * head's cubes only (retainExactParts).
- */
+/** Creaking model with 26.3 keyframe animations. */
 final class ModelCreaking extends ModelBase {
 
     private final ModelPart mesh;

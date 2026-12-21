@@ -25,13 +25,7 @@ import com.futureold.item.ModItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Bamboo and its sapling, as 26.3's BambooStalkBlock and BambooSaplingBlock. Bamboo meta: age (1, thick), leaves
- * (bits 1-2: none, small, large), stage (8: done growing). Both stand on supports_bamboo, are moved off the middle of
- * the block by the place (26.3's XZ offset) and go at once to a sword. The sapling grows a bamboo above it; bamboo
- * grows up to 16 high on random ticks in light 9, its top leaves large and those under them small; bone meal grows 1
- * or 2. All drops bamboo.
- */
+/** Bamboo and its sapling: meta is age, leaves and done-growing stage; grows up to 16 high. */
 public class BlockBamboo extends Block implements IGrowable, BakedModels.Holder, BakedModels.Offset {
 
     static final int MAX_HEIGHT = 16;

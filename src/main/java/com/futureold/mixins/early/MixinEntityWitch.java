@@ -17,10 +17,7 @@ import com.futureold.entity.Raid;
 import com.futureold.entity.RaidWitch;
 import com.futureold.entity.Raider;
 
-/**
- * 26.3's witch is a Raider (entity/RaidWitch): its raid, wave, joining raids, leaving them on death, not despawning in
- * one, its raider goals and healing the raiders, saved as 26.3's ("Wave", "CanJoinRaid", "PatrolLeader", "RaidId").
- */
+/** Makes the witch a raider: raid data, goals and healing raiders. */
 @Mixin(EntityWitch.class)
 public abstract class MixinEntityWitch extends EntityMob implements Raider, RaidWitch.Goals {
 

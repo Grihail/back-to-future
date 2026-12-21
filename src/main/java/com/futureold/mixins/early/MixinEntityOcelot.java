@@ -22,11 +22,7 @@ import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.MobAi;
 
-/**
- * 26.3's ocelot on 1.7.10's (entity/Ocelots): its goals on the AI port in place of 1.7.10's tasks, trusting in place of
- * taming (its watcher and its save), Animal's breeding with any ocelot, a plain kitten, its size, eyes and sounds, no
- * litter of 1.7.10's on spawning. Old worlds' tamed ocelots load as cats: MixinEntityListOcelot.
- */
+/** 26.3 ocelot on vanilla's: AI port goals, trusting instead of taming, size and sounds. */
 @Mixin(EntityOcelot.class)
 public abstract class MixinEntityOcelot extends EntityTameable implements AiMob, Ocelots.Ocelot {
 

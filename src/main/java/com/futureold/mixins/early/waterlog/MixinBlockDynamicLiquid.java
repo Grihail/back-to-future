@@ -17,10 +17,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 
 import com.futureold.waterlog.LiquidHooks;
 
-/**
- * Vanilla flowing water and lava next to waterlogged blocks: they do not flow into them, and water counts a
- * waterlogged neighbour whose face towards it is open as a source (so it does not dry up).
- */
+/** Flowing liquids skip waterlogged blocks; water counts open waterlogged neighbors as sources. */
 @Mixin(BlockDynamicLiquid.class)
 public abstract class MixinBlockDynamicLiquid extends BlockLiquid {
 
@@ -56,10 +53,7 @@ public abstract class MixinBlockDynamicLiquid extends BlockLiquid {
         return original.call(self, world, nx, ny, nz, current);
     }
 
-    /**
-     * Two sources beside make one over solid ground or another source: a waterlogged block under it is one
-     * (FlowingFluid.getNewLiquid).
-     */
+    /** A waterlogged block below counts as a source for making a new source. */
     @WrapOperation(
         method = "updateTick",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/block/material/Material;isSolid()Z"),

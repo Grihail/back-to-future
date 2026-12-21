@@ -16,10 +16,7 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import com.futureold.entity.Paintings;
 
-/**
- * HangingEntityItem.appendHoverText of 26.3: a painting item of a variant (entity/Paintings) shows its title (yellow),
- * author (gray, if it has one) and size; the random one says so in creative mode.
- */
+/** Painting item tooltip: title, author and size. */
 @Mixin(ItemHangingEntity.class)
 public abstract class MixinItemHangingEntityTooltip extends Item {
 

@@ -26,21 +26,7 @@ import com.futureold.item.ItemTippedArrow;
 import com.futureold.item.ModItems;
 import com.grihail.modernposes.api.ModernHands;
 
-/**
- * 26.3's arrows over 1.7.10's EntityArrow (MixinEntityArrow, and the spectral arrow, EntitySpectralArrow, a kind of
- * it): each holds the item it is picked up as (AbstractArrow.pickupItemStack, saved as "item"); an arrow's potion
- * contents are that item's (Arrow.getPotionContents) - the tipped arrow's potion (its damage, as the lingering potion's)
- * at an eighth of the time (POTION_DURATION_SCALE 0.125), and the custom effects of any arrow (CustomPotionEffects, as
- * 1.7.10's potions keep them: a parched's arrows of weakness). The effects go to what it hurts (doPostHurtEffects);
- * one in the ground 600 ticks loses them (event 0: 20 particles of its color); it trails particles of its color.
- *
- * <p>
- * The bow shoots as 26.3's (Player.getProjectile): the arrow in the off hand, else the first in the inventory (the
- * hotbar first), else in creative a plain one; infinity spares only plain arrows. The flight, the damage and the
- * pickup rules stay 1.7.10's EntityArrow (not 26.3's AbstractArrow), with AbstractArrow's piercing (a crossbow's
- * Piercing: it goes through that many entities more, each hit once, and is gone at the one after) and its hit sound
- * (the crossbow's), both saved ("PierceLevel", "SoundEvent").
- */
+/** 26.3 arrows on EntityArrow: pickup item, potion effects, colored particles, bow ammo search. */
 public final class Arrows {
 
     /** Items.TIPPED_ARROW's POTION_DURATION_SCALE. */
@@ -161,10 +147,7 @@ public final class Arrows {
         t.futureold$setPickup(pickup);
     }
 
-    /**
-     * Arrow.updateColor: -1 without contents, else PotionContents.getColor: the effects' colors weighted by their
-     * amplifier + 1 (getColorOptional; 1.7.10's colors of the effects), else water's, with full alpha.
-     */
+    /** Arrow particle color from its potion effects, or -1 without any. */
     public static int color(ItemStack s) {
         if (!hasContents(s)) {
             return -1;
@@ -193,11 +176,7 @@ public final class Arrows {
         return total == 0 ? otherwise & 0xFFFFFF : (r / total) << 16 | (g / total) << 8 | b / total;
     }
 
-    /**
-     * Arrow.doPostHurtEffects (PotionContents.forEachEffect with the item's scale, then addEffect from the arrow's
-     * owner): each effect for its time scaled (floored, at least 1 tick); instant ones work at once, as 26.3's
-     * instantaneous effects on their one tick. The spectral arrow's glowing after (SpectralArrow.doPostHurtEffects).
-     */
+    /** Applies the arrow's effects to the target at their scaled duration. */
     public static void postHurt(EntityArrow arrow, EntityLivingBase target) {
         ItemStack pickup = ((Tippable) arrow).futureold$pickup();
         float scale = durationScale(pickup);
@@ -287,10 +266,7 @@ public final class Arrows {
         }
     }
 
-    /**
-     * Player.getProjectile for a bow (ARROW_ONLY): the arrow in the off hand (getHeldProjectile; the main hand holds
-     * the bow), else the first in the inventory, else in creative (hasInfiniteMaterials) a plain arrow; else none.
-     */
+    /** Bow ammo: off hand, then inventory, then a plain arrow in creative. */
     public static Ammo findAmmo(EntityPlayer player) {
         ItemStack off = ModernHands.offhandEnabled() ? ModernHands.getOffhand(player) : null;
         if (isArrow(off)) {

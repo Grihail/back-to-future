@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.Ocelots;
 
-/**
- * 26.3's EntityCatSplitFix as entities load: 1.7.10's tamed ocelot (CatType 1 to 3) loads as the mod's cat of that coat
- * (entity/Ocelots.convertTag), so old worlds keep their cats now that the ocelot cannot be tamed.
- */
+/** Loads old tamed ocelots as the mod's cats. */
 @Mixin(EntityList.class)
 public abstract class MixinEntityListOcelot {
 

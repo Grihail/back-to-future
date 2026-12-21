@@ -21,15 +21,7 @@ import com.futureold.content.Refs;
 import com.futureold.entity.PotionEffects26;
 import com.google.gson.Gson;
 
-/**
- * 26.3's potions that 1.7.10's potion bits cannot hold (potions.json, the generator's of 26.3's Potions): strong
- * slowness, turtle master (long, strong), slow falling (long), wind charged, weaving, oozing, infested. Each is a potion
- * (a splash potion, a lingering potion, a tipped arrow) of its effects as CustomPotionEffects, which 1.7.10's potion
- * reads, named by its potion ("Potion": 26.3's id) and colored by its effects; brewed by 26.3's recipes
- * (recipe/brewing: an awkward potion and their reagents, redstone, glowstone, gunpowder;
- * MixinTileEntityBrewingStand), dragon's breath making the lingering ones as of any potion. The other potions are
- * 1.7.10's damage (drinkable; splash and lingering 16384 for 8192).
- */
+/** 26.3 potions that 1.7.10 potion bits cannot hold, stored as custom effects and brewed by 26.3 recipes. */
 public final class ModPotions {
 
     /** potions.json. */
@@ -78,10 +70,7 @@ public final class ModPotions {
         return data;
     }
 
-    /**
-     * Potions' durations: 26.3's of a potion 1.7.10's bits hold (PotionHelper.getPotionEffects, its one effect), the
-     * same for a splash one (1.7.10's: 3/4, and long poison and regeneration 2:00, strong poison 0:22.5).
-     */
+    /** Sets 26.3 effect durations for potions held in 1.7.10 bits, splash included. */
     public static void durations(int damage, List<PotionEffect> effects) {
         if (effects == null || effects.size() != 1) {
             return;

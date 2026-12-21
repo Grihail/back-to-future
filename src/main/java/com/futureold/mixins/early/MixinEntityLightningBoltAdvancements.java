@@ -18,10 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.advancement.AdvancementEvents;
 
-/**
- * The lightning bolt's advancements (advancement/): the fires it sets (lightning_fire), the entities it strikes
- * (channeled_lightning, to its cause), and its end (lightning_strike).
- */
+/** Lightning advancements: lightning_fire, channeled_lightning and lightning_strike. */
 @Mixin(EntityLightningBolt.class)
 public abstract class MixinEntityLightningBoltAdvancements {
 

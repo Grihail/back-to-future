@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 import com.futureold.FixedIds;
 
-/**
- * HungerMobEffect: 0.005 exhaustion a tick a level (1.7.10: 0.025). And room for the mod's effects (FixedIds): 1.7.10 has
- * 32 places, 8 of them free; Hodgepodge makes 256 the same way, whichever comes first.
- */
+/** Hunger exhaustion 0.005 a tick per level, and room in the potion array for the mod's effects. */
 @Mixin(Potion.class)
 public abstract class MixinPotion {
 

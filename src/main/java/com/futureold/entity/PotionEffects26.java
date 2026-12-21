@@ -28,33 +28,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's effects of the potions 1.7.10 lacks (MobEffects; item/ModPotions makes the potions), each with the first free (FixedIds)
- * id from 26 and its 26.3 sprite:
- * <ul>
- * <li>slow falling (beneficial, 15978425): falling (the vertical speed not above 0), the travel's gravity is at most
- * 0.01 (LivingEntity.getEffectiveGravity: {@link #gravity}, with levitation's hook — MixinEntityLivingBase and the
- * bee's and frog's own travel), and the fall distance is kept at 0 (LivingEntity.aiStep); a mob's is sent to the
- * clients that see it, which move it too (as levitation's);</li>
- * <li>wind charged (harmful, 12438015): killed, the mob bursts as a breeze's wind charge of 3 to 5 at half its height
- * (WindChargedMobEffect: WindCharges.burstOfMob);</li>
- * <li>weaving (harmful, 7891290): killed (a player, or a mob when mobs may grief), 2 to 3 cobwebs where 15 tries in
- * the cube of 1 about it find a replaceable block on a sturdy top (WeavingMobEffect, with ANIMATION_SPAWN_COBWEB:
- * client/EffectParticles);</li>
- * <li>oozing (harmful, 10092451): killed, 2 slimes of size 2 half a block over it, fewer if with the slimes within 2
- * there would be over 24 (1.7.10 has no maxEntityCramming: 26.3's default) (OozingMobEffect);</li>
- * <li>infested (harmful, 9214860): hurt, one in 10 it lets out 1 to 2 silverfish at half its height, thrown its way
- * of looking (InfestedMobEffect).</li>
- * <li>luck (beneficial, 5882118) and bad luck (harmful, 12624973): the luck attribute 1 up or down a level, which only
- * fishing's loot asks ({@link #luck}); the potion of luck has no brewing (as in 26.3).</li>
- * <li>freezing (harmful, 10415854; 26.4's FreezingMobEffect): each tick the mob freezes a tick more, as in powder
- * snow, and frozen it takes 1.5 a hurt (entity/Freezing, block/BlockPowderSnow); its particle is 26.4's freezing
- * (client/FreezingParticle), not a swirl: a mob's is sent to the clients that see it.</li>
- * </ul>
- * 26.3 runs onMobRemoved when the killed mob is removed: in 1.7.10 that is the end of its dying (onDeathUpdate's
- * setDead, MixinEntityLivingBase). 26.3's particles of each effect (INFESTED, ITEM_SLIME, ITEM_COBWEB, SMALL_GUST) are
- * 1.7.10's swirls of the effect's color: 1.7.10's clients know only the mixed color of a mob's effects.
- */
+/** 26.3 effects missing in 1.7.10: slow falling, wind charged, weaving, oozing, infested, luck, freezing. */
 public final class PotionEffects26 extends Potion {
 
     public static Potion SLOW_FALLING;
@@ -125,10 +99,7 @@ public final class PotionEffects26 extends Potion {
         }
     }
 
-    /**
-     * Player.getLuck: Attributes.LUCK, 1 a level of luck and -1 a level of bad luck (MobEffects' modifiers). Only
-     * fishing asks it (the one loot table of 26.3 with quality: MixinEntityFishHook).
-     */
+    /** Luck level: +1 per luck level, -1 per bad luck level. */
     public static int luck(net.minecraft.entity.EntityLivingBase e) {
         int luck = 0;
         if (LUCK != null && e.isPotionActive(LUCK)) {
@@ -166,10 +137,7 @@ public final class PotionEffects26 extends Potion {
         return e.motionY <= 0.0D && slowFalling(e) ? Math.min(gravity, 0.01D) : gravity;
     }
 
-    /**
-     * Whether an effect is one a mob's clients must know (sent by Levitation.sync): one they move it by (levitation's,
-     * slow falling's), or freezing, by which they freeze it and show its particles (entity/Freezing).
-     */
+    /** Whether clients must know this effect on a mob: levitation, slow falling or freezing. */
     public static boolean moves(int id) {
         return SLOW_FALLING != null && id == SLOW_FALLING.id || FREEZING != null && id == FREEZING.id;
     }
@@ -255,10 +223,7 @@ public final class PotionEffects26 extends Potion {
 
     // ------------------------------------------------------------------ hurt
 
-    /**
-     * InfestedMobEffect.onMobHurt: a hurt (hurtServer's success) of a mob with the effect lets out silverfish; 1.7.10's
-     * hurt that gets through invulnerability is LivingHurtEvent's, before armor.
-     */
+    /** Infested: a hurt mob may release silverfish. */
     public static final class Hurt {
 
         @SubscribeEvent(priority = EventPriority.LOWEST)

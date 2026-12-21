@@ -16,11 +16,7 @@ import java.util.UUID;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 
-/**
- * 26.3's GossipContainer and GossipType: what a villager has heard of each entity (by UUID), a value of each type that
- * decays daily and by being passed on; an entity's reputation with it is the values times their weights. Saved as
- * 26.3's "Gossips": a list of {Target: the UUID as four ints, Type, Value}.
- */
+/** Villager gossips about entities, decaying over time; reputation is their weighted sum. */
 public final class Gossips {
 
     /** GossipType: id, weight, max, decay per day, decay per transfer. */

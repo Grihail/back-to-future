@@ -15,16 +15,7 @@ import com.futureold.block.Vibrations;
 import com.futureold.entity.OffhandMob;
 import com.grihail.modernposes.api.ModernHands;
 
-/**
- * 26.3's totem of undying: one to a stack, uncommon, its death_protection (DeathProtection.TOTEM_OF_UNDYING). A
- * living thing about to die of a hurt that does not bypass invulnerability (bypasses_invulnerability: the void and
- * /kill, 1.7.10's outOfWorld) with one in a hand - the main hand first, then the off hand (Modern Poses' for players,
- * the mod's mobs' own) - uses it up instead (LivingEntity.checkTotemDeathProtection, from MixinEntityLivingBase before
- * the death sound): health 1, every effect cleared, regeneration II 45 s, absorption II 5 s and fire resistance 40 s;
- * a player's use counts in its statistic and makes a vibration (item_interact_finish). The clients show it (entity
- * event 35: the mod's level event {@link #TOTEM_EVENT} with the entity's id): totem particles out of it for 30 ticks
- * and its sound, and to its own player the totem flying before the eyes (client/TotemActivation).
- */
+/** Totem of undying: saves a holder from death, clears effects and grants regeneration, absorption, fire resistance. */
 public class ItemTotem extends Item {
 
     /** The mod's level event of entity event 35 (its data the entity's id). */

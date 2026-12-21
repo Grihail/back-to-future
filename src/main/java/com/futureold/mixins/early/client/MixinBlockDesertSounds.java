@@ -15,11 +15,7 @@ import com.futureold.block.BlockBrittleIce;
 import com.futureold.block.BlockFrostedIce;
 import com.futureold.client.AmbientSounds26;
 
-/**
- * The display ticks of 1.7.10's sand and dead bush, which keep Block's: their desert sounds of 26.3 (SandBlock,
- * DryVegetationBlock.animateTick; client/AmbientSounds26). Red sand is sand's meta 1. Also the ice's resonating over
- * water (26.4's IceBlock.animateTick: ice, brittle ice and frosted ice, which keep Block's too).
- */
+/** Desert sounds of sand and dead bush, and ice resonating over water. */
 @Mixin(Block.class)
 public abstract class MixinBlockDesertSounds {
 

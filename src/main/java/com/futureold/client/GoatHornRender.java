@@ -7,10 +7,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.grihail.modernposes.api.HeldModel;
 
-/**
- * 26.3's goat horn in the hand (items/goat_horn.json: minecraft:using_item): models/item/goat_horn's display transforms,
- * tooting_goat_horn's while it is played (held up to the mouth), the sprite of item/generated.
- */
+/** Goat horn in hand: its display transforms, held up to the mouth while tooting. */
 public class GoatHornRender implements HeldModel {
 
     /** rotation x, y, z, translation x, y, z, scale x, y, z (models/item/goat_horn.json). */

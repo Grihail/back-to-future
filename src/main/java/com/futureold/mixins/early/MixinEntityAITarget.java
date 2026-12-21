@@ -12,11 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * Vanilla's target goals with 26.3's LivingEntity.canAttack: no player in peaceful, neither taken (isSuitableTarget)
- * nor kept (TargetGoal.canContinueToUse). 1.7.10's pick one and hit it for nothing: an iron golem defending its
- * village, a wolf, a spider by day.
- */
+/** Target goals skip players in peaceful. */
 @Mixin(EntityAITarget.class)
 public abstract class MixinEntityAITarget {
 

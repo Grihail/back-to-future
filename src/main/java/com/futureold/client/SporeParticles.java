@@ -6,10 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.world.World;
 
-/**
- * The spore blossom's particles, as 26.3's SporeBlossomBlock.animateTick: a spore falling from it slowly, and 14
- * tries at spores hanging in the air within 10 blocks around and below it (green, 0.32 0.5 0.22).
- */
+/** Spore blossom particles: falling spores and spores floating around. */
 final class SporeParticles {
 
     private SporeParticles() {}

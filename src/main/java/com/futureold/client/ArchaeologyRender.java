@@ -28,11 +28,7 @@ import com.futureold.block.BlockDecoratedPot;
 import com.futureold.client.anim.ModelPart;
 import com.grihail.modernposes.api.HeldModel;
 
-/**
- * Archaeology on the client: what a suspicious block hides, showing out of the brushed face (BrushableBlockRenderer),
- * the decorated pot in the world and as an item (DecoratedPotRenderer: its neck, top and bottom, its four sides with
- * their patterns, turned to its facing, its wobble), the brush in the hands (brush.json's displays).
- */
+/** Client side of archaeology: brushed block contents, the decorated pot and the brush in hand. */
 final class ArchaeologyRender {
 
     private ArchaeologyRender() {}
@@ -172,11 +168,7 @@ final class ArchaeologyRender {
             }
         }
 
-        /**
-         * The sides, top and bottom are planes with no thickness: 26.3 draws them culled (entitySolid), so that only
-         * the outer face shows; 1.7.10 draws tiles and items with culling off, which shows both (the sides' inner
-         * faces mirrored, the top's two faces fighting).
-         */
+        // The pot's sides are flat planes, so draw them culled to show only the outer face
         void render(ItemStack[] decorations) {
             boolean cull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
             int face = GL11.glGetInteger(GL11.GL_CULL_FACE_MODE);
@@ -192,11 +184,7 @@ final class ArchaeologyRender {
 
         private static final java.nio.FloatBuffer MATRIX = org.lwjgl.BufferUtils.createFloatBuffer(16);
 
-        /**
-         * Whether projection × modelview mirrors (by their 3×3 parts' determinants). A usual projection (perspective,
-         * glOrtho) turns z over by itself, its determinant negative: so is the product without a mirror. The GUI's
-         * projection turns y over too, and a slot's scale(1, 1, -1) turns it back.
-         */
+        /** Whether projection times modelview mirrors the picture. */
         private static boolean mirrored() {
             return det(GL11.GL_MODELVIEW_MATRIX) * det(GL11.GL_PROJECTION_MATRIX) > 0.0F;
         }
@@ -282,10 +270,7 @@ final class ArchaeologyRender {
         }
     }
 
-    /**
-     * The pot's item: its model (facing north, its front south: on the left in a slot, as 26.3's gui shows it) with
-     * the item's sides.
-     */
+    /** The decorated pot's item renderer with the item's sides. */
     static final class PotItem implements IItemRenderer {
 
         @Override

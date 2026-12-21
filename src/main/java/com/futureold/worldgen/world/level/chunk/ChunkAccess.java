@@ -17,12 +17,7 @@ import com.futureold.worldgen.world.level.block.Blocks;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.levelgen.Heightmap;
 
-/**
- * Shim of 26.3's {@code ChunkAccess} for generation: a column of 16×16 block states over the world's height (one
- * array per section, made at the first non-air block), its heightmaps, and the positions 26.3 marks for post
- * processing (fluids to wake). The heightmap methods are 26.3's. Biomes are the noise biomes (quarts, as 26.3 kept
- * them); 26.4's per-block biome ({@link #getBiome}) is their zoom, which the generator gives ({@link #setBiomeZoom}).
- */
+/** Shim of 26.3's ChunkAccess: block sections, heightmaps, post-processing marks and noise biomes. */
 public class ChunkAccess implements LevelHeightAccessor, BiomeResolver {
 
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
@@ -45,10 +40,7 @@ public class ChunkAccess implements LevelHeightAccessor, BiomeResolver {
     private static final java.util.EnumSet<Heightmap.Types> FINAL_HEIGHTMAPS = java.util.EnumSet.of(Heightmap.Types.OCEAN_FLOOR,
         Heightmap.Types.WORLD_SURFACE, Heightmap.Types.MOTION_BLOCKING, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES);
 
-    /**
-     * The chunk is at status TERRAIN (ProtoChunk.setPersistedStatus): from now on a block written updates the final
-     * heightmaps (made at the first write), and those of generation stay as the terrain left them.
-     */
+    /** Marks terrain done: later writes update the final heightmaps. */
     public void terrainDone() {
         heightmapsAfter = FINAL_HEIGHTMAPS;
     }

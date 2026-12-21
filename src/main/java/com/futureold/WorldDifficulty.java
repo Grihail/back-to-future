@@ -7,15 +7,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.WorldInfo;
 import net.minecraftforge.common.DimensionManager;
 
-/**
- * Each world's own difficulty, as 26.4 keeps it (since 1.8): in level.dat ("Difficulty", a byte), set by the world
- * creation screen (carried by WorldSettings to the new WorldInfo) and by whatever sets the server's difficulty
- * (MinecraftServer.func_147139_a: /difficulty, the options screen in the world through SignNet.SetDifficulty). The
- * integrated server opens a world with its own (IntegratedServer.func_147135_j), not 1.7.10's game setting, which is
- * only what a world saved before the mod takes the first time it opens; the owner's client settings no longer set it
- * (EntityPlayerMP.func_147100_a). A hardcore world stays hard. The lock (26.4's DifficultyLocked, set from the world
- * options for good) keeps SetDifficulty from changing it; /difficulty still does, as 26.4's ignores the lock.
- */
+/** Each world's own difficulty, kept in level.dat as in 26.4, with an optional lock. */
 public interface WorldDifficulty {
 
     /** The world's difficulty, or null when it keeps none (saved before the mod). */
@@ -59,10 +51,7 @@ public interface WorldDifficulty {
         return world == null ? null : world.getWorldInfo();
     }
 
-    /**
-     * SetDifficulty from a client: as 26.4's ServerboundChangeDifficultyPacket, only the owner of a singleplayer world
-     * or an operator, and not in hardcore or locked.
-     */
+    /** Changes difficulty for a client request: only the owner or an operator, not in hardcore or when locked. */
     static void change(EntityPlayerMP player, EnumDifficulty difficulty) {
         MinecraftServer server = MinecraftServer.getServer();
         if (server == null || difficulty == null) {

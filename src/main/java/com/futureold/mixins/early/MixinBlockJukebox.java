@@ -20,11 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.block.Jukebox;
 import com.futureold.item.ItemModRecord;
 
-/**
- * 26.3's jukebox block (block/Jukebox): a signal of 15 while its song plays (ownSignal), the comparator's the song's
- * (JukeboxSong.comparatorOutput, 1.7.10 counting records by their item ids from record_13's), a disc put in starts
- * its song; under a chest (26.4's playlist) a disc popped out lands over the chest.
- */
+/** Jukebox: redstone while playing, comparator by song, and playlist discs popping out above the chest. */
 @Mixin(BlockJukebox.class)
 public abstract class MixinBlockJukebox extends BlockContainer {
 
@@ -53,10 +49,7 @@ public abstract class MixinBlockJukebox extends BlockContainer {
         }
     }
 
-    /**
-     * func_149925_e's disc popped out: JukeboxBlockEntity.popOutTheItem (26.4) in playlist mode, 2.2 over the
-     * jukebox's bottom middle, not at random.
-     */
+    /** Pops a disc out 2.2 above the jukebox in playlist mode, not at random. */
     @Redirect(
         method = "func_149925_e",
         at = @At(value = "NEW", target = "(Lnet/minecraft/world/World;DDDLnet/minecraft/item/ItemStack;)Lnet/minecraft/entity/item/EntityItem;"))

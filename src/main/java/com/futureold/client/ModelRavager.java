@@ -5,12 +5,7 @@ import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.MathHelper;
 
-/**
- * 26.3's RavagerModel (createBodyLayer, 128 x 128): the neck holding the head with its horns and mouth, the body, four
- * legs; setupAnim: the bite thrusts the neck out and opens the mouth, the stun lowers the head and sways the neck, the
- * roar opens the mouth wide; the head at the look, the legs walking. The renderer sets the state of each draw
- * ({@link #setState}).
- */
+/** Ravager model with bite, stun and roar poses. */
 public class ModelRavager extends ModelBase {
 
     private static final float PI = (float) Math.PI;

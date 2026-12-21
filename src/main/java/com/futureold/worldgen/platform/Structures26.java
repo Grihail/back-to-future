@@ -41,18 +41,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/**
- * The structures of 26.3's overworld that the port has, as its ChunkGenerator's {@code createStructures} (status
- * STRUCTURE_STARTS), {@code createReferences} (STRUCTURE_REFERENCES), the structure part of
- * {@code applyBiomeDecoration} (FEATURES) and {@code findNearestMapStructure} (/locate, the eye of ender).
- * <p>
- * 26.3 keeps a chunk's starts and references in the chunk. Here a start is made again when asked: it is a pure
- * function of the seed and the chunk (Structure.generate seeds its random by them), so nothing is saved, and a start
- * is the same whichever chunk asks for it first. Kept in a bounded cache.
- * <p>
- * A structure set is ported when every structure of it is: {@link #PORTED_SETS}. A new one — its structure classes
- * through port.py, then its set here.
- */
+/** Ported 26.3 overworld structures: starts, references, placement and nearest search, rebuilt on demand. */
 public final class Structures26 implements StructureManager.References {
 
     /** 26.3's structure sets whose structures are ported (worldgen/structure_set/*), in the order of its registry (by id). */
@@ -87,10 +76,7 @@ public final class Structures26 implements StructureManager.References {
     private static final int REFERENCE_RANGE = 8;
     private static final int MAX_CACHED = 1 << 16;
 
-    /**
-     * StrongholdPieces (and other pieces of 26.3) keep their weights in static fields while a start is built: starts
-     * are built one at a time.
-     */
+    /** Lock: structure pieces keep weights in statics, so starts are built one at a time. */
     private static final Object BUILDING = new Object();
 
     private final Terrain26 generator;
@@ -120,9 +106,7 @@ public final class Structures26 implements StructureManager.References {
             }
         };
         List<Holder<StructureSet>> sets = new ArrayList<>();
-        // every dimension's generator has every set, as 26.3's: createForNormal keeps those with a structure whose
-        // biomes its biome source has (the Nether's ruined portal and complexes, the End's cities), and a start is
-        // tried in its biome only
+// Every dimension gets every set; a start is only tried in its biomes
         for (String id : PORTED_SETS) {
             sets.add(WorldgenRegistries.registry(Registries.STRUCTURE_SET).get(Identifier.parse(id))
                 .orElseThrow(() -> new IllegalStateException("No structure set " + id)));
@@ -218,9 +202,7 @@ public final class Structures26 implements StructureManager.References {
         if (found == null) {
             found = createStructures(new ChunkPos(chunkX, chunkZ));
             if (starts.size() > MAX_CACHED) {
-                // the chunks without a start go; a start stays: its pieces keep what placing them learnt, as 26.3
-                // keeps them saved in the chunk (a scattered piece's ground height, HPos; which chests are placed), and
-                // made again, a pyramid half placed would find another height
+// Drop empty entries but keep starts, since their pieces remember placement details
                 starts.values().removeIf(List::isEmpty);
                 if (starts.size() > MAX_CACHED) {
                     starts.clear();
@@ -290,11 +272,7 @@ public final class Structures26 implements StructureManager.References {
         return false;
     }
 
-    /**
-     * /place structure's start (PlaceCommand.placeStructure): the structure generated in the chunk as
-     * {@link #tryGenerateStructure} does, whatever the biomes there (26.3's {@code b -> true}); null when it does not
-     * fit (a pool without a start, a village's height out of range). Not cached: it is not a start of the world.
-     */
+    /** Generates a structure in a chunk for /place, ignoring biomes; null if it doesn't fit. */
     public @com.futureold.worldgen.annotations.Nullable StructureStart generateAnywhere(Structure structure, ChunkPos chunkPos) {
         Holder<Structure> holder = WorldgenRegistries.registry(Registries.STRUCTURE).get(Identifier.parse(name(structure)))
             .orElseThrow(() -> new IllegalStateException("No structure " + name(structure)));
@@ -344,11 +322,7 @@ public final class Structures26 implements StructureManager.References {
 
     // ---- natural spawning: the structure part of ChunkGenerator.getMobsAt ----
 
-    /**
-     * The spawn override of the category at the position (StructureSpawnOverride: the structure's own mobs, none in a
-     * trial chamber's pieces), or null where no structure overrides it (the biome's mobs). 26.3's getMobsAt over the
-     * starts reaching the chunk (its references).
-     */
+    /** Structure spawn override at a position, or null. */
     public @Nullable StructureSpawnOverride spawnOverrideAt(MobCategory category, int x, int y, int z) {
         List<StructureStart> found = startsReaching(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z));
         if (found.isEmpty()) {
@@ -420,12 +394,7 @@ public final class Structures26 implements StructureManager.References {
         return findNearestMapStructure(wanted, pos, maxSearchRadius, null);
     }
 
-    /**
-     * findNearestMapStructure with skipKnownStructures (an explorer map's): 26.3 skips a start that cannot be
-     * referenced any more (tryAddReference: one map each). Starts are not kept here, so the starts already referenced
-     * are those {@code known} tests (its locate position and id; item/ExplorerMaps keeps them), null for none (/locate,
-     * the eye of ender); the caller adds the one found.
-     */
+    /** Nearest structure for maps and /locate, skipping ones already known. */
     public @Nullable Pair<BlockPos, String> findNearestMapStructure(Set<String> wanted, BlockPos pos, int maxSearchRadius,
         java.util.function.@Nullable BiPredicate<BlockPos, String> known) {
         Map<StructurePlacement, Set<Structure>> placementScans = new LinkedHashMap<>();
@@ -532,8 +501,7 @@ public final class Structures26 implements StructureManager.References {
         return null;
     }
 
-    // 26.3 asks its StructureCheck first; the start itself says the same. skipKnownStructures: a start already
-    // referenced is passed over (tryAddReference), the next structure of the chunk looked at
+// First start of the given structures in a chunk, skipping known ones if asked
     private @Nullable Pair<BlockPos, String> getStructureGeneratingAt(Set<Structure> structures,
         java.util.function.@Nullable BiPredicate<BlockPos, String> known, StructurePlacement config, ChunkPos chunkTarget) {
         for (StructureStart start : startsIn(chunkTarget.x(), chunkTarget.z())) {

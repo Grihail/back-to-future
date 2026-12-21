@@ -12,21 +12,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's conduit power (MobEffects.CONDUIT_POWER: beneficial, color 1950417), which 1.7.10 lacks: an active conduit
- * (block/BlockConduit) gives it to players in water or rain about it. Where 26.3 reads it (MobEffectUtil):
- * <ul>
- * <li>water breathing (hasWaterBreathing): under water the air does not run out, and fills up again by 4 a tick
- * (shouldEffectsRefillAirsupply, LivingEntity.increaseAirSupply) — MixinEntityLivingBase.decreaseAirSupply. With
- * water breathing too it fills up the same (MixinEntityLivingBase.onEntityUpdate);</li>
- * <li>haste (hasDigSpeed, getDigSpeedAmplification): the greater level of haste and conduit power speeds digging up
- * (Player.getDestroySpeed: {@link BreakSpeed}) and the swing (getModifiedSwingDuration:
- * MixinEntityLivingBase.getArmSwingAnimationEnd);</li>
- * <li>night vision under water (LightmapRenderStateExtractor): with no night vision, the eyes' getting used to the
- * water (client/WaterView) brightens the light as night vision would (MixinEntityRendererLightmap).</li>
- * </ul>
- * Its id (FixedIds) is the first free one after dolphin's grace's; its icon is 26.3's sprite.
- */
+/** Conduit power: water breathing, haste and underwater night vision. */
 public final class ConduitPower extends Potion {
 
     public static Potion POWER;
@@ -62,10 +48,7 @@ public final class ConduitPower extends Potion {
         return Math.max(haste != null ? haste.getAmplifier() : -1, power != null ? power.getAmplifier() : -1);
     }
 
-    /**
-     * Player.getDestroySpeed's haste of the greater level: 1.7.10 has applied its haste's (if any), which is taken back
-     * out when conduit power's is greater.
-     */
+    /** Uses the greater of haste and conduit power for dig speed. */
     public static final class BreakSpeed {
 
         @SubscribeEvent

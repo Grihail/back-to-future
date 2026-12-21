@@ -16,10 +16,7 @@ import com.futureold.client.ChunkFade;
 import com.futureold.client.SnowyLeaves;
 import com.google.common.collect.ImmutableList;
 
-/**
- * 26.3's Chunk Fade Time (client/ChunkFade) as a slider of Angelica's video settings, which take the place of 1.7.10's:
- * 0 to 2 s by 0.05, kept in config/futureold.cfg; beside it the switch of Bedrock's snowy leaves (client/SnowyLeaves).
- */
+/** Chunk fade time slider and snowy leaves switch in Angelica's video settings. */
 public final class FadeOption implements OptionStorage<FadeOption> {
 
     private static final FadeOption STORAGE = new FadeOption();

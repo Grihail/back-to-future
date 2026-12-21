@@ -17,15 +17,7 @@ import com.futureold.client.CompassNeedles;
 import com.futureold.client.ExplorerMapRender;
 import com.futureold.item.ItemExplorerMap;
 
-/**
- * A compass in a frame points from the frame (26.3's ItemFrame as the needle's ItemOwner): the frame is known to
- * client/CompassNeedles while its item is drawn. 1.7.10 turns its own compass's animated sprite to the frame here; it
- * asks the compass for that sprite, which for a lodestone compass is now a still one (MixinItemCompassIcons), so it is
- * given 1.7.10's sprite as before.
- * <p>
- * An explorer map (item/ItemExplorerMap) is a map here: its frame drawn as a map's, its map drawn (1.7.10 asks for
- * filled_map itself), then its marks a frame shows (client/ExplorerMapRender).
- */
+/** Compass needles in frames point from the frame; explorer maps render as maps. */
 @Mixin(RenderItemFrame.class)
 public abstract class MixinRenderItemFrame {
 

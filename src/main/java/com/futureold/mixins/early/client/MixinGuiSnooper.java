@@ -18,11 +18,7 @@ import com.futureold.ModConfig;
 import com.futureold.client.menu.Screen26Host;
 import com.futureold.client.menu.Snooper26;
 
-/**
- * 26.4's TelemetryInfoScreen over 1.7.10's snooper settings (client/menu/Snooper26, from the end of initGui, whose keys
- * and values it shows; the toggle's field is its new button, so actionPerformed updates that one's text); drawScreen
- * draws it instead of 1.7.10's list and texts. With 1.7.10's interface (ModConfig.modernInterface false) none of that.
- */
+/** Shows the snooper settings as 26.4's telemetry screen. */
 @Mixin(GuiSnooper.class)
 public abstract class MixinGuiSnooper extends GuiScreen {
 

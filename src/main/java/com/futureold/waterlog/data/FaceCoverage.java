@@ -3,11 +3,7 @@ package com.futureold.waterlog.data;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Whether the collision boxes of a block close one of its faces completely. Boxes are in cell coordinates
- * ({@code minX, minY, minZ, maxX, maxY, maxZ}, 0..1, larger boxes are clipped). Sides are the Minecraft ones: 0 down,
- * 1 up, 2 north (-z), 3 south (+z), 4 west (-x), 5 east (+x).
- */
+/** Whether a block's collision boxes fully close one of its faces. */
 public final class FaceCoverage {
 
     private static final double EPS = 1.0E-4;

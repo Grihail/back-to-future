@@ -19,15 +19,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's CrossbowItem: one to a stack, 465 uses, enchantability 1. Used (held up to 72000 ticks, no arm pose of 1.7.10:
- * Modern Poses' to draw) with a projectile to load (Crossbows.projectile: an arrow or a rocket in a hand, else an arrow
- * of the inventory, in creative a plain one), it charges for 1.25 s (Quick Charge less), its sounds at a fifth and
- * half of it, and at its end it loads (one projectile taken, three with Multishot) with the end sound; used charged,
- * it shoots them at once (Crossbows.performShooting: an arrow at 3.15, a rocket at 1.6; uncertainty 1). Its sprite:
- * the arrow's or the rocket's when charged, else pulled by the charge (0.58 and 1 of it), else standing by. Its tooltip
- * lists what it holds. Mobs (the piglin) use it through the same code (EntityModMonster's item use, CrossbowAttack).
- */
+/** 26.3 crossbow: charges with an arrow or rocket, then shoots it; mobs use it through the same code. */
 public class ItemCrossbow extends Item {
 
     private static final int USE_DURATION = 72000;
@@ -86,11 +78,7 @@ public class ItemCrossbow extends Item {
         onUseTick(player.worldObj, player, stack, count);
     }
 
-    /**
-     * onUseTick (server; the ticks of use left given): before a fifth of the charge the sounds are reset, at a fifth
-     * the start sound, at half the middle one (0.5, the player's category), at the end the projectiles loaded (once)
-     * with the end sound.
-     */
+    /** Charging: sounds at a fifth and half the charge, projectiles loaded once at the end. */
     public void onUseTick(World world, EntityLivingBase entity, ItemStack stack, int ticksRemaining) {
         if (world.isRemote) {
             return;
@@ -156,11 +144,7 @@ public class ItemCrossbow extends Item {
         return icon(stack, usingItem == stack ? (float) (USE_DURATION - useRemaining) : -1.0F);
     }
 
-    /**
-     * items/crossbow.json: charge_type arrow or rocket, else (using_item) crossbow/pull - the ticks used over the
-     * charge duration - pulling_0 below 0.58, pulling_1 below 1, pulling_2; not used: standing by. Ticks below 0: not
-     * in use.
-     */
+    /** The sprite: arrow or rocket when charged, else the pull stage by charge; ticks below 0 mean not in use. */
     @SideOnly(Side.CLIENT)
     public IIcon icon(ItemStack stack, float ticksUsing) {
         if (this.pulling == null) {
@@ -178,10 +162,7 @@ public class ItemCrossbow extends Item {
 
     // ------------------------------------------------------------------ the tooltip
 
-    /**
-     * ChargedProjectiles.addToTooltip: each run of alike projectiles as "Projectile: [name]" (or a count of them), with
-     * the projectile's own lines under it, indented and gray.
-     */
+    /** Tooltip: each run of the same projectile as "Projectile: [name]", with its own lines indented. */
     @Override
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })

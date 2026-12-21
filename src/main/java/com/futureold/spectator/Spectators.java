@@ -12,16 +12,7 @@ import net.minecraft.world.World;
 import com.futureold.entity.ShoulderParrots;
 import com.futureold.network.SignNet;
 
-/**
- * 26.3's spectator mode (GameType.SPECTATOR), which 1.7.10 does not have: a state of the player beside its game type,
- * kept in its data. A spectator flies through blocks, is neither seen nor touched, and touches nothing
- * ({@link SpectatorEvents}, mixins/early/spectator). 26.3's {@code player.isSpectator()} is {@link #is}: code that looks
- * for players through {@code world.playerEntities} has to ask it, while the world's searches by a box and its nearest
- * player already leave spectators out, as 26.3's EntitySelector.NO_SPECTATORS.
- * <p>
- * Moved here from the mod Spectator Mode, whose tag it keeps, so that its worlds keep their spectators. That mod turns
- * itself off next to this one by finding this class: do not rename it.
- */
+/** Spectator mode as a player data flag; keep this class name, the old Spectator Mode mod looks for it. */
 public final class Spectators {
 
     static final String TAG = "SpectatorMode";
@@ -100,10 +91,7 @@ public final class Spectators {
                 .getID());
     }
 
-    /**
-     * ServerGamePacketListenerImpl.handleChangeGameMode, the mode picked with F3 + F4 or F3 + N: the player's own
-     * /gamemode, with its rights; never in a hardcore world.
-     */
+    /** Switches game mode from F3 + F4 or F3 + N as the player's own /gamemode; never in hardcore. */
     public static void switchMode(EntityPlayerMP player, int mode) {
         GameModeChoice[] choices = GameModeChoice.values();
         if (mode < 0 || mode >= choices.length

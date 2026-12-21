@@ -23,13 +23,7 @@ import com.grihail.modernposes.api.ModernHands;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The respawn anchor, as 26.3's RespawnAnchorBlock. Meta: its charges 0-4 (drawn from 26.3's model of each, light
- * and the comparator's signal by them). Glowstone charges it (in either hand: with glowstone in the off hand the main
- * hand passes, and Modern Poses tries the off hand); used without glowstone, a charged one sets the player's respawn
- * point where an anchor works (the Nether: 26.3's respawn_anchor_works) and explodes anywhere else. Respawning there,
- * the depleting and the explosion — {@link RespawnAnchors}.
- */
+/** Respawn anchor: glowstone charges it, charged it sets the spawn in the Nether and explodes elsewhere. */
 public class BlockRespawnAnchor extends Block implements BakedModels.Holder {
 
     public static final int MAX_CHARGES = 4;

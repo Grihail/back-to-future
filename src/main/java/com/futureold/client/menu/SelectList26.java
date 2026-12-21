@@ -9,16 +9,7 @@ import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
-/**
- * 26.4's ObjectSelectionList (AbstractSelectionList, AbstractScrollArea): rows of one height, rowWidth wide in the
- * middle of the screen, the first 2 under the top; a row's content 2 inside it. The rows are drawn in the scissor
- * from top to bottom; the list's background (menu_list_background, scrolled with it) and the separators over its top
- * and bottom when asked for; the scroll bar (6 wide, 2 right of the rows past its own width) when the rows are higher
- * than the list. A selectable list outlines its selected row (white while it has the focus, grey without) and, after
- * the mouse, the row under it (grey); a click selects a row and a double click (or Enter and Space on the selected
- * row) chooses it; Up and Down move the selection and scroll to it. The wheel scrolls half a row a notch; the
- * scroller drags.
- */
+/** Scrolling list of selectable rows with mouse, wheel and keyboard selection. */
 public class SelectList26 {
 
     /** A row: draws its content (x, y, w, h: 2 inside the row). */
@@ -204,10 +195,7 @@ public class SelectList26 {
         return Math.max(32, Math.min((int) ((float) (h * h) / this.contentHeight()), Math.max(h - 8, 32)));
     }
 
-    /**
-     * A click: the scroll bar starts dragging; a row takes it (its own content first), else it is selected, chosen
-     * on a double click (250 ms, the same row). True when taken (the screen then focuses the list).
-     */
+    /** Handles a click on the scroll bar or a row (double click chooses it); true when taken. */
     public boolean mouseClicked(int x, int y, int button) {
         int sx = this.scrollbarX();
         if (button == 0 && this.maxScroll() > 0 && x >= sx && x <= sx + 6 && y >= this.top && y < this.bottom) {
@@ -267,10 +255,7 @@ public class SelectList26 {
         }
     }
 
-    /**
-     * The focused list's keys: Up and Down move the selection (scrolling to it; without selection, scroll a row),
-     * Enter and Space choose the selected row. True when taken.
-     */
+    /** Up and Down move the selection, Enter and Space choose it; true when taken. */
     public boolean key(int keyCode) {
         if (!this.focused) {
             return false;

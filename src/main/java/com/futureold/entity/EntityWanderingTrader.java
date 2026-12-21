@@ -27,15 +27,7 @@ import com.futureold.trade.Trades;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's WanderingTrader (an AbstractVillager, never a baby): its goals (UseItemGoal: a potion of invisibility drunk
- * when the sky is dark and milk when it is bright; trading, fleeing zombies 8, evokers 12, vindicators and vexes 8,
- * pillagers 15, zoglins 10 - 26.3's illusioner the mod lacks -, panic, its wander target, its home, strolls, looking
- * at players), its trades (2 of buying, 2 uncommon, 5 common: trade/Trades) made on first use and never restocked, the
- * experience orbs of a trade (no levels, no progress bar), its despawn delay (not while trading), its sounds; it drops
- * what it drinks only from its hand (8.5%, Mob's). It is available from its spawn egg; automatic spawning is disabled.
- * Drawn as a villager (client/RenderVillager26 of its texture).
- */
+/** Wandering trader: drinks invisibility or milk, flees monsters, trades and despawns after a while. */
 public class EntityWanderingTrader extends EntityAgeable implements AiMob, Merchant, INpc {
 
     /** DATA_UNHAPPY_COUNTER. */
@@ -228,10 +220,7 @@ public class EntityWanderingTrader extends EntityAgeable implements AiMob, Merch
         this.dataWatcher.updateObject(USING, (byte) 1);
     }
 
-    /**
-     * LivingEntity.updateUsingItem: the drinking sound every 4 ticks (getConsumeSound, 0.5, pitch 0.9 to 1), then the
-     * potion's effect or the milk's clearing.
-     */
+    /** Drinking sound every 4 ticks, then the potion's effect or milk's clearing. */
     private void updateUsingItem() {
         if (!isUsingItem()) {
             return;

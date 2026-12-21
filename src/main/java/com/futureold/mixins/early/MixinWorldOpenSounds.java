@@ -10,11 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.OpenSounds;
 
-/**
- * Event 1003 of a door, trapdoor or gate carries whether it is now open (block/OpenSounds): the clients play its set's
- * sound by that. Told here, where the block is already toggled: the clients of others may get the event before the
- * block's change.
- */
+/** Door, trapdoor and gate event 1003 carries whether it is now open, for the right sound. */
 @Mixin(World.class)
 public abstract class MixinWorldOpenSounds {
 

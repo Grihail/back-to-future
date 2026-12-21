@@ -12,11 +12,7 @@ import net.minecraft.world.World;
 
 import com.futureold.entity.Chickens;
 
-/**
- * 26.3's brown and blue eggs (EggItem with the warm or the cold CHICKEN_VARIANT): thrown as vanilla's egg is, by hand
- * (random.bow at 0.5) or by a dispenser (a projectile at 1.1, inaccuracy 6), their chicks of the variant
- * (MixinEntityEgg). Sixteen to a stack.
- */
+/** Brown and blue eggs, thrown like vanilla's and hatching chicks of their variant. */
 public class ItemModEgg extends ItemEgg {
 
     private final int variant;

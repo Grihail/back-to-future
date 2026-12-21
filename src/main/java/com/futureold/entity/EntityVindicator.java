@@ -19,22 +19,7 @@ import com.futureold.entity.ai.MonsterGoals;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's vindicator: an illager with an iron axe, 0.6 by 1.95, health 24, speed 0.35, attack 5, follow range 12. Its
- * goals as 26.3's: floats, flees creakings within 8, holds its ground as a patrol (10 blocks), fights in melee
- * (MeleeAttackGoal: aggressive while it does - its arms up, the axe shown only then), strolls at 0.6, looks at players
- * within 3 and mobs within 8; it answers what hurt it but raiders (1.7.10's witch too), calling the vindicators near on
- * it, and targets players, villagers (not babies) and iron golems. Named "Johnny" ("Johnny" in its save, kept when
- * renamed) it goes after every living thing it may attack, but armor stands (VindicatorJohnnyAttackGoal); its allies
- * (illager_friends: the illagers) stay safe, as 26.3's code has it, though the wiki says otherwise. Its axe (an axe's
- * hit puts a shield down for 5 s: entity/Shields) is 1.7.10's iron axe, which hits for 5 more, not 26.3's 8.
- * <p>
- * In a raid (entity/Raid) its paths go through doors only where a raid is (customServerAiStep: isRaided), it opens
- * them (RaiderOpenDoorGoal) and, on normal and hard, breaks the closed ones it bumps into one time in 5 or so
- * (VindicatorBreakDoorGoal: 240 ticks, with mobGriefing). It drops 0 to 1 emerald when a player kills it (looting 0 to
- * 1 more a level; no ominous bottle: 26.3 gives only the pillager's captain one), its axe as equipment, a captain its
- * banner. A raid gives it an iron axe instead of the spawn's, with Sharpness I (II after wave 5) by the raid's odds.
- */
+/** The vindicator: an axe illager; named Johnny it attacks every living thing, and breaks doors in raids. */
 public class EntityVindicator extends EntityModIllager {
 
     private boolean isJohnny;
@@ -104,10 +89,7 @@ public class EntityVindicator extends EntityModIllager {
         setCurrentItemOrArmor(0, axe);
     }
 
-    /**
-     * Vindicator.VindicatorBreakDoorGoal: BreakDoorGoal on normal and hard (DOOR_BREAKING_PREDICATE), in an active
-     * raid, tried one time in 5 or so (reducedTickDelay(10)); starting, it is not idle.
-     */
+    /** In a raid on normal and hard, breaks closed doors now and then. */
     static final class BreakDoorInRaid extends MonsterGoals.BreakDoor {
 
         private final EntityVindicator vindicator;
@@ -166,10 +148,7 @@ public class EntityVindicator extends EntityModIllager {
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * finalizeSpawn: Raider's and PatrollingMonster's, its paths through doors, then the iron axe (out of a raid) and
-     * its enchanting.
-     */
+    /** Raider spawn setup, then the iron axe outside raids and its enchanting. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         IEntityLivingData data = super.onSpawnWithEgg(groupData);
@@ -270,11 +249,7 @@ public class EntityVindicator extends EntityModIllager {
 
     // ------------------------------------------------------------------ goals
 
-    /**
-     * VindicatorJohnnyAttackGoal: as Johnny, every tick the nearest living thing in sight it may attack, but an armor
-     * stand (attackable); starting, its noActionTime goes to 0. (Its mustReach is not asked by
-     * NearestAttackableTargetGoal in 26.3.)
-     */
+    /** As Johnny, targets the nearest living thing it may attack, except armor stands. */
     private static final class JohnnyAttack extends Goals.NearestAttackableTarget {
 
         private final EntityVindicator vindicator;

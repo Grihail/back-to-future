@@ -52,23 +52,7 @@ import com.futureold.item.ItemNautilusArmor;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-/**
- * 26.3's AbstractNautilus over TamableAnimal (the nautilus and the zombie nautilus): a swimmer (0.875 by 0.95, eyes
- * at 0.2751) that swims by its brain, still on land; tamed with pufferfish (1 in 3), fed fish to heal (twice their
- * food), it takes a saddle and nautilus armor (tamed adults; by hand, its screen or a dispenser; shears take the
- * armor, then the saddle off). Saddled, its rider steers it (forward along their look, a quarter back, sideways) at
- * 0.0325 of its speed in water, 0.02 on land, and dashes with the jump: along their look, 1.2 (0.5 on land) times the
- * charge and its speed, then 2 s to the next; its rider has the breath of the nautilus. Hurt by a living one, it is
- * angry at it 20 s and charges it in water (ChargeAttack: 3 damage, knocked back); now and then (every 2 to 3 min,
- * half the time) it charges a pufferfish near. Not poisoned; a tamed one stays within 32 of where it was left (16
- * saddled or a baby); an untamed one despawns until a player has used it.
- * <p>
- * 1.7.10's ways: its rider is the server's (1.7.10's horses too: the rider's input and look come with its packets), so
- * it moves at the server's pace; the dash charges on 1.7.10's horse jump bar (MixinEntityPlayerSP, the server told by
- * action 6: MixinNetHandlerPlayServer), which shows no cooldown; the dash's ready sound is the server's. Its rider is
- * not put off in water (it is not of dismounts_underwater: Forge's shouldDismountInWater). Its brain has no adult and
- * player sensors (nothing of it reads them).
- */
+/** Base for the nautilus and zombie nautilus: tamable, saddled and steered under water with a dash. */
 public abstract class EntityModNautilus extends EntityModTamable implements BrainMob {
 
     public static final int GUI = 9;
@@ -215,10 +199,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         }
     }
 
-    /**
-     * The equip's sound and vibration, of one already in the world only: an entity read from its chunk must not look
-     * at blocks (isUnderWater would load the chunk being loaded again, and with it this entity, endlessly).
-     */
+    /** Plays the equip sound only for one already in the world, so loading a chunk does not load it again. */
     private void onEquip(boolean on, boolean saddle) {
         if (this.worldObj == null || this.worldObj.isRemote || this.ticksExisted == 0 || !this.addedToChunk) {
             return;
@@ -313,19 +294,13 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
             && this.worldObj.checkNoEntityCollision(this.boundingBox);
     }
 
-    /**
-     * removeWhenFarAway, with requiresCustomPersistence: an untamed one neither leashed, ridden nor riding (Mob's
-     * requiresCustomPersistence: isPassenger() || isLeashed()).
-     */
+    /** An untamed one despawns unless leashed or riding. */
     @Override
     protected boolean canDespawn() {
         return !isTamed() && !getLeashed() && this.riddenByEntity == null && this.ridingEntity == null;
     }
 
-    /**
-     * Its mob category's cap (NAUTILUS: water creatures; ZOMBIE_NAUTILUS: monsters): 1.7.10 counts by class, and an
-     * EntityTameable would count as a creature. Persistent ones are not counted (NaturalSpawner's).
-     */
+    /** Counts in its own category's cap, water creature or monster, not by class. */
     @Override
     public boolean isCreatureType(net.minecraft.entity.EnumCreatureType type, boolean forSpawnCount) {
         if (forSpawnCount && (isNoDespawnRequired() || !canDespawn())) {
@@ -371,11 +346,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         brain().setMemory(Memory.ATTACK_TARGET_COOLDOWN, Behaviors.sample(this.rand, 2400, 3600));
     }
 
-    /**
-     * NautilusAi.findNearestValidAttackTarget: an untamed grown one in water, not breeding: what it is angry at (in
-     * water, attackable seen or not), else, once its cooldown is over (then set again), half the time the nearest
-     * visible pufferfish in water (nautilus_hostiles).
-     */
+    /** Its attack target: what it is angry at, else sometimes a nearby pufferfish. */
     protected Optional<EntityLivingBase> findNearestValidAttackTarget(EntityModNautilus body) {
         if (Behaviors.isBreeding(body) || !body.isInWater() || body.isChild() || body.isTamed()) {
             return Optional.empty();
@@ -453,10 +424,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
 
     protected abstract void tickBrain();
 
-    /**
-     * checkRestriction: a tamed one, neither leashed nor ridden, keeps a home where it is (32 about, or 16 saddled
-     * or as a baby), set again 8 beyond it or when the radius changes.
-     */
+    /** Keeps a tamed one near where it was left. */
     private void checkRestriction() {
         if (!getLeashed() && this.riddenByEntity == null && isTamed()) {
             int radius = !isChild() && getSaddle() == null ? 32 : 16;
@@ -542,10 +510,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
 
     // ------------------------------------------------------------------ movement
 
-    /**
-     * AbstractNautilus.getControllingPassenger: a player on it while it is saddled, else (Mob's) a mob first on it (a
-     * drowned on its zombie nautilus, which then steers it with its own goals).
-     */
+    /** The saddled player rider, else a mob riding it first. */
     @Override
     public EntityLivingBase getControllingPassenger() {
         EntityPlayer player = getControllingPlayer();
@@ -564,11 +529,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         return isSaddled() && this.riddenByEntity instanceof EntityPlayer ? (EntityPlayer) this.riddenByEntity : null;
     }
 
-    /**
-     * travel: only the server moves it. Ridden by its controller (travelRidden): tickRidden, then its rider's input at
-     * getRiddenSpeed; else the AI's input at its speed. In water travelInWater (moveRelative, move, slowed to 0.9, no
-     * gravity); on land 1.7.10's walk (travelInAir).
-     */
+    /** Moves only on the server: by its rider or its AI, swimming in water and walking on land. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -626,9 +587,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         this.limbSwing += this.limbSwingAmount;
     }
 
-    /**
-     * tickRidden: half way each tick to its rider's turn, half its pitch; a pending dash is made (executeRidersJump).
-     */
+    /** Turns halfway to the rider's look each tick and makes a pending dash. */
     private void tickRidden(EntityPlayer controller) {
         float yRot = this.rotationYaw;
         float diff = MathHelper.wrapAngleTo180_float(controller.rotationYaw - yRot);
@@ -681,10 +640,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         return isSaddled();
     }
 
-    /**
-     * The rider let go of the jump (1.7.10's action 6, its charge times 100): handleStartJump's sound, and with its
-     * dash ready onPlayerJump (PlayerRideableJumping.getPlayerJumpPendingScale: 1 from 90, else 0.4 + 0.4 of it).
-     */
+    /** The rider released the jump: plays its sound and dashes if ready. */
     public void onRiderJump(int jumpAmount) {
         if (!canJump() || jumpAmount <= 0) {
             return;
@@ -717,10 +673,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * interact: persistent once used; shears (not ridden, not sneaking) take its armor, then its saddle off; then
-     * mobInteract. 1.7.10's name tag is its item's own (after this: false here).
-     */
+    /** Shears take its armor, then its saddle; otherwise the usual interaction. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();

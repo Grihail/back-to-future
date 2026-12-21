@@ -19,13 +19,7 @@ import com.futureold.item.ItemSpear;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's Monster (a PathfinderMob with Mob's AI) for the mod's humanoid monsters (EntityModZombie, EntityModSkeleton):
- * the ported AI on the ground (MobAi), Mob's aggressive flag (the arms the clients draw), LivingEntity's use of the
- * item in hand (a bow's pull, a spear's charge: KineticWeapon.damageEntities each tick, entity/Spears), Mob's picking
- * up of items (entity/Monsters), the spawn rules (checkMonsterSpawnRules; a surface monster's sky only for natural
- * spawns, through CheckSpawn: spawners skip it as 26.3's isSpawner) and the walk target value (darker is better).
- */
+/** Base for the mod's humanoid monsters: ported AI, item use, loot pickup and spawn rules. */
 public abstract class EntityModMonster extends EntityMob
     implements MonsterGoals.Monster, Monsters.Picker, Conversion.DropChances {
 
@@ -109,10 +103,7 @@ public abstract class EntityModMonster extends EntityMob
         this.dataWatcher.updateObject(USING, (byte) 0);
     }
 
-    /**
-     * LivingEntity.releaseUsingItem: an item used on release (the crossbow: useOnRelease) has one more tick of its use
-     * (updatingUsingItem: the crossbow loads at its full charge there), then the use stops.
-     */
+    /** Gives the item one more use tick (a crossbow loads there), then stops using it. */
     public void releaseUsingItem() {
         ItemStack held = getHeldItem();
         if (!this.worldObj.isRemote && isUsingItem()
@@ -208,10 +199,7 @@ public abstract class EntityModMonster extends EntityMob
         return false;
     }
 
-    /**
-     * Mob.burnUndead after aiStep: on a sun burn tick its helmet takes 0 or 1 use (broken, it is gone), or without one
-     * it burns 8 s.
-     */
+    /** Burns in the sun unless a helmet takes the damage. */
     private void burnUndead() {
         if (!isEntityAlive() || !isSunBurnTick()) {
             return;
@@ -230,10 +218,7 @@ public abstract class EntityModMonster extends EntityMob
         }
     }
 
-    /**
-     * Mob.isSunBurnTick: monsters burn (day: 1.7.10's isDaytime), brighter than 0.5 by chance ((br - 0.4) * 2 in 30),
-     * not in water or rain nor powder snow, the sky seen from the eyes' block.
-     */
+    /** True on a tick when the sun may set it on fire. */
     private boolean isSunBurnTick() {
         if (!this.worldObj.isDaytime()) {
             return false;

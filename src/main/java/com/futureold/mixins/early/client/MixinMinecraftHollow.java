@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.WorldHollow;
 
-/**
- * The client world Minecraft.loadWorld replaces (exit to the menu, another dimension) is emptied once the new one is in
- * place and its WorldEvent.Unload has been posted ({@link WorldHollow}).
- */
+/** Empties the old client world after loadWorld replaces it. */
 @Mixin(Minecraft.class)
 public abstract class MixinMinecraftHollow {
 

@@ -24,11 +24,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The shelf mushroom, as 26.3's ShelfMushroomBlock: a shelf on the side of a block (meta: facing north, south, west,
- * east, the way it points; age << 2), bigger once bone meal grows it (age 1, which drops two). What lands on it bounces
- * back up with 3/4 of its speed (unless sneaking), and falls half as hard.
- */
+/** Shelf mushroom: a shelf on a block's side, bone meal grows it, bounces what lands on it. */
 public class BlockShelfMushroom extends Block implements BakedModels.Holder, IGrowable {
 
     private static final int AGE = 4;

@@ -5,11 +5,7 @@ import com.futureold.entity.Riptide;
 import com.grihail.modernposes.api.ModernPoses;
 import com.grihail.modernposes.api.PoseSet;
 
-/**
- * What the mod asks of Modern Poses (modid {@code modernposes}, a required dependency): a player gliding on elytra
- * takes 26.3's fall flying pose (a 0.6 high box, the eyes at 0.4, the body along the flight), one spinning on a
- * riptide trident (entity/Riptide) the spin attack pose (as high, the body along the look, spinning).
- */
+/** Poses asked of Modern Poses: fall flying for elytra, spin attack for riptide. */
 public final class Poses {
 
     private Poses() {}

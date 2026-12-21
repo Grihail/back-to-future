@@ -2,10 +2,7 @@ package com.futureold.worldgen.util;
 
 import com.futureold.worldgen.logging.Logger;
 
-/**
- * Shim of 26.3's {@code ProblemReporter}: where a problem of reading saved data was found. Generation reads only 26.3's
- * own templates: problems are logged as they come.
- */
+/** Shim of 26.3's ProblemReporter; problems are just logged. */
 public interface ProblemReporter {
 
     ProblemReporter DISCARDING = new ProblemReporter() {

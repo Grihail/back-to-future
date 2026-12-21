@@ -17,14 +17,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's ElderGuardianParticle and its group: on the elder guardian's curse its ghost (the elder's model as its layer
- * has it, translucent, full bright) hangs before the eyes for 30 ticks, swinging down from 60 degrees to -90 as its
- * alpha rises to 0.55 and falls back; with it the curse's sound at the player (ClientPacketListener).
- * <p>
- * 26.3 draws it in the camera's frame, its bobbing in the projection; 1.7.10 bobs the view in the model matrix, which
- * is drawn without here (the eye's own frame), so the ghost does not bob.
- */
+/** Elder guardian curse: its ghost swings before the eyes for 30 ticks, with the curse sound. */
 public final class ElderGuardianCurse {
 
     private static final int LIFETIME = 30;

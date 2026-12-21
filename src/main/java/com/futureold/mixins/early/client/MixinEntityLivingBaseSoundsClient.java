@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.VanillaSounds;
 
-/**
- * 26.3's hurt and death sounds the client plays of a mob or player it is told was hurt (handleHealthUpdate 2 and 3):
- * entity/VanillaSounds, without the damage, which the client does not know.
- */
+/** 26.3 hurt and death sounds played by the client on health updates. */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBaseSoundsClient {
 

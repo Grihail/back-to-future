@@ -4,10 +4,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-/**
- * 26.3's MerchantResultSlot: the result is taken only when the payment pays the active offer; taking it pays (either
- * way round) and tells the merchant (its uses, its experience, the player's statistic).
- */
+/** Trade result slot: can only be taken when the payment covers the offer; taking it completes the trade. */
 public final class SlotMerchantResult extends Slot {
 
     private final InventoryMerchant slots;

@@ -20,14 +20,7 @@ import com.futureold.mixins.early.AccessorWorld;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * A second copy of an entity already in the world (the same UUID) is not let in: 26.3 refuses an entity whose UUID is
- * taken (PersistentEntitySectionManager.addEntityUuid), 1.7.10 lets both live. Such copies came from a chunk loaded
- * again while it was being loaded (an entity that looked at blocks while read: each nested load made every entity of
- * the chunk anew) and were saved; on loading they are dropped, so the next save keeps one. Mobs, frames, paintings,
- * boats and minecarts only (what lives in chunks for long); one still being unloaded does not count, nor one changing
- * dimension (its old self is put in the new world before its copy: PortalPassengers.isTravelling).
- */
+/** Drops a second copy of an entity already in the world with the same UUID, as 26.3 does. */
 public final class DuplicateGuard {
 
     private final Map<World, Map<UUID, WeakReference<Entity>>> seen = new WeakHashMap<>();

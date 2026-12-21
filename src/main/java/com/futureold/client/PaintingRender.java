@@ -16,12 +16,7 @@ import org.lwjgl.opengl.GL12;
 
 import com.futureold.entity.Paintings;
 
-/**
- * 26.3's PaintingRenderer for the variants of entity/Paintings (MixinRenderPainting; other mods' arts keep 1.7.10's
- * atlas): the front from the painting's own texture (textures/painting/[id]), the back from back.png whole on each block,
- * its edges only around the painting from its first row (top, bottom) and column (sides). Each block lit by its own
- * place as 1.7.10's (func_77008_a), 1.7.10's turn of the entity (its yaw, as RenderPainting).
- */
+/** Draws the mod's paintings from their own texture with back.png behind. */
 public final class PaintingRender {
 
     private static final ResourceLocation BACK = new ResourceLocation("futureold", "textures/painting/back.png");

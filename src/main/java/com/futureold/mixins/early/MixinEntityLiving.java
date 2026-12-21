@@ -17,22 +17,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.item.ModItems;
 
-/**
- * Wolf.canBeLeashed: not an angry wolf. Leashable.tickLeash: a dying mob drops its lead, and a fence's knot left
- * holding nothing is gone (LeashFenceKnotEntity.notifyLeasheeRemoved, with the mod's fence ropes:
- * entity/EntityFenceRope).
- * <p>
- * Mob.populateDefaultEquipmentSlots: 26.3's armor of six tiers (leather, copper, gold, chain, iron, diamond; first
- * nextInt(3), then three 0.1087 chances of one more) instead of 1.7.10's five (nextInt(2), 0.095). The rest is as
- * vanilla's: the 0.15 chance by the local difficulty, head to feet, each next slot stopping at 0.1 (hard) or 0.25.
- */
+/** Leash rules (no angry wolves, dying mobs drop leads, empty knots go) and 26.3's six armor tiers. */
 @Mixin(EntityLiving.class)
 public abstract class MixinEntityLiving {
 
-    /**
-     * finalizeSpawn of 1.7.10's mobs with 26.3's variants: the chicken's (entity/Chickens), the pig's
-     * (entity/Pigs), the cow's (entity/Cows), the wolf's with its pack's (entity/Wolves; the group's data goes on to the pack's next wolf).
-     */
+    /** Gives spawning chickens, pigs, cows and wolves their 26.3 variants. */
     @Inject(method = "onSpawnWithEgg", at = @At("RETURN"), cancellable = true)
     private void futureold$variants(net.minecraft.entity.IEntityLivingData data,
         CallbackInfoReturnable<net.minecraft.entity.IEntityLivingData> cir) {
@@ -60,10 +49,7 @@ public abstract class MixinEntityLiving {
     @org.spongepowered.asm.mixin.Unique
     private net.minecraft.entity.Entity futureold$oldHolder;
 
-    /**
-     * Leashable.tickLeash: a leashed mob that can no longer act (dying) drops its lead; one tied to a happy ghast tells
-     * it (whenLeashedTo: notifyLeashHolder, its ropes shown for a horse's four).
-     */
+    /** A dying leashed mob drops its lead; one tied to a happy ghast tells it. */
     @Inject(method = "updateLeashedState", at = @At("HEAD"))
     private void futureold$dyingDropsLead(CallbackInfo ci) {
         EntityLiving self = (EntityLiving) (Object) this;

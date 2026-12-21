@@ -21,13 +21,7 @@ import com.futureold.entity.ai.Goal;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Pufferfish (an AbstractFish, not schooling): 0.7 across at its puff state's scale (0.5, 0.7, 1). Something
- * scary within 2 (any living thing but creative players and the not_scary_for_pufferfish kinds: the fish, squid,
- * tadpoles, dolphins, nautiluses, guardians, turtles) puffs it up (to half at once, full after 2 s); left alone it goes down
- * again (to half after 3 s, flat after 5 s more). Puffed, it stings the mobs and players that touch it: 1 more damage than its state and poison for
- * 3 s a state. Drops a pufferfish.
- */
+/** The pufferfish: puffs up when something scary comes near and stings with poison. */
 public class EntityPufferfish extends EntityModFish {
 
     private static final int DATA_PUFF_STATE = 17;

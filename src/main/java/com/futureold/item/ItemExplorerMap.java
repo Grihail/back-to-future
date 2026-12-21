@@ -12,13 +12,7 @@ import net.minecraft.world.storage.MapData;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * An explorer map of 26.3 (buried_trial_chambers_map, plains_village_map...: a MapItem of its own item and sprite): a
- * 1.7.10 map, its damage its map's id as filled_map's, so that 1.7.10 ticks, fills and sends it as one; made by
- * item/ExplorerMaps with its structure's mark, drawn by client/ExplorerMapRender (in a hand and, as a map,
- * in a frame: MixinRenderItemFrame). Clonable with empty maps (recipe/ExplorerMapCloning), not extendable
- * (26.3's tags clonable_maps and extendable_maps). No creative tab, as 26.3.
- */
+/** Explorer map item: a regular 1.7.10 map marking a structure, clonable but not extendable. */
 public class ItemExplorerMap extends ItemMap {
 
     /** The stack's item name of 26.3 (item_name, as set_name gives an abandoned camp's maps): a translation key. */

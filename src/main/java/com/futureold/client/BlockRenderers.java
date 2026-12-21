@@ -25,10 +25,7 @@ import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 
-/**
- * The client's renderers of the blocks 1.7.10 cannot draw: buds that grow out of any face, flat veins on a face, and
- * chains.
- */
+/** Client renderers for blocks 1.7.10 cannot draw: buds, flat veins, chains and more. */
 public final class BlockRenderers {
 
     private BlockRenderers() {}
@@ -54,12 +51,7 @@ public final class BlockRenderers {
         RenderingRegistry.registerBlockHandler(new Cage(com.futureold.block.TrialSpawners.spawnerRenderType));
     }
 
-    /**
-     * Vanilla's spawner as 26.3's (cube_all_inner_faces): its cube as vanilla draws it, and its faces again facing in
-     * (renderFromInside), so that the far side of the cage shows through the near one. An inner face goes as the model's
-     * does, by the side opposite it (seen through that one), lit flat by the block's own light and shaded by the side it
-     * is named after. The item is the plain cube.
-     */
+    /** Vanilla spawner with inner faces, so the far side of the cage shows through. */
     @ThreadSafeISBRH(perThread = false)
     private static final class Cage implements ISimpleBlockRenderingHandler {
 
@@ -174,11 +166,7 @@ public final class BlockRenderers {
         }
     }
 
-    /**
-     * A full block whose outer faces are drawn twice, the second time facing in (vanilla's renderFromInside): from
-     * inside
-     * powder snow one sees its sides, not the world through them. Faces between two of them are not drawn at all.
-     */
+    /** Full block also drawn from inside, so powder snow's sides show from within it. */
     @ThreadSafeISBRH(perThread = false)
     private static final class Inside implements ISimpleBlockRenderingHandler {
 
@@ -213,11 +201,7 @@ public final class BlockRenderers {
         }
     }
 
-    /**
-     * Stairs: in the world vanilla's; the item as vanilla's (two boxes) but with the sprites placed by position on
-     * every box, as vanilla does for the step in the world (field_152631_f): else the east and north sides of the two
-     * boxes show mirrored halves.
-     */
+    /** Stairs item with sprites placed by position, so sides are not mirrored. */
     @ThreadSafeISBRH(perThread = false)
     private static final class Stairs implements ISimpleBlockRenderingHandler {
 
@@ -249,10 +233,7 @@ public final class BlockRenderers {
         }
     }
 
-    /**
-     * Plants as vanilla's crossed squares, tinted as the block says; the sprite a plant glows with drawn over at full
-     * light (the open eyeblossom's, as 26.3's cross_emissive). The item is flat.
-     */
+    /** Crossed-square plants, with an optional glowing overlay at full light. */
     @ThreadSafeISBRH(perThread = false)
     private static final class Cross implements ISimpleBlockRenderingHandler {
 
@@ -294,10 +275,7 @@ public final class BlockRenderers {
         }
     }
 
-    /**
-     * Crossed planes standing on the face the bud grows from; meta is the way it points (down, up, north, south, west,
-     * east).
-     */
+    /** Crossed planes of a bud on the face it grows from; meta is its direction. */
     @ThreadSafeISBRH(perThread = false)
     private static final class Bud implements ISimpleBlockRenderingHandler {
 
@@ -491,10 +469,7 @@ public final class BlockRenderers {
         }
     }
 
-    /**
-     * A chain: two strips crossed at 45 degrees along the axis in the meta (Y 0, X 1, Z 2), 3 pixels wide; the first
-     * takes the sprite's pixels 0-3, the second 3-6, as 26.3's model does.
-     */
+    /** Chain: two crossed strips along the axis in meta. */
     @ThreadSafeISBRH(perThread = false)
     private static final class Chain implements ISimpleBlockRenderingHandler {
 
@@ -582,10 +557,7 @@ public final class BlockRenderers {
         }
     }
 
-    /**
-     * A block drawn from its baked 26.3 model ({@link BakedModels}). Faces with a cull face are skipped when the
-     * neighbor hides them and take the neighbor's light; all faces are shaded by the side they look to, like vanilla.
-     */
+    /** Block drawn from its baked 26.3 model, culled and shaded like vanilla. */
     @ThreadSafeISBRH(perThread = false)
     private static final class Model implements ISimpleBlockRenderingHandler {
 
@@ -640,8 +612,7 @@ public final class BlockRenderers {
                     light = block.getMixedBrightnessForBlock(world, nx, ny, nz);
                 }
                 int shade = (int) q[2];
-                // Angelica lights a quad shaded by its own side as vanilla's blocks; one shaded otherwise (a plant's
-                // up, or not at all) keeps that shade
+                // Angelica lights quads shaded by their own side; others keep their shade
                 boolean byAngelica = angelica && shade >= 0 && shade == facing(q);
                 float c = shade < 0 || byAngelica ? 1.0F : SHADE[shade];
                 if (angelica) {
@@ -744,8 +715,7 @@ public final class BlockRenderers {
             String name = ((BakedModels.Holder) block).modelName();
             org.lwjgl.opengl.GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
             t.startDrawingQuads();
-            // An item model of its own by the item's damage (the vault's), or one for all (a button's), or the block's
-            // at the item's meta
+            // item model by damage, one shared model, or the block's at the item's meta
             float[][] item = BakedModels.quads(name, "item/" + metadata);
             if (item.length == 0) {
                 item = BakedModels.quads(name, "item");
@@ -774,10 +744,7 @@ public final class BlockRenderers {
         }
     }
 
-    /**
-     * A cauldron of lava, milk or powder snow: vanilla's empty cauldron, and the content's top 6 pixels and 3 more a
-     * level up (26.3's template_cauldron_level*: its top face only); the lava at full light.
-     */
+    /** Cauldron of lava, milk or powder snow: vanilla's empty cauldron plus the content's top. */
     @ThreadSafeISBRH(perThread = false)
     private static final class LavaCauldron implements ISimpleBlockRenderingHandler {
 
@@ -809,9 +776,7 @@ public final class BlockRenderers {
             IIcon lava = Blocks.lava.getIcon(1, 0);
             t.setBrightness(15 << 20 | 15 << 4);
             t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
-            // As vanilla's water: 6 pixels up and 3 more a level
-            // Milk (its cauldron: full) and powder snow (by its level) in the light of the place, or lava (by its
-            // level, at full light)
+            // content top is 6 pixels up plus 3 per level; lava at full light
             boolean milk = block instanceof com.futureold.block.BlockMilkCauldron;
             boolean snow = block instanceof BlockPowderSnowCauldron;
             IIcon top = milk ? com.futureold.block.BlockMilk.instance.getIcon(1, 0)

@@ -8,10 +8,7 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's SpectralArrow: an arrow (1.7.10's flight, entity/Arrows) that gives what it hurts 10 s of glowing
- * ("Duration", 200 ticks), trails the effect particle while flying, and is picked up as a spectral arrow.
- */
+/** Spectral arrow: gives 10 seconds of glowing to what it hits. */
 public class EntitySpectralArrow extends EntityArrow {
 
     private static final int DEFAULT_DURATION = 200;

@@ -5,12 +5,7 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's WindCharge, the thrown one (item/ItemWindCharge, a dispenser): a burst of radius 1.2 pushing 1.22 times as
- * hard (SimpleExplosionDamageCalculator: no damage; bedrock never in it), small gusts, the wind charge's burst sound.
- * Nothing turns it for its first 5 ticks. Not drawn in its first 2 ticks within 3.5 blocks of the camera (it would
- * hide the thrower's view).
- */
+/** Thrown wind charge: a harmless burst that pushes; hidden for its first 2 ticks near the camera. */
 public class EntityWindCharge extends EntityAbstractWindCharge {
 
     private static final float RADIUS = 1.2F;

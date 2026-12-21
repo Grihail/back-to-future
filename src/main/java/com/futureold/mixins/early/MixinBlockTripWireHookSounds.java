@@ -8,10 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import com.futureold.FutureOld;
 
-/**
- * TripWireHookBlock.emitState: 26.3's click on, click off, attach and detach (1.7.10 clicks for the first three and plays
- * the arrow's hit for the last), at 1.7.10's volume and pitch, which are 26.3's.
- */
+/** Tripwire hook sounds: 26.3's click on, click off, attach and detach. */
 @Mixin(BlockTripWireHook.class)
 public abstract class MixinBlockTripWireHookSounds {
 

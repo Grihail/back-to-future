@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.BlockTarget;
 
-/**
- * A target hit by a thrown thing or a fireball learns of it (26.3's onProjectileHit; arrows tell it themselves); a
- * breeze turns a thrown thing back unhit (entity/WindCharges); through fire or lava it burns (entity/ProjectileFire).
- */
+/** Thrown things and fireballs notify the target they hit, get deflected by breezes, and catch fire. */
 @Mixin(EntityThrowable.class)
 public abstract class MixinEntityThrowable {
 

@@ -14,12 +14,7 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's iron golem's DefendVillageTargetGoal in place of 1.7.10's EntityAIDefendVillage (its village's aggressors
- * and the players of low village reputation): a player within 10 (8 up and down) whom one of the villagers about it
- * thinks of at -100 or worse (trade/Gossips) is its target; both seen within 64. A golem a player built attacks no
- * player (IronGolem.canAttack, as 1.7.10's target tasks of golems check).
- */
+/** Iron golem targets players villagers dislike, unless a player built it. */
 public final class IronGolems {
 
     /** DefendVillageTargetGoal. */

@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.TerrainShader;
 
-/**
- * While the mod's terrain program draws (client/TerrainShader), a render list's sections are drawn one by one, each
- * with its own fade, in place of one glCallLists for them all; the rest as vanilla's callLists.
- */
+/** Draws each section of a render list with its own fade while the terrain shader is on. */
 @Mixin(RenderList.class)
 public abstract class MixinRenderListFade {
 

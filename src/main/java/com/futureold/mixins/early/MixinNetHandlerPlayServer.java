@@ -13,12 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Elytra;
 
-/**
- * A player gliding on elytra is not kicked for flying (26.3 skips the check while fall flying), and its move is checked
- * on the ground its client reports (sneaking does not back it off an edge); the inventory key on a
- * llama, a nautilus or a camel (action 7) opens its inventory, as 1.7.10's does a horse's; the jump bar let go on a
- * nautilus or a camel (action 6, its charge) is its dash.
- */
+/** Gliders aren't kicked for flying; inventory and jump keys work on llamas, nautili and camels. */
 @Mixin(NetHandlerPlayServer.class)
 public abstract class MixinNetHandlerPlayServer {
 
@@ -31,10 +26,7 @@ public abstract class MixinNetHandlerPlayServer {
         com.futureold.entity.EntityModBoat.CHECKED_PLAYER.set(this.playerEntity);
     }
 
-    /**
-     * The player's own server tick within processPlayer (gravity, then pushing what is near) does meet boats: without
-     * them its copy fell through the boat it stood on and, its feet under the bottom, pushed it away.
-     */
+    /** The player's server tick collides with boats so it doesn't fall through the one it stands on. */
     @Redirect(
         method = "processPlayer",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/EntityPlayerMP;onUpdateEntity()V"))
@@ -47,15 +39,7 @@ public abstract class MixinNetHandlerPlayServer {
         }
     }
 
-    /**
-     * A glider's move is checked on the ground its client reports, as 26.3 checks it (its server runs no travel of
-     * its own for a player). 1.7.10's tick of the player just before (onUpdateEntity) lets the server's copy fall
-     * with all the gravity it gathered while gliding, and within a few blocks of the ground that copy lands: its
-     * onGround, left until after the check's move, made a sneaking glider's move back off the edge as on the ground
-     * (Entity.moveEntity: no block a block under it, the whole horizontal move dropped), so the move "moved wrongly",
-     * the server put the player back and the client, its motion zeroed (S08), lost the glide's speed and sank; and a
-     * climbing glider jumped on the server (exhaustion, the jump statistic). Before the first read of onGround.
-     */
+    /** Checks a glider's move against the client's onGround, so the server copy's landing doesn't undo it. */
     @Inject(
         method = "processPlayer",
         at = @At(

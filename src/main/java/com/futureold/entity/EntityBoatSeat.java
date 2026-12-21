@@ -9,13 +9,7 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * A further place of a vehicle of more passengers ({@link SeatVehicle}: the back place of a boat, the other three of a
- * happy ghast): 26.3's vehicles take more passengers, 1.7.10's entities one rider, so the others sit on such unseen
- * seats, which go with their vehicle (it places them and their riders). A seat lives only while someone sits on it;
- * saved with its rider, it finds its vehicle again by its id ("Boat"), or is gone. Its index is its passenger's place
- * among the vehicle's passengers (26.3's index in getPassengers), kept for the client.
- */
+/** An invisible extra seat for a vehicle's second and later passengers; lives only while someone sits on it. */
 public class EntityBoatSeat extends Entity {
 
     private static final int DATA_BOAT = 16;

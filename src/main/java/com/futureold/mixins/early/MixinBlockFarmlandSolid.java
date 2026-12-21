@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.block.DirtCovers;
 
-/**
- * 26.3's FarmlandBlock.canSurvive: farmland turns to dirt under a block that isSolid by 26.3 (1.7.10 asked the
- * block's material, which for the mod's blocks says little of their shape), pushing up what stands on it.
- */
+/** Farmland turns to dirt under a solid block by 26.3's rule, pushing up what stands on it. */
 @Mixin(BlockFarmland.class)
 public abstract class MixinBlockFarmlandSolid {
 

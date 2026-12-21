@@ -19,11 +19,7 @@ import com.google.gson.JsonElement;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The 26.3 blocks one block id holds, by the part of the meta that tells them apart (the rest is the block's state:
- * a pillar's axis, a slab's half, glazed terracotta's facing). Gives every block kind its per-variant hardness,
- * blast resistance, light, drops and sprites.
- */
+/** 26.3 blocks sharing one block id, told apart by part of the meta. */
 public final class Variants {
 
     public final Spec.BlockSpec spec;
@@ -90,20 +86,14 @@ public final class Variants {
         }
     }
 
-    /**
-     * The variant of a meta: the 26.3 block it is (its item, its references). A state kept in a meta of its own (a row
-     * with {@code base}: the lit deepslate redstone ore) is its variant's.
-     */
+    /** Variant index of a meta. */
     public int index(int meta) {
         int i = (meta >> this.shift) & this.mask;
         Spec.VariantSpec v = this.variants[i];
         return v != null && v.base != null ? v.base : i;
     }
 
-    /**
-     * The row of a meta: its variant's, or the own row of a state kept in a meta of its own (its light, special); metas
-     * no row uses fall back to the first.
-     */
+    /** Variant row of a meta, falling back to the first for unused metas. */
     public Spec.VariantSpec get(int meta) {
         Spec.VariantSpec v = this.variants[(meta >> this.shift) & this.mask];
         return v != null ? v : this.spec.variants.get(0);

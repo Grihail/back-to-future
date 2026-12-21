@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.advancement.Triggers;
 
-/**
- * construct_beacon (advancement/): a beacon that comes on gives its levels to the players about it (26.3's
- * BeaconBlockEntity.tick: 10 around, 5 up and down of its column's first 4 below).
- */
+/** A beacon turning on triggers construct_beacon for nearby players. */
 @Mixin(TileEntityBeacon.class)
 public abstract class MixinTileEntityBeaconAdvancements {
 

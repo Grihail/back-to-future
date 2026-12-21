@@ -15,10 +15,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 
 import com.futureold.waterlog.data.SectionMask;
 
-/**
- * The small numbers stored per cell for the fluids (key 0 is water). Keys are given out on first use and are only
- * valid in this session: the chunk NBT and the packets carry fluid names. Reads are lock-free (render threads).
- */
+/** Per-session small keys for fluids (0 is water); saves and packets use fluid names. */
 public final class FluidKeys {
 
     /** Fluid kinds a block can hold: the vanilla water and the Forge "classic" fluids. */
@@ -106,10 +103,7 @@ public final class FluidKeys {
         return meta == 0 && (block instanceof BlockLiquid || block instanceof BlockFluidClassic);
     }
 
-    /**
-     * The block that is placed as a new source of the fluid: for vanilla liquids the flowing variant (as the bucket
-     * does), so that it spreads at once.
-     */
+    /** The block placed as a new source of the fluid: the flowing one for vanilla liquids, so it spreads. */
     public static Block sourceBlockToPlace(Fluid fluid) {
         Block block = fluid.getBlock();
         if (block instanceof BlockStaticLiquid) {

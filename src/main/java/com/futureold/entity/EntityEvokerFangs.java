@@ -13,15 +13,7 @@ import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's evoker fangs, 0.5 by 0.8: after their warmup ("Warmup") they rise (entity event 4: the clients start their
- * bite, with the snap's sound), 8 ticks in they bite every living thing in their box grown 0.2 sideways for 6 - but
- * their owner ("Owner") and its allies (Entity.isAlliedTo: teams, AbstractIllager's friends, the evoker's vexes) -,
- * and they are gone 22 ticks after. The bite is magic, with an owner indirect magic of the fangs by it, scaled by the
- * difficulty when the owner is a living thing but a player (DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER: 1.7.10's
- * indirect sources ask the direct entity), then the post attack enchantments (thorns). The clients put out 12 crits
- * as they close; they cannot be hurt.
- */
+/** Evoker fangs: rise after a warmup and bite everything but their owner and its allies. */
 public class EntityEvokerFangs extends Entity {
 
     public static final int ATTACK_DURATION = 20;

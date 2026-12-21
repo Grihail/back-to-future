@@ -6,10 +6,7 @@ import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's honey and nectar drops (DripParticle's providers): honey hangs 5 s under a full hive, falls, and lands with a
- * drip's sound to lie a while; nectar falls slowly from a bee and is gone on the ground.
- */
+/** Honey and nectar drops: honey drips from a full hive, nectar falls slowly from a bee. */
 final class HoneyParticle extends EntityFX {
 
     private static final int HANG = 0;

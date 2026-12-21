@@ -31,30 +31,7 @@ import com.futureold.entity.WindCharges;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's mace smash (MaceItem) and the mace's enchantments (enchantment/*.json, for the mace only:
- * enchantable/mace):
- * <ul>
- * <li>Density (I to V, weight 5, cost 5 + 8 a level to 25 + 8 a level; not with the other damage ones:
- * exclusive_set/damage): smash_damage_per_fallen_block 0.5 a level;</li>
- * <li>Breach (I to IV, weight 2, cost 15 + 9 a level to 65 + 9 a level; exclusive_set/damage): armor_effectiveness
- * -0.15 a level (entity/Armor);</li>
- * <li>Wind Burst (I to III, weight 2, cost 15 + 9 a level to 65 + 9 a level; a treasure, so neither from the table nor
- * on its books): after an attack while falling 1.5 or more and not gliding or flying, a wind burst of 3.5 at the
- * attacker attributed to no one (entity/WindCharges), its knockback 1.2, 1.75, 2.2 by level (then 1.5 + 0.35 a level
- * above the first).</li>
- * </ul>
- * The smash: an attacker falling more than 1.5 (not gliding) deals 4 a block of the first 3, 2 a block of the next 5
- * and 1 a block beyond, and Density's per block; the hit stops its fall (0.01 up), its later fall counts from there
- * (players' impulse context, entity/WindCharges), the ground's dust pillars around the target (level event
- * {@link #SMASH_PARTICLES}, client/EffectParticles) and a smash sound (heavy over 5 blocks; in the air, the air's),
- * and everything living within 3.5 of a target is thrown off it (twice as hard over 5 blocks). A smash on the ground
- * sends its block's pieces when the attacker lands. Its damage is mace_smash (death.attack.mace_smash).
- * <p>
- * Players' attacks are Modern Poses' (WeaponItem: item/ItemMace), mobs' 1.7.10's EntityMob.attackEntityAsMob
- * (MixinEntityMob). The effects after an attack are 1.7.10's func_151385_b (Wind Burst's {@code func_151368_a}),
- * which arrows call too: Wind Burst answers only in the tick of its holder's own melee attack.
- */
+/** Mace smash attack and the mace enchantments Density, Breach and Wind Burst. */
 public final class Maces {
 
     /** LevelEvent.PARTICLES_SMASH_ATTACK (unused by 1.7.10), its data the particles' count. */
@@ -205,10 +182,7 @@ public final class Maces {
         return canSmashAttack(attacker) ? damageSource(attacker) : null;
     }
 
-    /**
-     * MaceItem.getAttackDamageBonus (server): by the fall when it can smash, with Density's per block
-     * (EnchantmentHelper.modifyFallBasedDamage). It also marks the attacker's melee attack this tick, for Wind Burst.
-     */
+    /** Extra smash damage from the fall, with Density; marks this tick's melee attack for Wind Burst. */
     public static float attackDamageBonus(ItemStack stack, EntityLivingBase attacker) {
         meleeAttacker = new java.lang.ref.WeakReference<>(attacker);
         meleeTick = attacker.worldObj.getTotalWorldTime();
@@ -227,10 +201,7 @@ public final class Maces {
         return (float) (damage + 0.5D * level(DENSITY, stack) * fall);
     }
 
-    /**
-     * MaceItem.hurtEnemy (server): when it can smash, the attacker stops (0.01 up, its client told), its later fall
-     * counts from here, the sound by where the target is, and the knockback around the target.
-     */
+    /** On a smash: stops the attacker's fall, plays the sound and knocks back around the target. */
     public static void hurtEnemy(EntityLivingBase target, EntityLivingBase attacker) {
         if (!canSmashAttack(attacker) || attacker.worldObj.isRemote) {
             return;
@@ -281,11 +252,7 @@ public final class Maces {
         return new double[] { attacker.posX, attacker.boundingBox.minY, attacker.posZ };
     }
 
-    /**
-     * MaceItem.knockback: the dust pillars over the target's block, and each living thing within 3.5 of the target
-     * thrown off it, 0.7 up (the attacker, the target, players flying in creative, and tamed animals of the target
-     * left out: 26.3 asks whether the animal is the target's, not the attacker's).
-     */
+    /** Dust pillars and knockback of living things around the target. */
     private static void knockback(World world, EntityLivingBase attacker, Entity target) {
         int bx = MathHelper.floor_double(target.posX);
         int by = MathHelper.floor_double(target.boundingBox.minY - 0.2D);
@@ -335,10 +302,7 @@ public final class Maces {
 
     // ------------------------------------------------------------------ Wind Burst
 
-    /**
-     * Wind Burst's post_attack (server): the direct attacker falling 1.5 or more and not flying (gliding or flying as
-     * a player), in its own melee attack this tick; the burst at its feet.
-     */
+    /** Wind Burst: a burst at the attacker's feet after a falling melee hit. */
     private static void windBurst(EntityLivingBase user, int level) {
         World world = user.worldObj;
         if (world.isRemote || meleeAttacker.get() != user || meleeTick != world.getTotalWorldTime()) {
@@ -356,10 +320,7 @@ public final class Maces {
 
     // ------------------------------------------------------------------ the pieces on landing
 
-    /**
-     * ServerPlayer.checkFallDamage: a player that smashed on the ground sends, on landing, its block's pieces (50 a
-     * block fallen, 200 at most) over the block it lands on.
-     */
+    /** A player who smashed on the ground sends block particles on landing. */
     public static final class Events {
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)

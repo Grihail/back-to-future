@@ -16,10 +16,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The dirt path: a block a pixel lower than full (like farmland). Sprites: bottom, top, side; drops dirt. Under a solid
- * block it turns to dirt ({@link DirtCovers}).
- */
+/** Dirt path: a pixel lower than full, drops dirt, turns to dirt under a solid block. */
 public class BlockPath extends Block implements ModBlocks.HasVariants {
 
     private final Variants variants;

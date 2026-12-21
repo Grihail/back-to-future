@@ -23,11 +23,7 @@ import com.futureold.block.SmithingTable;
 import com.futureold.entity.EntityArmorStand;
 import com.futureold.item.ItemSmithingTemplate;
 
-/**
- * 26.3's SmithingScreen: the background, the title, the empty slots' cycling icons (CyclingSlotBackground: a new one
- * every 30 ticks, faded in over 4), the error icon, the onboarding tooltips and the result on an armor stand (its
- * armor worn, anything else in its hand).
- */
+/** Smithing table screen: cycling slot icons, error icon, tooltips and the result on an armor stand. */
 final class SmithingGui extends GuiContainer {
 
     private static final ResourceLocation BG = WorkstationGuis.texture("gui/container/smithing");

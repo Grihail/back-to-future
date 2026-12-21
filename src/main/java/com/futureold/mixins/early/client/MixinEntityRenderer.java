@@ -16,12 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.ParticleOrder;
 
-/**
- * The particles in the camera's medium drawn again after the water (client/ParticleOrder), right before the
- * translucent entities, with the same light, fog and state as vanilla's call before it, and the rain and snow after
- * them (skipped before the water, as 26.3's weather pass after the translucent one). {@code require = 0}: if
- * another mod changed renderWorld so that this point is gone, every particle stays before the water, as vanilla's.
- */
+/** Draws camera-medium particles and weather after the water. */
 @Mixin(EntityRenderer.class)
 public abstract class MixinEntityRenderer {
 
@@ -52,10 +47,7 @@ public abstract class MixinEntityRenderer {
     @Shadow
     private float thirdPersonDistanceTemp;
 
-    /**
-     * Camera.setup: from behind, the camera is the more of the player's distance (4) and its mount's (a happy ghast's
-     * CAMERA_DISTANCE, 8) away.
-     */
+    /** Third-person camera distance uses the mount's when larger (happy ghast). */
     @Inject(method = "orientCamera", at = @At("HEAD"))
     private void futureold$cameraDistance(float partial, CallbackInfo ci) {
         float d = com.futureold.entity.EntityHappyGhast.cameraDistance(this.mc.renderViewEntity);

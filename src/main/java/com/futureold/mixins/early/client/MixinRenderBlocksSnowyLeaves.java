@@ -13,14 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.client.SnowyLeaves;
 
-/**
- * Bedrock's snowy leaves (client/SnowyLeaves): a standard block's tint (leaves are drawn as one) blended toward
- * Bedrock's white by its frost, which is kept for the block being drawn — under Angelica its blended foliage takes the
- * place of the tint, vertex by vertex, and asks for it (MixinCeleritasSnowyLeaves); frosted, its faces take the
- * frosted twin of their sprite (getBlockIcon with the world: not getBlockIcon(Block), by which the ambient occlusion
- * path decides whether to tint, nor an override texture, which would turn the tint off). Here and not in the leaves'
- * colorMultiplier: Angelica's mixin replaces that method's body.
- */
+/** Snowy leaves: blends the leaf tint toward white by the block's frost and swaps in the frosted sprite. */
 @Mixin(RenderBlocks.class)
 public abstract class MixinRenderBlocksSnowyLeaves {
 

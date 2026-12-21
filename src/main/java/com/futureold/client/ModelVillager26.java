@@ -6,12 +6,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's VillagerModel (the villager's and the wandering trader's: its hat and rim, nose, jacket, crossed arms) and
- * BabyVillagerModel (64 by 64 both), each also "no hat" (createNoHatModel: no head at all, for a type layer under a
- * profession's hat). Its look: the head follows the look, shaking when unhappy (0.3 of a sine, 0.4 down); the legs swing
- * half a quadruped's.
- */
+/** 26.3's villager models, adult and baby, each also without a head for layers under a hat. */
 public class ModelVillager26 extends ModelBase {
 
     private final ModelPart root;

@@ -25,16 +25,7 @@ import com.futureold.entity.ai.brain.Sensor;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's ZombieNautilus: an undead nautilus (speed 1.1) of ZombieNautilusAi (follows fish at 0.9, charges at 0.5, no
- * panic, no breeding, never a baby), which burns in daylight unless it wears its armor (sunProtectionSlot: BODY; the
- * armor takes no damage) and does not dry out. Its variant is temperate, or warm (the coral model) where it spawns in
- * spawns_coral_variant_zombie_nautilus (the warm ocean); saved as "variant". Killed by a player it drops 0 to 3
- * rotten flesh (and looting's).
- * <p>
- * It spawns under half the natural adult drowned holding tridents out of rivers and those of ocean ruins (the world
- * "Default (26.3)"; entity/EntityDrowned), the drowned steering it with its own goals (getControllingPassenger).
- */
+/** Zombie nautilus: undead nautilus that burns in daylight unless armored; ridden by drowned. */
 public class EntityZombieNautilus extends EntityModNautilus {
 
     public static final int TEMPERATE = 0;
@@ -166,10 +157,7 @@ public class EntityZombieNautilus extends EntityModNautilus {
         return true;
     }
 
-    /**
-     * Mob.aiStep's burning in daylight (burn_in_daylight; isSunBurnTick: day, brighter than 0.5 by chance, dry, under
-     * the sky), unless it wears its armor (which takes no damage): 8 s on fire.
-     */
+    /** Burns in daylight unless wearing its armor. */
     @Override
     public void onLivingUpdate() {
         if (this.worldObj.isDaytime() && !this.worldObj.isRemote) {

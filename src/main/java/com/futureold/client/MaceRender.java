@@ -7,10 +7,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.grihail.modernposes.api.HeldModel;
 
-/**
- * 26.3's mace in the hand: models/item/handheld_mace's display transforms (larger than item/handheld's), the sprite of
- * item/generated. The inventory, the ground and frames keep 1.7.10's drawing (handheld's own transforms there).
- */
+/** Mace in hand with 26.3's larger handheld transforms. */
 public class MaceRender implements HeldModel {
 
     /** rotation x, y, z, translation x, y, z, scale x, y, z (models/item/handheld_mace.json). */

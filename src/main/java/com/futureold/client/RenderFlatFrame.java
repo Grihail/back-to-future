@@ -13,11 +13,7 @@ import com.futureold.entity.EntityFlatFrame;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * A frame on a floor or under a ceiling: vanilla's renderer draws it as a frame on the north face of a wall (its back
- * 8 pixels south of the middle of its place, the item's top up), turned here to lie on the block, the item's top
- * pointing the way the placer looked.
- */
+/** Item frame on a floor or ceiling: vanilla's wall frame turned to lie on the block. */
 public final class RenderFlatFrame extends Render {
 
     @Override
@@ -53,10 +49,7 @@ public final class RenderFlatFrame extends Render {
         return null;
     }
 
-    /**
-     * The item lies 1/32 higher than vanilla's renderer puts it against a wall, as 26.3's lies on a floor: what stands
-     * round it (a coral fan) covers no more of it than in 26.3.
-     */
+    /** Draws the item 1/32 higher, as 26.3 does on a floor, so nearby blocks don't cover it. */
     @SubscribeEvent
     public void onItemInFrame(RenderItemInFrameEvent event) {
         if (event.entityItemFrame instanceof EntityFlatFrame) {

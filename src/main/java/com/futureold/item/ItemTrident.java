@@ -24,23 +24,7 @@ import com.grihail.modernposes.api.ModernHands;
 import com.grihail.modernposes.api.TridentItem;
 import com.grihail.modernposes.api.WeaponItem;
 
-/**
- * 26.3's TridentItem: rare, one to a stack, 250 uses, enchantability 1; attack damage 8 more (9 with the player's 1)
- * at an attack speed of 1.1 (-2.9: Modern Poses' attack charge); a hit costs a use (Weapon 1), a block with any
- * hardness 2 (Tool: damagePerBlock 2), and in creative it breaks no blocks (canDestroyBlocksInCreative false: the
- * client by MixinPlayerControllerMP, the server by Riptide's BreakEvent). Used (held 72000 ticks, its arm raised over
- * the shoulder: Modern Poses' TridentItem), released after 10 ticks or more:
- * <ul>
- * <li>without riptide it is thrown (a use taken, never the last: hurtWithoutBreaking): the item leaves the hand (in
- * creative a copy that only creative players pick up) as a thrown trident (EntityThrownTrident) from the eyes, 2.5
- * fast along the look with the thrower's movement (not its fall on the ground), its sound;</li>
- * <li>with riptide, in water or rain and not riding, the thrower is pushed along the look at the riptide's strength
- * (1.5, +0.75 a level), lifted 1.2 off the ground, and spins 20 ticks with 8 damage (entity/Riptide), its sound by
- * level.</li>
- * </ul>
- * One about to break, or one with riptide out of water and rain, is not used at all. Dispensers do not shoot it (26.3
- * registers no behavior for it).
- */
+/** Trident: thrown, or with Riptide launches the player in water or rain; breaks no blocks in creative. */
 public class ItemTrident extends Item implements TridentItem, WeaponItem {
 
     /** TridentItem.THROW_THRESHOLD_TIME. */
@@ -180,9 +164,7 @@ public class ItemTrident extends Item implements TridentItem, WeaponItem {
         }
     }
 
-    /**
-     * ItemStack.hurtWithoutBreaking: a use taken (unbreaking may spare it), never the last one; nothing in creative.
-     */
+    /** Takes a use but never the last one; nothing in creative. */
     public static void hurtWithoutBreaking(ItemStack stack, int amount, EntityPlayer player) {
         if (!stack.isItemStackDamageable() || player.capabilities.isCreativeMode) {
             return;

@@ -2,10 +2,7 @@ package com.futureold.worldgen.util.monomorphizer;
 
 import java.lang.invoke.MethodHandles.Lookup;
 
-/**
- * Shim of 26.4's {@code MonomorphizableDelegate}: the delegate itself, as 26.4 with
- * {@code DEBUG_DISABLE_RUNTIME_MONOMORPHIZATION} (its generated hidden classes are only a speed-up, and need Java 15).
- */
+/** MonomorphizableDelegate shim: just the delegate, without generated classes. */
 public abstract class MonomorphizableDelegate<Interface, Target extends Interface> {
     protected final Target target;
 

@@ -12,12 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityVex;
 
-/**
- * 26.3's VexRenderer: ModelVex translucent (entityTranslucent), its charging texture while it charges, a shadow of
- * 0.3; full bright by the vex's own light (EntityVex.getBrightnessForRender). ItemInHandLayer: the held item from the
- * right hand (VexModel.translateToHand: 0.55 the size, its offset), turned to the item's space, as item/handheld's
- * thirdperson_righthand (a sprite; blocks and other models as 1.7.10 draws them).
- */
+/** Translucent full-bright vex renderer with the held item in its right hand. */
 public class RenderVex extends RenderLiving {
 
     private static final ResourceLocation VEX = new ResourceLocation(FutureOld.MOD_ID, "textures/entity/illager/vex.png");

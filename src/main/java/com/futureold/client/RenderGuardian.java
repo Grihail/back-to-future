@@ -15,15 +15,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityGuardian;
 
-/**
- * 26.3's GuardianRenderer and ElderGuardianRenderer: the model (shadow 0.5; the elder's scaled, shadow 1.2), its
- * texture, and while it has a beam's target the beam from its eyes to the target's middle: two crossed planes and a
- * cap that turn with the beam's time, scrolling, full bright, purple turning yellow by the square of the attack's
- * scale (GUARDIAN_BEAM, cutout).
- * <p>
- * 1.7.10 asks the renderer of a guardian only when the guardian is in view (shouldRender is the frustum's), so a
- * beam from one out of sight is not drawn.
- */
+/** Guardian and elder guardian renderer with the beam to their target. */
 public class RenderGuardian extends RenderLiving {
 
     private static final ResourceLocation GUARDIAN_LOCATION = new ResourceLocation(

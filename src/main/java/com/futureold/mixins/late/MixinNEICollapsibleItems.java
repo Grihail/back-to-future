@@ -7,11 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/**
- * NEI's groups of its item panel (collapsibleitems.cfg, its own or the player's): the group of vanilla's discs
- * ("minecraft:record_") and that of its spawn eggs take the mod's too - NEI names them by vanilla's item names. A line
- * written otherwise is left as it is.
- */
+/** Adds the mod's discs and spawn eggs to NEI's vanilla groups. */
 @Mixin(targets = "codechicken.nei.CollapsibleItems")
 public abstract class MixinNEICollapsibleItems {
 

@@ -33,17 +33,7 @@ import com.futureold.trade.Trades;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's ZombieVillager: a zombie (EntityModZombie) with a villager's data (its type, profession and level - a random
- * profession of all when spawned, the biome's type), and the trades, gossip and experience of the villager it was. A
- * golden apple given while it has Weakness starts its cure (3600 to 6000 ticks, faster near iron bars and beds:
- * 1% of ticks, up to 14 of them within 4 each 30% for a tick more; Strength meanwhile, its shaking and sound), which
- * ends in the villager it was (or an unemployed one of its type: entity/Villagers), with Nausea, the curer's major and
- * minor positive gossip; equipment it picked up drops. It does not drown into a drowned; it does not despawn while
- * curing or once traded with. Its eyes as a baby at 0.67; its sounds its own (a baby's pitch 2); its loot the husk's
- * without the camel's. A villager a zombie kills (half the time on normal, always on hard) becomes one, with the
- * infection's sound; 1.7.10's zombie villagers become ones of a random profession (MixinEntityZombie, {@link Events}).
- */
+/** The zombie villager: keeps the villager's data, cured by a golden apple while weakened. */
 public class EntityZombieVillager extends EntityModZombie {
 
     /** VillagerData: type | profession << 4 | level << 10 | finalized << 13. */
@@ -315,11 +305,7 @@ public class EntityZombieVillager extends EntityModZombie {
 
     // ------------------------------------------------------------------ a villager killed
 
-    /**
-     * Zombie.killedEntity (the mod's zombies', 1.7.10's through MixinEntityZombie): on normal half the time, on hard
-     * always, the villager becomes a zombie villager of its data (ConversionParams.single, keeping its equipment), the
-     * infection's sound (level event 1026). Whether it did.
-     */
+    /** A villager killed by a zombie may turn into a zombie villager; true if it did. */
     public static boolean convertVillager(EntityLiving killer, EntityVillager villager) {
         EnumDifficulty d = killer.worldObj.difficultySetting;
         if (d != EnumDifficulty.NORMAL && d != EnumDifficulty.HARD || Villagers.foreign(villager)) {
@@ -362,10 +348,7 @@ public class EntityZombieVillager extends EntityModZombie {
         super.onDeath(source);
     }
 
-    /**
-     * loot_table/entities/zombie_villager: 0 to 2 rotten flesh (looting adding); killed by a player, by 2.5% (looting
-     * I 3.5%, +1% a level) an iron ingot, a carrot or a potato (baked if it burned or the weapon has fire aspect).
-     */
+    /** Drops rotten flesh and, killed by a player, rarely an iron ingot, carrot or potato. */
     @Override
     protected void dropFewItems(boolean recentlyHit, int looting) {
         Random r = this.rand;
@@ -487,10 +470,7 @@ public class EntityZombieVillager extends EntityModZombie {
 
     // ------------------------------------------------------------------ 1.7.10's zombie villagers
 
-    /**
-     * 1.7.10's zombie villager (not a zombified piglin) is, at its first tick, a zombie villager of 26.3 of a random
-     * profession and the biome's type, with what it had.
-     */
+    /** Turns 1.7.10 zombie villagers into the mod's on their first tick. */
     public static final class Events {
 
         @SubscribeEvent

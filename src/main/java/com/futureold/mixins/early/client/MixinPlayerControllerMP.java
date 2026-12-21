@@ -13,15 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.EntityLlama;
 
-/**
- * A creative player holding a trident or a mace breaks no blocks (Tool.canDestroyBlocksInCreative false; 1.7.10 asks
- * it of swords only; the server's side: entity/Riptide).
- * <p>
- * The inventory key on a llama, a nautilus or a camel (from either place) opens its inventory (26.3: a vehicle with a custom inventory screen): 1.7.10 asks the
- * server for it (action 7, MixinNetHandlerPlayServer) only on a horse.
- * <p>
- * Mining a block plays its type's hit sound (26.3's SoundType.getHitSound; 1.7.10 played the step: block/ModSounds).
- */
+/** No creative block breaking with trident or mace, llama/camel/nautilus inventory key, mining hit sound. */
 @Mixin(PlayerControllerMP.class)
 public abstract class MixinPlayerControllerMP {
 

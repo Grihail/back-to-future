@@ -23,10 +23,7 @@ import com.futureold.entity.ai.brain.OneShot;
 import com.futureold.entity.ai.brain.PositionTracker;
 import com.futureold.entity.ai.brain.Sensor;
 
-/**
- * 26.3's WardenAi and the warden's own behaviors (Emerging, Digging, Roar, Sniffing, SonicBoom, SetRoarTarget,
- * TryToSniff, SetWardenLookTarget, ForceUnmount) and sensor (WardenEntitySensor).
- */
+/** The warden's brain: emerging, digging, roar, sniffing, sonic boom and its entity sensor. */
 public final class WardenAi {
 
     private static final Memory.Status PRESENT = Memory.Status.VALUE_PRESENT;
@@ -395,10 +392,7 @@ public final class WardenAi {
         }
     }
 
-    /**
-     * Sniffing: its sniff (sound), then the nearest it could attack, if within 6 across and 20 up or down, angers it
-     * (35); with no disturbance it goes to see where that one is.
-     */
+    /** Sniffs, then gets angry at the nearest target within 6 across and 20 up or down. */
     private static final class Sniffing extends Behavior<EntityWarden> {
 
         Sniffing(int ticks) {
@@ -451,12 +445,7 @@ public final class WardenAi {
         }
     }
 
-    /**
-     * SonicBoom: a target within 15 across and 20 up or down: it charges (60 ticks, the attack cooling down, its
-     * charge sound) and after 34 ticks booms: a line of rings from its chest to the target's eyes, 10 damage that no
-     * armor, protection nor shield stops (witches take less, as magic), and a push of 2.5 across and 0.5 up less the
-     * target's knockback resistance. Then 40 ticks till the next.
-     */
+    /** Sonic boom: charges, then hits a target within 15 for 10 unblockable damage and knocks it back. */
     static final class SonicBoom extends Behavior<EntityWarden> {
 
         private static final int TICKS_BEFORE_PLAYING_SOUND = 34;
@@ -569,10 +558,7 @@ public final class WardenAi {
 
     // ------------------------------------------------------------------ sensing
 
-    /**
-     * WardenEntitySensor: the nearest living ones, and of them the nearest it may target, a player first, as the one
-     * it would attack.
-     */
+    /** Senses the nearest living entities and the nearest one it may attack, players first. */
     static final class EntitySensor extends Sensor.NearestLivingEntities<EntityWarden> {
 
         @Override

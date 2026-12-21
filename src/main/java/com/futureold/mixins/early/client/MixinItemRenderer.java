@@ -7,11 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/**
- * The hand's sway in first person: the arm's lagging turn against the player's turn this frame (26.3's
- * ItemInHandRenderer: getViewYRot(partialTicks)). 1.7.10 took the player's turn of the tick, which a turning boat
- * moves once a tick, so the hand jerked while the boat turned.
- */
+/** First-person hand sway uses the partial-tick yaw, so it doesn't jerk while a boat turns. */
 @Mixin(ItemRenderer.class)
 public abstract class MixinItemRenderer {
 

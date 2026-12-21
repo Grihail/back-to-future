@@ -18,15 +18,7 @@ import net.minecraftforge.event.terraingen.TerrainGen;
 
 import com.futureold.compat.Height;
 
-/**
- * The terrain step of 1.7.10's generators for other mods (docs/world-compat.md): ChunkProviderGenerate and
- * ChunkProviderHell hand a chunk's blocks, as an array of 0…255, to {@code ReplaceBiomeBlocks} and then to their cave
- * and ravine generators, which mods replace or wrap through {@code InitMapGenEvent} (NTM's oil, bedrock oil and craters:
- * a MapGenBase after the caves). The 26.3 terrain has neither step: the chunk made, here its blocks of y 0…255 of the
- * world (for other mods the world starts at 0: compat/Height.shift) go to the event and to the generators mods gave in
- * place of the vanilla ones, which carve nothing, and the blocks they changed are written into the chunk. Server thread,
- * the chunk not in the world yet (ChunkProvider26.assembled).
- */
+/** Runs other mods' terrain generators (ReplaceBiomeBlocks, caves, ravines) on a 26.3 chunk's 0…255 blocks. */
 final class ModdedMapGens {
 
     /** The vanilla generator handed to InitMapGenEvent: 26.3 made the caves and ravines already. */

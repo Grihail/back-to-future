@@ -14,12 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.LootContainers;
 
-/**
- * 26.3's ContainerEntity loot over 1.7.10's chest and hopper minecarts (a mineshaft's chest minecart: worldgen
- * Entities26): the table and seed kept in its tag ("LootTable", "LootTableSeed"), rolled when its slots are first read
- * or changed (unpackChestVehicleLootTable with no player: a hopper, breaking it, which drops them) or a player opens it
- * (block/LootContainers).
- */
+/** Chest and hopper minecarts keep their loot table and seed until first opened or read. */
 @Mixin(EntityMinecartContainer.class)
 public abstract class MixinEntityMinecartContainerLoot extends EntityMinecart implements LootContainers.Holder {
 

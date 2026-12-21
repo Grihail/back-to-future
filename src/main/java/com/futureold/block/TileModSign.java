@@ -7,10 +7,7 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 
-/**
- * The text of a sign, as 26.3's SignBlockEntity: four lines on each side (front, back), each side with its dye color
- * (26.3's order, white 0 to black 15; black at first) and whether it glows; waxed, it is not changed any more.
- */
+/** Sign text: four lines per side, each side with a dye color, glow, and a wax lock. */
 public class TileModSign extends TileEntity {
 
     public static final int BLACK = 15;

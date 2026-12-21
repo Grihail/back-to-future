@@ -6,10 +6,7 @@ import com.futureold.worldgen.datafixers.kinds.App;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import com.google.gson.JsonObject;
 
-/**
- * Shim of DataFixerUpper's {@code Products}: the fields of a record codec, grouped; {@code apply} builds the record
- * from their values. F is only a marker ({@code RecordCodecBuilder.Mu}).
- */
+/** Shim of DataFixerUpper's Products: record codec fields grouped, apply builds the record. */
 @SuppressWarnings({"unchecked", "rawtypes"})
 public final class Products {
 

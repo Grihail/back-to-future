@@ -25,11 +25,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The small dripleaf, as 26.3's SmallDripleafBlock: a plant two blocks tall (meta: facing south, west, north, east;
- * 4 the lower half). It stands on clay or moss, or in a water source on dirt; only shears take it. Bone meal turns it
- * into a big dripleaf 2 to 5 blocks tall.
- */
+/** Small dripleaf: two-block plant on clay, moss or in water; bone meal turns it into a big dripleaf. */
 public class BlockSmallDripleaf extends Block implements IGrowable, IShearable, BakedModels.Holder {
 
     static final int LOWER = 4;
@@ -41,8 +37,7 @@ public class BlockSmallDripleaf extends Block implements IGrowable, IShearable, 
         this.name = spec.name;
         float p = 1.0F / 16;
         setBlockBounds(2 * p, 0, 2 * p, 14 * p, 13 * p, 14 * p);
-        // Its place is mostly in water: it dims the light as water does (WaterLook), or a plant at the top of the water
-        // would let the sky's light down to the bottom (the height map passes what lets all light through)
+        // Dims light like water so a plant at the surface doesn't let sky light reach the bottom
         setLightOpacity(1);
     }
 

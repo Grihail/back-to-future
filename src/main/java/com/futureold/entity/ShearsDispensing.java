@@ -19,13 +19,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockBeehive;
 import com.futureold.block.Vibrations;
 
-/**
- * 26.3's ShearsDispenseItemBehavior (1.7.10's dispensers drop shears): at the block in front, a full beehive is
- * sheared (block/BlockBeehive.shearFromDispenser), else the first entity there that has leads loses them all (the
- * snip), else a living one ready to be sheared is (a bogged: EntityBogged.shear; 1.7.10's sheep and mooshrooms, and
- * other mods', by Forge's IShearable, their drops as 1.7.10's shears give them: ItemShears.itemInteractionForEntity). Done,
- * the shears take a use (they may break); else the dispenser clicks as it fails (OptionalDispenseItemBehavior).
- */
+/** Dispenser shears: shear a full beehive, cut leads, or shear a mob in front; else click as it fails. */
 public final class ShearsDispensing extends BehaviorDefaultDispenseItem {
 
     private boolean success;

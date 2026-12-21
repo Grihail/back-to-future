@@ -21,15 +21,7 @@ import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Husk: a zombie (EntityModZombie) of the desert that does not burn by day, whose barehanded hits make the
- * target hungry (7 s per point of regional difficulty, floored) and that drowns into a zombie (1.7.10's, with the
- * conversion sound), and in 26.4 freezes into one in powder snow too (the same sound); a baby's eyes are at 0.825. Its sounds are its own, its texture 26.3's (adults drawn 1.0625 times
- * as large: client/RenderModZombie). It drops rotten flesh (0 to 2, looting adding), and killed by a player, by 2.5%
- * (looting I 3.5%, +1% a level) an iron ingot, a carrot or a potato (baked if it burned or the weapon has fire aspect).
- * Riding a camel husk it drops 0 to 1 rabbit's foot (looting adding). One in 10 natural spawns (the first of its pack
- * that tries, where a camel husk fits) rides a camel husk with an iron spear, a parched behind it.
- */
+/** Husk: desert zombie that doesn't burn, causes hunger, may ride a camel husk. */
 public class EntityHusk extends EntityModZombie {
 
     private DamageSource deathSource;
@@ -104,11 +96,7 @@ public class EntityHusk extends EntityModZombie {
         }
     }
 
-    /**
-     * finalizeSpawn: the zombie's, then its own roll for picking up items (not when converted); the first of a natural
-     * pack where a camel husk fits tries it: one in 10 takes an iron spear and rides a new camel husk (off a chicken it
-     * was put on), a new parched behind it.
-     */
+    /** Spawn setup: loot pickup chance and sometimes a camel husk mount with a spear. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         groupData = super.onSpawnWithEgg(groupData);

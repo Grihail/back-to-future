@@ -19,14 +19,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-/**
- * The table of {@link LegacyStates} without the game's classes (so the check, tools/worldgen/TerrainCheck, reads it
- * too): a 26.3 state's 1.7.10 registry name and meta, and a registry name and meta as a 26.3 state. The table is the
- * mod's own: debug_stick.json (vanilla blocks by 26.3's DataFixer table, and the mod's blocks that keep a state in
- * meta: each meta with its 26.3 id and properties) and blocks.json (the mod's other blocks: their 26.3 ids by meta). Of
- * the rows with the state's id, the one whose properties all agree with the state's and that has most of them wins
- * (the lowest meta of equals); a still liquid before a flowing one.
- */
+/** Table between 26.3 block states and 1.7.10 names and metas, from the generated JSON files. */
 public final class LegacyTable {
 
     static {
@@ -84,10 +77,7 @@ public final class LegacyTable {
         String facing = values.get("facing");
         if (("floor".equals(face) || "ceiling".equals(face)) && OPPOSITE.containsKey(facing)
             && (best == null || !best.properties.containsKey("face"))) {
-            // A button or lever on a floor or ceiling (26.3's ButtonBlock, LeverBlock: its shape there is its facing's
-            // axis): the mod's rows keep one facing of each axis, and a row without face holds a wall only (1.7.10's
-            // buttons): a floor button facing west was vanilla's wall button facing west, in the air, and one facing
-            // south of the mod's woods air. The opposite facing is the same block there.
+            // a floor or ceiling button or lever matches its facing or the opposite one
             Map<String, String> turned = new HashMap<>(values);
             turned.put("facing", OPPOSITE.get(facing));
             Row other = best(rows, turned);
@@ -96,8 +86,7 @@ public final class LegacyTable {
             }
         }
         if (best == null && HUGE_MUSHROOM_BLOCKS.contains(id)) {
-            // A huge mushroom's block with faces 1.7.10's metas do not hold (an abandoned camp's mushrooms: the cap
-            // on top and bottom): the row with most faces alike
+            // huge mushroom faces 1.7.10 metas cannot hold: take the closest row
             best = nearest(rows, values);
         }
         if (best == null) {
@@ -114,11 +103,7 @@ public final class LegacyTable {
     private static final Set<String> HUGE_MUSHROOM_BLOCKS = Set.of("minecraft:brown_mushroom_block",
         "minecraft:red_mushroom_block", "minecraft:mushroom_stem");
 
-    /**
-     * The row with most faces alike; of equals the one that keeps more of the state's skin faces, then the lowest meta.
-     * 26.4's red mushroom has the skin on one side only of the middle block of a cap's side (no skin on top, under
-     * another cap block): 1.7.10 has that side with the top (a hidden face) or pores all around, as far from the state.
-     */
+    /** Row with the most matching faces, then more skin faces kept, then lowest meta. */
     private static @Nullable Row nearest(List<Row> rows, Map<String, String> values) {
         Row best = null;
         int bestScore = -1;
@@ -169,11 +154,7 @@ public final class LegacyTable {
         return best;
     }
 
-    /**
-     * The mod's faces on blocks (glow lichen, sculk vein, resin clump: BlockGlowLichen) keep down, up, north and south
-     * in the meta and west and east in the id: id k (the first, then _1, _2, _3) holds west for bit 0 and east for
-     * bit 1. The table has no west and east (the debug stick cannot change the id), so the id is the state's.
-     */
+    /** Multiface blocks keep west and east in the block id, so pick the id from the state. */
     private static String multifaceId(String registryName, Map<String, String> values) {
         if (!registryName.startsWith("futureold:") || !values.containsKey("west") || !values.containsKey("east")) {
             return registryName;
@@ -239,13 +220,7 @@ public final class LegacyTable {
         return rows;
     }
 
-    /**
-     * A property that every row of a block (of one half, for a two-block one) has with the same value is not kept in
-     * 1.7.10's meta: the table only fills it in (1.12's upper door half is facing=east, open=false whatever the lower
-     * one, which keeps them; the lower one is hinge=right, powered=false, which the upper keeps). It is not compared:
-     * a state with another value is the same block, not air (a door's upper half facing north was air, and its lower
-     * half, alone, invisible, broke into an item at the first signal).
-     */
+    /** Drops properties that never change in a block's rows, so they are not compared. */
     private static void dropUnkept(Map<String, List<Row>> rows) {
         for (List<Row> block : rows.values()) {
             Map<String, List<Row>> byHalf = new HashMap<>();
@@ -289,10 +264,7 @@ public final class LegacyTable {
         }
     }
 
-    /**
-     * The 26.3 state of a 1.7.10 registry name and meta: the table's first row of the meta, with the faces west and east
-     * of the mod's faces on blocks from the id ({@link #multifaceId}); null when the table has no row.
-     */
+    /** 26.3 state of a 1.7.10 name and meta, or null when the table has none. */
     public static @Nullable BlockState back(String registryName, int meta) {
         Back[] rows = BACK.get(registryName);
         return rows == null || rows[meta & 15] == null ? null : build(registryName, rows[meta & 15]);

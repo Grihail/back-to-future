@@ -22,13 +22,7 @@ import com.grihail.modernposes.api.BrushItem;
 import com.grihail.modernposes.api.Hand;
 import com.grihail.modernposes.api.ModernHands;
 
-/**
- * 26.3's BrushItem: used on a block (what the player looks at within reach, no entity before it), it is brushed for
- * up to 10 seconds; each 10 ticks of use (at the 5th) the block's dust flies off the face along it, the brushing sound
- * plays (sand's and gravel's on suspicious blocks), and a suspicious block takes a stroke (block/BlockBrushable), the
- * brush wearing by one at the last. Looking away stops it. 64 uses. The arm's pose and the sweep in the first person
- * are Modern Poses' ({@link BrushItem}); the brush in the hand is client/BrushRender.
- */
+/** Brush: sweeps the block looked at, brushing suspicious blocks over time. */
 public class ItemBrush extends Item implements BrushItem {
 
     /** BrushItem.USE_DURATION, ANIMATION_DURATION. */
@@ -49,11 +43,7 @@ public class ItemBrush extends Item implements BrushItem {
         return EnumAction.none;
     }
 
-    /**
-     * useOn: begun on a block. 1.7.10 asks the item's onItemUse first and swings the arm if it says yes; 26.3's
-     * CONSUME does not swing, so the use starts here, where the click on a block comes next (a click in the air finds
-     * no block).
-     */
+    /** Starts brushing here, since 1.7.10 would swing the arm otherwise. */
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
         MovingObjectPosition hit = hitResult(player);
@@ -106,10 +96,7 @@ public class ItemBrush extends Item implements BrushItem {
         }
     }
 
-    /**
-     * level.playSound(player, ...): the player hears it from its own client, everyone else from the server (1.7.10's
-     * world plays a sound for all).
-     */
+    /** Plays a sound for everyone but the player, who hears it from its own client. */
     private static void playExcept(World world, EntityPlayer player, String sound, double x, double y, double z) {
         if (world.isRemote) {
             world.playSound(x, y, z, sound, 1.0F, 1.0F, false);
@@ -123,10 +110,7 @@ public class ItemBrush extends Item implements BrushItem {
         }
     }
 
-    /**
-     * spawnDustParticles: 7 to 11 of the block's pieces at the hit, flying along the face (across the view on the top
-     * and bottom), to the side of the brushing arm.
-     */
+    /** Dust particles flying off the brushed face. */
     private static void dust(World world, MovingObjectPosition hit, Block block, int meta, Vec3 view, boolean right) {
         int flip = right ? 1 : -1;
         int count = 7 + world.rand.nextInt(5);
@@ -166,10 +150,7 @@ public class ItemBrush extends Item implements BrushItem {
         }
     }
 
-    /**
-     * calculateHitResult: ProjectileUtil.getHitResultOnViewVector within the block interaction range (4.5, 5 in
-     * creative): the block looked at, unless an entity that can be picked is nearer.
-     */
+    /** Block the player looks at within reach, unless an entity is nearer. */
     private static MovingObjectPosition hitResult(EntityPlayer player) {
         World world = player.worldObj;
         double range = player.capabilities.isCreativeMode ? 5.0D : 4.5D;

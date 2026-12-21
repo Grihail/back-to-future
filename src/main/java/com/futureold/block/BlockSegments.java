@@ -26,12 +26,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Pink petals, wildflowers and leaf litter, as 26.3's FlowerBedBlock and LeafLitterBlock: 1 to 4 quarters of a block
- * (meta: facing south, west, north, east | (amount - 1) << 2), one more put by using the item on them. Flower beds
- * stand where vegetation does, their stems in the grass's color, and bone meal adds a quarter (or drops one when they
- * are full); leaf litter lies on any full top, in the dry foliage's color, and gives way to any block put there.
- */
+/** Pink petals, wildflowers and leaf litter: 1 to 4 quarters of a block, more added with the item. */
 public class BlockSegments extends Block implements IGrowable, BakedModels.Holder, MapTint {
 
     private final String name;
@@ -274,10 +269,7 @@ public class BlockSegments extends Block implements IGrowable, BakedModels.Holde
             super(block);
         }
 
-        /**
-         * The client asks first: a bed of its own kind with room where the item goes, yes, whether its own box or the
-         * block it lies on was clicked (26.3's canBeReplaced). Vanilla would find the bed there not replaceable.
-         */
+        /** Lets the client place another quarter into a bed of the same kind. */
         @Override
         @SideOnly(Side.CLIENT)
         public boolean func_150936_a(World world, int x, int y, int z, int side, EntityPlayer player, ItemStack stack) {

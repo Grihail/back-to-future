@@ -2,10 +2,7 @@ package com.futureold.entity.ai;
 
 import net.minecraft.util.Vec3;
 
-/**
- * 26.3's WaterBoundPathNavigation: swimming paths (no doors), followed in a fluid only, going straight where nothing
- * is in the way; a place to stop is one not a full opaque block; near a point is within half a block up or down.
- */
+/** Path navigation for swimmers: water paths only, straight where clear. */
 public class WaterBoundPathNavigation extends PathNavigation {
 
     public WaterBoundPathNavigation(MobAi ai) {

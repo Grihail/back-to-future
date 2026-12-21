@@ -13,11 +13,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.entity.EntityShulker;
 
-/**
- * 26.3's ShulkerRenderer and ShulkerModel: the shell (the shulker box's base and lid, the lid rising and turning as it
- * peeks, shaking when wide open) and the head inside, turned up from its attach face; the texture of its color (none:
- * the plain one); no shadow. After a teleport the client draws it sliding in from the old place.
- */
+/** Shulker renderer: the shell with a peeking lid and the head inside, colored texture, no shadow. */
 public class RenderShulker extends RenderLiving {
 
     public RenderShulker() {
@@ -77,10 +73,7 @@ public class RenderShulker extends RenderLiving {
         }
     }
 
-    /**
-     * The lid, drawn in front of the base where their sides meet (4 pixels of both at the same place), so that the
-     * meeting does not flicker, nor the red of a hurt one drawn again over it (26.3's entityCutoutZOffset).
-     */
+    /** Draws the lid with a polygon offset so it doesn't flicker where it meets the base. */
     static void renderLid(ModelRenderer lid, float scale) {
         GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
         GL11.glPolygonOffset(-1.0F, -1.0F);

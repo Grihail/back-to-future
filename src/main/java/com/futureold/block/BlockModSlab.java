@@ -19,10 +19,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Slabs, 8 per id: meta = variant | 8 for the upper half. Each id has a double block too, which drops two slabs.
- * Sprites: bottom, top, side.
- */
+/** Slabs, 8 per id: meta = variant | 8 for the upper half; each id also has a double block. */
 public class BlockModSlab extends BlockSlab implements ModBlocks.HasVariants {
 
     private final Variants variants;

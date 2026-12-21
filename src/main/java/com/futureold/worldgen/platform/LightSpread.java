@@ -8,12 +8,7 @@ import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
-/**
- * Light spread from the given blocks, block or sky, by World.computeLightValue's rule (as ExtendedHeight's batched first
- * light): a block's own light by its meta, a neighbour gets it less its opacity (at least 1; an opaque block giving light
- * lets it through as 1; an opaque one stops it). Only raised, only in loaded chunks: the result World.updateLightByType
- * would give, without its need for the chunks 17 blocks around.
- */
+/** Spreads block or sky light from given blocks within loaded chunks. */
 final class LightSpread {
 
     private final World world;

@@ -12,14 +12,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 
-/**
- * 26.4's OptionsSubScreen: HeaderAndFooterLayout 33 and 33, the title in the header, an OptionsList (List26: rows 310
- * wide and 25 high, two 150-wide widgets 160 apart from the middle less 155, or one 310 wide) in between, Done (200)
- * in the footer; Done and Escape save the options (removed) and go back to the screen before. Over a 1.7.10 screen
- * (its buttonList, which may hold buttons already) the buttons other mods add to it (InitGuiEvent.Post, or later) are
- * taken into the list as they appear, when the screen asks for that (adoptsOthers): at the end, two in a row (150
- * wide or less) or one in the middle, unchanged but for their place.
- */
+/** Options sub-screen: title, a list of option rows and Done; other mods' buttons are taken into the list. */
 public abstract class OptionsSub26 extends GuiScreen26.Content {
 
     protected static final int HEADER = 33, FOOTER = 33;
@@ -138,10 +131,7 @@ public abstract class OptionsSub26 extends GuiScreen26.Content {
         return false;
     }
 
-    /**
-     * Other mods' buttons in the screen's list (not in the rows nor the footer, visible, not taken before) into new
-     * rows at the end: those 150 wide or less two in a row, a wider one alone in the middle.
-     */
+    /** Moves other mods' buttons into new rows at the end of the list. */
     private void adopt() {
         if (!this.adoptsOthers()) {
             return;

@@ -35,35 +35,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Drowned: a zombie (EntityModZombie) of the water that burns by day (burn_in_daylight), steps up a block, walks
- * and swims (AmphibiousPathNavigation, water no malus; DrownedMoveControl), and does not drown into anything.
- * <ul>
- * <li>Its goals: to water by day out of it (DrownedGoToWaterGoal), a trident's throw (RangedAttackGoal every 40 ticks
- * within 10, its arm raised: client/ModelHumanoid26) or else the zombie's attack, both only at night or at a target in
- * water (okTarget), to a beach at night near the surface (DrownedGoToBeachGoal), up toward the surface at night
- * (DrownedSwimUpGoal), strolling; avenging itself with the drowned about (not on other drowned), hunting players
- * (okTarget), villagers, iron golems, axolotls and baby turtles on land; stamping on turtle eggs (Zombie's). 1.7.10
- * has no wandering traders (left out).</li>
- * <li>It swims (wants to: searching for land, or its target is in water) with its eyes under water: moveRelative 0.01,
- * slowed to 0.9 (travelInWater), not pushed by the water, drawn swimming (DrownedModel's arms over the head, tilted
- * along its look: client/RenderModMonster).</li>
- * <li>Its throw (performRangedAttack): its trident (or a new one) thrown from its eyes at a third of the target's
- * height, 1.6 fast, uncertainty 14 less 4 a difficulty level (a thrown trident no one may pick up), its sound.</li>
- * <li>On spawning, the zombie's (a baby by 5%, leaders, reinforcements of drowned on hard), by 10% a trident (10 in 16)
- * or a fishing rod, no armor; by 3% a nautilus shell in the off hand (always dropped: 1.7.10's mobs have no off
- * hand, so it is its own, saved as "Offhand", drawn in the left hand); a natural adult with a trident, out of rivers,
- * by half rides a new zombie nautilus.</li>
- * <li>Its spawn rules (checkDrownedSpawnRules): in water over water, dark enough, 1 in 15 in rivers
- * (more_frequent_drowned_spawns), else 1 in 40 deeper than 5 under the sea level; spawners and reinforcements need
- * no water below. Natural spawning: entity/spawn (IN_WATER); it comes
- * from zombies drowning, reinforcements, spawners and its egg too.</li>
- * </ul>
- * In 26.4 powder snow turns it into a zombie (the zombie's freezing tracker, EntityModZombie).
- * Its sounds are its own, the water ones in water. It drops rotten flesh (0 to 2, looting adding) and, killed by a
- * player, by 11% (looting 13%, +2% a level) a copper ingot; its trident or fishing rod by 8.5% (looting +1% a level),
- * its nautilus shell always.
- */
+/** Drowned: water zombie that swims, throws tridents, goes ashore at night and can ride a zombie nautilus. */
 public class EntityDrowned extends EntityModZombie implements Goals.RangedAttacker, OffhandMob {
 
     private static final int DATA_SWIMMING = 20;
@@ -295,20 +267,14 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * A structure's (EntitySpawnReason.STRUCTURE: an ocean ruin's, platform/Entities26): set before finalizeSpawn, it
-     * may ride a zombie nautilus as a natural one, which then stays (setPersistenceRequired).
-     */
+    /** Set for structure spawns so they can ride a zombie nautilus like natural ones. */
     private boolean structureSpawn;
 
     public void setStructureSpawn() {
         this.structureSpawn = true;
     }
 
-    /**
-     * finalizeSpawn: the zombie's; then by 3% a nautilus shell in its empty off hand (a guaranteed drop); a natural
-     * or structure's adult with a trident out of rivers by half rides a new zombie nautilus.
-     */
+    /** Zombie's spawn, plus 3% nautilus shell in the off hand and sometimes a zombie nautilus mount. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         groupData = super.onSpawnWithEgg(groupData);
@@ -354,11 +320,7 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
         }
     }
 
-    /**
-     * checkDrownedSpawnRules (with checkSpawnObstruction: no entity in the way): water below unless a spawner's;
-     * monsters may spawn (not peaceful, dark enough unless a spawner's, in water unless a spawner's); naturally 1 in 15
-     * in rivers, else 1 in 40 deeper than 5 under the sea level; a spawner's and a reinforcement are not rolled.
-     */
+    /** Needs water below and darkness; rare in rivers and the deep sea, spawners skip the roll. */
     @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(this.posX);

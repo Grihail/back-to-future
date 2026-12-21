@@ -6,12 +6,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's pig models on 64 by 64 textures (1.7.10's ModelPig was 64 by 32): PigModel (QuadrupedModel's body and legs,
- * the left legs' texture mirrored, and the snouted head; grown by 0.5 it is the saddle's, ModelLayers.PIG_SADDLE),
- * ColdPigModel (its body with a coat grown by 0.5 over it) and BabyPigModel (a piglet's own, on its 32 by 32 texture,
- * drawn as it is: no baby transform). QuadrupedModel.setupAnim: the head follows the look, the legs swing.
- */
+/** Pig models on 64x64 textures: regular, cold with a coat, and the piglet's own. */
 public class ModelPig26 extends ModelBase {
 
     public enum Kind {

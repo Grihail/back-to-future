@@ -11,14 +11,7 @@ import com.futureold.entity.ai.Goals;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's TraderLlama: a llama in the wandering trader's decor (unless it wears a carpet) that panics at 2, defends
- * the wandering trader it is leashed to (whoever hurt it last), spits at zombies (not zombified piglins) and illagers,
- * and is gone after 47999 ticks ("DespawnDelay"; leashed to its trader, one less than the trader's) unless it is tamed,
- * leashed to something else, ridden by a player, age locked or persistent; a player cannot get on it while its trader
- * holds it. Its babies are trader llamas that stay. Its finalizeSpawn's group data without babies is replaced by
- * Llama's (one in 20 a baby after the first); a manually spawned trader llama is an adult.
- */
+/** Trader llama: guards its wandering trader, spits at zombies and illagers, despawns unless kept. */
 public class EntityTraderLlama extends EntityLlama {
 
     private static final int DEFAULT_DESPAWN_DELAY = 47999;

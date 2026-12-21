@@ -24,13 +24,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The chorus flower, as 26.3's ChorusFlowerBlock (meta: age, 5 dead). On a random tick, while younger than 5 and with
- * air above, it grows up (over end stone, air, or a short enough stalk of chorus plant, the place it leaves becoming
- * plant) or else branches out sideways into older flowers, or dies; growing and dying sound. It stays on end stone or a
- * chorus plant, or in the air beside exactly one plant; else it breaks a tick later (giving nothing: its loot table
- * gives it only to what breaks it). What 26.3 calls impact projectiles (arrows, snowballs, ice balls, eggs, fireballs) break it.
- */
+/** Chorus flower: grows up or branches on random ticks, breaks without support or when hit by a projectile. */
 public class BlockChorusFlower extends Block implements BakedModels.Holder {
 
     private static final int DEAD_AGE = 5;
@@ -220,9 +214,7 @@ public class BlockChorusFlower extends Block implements BakedModels.Holder {
 
     // ------------------------------------------------------------------ projectiles
 
-    /**
-     * onProjectileHit: an impact projectile breaks it, as its owner may (a player who may build, else mob griefing).
-     */
+    /** An impact projectile breaks it if its owner may (a builder player, else mob griefing). */
     public static void projectileHit(World world, int x, int y, int z, Entity projectile) {
         if (world.isRemote || !(world.getBlock(x, y, z) instanceof BlockChorusFlower)
             || !(projectile instanceof EntityArrow || projectile instanceof EntitySnowball

@@ -34,22 +34,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Breeze: a monster (gone in peaceful) of 0.6 by 1.77, eyes at 1.3452, health 30, speed 0.63, follow range 24,
- * attack 3 (it never hits), 10 experience; its brain is {@link BreezeAi}. It fights only players and iron golems: it
- * slides about them, jumps far behind them and shoots breeze wind charges ({@link EntityBreezeWindCharge}). Its poses
- * (standing, shooting, inhaling, sliding, long jumping, dying) start its keyframe animations on the clients; standing,
- * shooting or inhaling it trails a crumb of the block it stands on, sliding twenty, and jumping three a tick for its
- * first 5 ticks. It whirls now and then (1 to 80 ticks), sounds idle on the ground or in the air, lands with a sound
- * after a fall of over 3, takes no fall damage (fall_damage_immune) nor hurt from breezes. It turns back every
- * projectile but wind charges (deflects_projectiles: {@link WindCharges#deflected}), a wind charge does not anger it
- * (no_anger_from_wind_charge), it turns freely in a boat (can_turn_in_boats). Drops (loot_table/entities/breeze):
- * killed by a player (or a tame wolf), 1 to 2 breeze rods, 1 to 2 more a level of looting.
- * <p>
- * 1.7.10's ways: it is born of trial spawners, which the mod has not (nor trial chambers): it comes from its egg only.
- * Its idle sound plays on the clients alone, as 26.3's (playLocalSound); whether it is on the ground is sent to them
- * (1.7.10 does not, and the client does not move it). Its pose is a byte of its data.
- */
+/** Breeze: slides, jumps around players and shoots wind charges, deflects projectiles. */
 public class EntityBreeze extends EntityMob implements AiMob, BrainMob, Preview {
 
     /** 26.3's Pose of a breeze. */
@@ -200,9 +185,7 @@ public class EntityBreeze extends EntityMob implements AiMob, BrainMob, Preview 
 
     // ------------------------------------------------------------------ ticking
 
-    /**
-     * tick: the client starts its animations by its pose (onSyncedDataUpdated); its crumbs, the slide back, the whirl.
-     */
+    // Client starts animations by pose; crumbs, slide back and whirl
     @Override
     public void onUpdate() {
         int pose = getPose();
@@ -352,10 +335,7 @@ public class EntityBreeze extends EntityMob implements AiMob, BrainMob, Preview 
 
     // ------------------------------------------------------------------ moving
 
-    /**
-     * travel: 1.7.10's on the server, in the air without friction or drag mid long jump (Mob.discardFriction:
-     * travelInAir); the clients only follow its positions.
-     */
+    /** Moves on the server only, without friction mid long jump. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -466,10 +446,7 @@ public class EntityBreeze extends EntityMob implements AiMob, BrainMob, Preview 
 
     // ------------------------------------------------------------------ loot
 
-    /**
-     * loot_table/entities/breeze: killed by a player, 1 to 2 breeze rods and round(looting times 1 to 2) more
-     * (enchanted_count_increase).
-     */
+    /** Drops 1 to 2 breeze rods when killed by a player, more with looting. */
     @Override
     protected void dropFewItems(boolean recentlyHit, int looting) {
         if (!recentlyHit) {

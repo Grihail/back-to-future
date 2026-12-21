@@ -16,21 +16,7 @@ import com.futureold.block.BlockPowderSnow;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's ConversionTrackers of 1.7.10's mobs (the mod's own have theirs):
- * <ul>
- * <li>a zombie (Zombie: not a zombie villager nor a zombified piglin) with its eyes under water 600 ticks
- * ("InWaterTime") shakes 300 ("DrownedConversionTime") and becomes a drowned (its sound, event 1040), its leader and
- * reinforcement attributes rolled (Zombie.handleAttributes by conversion); the mod's husk drowns into such a zombie;</li>
- * <li>26.4: such a zombie in powder snow without leather armor on (isWearingFreezeImmuneWearables) 140 ticks
- * ("FreezingTime") shakes 300 ("FrostbiteConversionTime") and becomes a frostbite (event 1056), its attributes rolled
- * as the drowned's; the mod's husk and drowned freeze into such a zombie (EntityModZombie);</li>
- * <li>a skeleton (not a wither skeleton) in powder snow 140 ticks ("FreezingTime") without leather armor on (26.4)
- * shakes 300 ("StrayConversionTime") and becomes a stray (event 1048); it does not freeze (Skeleton.canFreeze).</li>
- * </ul>
- * Each keeps its equipment, name and effects (ConversionParams.single: entity/Conversion). The times are kept in the
- * mob's Forge data, the shaking in its watcher (a bit a tracker; drawn by MixinRendererLivingEntity).
- */
+/** Converts vanilla zombies and skeletons: to drowned under water, frostbite or stray in powder snow. */
 public final class VanillaConversions {
 
     /** The shaking (ConversionTracker's data), on 1.7.10's zombie and skeleton. */

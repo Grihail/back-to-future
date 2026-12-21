@@ -8,11 +8,7 @@ import com.futureold.worldgen.world.entity.EntityType;
 import com.futureold.worldgen.world.level.ServerLevelAccessor;
 import com.futureold.worldgen.world.level.storage.loot.LootTable;
 
-/**
- * Shim of 26.3's {@code MinecartChest} in generation: a mineshaft's chest minecart, its place and loot table (and the
- * table's seed). The proto chunk keeps its saved tag (26.3's: {@code LootTable}, {@code LootTableSeed}); the game makes
- * 1.7.10's chest minecart of it and rolls the table into it (platform/Entities26). Members are 26.3's.
- */
+/** Shim of MinecartChest in generation: place, loot table and seed. */
 public class MinecartChest extends Entity {
 
     private @Nullable ResourceKey<LootTable> lootTable;

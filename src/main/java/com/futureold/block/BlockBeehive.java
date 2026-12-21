@@ -48,13 +48,7 @@ import com.futureold.entity.EntityBee;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The beehive and the bee nest, as 26.3's BeehiveBlock (meta: facing south, west, north, east | 4 when full of honey;
- * the honey level, 0 to 5, is the tile's): up to 3 bees live in it, each bee home with nectar adds honey. Full, shears
- * take 3 honeycombs and a glass bottle a honey bottle; without a lit campfire's smoke under it the bees come out angry.
- * Fire next to it, its breaking without silk touch and a blast of TNT, creepers or withers drive them out. With silk
- * touch (or broken in creative) it keeps its bees and honey in the item. The comparator reads its honey.
- */
+/** Beehive and bee nest: up to 3 bees, honey level in the tile, shears and bottles harvest when full. */
 public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
 
     public static final int FULL = 4;
@@ -77,10 +71,7 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
 
     private static final java.util.List<BlockBeehive> ALL = new java.util.ArrayList<>(2);
 
-    /**
-     * A world is unloaded (BlockEvents): a hive of it broken without a harvest (an explosion, a piston) is let go, else
-     * the block, one for the game, would keep the world and its server.
-     */
+    /** Lets go of hives broken without a harvest when their world unloads, so the block keeps no world. */
     static void forgetBroken(World world) {
         for (BlockBeehive b : ALL) {
             if (b.broken != null && b.broken.getWorldObj() == world) {
@@ -155,10 +146,7 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
         return getHoneyLevel(world, x, y, z);
     }
 
-    /**
-     * ShearsDispenseItemBehavior.tryShearBeehive: a full hive in front of a dispenser of shears gives its honeycomb
-     * (its shear sound at the hive), its honey gone and its bees out (BEE_RELEASED: angry at nobody). Whether it did.
-     */
+    /** A dispenser's shears harvest a full hive in front of it; returns whether they did. */
     public static boolean shearFromDispenser(World world, int x, int y, int z) {
         Tile t = world.getBlock(x, y, z) instanceof BlockBeehive ? ((BlockBeehive) world.getBlock(x, y, z)).tile(world, x, y, z)
             : null;
@@ -303,10 +291,7 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
     /** The hive's bees and honey, between its breaking and its drops. */
     private Tile broken;
 
-    /**
-     * playerWillDestroy and playerDestroy: in creative, with bees or honey, it drops itself with them; else without
-     * silk touch its bees come out angry, and so do the bees about.
-     */
+    /** In creative it drops itself with bees and honey; otherwise without silk touch the bees come out angry. */
     @Override
     public void onBlockHarvested(World world, int x, int y, int z, int meta, EntityPlayer player) {
         Tile t = tile(world, x, y, z);

@@ -19,11 +19,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 
-/**
- * Shim of DataFixerUpper's {@code Codec}: the same names, but it only reads JSON (Gson's tree), which is all the mod
- * needs to read 26.3's data files. Writing ({@code encode}) is not there; the "to" functions of {@code xmap} and the
- * getters of records are taken and ignored.
- */
+/** Shim of DataFixerUpper's {@code Codec}: reads JSON only, no encoding. */
 public interface Codec<A> {
 
     /** The only primitive: the value of a JSON element. */

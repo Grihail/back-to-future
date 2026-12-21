@@ -19,11 +19,7 @@ import com.google.gson.JsonObject;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * Water as 26.3's (water.json, from its biomes): the color of each biome's water (its grey textures, the mod's over
- * vanilla's, take it), and of the fog under it with how far one sees (BiomeGenBase ids; 26.3's own biomes of a world
- * "Default (26.3)" theirs, worldgen/platform/LegacyBiome; other mods' biomes by their BiomeDictionary types). Water dims light by 1 a block, not 3; swimming sounds as 26.3's.
- */
+/** Water look: its color and fog per biome, dimming light by 1 a block, and 26.3 swim sounds. */
 public final class WaterLook {
 
     /** Water color, fog color (RGB), fog end (blocks). */
@@ -123,10 +119,7 @@ public final class WaterLook {
         return snowy ? BY_TYPE.get("SNOWY") : plain;
     }
 
-    /**
-     * 26.3's swimming and splashing sounds for 1.7.10's (players' own, the others' generic); a splash at a quarter of
-     * full force or more is the high speed one, as Entity.doWaterSplashEffect.
-     */
+    /** Replaces swimming and splashing sounds with 26.3's. */
     @SubscribeEvent
     public void onSound(PlaySoundAtEntityEvent event) {
         String to;

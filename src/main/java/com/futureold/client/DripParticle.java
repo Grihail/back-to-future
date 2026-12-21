@@ -5,11 +5,7 @@ import net.minecraft.client.particle.EntityFX;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-/**
- * A drop from pointed dripstone, as 26.3's DripParticle: it hangs under the tip for 2 seconds (lava cooling from
- * yellow to red), falls and is gone in a fluid; on the ground water splashes, lava stays a moment. 1.7.10's own drop
- * dies inside a solid block, which is where it starts here.
- */
+/** A drop from pointed dripstone: hangs under the tip, falls, splashes or lingers on the ground. */
 final class DripParticle extends EntityFX {
 
     private final boolean lava;

@@ -4,11 +4,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
-/**
- * 26.3's ItemCost: an item and a count a merchant wants. It takes any of the item whatever else the stack has (26.3
- * tests only the components the cost names: enchanted or renamed items are taken); 1.7.10's damage is part of the item
- * where the item has kinds by it (dyes, potions: 26.3's items or their potion component), not where it is wear.
- */
+/** An item and count a merchant wants; damage counts only where it is a kind (dyes, potions), not wear. */
 public final class ItemCost {
 
     private final Item item;

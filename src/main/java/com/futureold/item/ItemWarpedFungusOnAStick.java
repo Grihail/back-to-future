@@ -9,12 +9,7 @@ import net.minecraft.world.World;
 
 import com.futureold.entity.EntityStrider;
 
-/**
- * 26.3's warped fungus on a stick (FoodOnAStickItem of the strider, 1 a use; 100 uses, one to a stack, held as a
- * rod): used riding a strider it steers, it boosts it, wearing 1 off; worn out it is a fishing rod again
- * (hurtAndConvertOnBreak). Else its use is counted. A strider follows it (strider_tempt_items); the player holding it
- * steers (EntityStrider.getControllingPassenger).
- */
+/** Warped fungus on a stick: steers and boosts a ridden strider, turns back into a fishing rod when worn out. */
 public class ItemWarpedFungusOnAStick extends Item {
 
     private static final int CONSUME_ITEM_DAMAGE = 1;

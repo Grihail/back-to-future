@@ -23,10 +23,7 @@ import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 
-/**
- * Client set-up: the renderers of the blocks 1.7.10 cannot draw, of falling stalactites, armor stands and the
- * dragon's head, the frost and the bubble columns.
- */
+/** Client setup: block, entity and special renderers. */
 public class ClientProxy extends CommonProxy {
 
     @Override
@@ -79,10 +76,7 @@ public class ClientProxy extends CommonProxy {
             });
     }
 
-    /**
-     * BLOCK_CRUMBLE (TerrainParticle.CrumblingProvider): terrain particles of the block, still, falling, living 1 to
-     * 10 ticks, about the middle by the gaussian spread.
-     */
+    /** Spawns still, falling block particles around a crumbling block. */
     @Override
     public void creakingCrumble(double x, double y, double z, double xs, double ys, double zs, int count,
         boolean heart) {
@@ -267,10 +261,7 @@ public class ClientProxy extends CommonProxy {
             });
     }
 
-    /**
-     * ClientPacketListener.handleExplosion of a wind burst: its sound (4 loud, pitched 0.7 times 0.9 to 1.1), its gust
-     * emitter (GUST_EMITTER_SMALL or LARGE), the player pushed (pushFromExplosion).
-     */
+    /** Wind burst on the client: sound, gust particles and pushing the player. */
     @Override
     public void windBurst(double x, double y, double z, boolean large, boolean breeze, double[] knockback) {
         Minecraft.getMinecraft()
@@ -463,10 +454,7 @@ public class ClientProxy extends CommonProxy {
         SulfurParticles.geyser(world, x, y, z, waterBlocks);
     }
 
-    /**
-     * BreakingItemParticle.SulfurCubeProvider: an item particle (1.7.10's breaking one: gravity 1, half size, a bit of
-     * the sprite) of the sulfur_cube_goo sprite (an item icon, item/ItemSulfurCubeBucket's).
-     */
+    /** Spawns a sulfur cube goo particle. */
     @Override
     public void sulfurCubeGoo(World world, double x, double y, double z) {
         if (com.futureold.item.ItemSulfurCubeBucket.goo == null) {
@@ -790,8 +778,7 @@ public class ClientProxy extends CommonProxy {
                     ModelHumanoid26.babyZombie(0.25F),
                     "textures/entity/zombie/drowned_outer_layer.png",
                     "textures/entity/zombie/drowned_outer_layer_baby.png"));
-        // FrostbiteRenderer (26.4): HumanoidModel's custom left arm and leg as the drowned's, the baby zombie's model,
-        // the outer layer only on adults (FrostbiteOuterLayer)
+// Frostbite: drowned-style arms and legs, baby zombie model, outer layer only on adults
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntityFrostbite.class,
             new RenderModMonster(

@@ -19,11 +19,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockCampfire;
 
-/**
- * The campfire's client side: 26.3's CampfireRenderer (the four foods lying on it, turned a quarter each from its
- * facing) and its smoke (26.3's CampfireSmokeParticle with the big smoke sprites: rising slowly, a signal fire's
- * longer).
- */
+/** Campfire client side: the foods on it and its smoke. */
 final class CampfireRender extends TileEntitySpecialRenderer {
 
     private static final ResourceLocation[] SMOKE = new ResourceLocation[12];
@@ -131,8 +127,7 @@ final class CampfireRender extends TileEntitySpecialRenderer {
             Minecraft.getMinecraft()
                 .getTextureManager()
                 .bindTexture(SMOKE[frame]);
-            // As vanilla's particles (EffectRenderer.renderParticles): blended, no depth written, nearly no alpha cut;
-            // water behind it is kept off it by drawing it after the water (ParticleOrder)
+            // drawn like vanilla particles: blended, no depth write
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             GL11.glDepthMask(false);

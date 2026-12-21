@@ -8,13 +8,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.Villagers;
 
-/**
- * 26.3's VillagerProfessionLayer (the villager's and the zombie villager's): over the body, its type's texture (a
- * baby's of its own), then for an adult with a profession its profession's and, but for a nitwit, its level's badge
- * (stone, iron, gold, emerald, diamond). The type's hat shows unless the profession's hat hides it (VillagerMetadataSection
- * of the textures: a full hat of the profession hides the type's, a partial one hides only a full one), the type then
- * drawn by the model without its head.
- */
+/** Villager type, profession and level layers, with the hat rules. */
 final class VillagerLayers {
 
     private static final String[] LEVELS = { "stone", "iron", "gold", "emerald", "diamond" };

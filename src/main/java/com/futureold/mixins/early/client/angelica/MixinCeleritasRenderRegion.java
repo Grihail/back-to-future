@@ -12,13 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.ChunkFade;
 
-/**
- * When Celeritas's sections are first built (its load time, which its fade counts from) and when they go: for 26.3's
- * rule of drawing a section's entities once it is 0.3 faded in (client/ChunkFade). Only the first build: Celeritas
- * stamps every rebuild, so a section rebuilt often never finished fading and stayed tinted with the fog (1.7.10's End
- * marks its sections for render on every light check: the sky light it computes cannot be stored there); 26.3 fades a
- * section in once, as the mod's renderer without Angelica (MixinWorldRendererFade).
- */
+/** Records when Celeritas first builds a section and when it goes, for chunk fade. */
 @Pseudo
 @Mixin(value = RenderRegion.class, remap = false)
 public abstract class MixinCeleritasRenderRegion {

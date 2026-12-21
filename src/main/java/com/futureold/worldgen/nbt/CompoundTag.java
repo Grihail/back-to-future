@@ -19,10 +19,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 
-/**
- * Shim of 26.3's {@code CompoundTag}: its members, but a codec reads the tag as JSON ({@link Tag#toJson}) and
- * {@link #store} writes only what generation stores (a key, an id, a position): the shim's codecs only read.
- */
+/** Shim of 26.3's {@code CompoundTag}: codecs read it as JSON; {@link #store} writes only what generation stores. */
 public final class CompoundTag implements Tag {
 
     /** 26.3's codec of a compound (a processor's static block entity data): from a JSON object. */

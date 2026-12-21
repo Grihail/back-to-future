@@ -8,10 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * In free flight on elytra the sound's listener turns with the frame, roll too (client/FreeFlight): vanilla's up is
- * always the level one, so upside down left and right were swapped.
- */
+/** In free flight the sound listener rolls with the camera. */
 @Mixin(SoundManager.class)
 public abstract class MixinSoundManager {
 

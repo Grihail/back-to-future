@@ -17,12 +17,7 @@ import codechicken.nei.ItemList;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
-/**
- * The grindstone (block/BlockGrindstone), whose results come from rules, not a list, so it is shown by examples, as
- * NEI shows the anvil's repairs: two worn items of a kind (a quarter of their durability left) give one repaired by
- * both and 5% more; an enchanted item or book gives it bare. The results are ContainerGrind.result's. Repairs are one
- * group, disenchanting another.
- */
+/** NEI grindstone page showing example repairs and disenchants. */
 public class GrindstoneHandler extends TemplateRecipeHandler {
 
     static final String ID = "futureold.grindstone";

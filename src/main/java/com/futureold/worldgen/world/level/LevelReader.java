@@ -12,10 +12,7 @@ import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 import com.futureold.worldgen.world.level.levelgen.Heightmap;
 import com.futureold.worldgen.world.phys.AABB;
 
-/**
- * Shim of 26.3's {@code LevelReader}: what generation reads of a level. Its default methods are 26.3's; light,
- * entities, signals and the dimension type are not generation's (a region is lit after its features, as in 26.3).
- */
+/** LevelReader shim: what generation reads of a level. */
 public interface LevelReader extends CollisionGetter {
 
     /** 26.3's getChunk(x, z, status, loadOrGenerate) of a region: its column, or null outside it. */

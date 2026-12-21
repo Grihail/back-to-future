@@ -12,10 +12,7 @@ import com.futureold.waterlog.data.MaskCodec;
 import com.futureold.waterlog.data.SectionMask;
 import io.netty.buffer.ByteBuf;
 
-/**
- * Server to client: all waterlogged cells of a chunk, sent right after the chunk itself (vanilla or ExtendedHeight
- * packets: the sending code fires {@code ChunkWatchEvent.Watch} after both). Fluids travel by name.
- */
+/** Server to client: all waterlogged cells of a chunk, sent right after the chunk. */
 public class MsgChunk implements IMessage {
 
     public int chunkX;

@@ -42,11 +42,7 @@ import com.google.gson.Gson;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The cave blocks of 26.3 that 1.7.10 cannot draw as they are, simplified (world generation places them):
- * spikes, vines and roots are crossed planes, buds and lichen are drawn by the renderers of the client, a block of
- * lichen lies on one face only. Their metas are their state.
- */
+/** 26.3 cave blocks simplified for 1.7.10: spikes, vines, roots, buds and lichen; meta is their state. */
 public final class CaveBlocks {
 
     /** Render type of the client's renderer of buds (set by the client). */
@@ -210,13 +206,6 @@ public final class CaveBlocks {
         }
     }
 
-    /**
-     * Leaves; shears (and silk touch) take them whole. Placed ones never decay; those a tree grew (meta 1) do as 26.3's
-     * LeavesBlock, on a random tick, with no log within 6 steps through leaves. Azalea's drop nothing else, the
-     * new woods' drop 26.3's sticks and their sapling (when the mod has it). The mangrove's are
-     * tinted with the foliage of the biome and, with bone meal, hang a propagule under them; the poplar's rustle beside
-     * a log (26.3's AmbientLeavesBlockSoundPlayer).
-     */
     /** The mod's leaves tinted by the biome's foliage (the mangrove's): Bedrock's snow frosts them (client/SnowyLeaves). */
     public static boolean isTintedLeaves(Block block) {
         return block instanceof Leaves && ((Leaves) block).tint;
@@ -267,14 +256,7 @@ public final class CaveBlocks {
             setLightOpacity(1);
         }
 
-        /**
-         * 26.3 keeps a leaf's distance to a log in its state, updated by scheduled ticks when a neighbour changes, and
-         * only a leaf at distance 7 ticks at random (and decays). 1.7.10's meta has no room for it: a leaf is looked at
-         * when a log or leaf near it is broken (Forge's beginLeavesDecay: logs within 4, vanilla's and the mod's within
-         * 6, leaves next to it), by a scheduled tick (kept with the chunk), at the time 26.3's random tick would come
-         * (random ticks of 3 a section: on average every 4096 / 3 ticks). Not ticked at random: a search for a log
-         * in every leaf's random tick was most of a forest's tick.
-         */
+        /** Decay check on a scheduled tick after a nearby log or leaf breaks, instead of on every random tick. */
         @Override
         public void beginLeavesDecay(World world, int x, int y, int z) {
             if (!world.isRemote && world.getBlockMetadata(x, y, z) == NATURAL_LEAVES) {
@@ -409,10 +391,7 @@ public final class CaveBlocks {
             return false;
         }
 
-        /**
-         * As vanilla's BlockLeavesBase: faces against the same leaves only with fancy graphics, none against an opaque
-         * block (drawn there, it took the opaque block's light: black).
-         */
+        /** Like vanilla leaves: faces against the same leaves only with fancy graphics, none against opaque blocks. */
         @Override
         @SideOnly(Side.CLIENT)
         public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, int side) {
@@ -458,10 +437,7 @@ public final class CaveBlocks {
             return drops;
         }
 
-        /**
-         * 26.3's LeavesBlock.animateTick: rain drips from under them (as vanilla's leaves), the poplar's rustle, and
-         * the falling leaves of FallingParticlesLeavesBlock (client/FallingLeaves).
-         */
+        /** Rain drips, the poplar's rustle and falling leaves. */
         @Override
         @SideOnly(Side.CLIENT)
         public void randomDisplayTick(World world, int x, int y, int z, Random random) {
@@ -474,10 +450,7 @@ public final class CaveBlocks {
             com.futureold.client.FallingLeaves.tick(world, x, y, z, random);
         }
 
-        /**
-         * 26.3's playAmbientLeavesSounds: one time in 300, with exactly one log and three of these leaves beside it
-         * (counted along north, east, south, west and checked at each step, as 26.3 does).
-         */
+        /** Poplar rustle: one time in 300, next to exactly one log and three of these leaves. */
         @SideOnly(Side.CLIENT)
         private void ambientSound(World world, int x, int y, int z, Random random) {
             if (this.ambient == null || random.nextInt(300) != 0) {
@@ -572,10 +545,7 @@ public final class CaveBlocks {
         }
     }
 
-    /**
-     * A plant hanging from the ceiling (roots, spore blossom) or standing on the floor: crossed planes, or its 26.3
-     * model (the spore blossom).
-     */
+    /** A plant hanging from the ceiling or standing on the floor: crossed planes or its 26.3 model. */
     private static final class Plant extends Block implements Supported, BakedModels.Holder {
 
         @SideOnly(Side.CLIENT)
@@ -669,23 +639,12 @@ public final class CaveBlocks {
         }
     }
 
-    /**
-     * Cave vines, as 26.3's CaveVinesBlock (the head, the lowest block) and CaveVinesPlantBlock (the body above it):
-     * meta 1 = with glow berries, which shine. A head under which another vine hangs turns into body, a body with no
-     * vine under it into a head. The head grows down on random ticks (chance 0.1, into air, until its age, kept by a
-     * {@link TileAge}, reaches 25), the new head bearing berries at 0.11; bone meal brings berries; using
-     * berries picks them; shears stop the growth. They are climbed like ladders and drop only their berries.
-     */
     /** CaveVines.hasGlowBerries: a cave vine there with glow berries. */
     public static boolean hasGlowBerries(World world, int x, int y, int z) {
         return world.getBlock(x, y, z) instanceof Vines && (world.getBlockMetadata(x, y, z) & 1) != 0;
     }
 
-    /**
-     * CaveVines.use: with berries, they are picked (harvest/cave_vine: one, dropped there) with their sound (pitch 0.8
-     * to 1.2), the vine left without (flags 2, then its light: 1.7.10 lights by the meta) and a vibration; true if
-     * there were berries.
-     */
+    /** Picks the glow berries off a cave vine; true if there were any. */
     public static boolean use(Entity source, World world, int x, int y, int z) {
         if (!hasGlowBerries(world, x, y, z)) {
             return false;
@@ -894,12 +853,7 @@ public final class CaveBlocks {
         }
     }
 
-    /**
-     * Pointed dripstone and sulfur spikes: crossed planes whose texture is the profile of the spike. Meta: 8 for a
-     * stalactite (hanging), plus the thickness 0 (tip), 1 (tip merged with the spike from the other side), 2 (frustum),
-     * 3 (middle), 4 (base), which follows the spikes around it as in 26.3. Spikes stack on spikes; their shape, which
-     * entities stand on, narrows towards the tip.
-     */
+    /** Pointed dripstone and sulfur spikes; meta is 8 for a stalactite plus the thickness 0-4. */
     private static class Spike extends Block implements Supported {
 
         private final String item;
@@ -1052,10 +1006,7 @@ public final class CaveBlocks {
             }
         }
 
-        /**
-         * 26.3's spawnFallingStalactite: the stalactite from here down falls, block by block; its tip hurts what it
-         * lands on, by the length of the stalactite (at least 6) per block fallen.
-         */
+        /** Drops the stalactite from here down, block by block; its tip hurts what it lands on. */
         void fall(World world, int x, int y, int z) {
             for (int fy = y; isSpike(world, x, fy, z, true); fy--) {
                 int meta = world.getBlockMetadata(x, fy, z);
@@ -1073,10 +1024,7 @@ public final class CaveBlocks {
             }
         }
 
-        /**
-         * Falling on the tip of a stalagmite: as 26.3, the fall counts 2.5 blocks more and twice (the entity's
-         * calculateFallDamage: {@link FallDamage}).
-         */
+        /** Landing on a stalagmite's tip: the fall counts 2.5 blocks more, twice. */
         @Override
         public void onFallenUpon(World world, int x, int y, int z, Entity e, float distance) {
             if (world.getBlockMetadata(x, y, z) == TIP && e instanceof EntityLivingBase) {
@@ -1153,11 +1101,7 @@ public final class CaveBlocks {
             reshape(world, x, y, z);
         }
 
-        /**
-         * The thickness of every spike of the column through (x, y, z) at once, from the server only and with no
-         * neighbor updates (a thickness concerns no other block), so the column changes in one go, not block after
-         * block as 1.7.10's chained updates would show it.
-         */
+        /** Sets the thickness of the whole column at once, server only, without neighbor updates. */
         private void reshape(World world, int x, int y, int z) {
             if (world.isRemote) {
                 return;
@@ -1188,18 +1132,7 @@ public final class CaveBlocks {
         }
     }
 
-    /**
-     * 26.4's icicle (IcicleBlock over SpeleothemBlock): a spike of ice ({@link Spike}: its shapes, support, thickness,
-     * fall, landing sound by its sound type - block.icicle.land - and the stalagmite's tip), drawn from its 26.4 models
-     * (BakedModels, keyed). 26.4 keeps attached in the state, set when it is placed at the start of its spike; here it
-     * is the start of its spike as it stands (no block of a spike is ever put above its start). By random ticks: one not
-     * at the start melts where water evaporates (the Nether), at a block light over 4, or over a block of
-     * melts_icicle_above one or two down - a stalactite falls from it down (a tip only with air under it), any other
-     * breaks with its drop; the start of a stalactite under packed ice, where it would not melt, 1 time in 87.9 grows
-     * its free hanging tip (within 4 blocks) down by one, into air only and never merging with a stalagmite. A thrown
-     * trident faster than 0.6 breaks it ({@link CaveBlocks#projectileHit}); pistons pop it. Not here: its drip of snow
-     * dust (26.4's falling_dust particle, which 1.7.10 has not).
-     */
+    /** 26.4 icicle: an ice spike that melts in warmth and grows down under packed ice; tridents break it. */
     private static final class Icicle extends Spike implements BakedModels.Holder, BakedModels.Keyed {
 
         private static final float GROWTH_PROBABILITY_PER_RANDOM_TICK = 0.011377778F;
@@ -1294,10 +1227,7 @@ public final class CaveBlocks {
             return world.getBlock(x, y, z) instanceof Spike && (world.getBlockMetadata(x, y, z) & 7) == TIP;
         }
 
-        /**
-         * growStalactiteOrStalagmiteIfPossible from the start of a stalactite (IcicleBlock: under packed ice, where it
-         * would not melt; down only; tips not merged).
-         */
+        /** Grows the free hanging tip of a stalactite down by one, under packed ice only. */
         private void grow(World world, int x, int y, int z) {
             if (world.getBlock(x, y + 1, z) != Blocks.packed_ice || wouldMelt(world, x, y, z)) {
                 return;
@@ -1331,10 +1261,7 @@ public final class CaveBlocks {
         }
     }
 
-    /**
-     * SpeleothemBlock.onProjectileHit of the icicle (the only speleothem the mod breaks so): a thrown trident faster
-     * than 0.6, as its owner may (a player who may build, else mob griefing), breaks it with its drop.
-     */
+    /** A thrown trident faster than 0.6 breaks an icicle, if its owner may. */
     public static void projectileHit(World world, int x, int y, int z, Entity projectile) {
         if (world.isRemote || !(world.getBlock(x, y, z) instanceof Icicle)
             || !(projectile instanceof EntityThrownTrident)) {
@@ -1376,10 +1303,7 @@ public final class CaveBlocks {
         return ice;
     }
 
-    /**
-     * 26.3's BuddingAmethystBlock.randomTick: one time in 5, a bud starts on a random face (in air, or in a water
-     * source, which it then holds), or the bud there pointing away grows a size.
-     */
+    /** Budding amethyst: one time in 5 starts a bud on a random face or grows the one there. */
     static void growBud(World world, int x, int y, int z, Random random) {
         if (random.nextInt(5) != 0) {
             return;
@@ -1415,12 +1339,7 @@ public final class CaveBlocks {
         }
     }
 
-    /**
-     * An amethyst bud or cluster growing out of a block: meta is the side it points to; drawn by the client. 26.4's ice
-     * crystal (IceCrystalBlock over AbstractCrystalClusterBlock) is one too, of the cluster's shape: it drops itself,
-     * pistons pop it, its item has a sprite of its own, and over packed ice (triggers_ambient_ice_crystal_sounds) it
-     * rings 1 time in 250 of the client's display ticks (AmbientIceCrystalBlockSoundsPlayer).
-     */
+    /** Amethyst bud, cluster or 26.4 ice crystal growing out of a block; meta is the side it points to. */
     private static final class Bud extends Block implements Supported {
 
         @SideOnly(Side.CLIENT)

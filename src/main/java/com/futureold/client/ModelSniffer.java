@@ -9,15 +9,7 @@ import com.futureold.client.anim.ModelPart;
 import com.futureold.client.anim.SnifferAnimation;
 import com.futureold.entity.EntitySniffer;
 
-/**
- * 26.3's SnifferModel, of the adult's layer (SnifferModel.createBodyLayer, 192 by 192) or the snifflet's
- * (SniffletModel.createBodyLayer, 128 by 128): the head turns with the look, the walk animation plays (the searching
- * one while it searches; its speed at most 9, scaled 100; a baby's walk 3 times as far, by 1.7.10's renderer), then
- * the dig, long sniff, stand up, happy and sniff sniff animations by their states.
- * <p>
- * 26.3's renderer draws the snifflet's layer with SnifferModel, not SniffletModel: its BABY_TRANSFORM (a larger head)
- * is never applied, nor here.
- */
+/** Sniffer and snifflet model with walk, dig, sniff and stand-up animations. */
 public class ModelSniffer extends ModelBase {
 
     private static final float WALK_ANIMATION_SPEED_MAX = 9.0F;

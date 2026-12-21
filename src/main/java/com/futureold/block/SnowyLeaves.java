@@ -16,15 +16,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Bedrock's snowy leaves (not 26.3's: Java has none), the world's side: once snowfall begins, the frost of the
- * Overworld's leaves comes on in eight steps and holds for the storm; when it ends, it goes in eight steps (the wiki's
- * Leaves, "Snowy leaves": "the white color is blended with the regular color in eight steps"). One phase for the whole
- * dimension — leaves placed during the storm are frosted at once — kept with it (a world loaded mid-storm stays
- * white) and sent to its players; which leaves take it and how is the client's (client/SnowyLeaves). Snowfall exists
- * only in the Overworld (dimension 0: other mods' planets are surface worlds too); in others the phase is 0. Snowfall
- * is the world's rain strength, not WorldInfo's flag (onWorldTick).
- */
+/** Bedrock-style snowy leaves: an Overworld-wide frost phase that fades in and out over eight steps with snowfall. */
 public final class SnowyLeaves {
 
     /** The eight steps of the blend. */
@@ -90,8 +82,7 @@ public final class SnowyLeaves {
         World world = event.world;
         Data d = data(world);
         int before = d.step();
-        // The world's rain strength (> 0.2), not WorldInfo's flag: by it snow falls and is drawn, and a dimension may
-        // keep its own weather (HBM's celestial providers set rainingStrength from their own trait, the flag stays off)
+        // Use rain strength, not the WorldInfo flag, so dimensions with their own weather work
         int ticks = Math.max(0, Math.min(STEPS * STEP_TICKS, d.ticks + (world.isRaining() ? 1 : -1)));
         if (ticks == d.ticks) {
             return;

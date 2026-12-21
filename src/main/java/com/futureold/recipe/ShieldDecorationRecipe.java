@@ -9,10 +9,7 @@ import com.futureold.block.BannerPatterns;
 import com.futureold.block.BlockBanner;
 import com.futureold.item.ItemShield;
 
-/**
- * 26.3's ShieldDecorationRecipe: a banner and a shield without layers, anywhere in the grid, give the shield with the
- * banner's color and layers; it keeps its damage and enchantments.
- */
+/** Shield decoration: a banner and an undecorated shield give the shield with the banner's pattern. */
 public class ShieldDecorationRecipe implements IRecipe {
 
     /** The banner and the shield of the grid, or null if it is not this recipe. */

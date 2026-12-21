@@ -15,13 +15,7 @@ import com.futureold.block.BlockBarrier;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's block markers (ClientLevel.animateTick, getMarkerParticleTarget): a creative player holding a marker block's
- * item (MARKER_PARTICLE_ITEMS: the barrier; the light block is not in the mod) sees, on each frame's random ticks of the
- * blocks around (667 within 16 blocks and 667 within 32), a marker of the block (BLOCK_MARKER, the sprite of its
- * model's particle) at the middle of each one met. Once a client tick, when the game is not paused, as 1.7.10's own
- * random display ticks (WorldClient.doVoidFogParticles, which ExtendedHeight replaces, so not hooked there).
- */
+/** Shows barrier markers around a creative player holding a barrier, once per client tick. */
 public final class BlockMarkers {
 
     @SubscribeEvent

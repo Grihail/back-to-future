@@ -16,12 +16,7 @@ import com.futureold.block.BlockTrialSpawner;
 import com.futureold.block.TrialSpawner;
 import com.futureold.block.Vault;
 
-/**
- * The trial spawner's particles and level events (LevelEventHandler's 3011-3014 and 3019-3021, with their sounds;
- * TrialSpawner.addSpawnParticles, addDetectPlayerParticles, addEjectItemParticles, addBecomeOminousParticles), and
- * the particles of 26.3 they and the ominous item spawner make: small and soul fire flames, trial omen
- * (SpellParticle), the detection (TrialSpawnerDetectionParticle) and ominous spawning (FlyStraightTowardsParticle).
- */
+/** Trial spawner particles and level events 3011-3014 and 3019-3021, with their sounds. */
 final class TrialSpawnerParticles {
 
     private static final ResourceLocation TRIAL_OMEN = new ResourceLocation(
@@ -284,10 +279,7 @@ final class TrialSpawnerParticles {
         }
     }
 
-    /**
-     * SpellParticle (of the trial omen's sprite): drifting up (gravity -0.1, friction 0.96) from a random way, 3/4 of
-     * a particle's size, 8 / (0.2..1) ticks, no physics, fading in.
-     */
+    /** Trial omen spell particle drifting up and fading in. */
     private static final class Spell extends Textured {
 
         private final ResourceLocation texture;
@@ -334,10 +326,7 @@ final class TrialSpawnerParticles {
         }
     }
 
-    /**
-     * TrialSpawnerDetectionParticle: rising (gravity -0.1, friction 0.96) with physics, 3/4 of a particle's size times
-     * 1.5 grown in its first 32nd, 8 / (0.5..1) times 1.5 ticks, its 5 sprites by age, in full block light, upright.
-     */
+    /** Trial spawner detection particle: rises, grows and is fully lit. */
     private static final class Detection extends Textured {
 
         private final ResourceLocation[] sprites;
@@ -403,10 +392,7 @@ final class TrialSpawnerParticles {
         }
     }
 
-    /**
-     * FlyStraightTowardsParticle (OminousSpawnProvider): from the place plus the way straight into it, 25-29 ticks,
-     * from blue (0x45AEFE) to white, 3 to 5 times a tenth of 0.2..0.7, in full block light.
-     */
+    /** Ominous spawning particle flying straight in, from blue to white. */
     private static final class OminousSpawning extends Textured {
 
         private final double xStart, yStart, zStart, xd, yd, zd;
@@ -465,10 +451,7 @@ final class TrialSpawnerParticles {
         }
     }
 
-    /**
-     * FlyTowardsPositionParticle (VaultConnectionProvider): from the place plus the way into it, sinking at the end,
-     * 30-39 ticks, glowing (full block light), fading in from its first quarter to 0.6, 1.5 times a tenth of 0.2..0.7.
-     */
+    /** Vault connection particle flying to its target and sinking at the end. */
     private static final class VaultConnection extends Textured {
 
         private final double xStart, yStart, zStart, xd, yd, zd;

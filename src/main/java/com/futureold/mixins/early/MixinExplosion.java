@@ -10,10 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.SulfurCubes;
 
-/**
- * ServerExplosion.hurtEntities' knockback times (1 - explosion_knockback_resistance) of the entity (an attribute of
- * 26.3 only the sulfur cube has in the mod: entity/SulfurCubes), after 1.7.10's blast protection.
- */
+/** Scales explosion knockback by the entity's explosion knockback resistance. */
 @Mixin(Explosion.class)
 public abstract class MixinExplosion {
 

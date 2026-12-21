@@ -11,10 +11,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.advancement.Advancement;
 
-/**
- * 26.3's AdvancementTab: one root's tree on its tiled background, scrolled by dragging and the wheel (centered at
- * first), darkened while an advancement is hovered.
- */
+/** One advancement tree on its background, scrolled by dragging and the wheel. */
 final class AdvancementTab {
 
     private final AdvancementsScreen screen;

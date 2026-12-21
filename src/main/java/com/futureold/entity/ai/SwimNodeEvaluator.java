@@ -6,10 +6,7 @@ import java.util.Map;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-/**
- * 26.3's SwimNodeEvaluator: the 6 cells about one in water and the diagonal ones between such sides; a cell is
- * water if all the mob's box there is (air over water is a breach, which only breaching mobs take, for 8 more).
- */
+/** Path cells for swimming: six sides and the diagonals between them, water if the whole box is. */
 public class SwimNodeEvaluator extends NodeEvaluator {
 
     /** Direction.values(): down, up, north, south, west, east. */

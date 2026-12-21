@@ -44,15 +44,7 @@ import com.google.gson.JsonPrimitive;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The trial spawner's and vault's data and what the spawner shares with 26.3's other spawners: its configs
- * (TrialSpawnerConfig; 26.3's by name from data/minecraft/trial_spawner, as the world's generation would set them),
- * the loot tables they read (what it ejects, what an ominous one drops, its mobs' equipment, the vaults' rewards:
- * LootTable.getRandomItems of their pools, with the functions those use; an item the mod lacks gives nothing, keeping
- * its weight), the entities of 26.3's spawn data (EntityType.loadEntityRecursive: 26.3's
- * ids, the mod's mobs by their eggs, vanilla's by their 1.7.10 names; an id that is not 26.3's, a 1.7.10 name) and
- * SpawnEggItem.useOn on a spawner ({@link Eggs}). Made by tools/blocks/generate.py (trial_spawners.json).
- */
+/** Trial spawner and vault data: configs, loot tables, spawn entities and spawn egg use on spawners. */
 public final class TrialSpawners {
 
     public static final String CONSUMABLES = "minecraft:spawners/trial_chamber/consumables";
@@ -204,11 +196,7 @@ public final class TrialSpawners {
         return null;
     }
 
-    /**
-     * TrialSpawnerConfig: its spawning (range, total and simultaneous mobs, more per player, ticks between spawns),
-     * what it spawns (SpawnData: the entity tag, custom spawn rules, equipment), the loot it ejects and what an ominous
-     * one drops. Its NBT is 26.3's codec's.
-     */
+    /** Trial spawner config: spawning limits, what it spawns, its loot and ominous drops. */
     public static final class Config {
 
         public static final Config DEFAULT = new Config();
@@ -375,12 +363,7 @@ public final class TrialSpawners {
         return roll(table, random, null);
     }
 
-    /**
-     * LootTable.getRandomItems of a table where the loot is: {@code biome} is 26.3's name of the biome there (the
-     * container's place, LootContext's origin), so an entry's location_check is tested before the entry is chosen,
-     * as 26.3's (one that fails is not in its pool's weights). Null when the place is not known: the test then goes
-     * with the stack to the place ({@link #explore}).
-     */
+    /** Rolls a loot table, skipping entries whose biome check fails here; null biome defers the check. */
     public static List<ItemStack> roll(String table, Random random, String biome) {
         List<ItemStack> out = new ArrayList<>();
         List<Pool> pools = data().loot.get(table);
@@ -517,8 +500,7 @@ public final class TrialSpawners {
             com.futureold.item.ItemExplorerMap.setItemName(stack, e.itemName);
         }
         if (biome == null && e.biomes != null && e.biomes.ids != null) {
-            // 26.3 tests it before choosing the entry (one that fails is not in the pool's weights, as roll with the
-            // biome does); without the place, the test goes with the stack, which is taken away there if it fails
+            // without a known place, the biome check travels with the stack and drops it there if it fails
             NBTTagCompound tag = new NBTTagCompound();
             NBTTagList ids = new NBTTagList();
             for (String id : e.biomes.ids) {
@@ -534,13 +516,7 @@ public final class TrialSpawners {
         out.add(stack);
     }
 
-    /**
-     * The exploration_map of a rolled stack ({@link #roll}), made at a place (ExplorationMapFunction runs where the
-     * loot is: 26.3 rolls a container's loot when it is first opened, the mod when its chunk is made, and makes its
-     * maps when the chunk is in the world, which their search reads): the map of the nearest structure, the stack as
-     * it was without one, null if it is then discarded (filtered by map_id) or its entry's location_check fails there.
-     * Not one to explore: the stack.
-     */
+    /** Turns a rolled stack's exploration map into a map of the nearest structure; null if discarded. */
     public static ItemStack explore(net.minecraft.world.WorldServer world, ItemStack stack, double x, double y, double z) {
         if (stack == null || !stack.hasTagCompound()) {
             return stack;
@@ -591,10 +567,7 @@ public final class TrialSpawners {
             && (stack.getTagCompound().hasKey(EXPLORE, 10) || stack.getTagCompound().hasKey(WHERE, 10));
     }
 
-    /**
-     * EnchantRandomlyFunction: one of the options that can go on the item (any on a book) at a random level; a book
-     * becomes an enchanted book. None that can: the item as it is.
-     */
+    /** Puts a random enchantment from the options on the item; a book becomes an enchanted book. */
     private static ItemStack enchantRandomly(ItemStack stack, List<String> options, Random random) {
         boolean book = stack.getItem() == Items.book;
         List<Enchantment> can = new ArrayList<>();
@@ -615,10 +588,7 @@ public final class TrialSpawners {
         return stack;
     }
 
-    /**
-     * EquipmentUser.equip (SpawnData's equipment): the table's items each in its slot (armor in its own, anything else
-     * in the hand), the first for each slot, with the table's drop chance (one for all slots, or by slot name).
-     */
+    /** Equips the mob from a table, one item per slot, with the table's drop chances. */
     public static void equip(EntityLiving mob, NBTTagCompound equipment, Random random) {
         List<ItemStack> items = roll(equipment.getString("loot_table"), random);
         boolean[] used = new boolean[5];
@@ -653,19 +623,12 @@ public final class TrialSpawners {
 
     // ------------------------------------------------------------------ entities
 
-    /**
-     * The 1.7.10 entity name (EntityList) of a vanilla mob by its 26.3 id (minecraft:silverfish -> Silverfish), as a
-     * mob spawner names it; null for one 1.7.10 has not.
-     */
+    /** 1.7.10 entity name of a vanilla mob by its 26.3 id, or null. */
     public static String entityName(String id) {
         return data().entities.get(id);
     }
 
-    /**
-     * The entity of a spawn data's entity tag, not yet in the world (EntityType.loadEntityRecursive without its
-     * passengers): made by its id, its other keys put over its own saved tag (as 1.7.10's spawner does); null for an
-     * id the game has not.
-     */
+    /** Creates an entity from spawn data, not yet in the world; null for an unknown id. */
     public static Entity create(World world, NBTTagCompound entityTag) {
         String id = entityTag.getString("id");
         if (id.isEmpty()) {
@@ -733,11 +696,7 @@ public final class TrialSpawners {
 
     // ------------------------------------------------------------------ spawn eggs on spawners
 
-    /**
-     * SpawnEggItem.useOn on a Spawner (the vanilla spawner's tile, the trial spawner's): its entity set to the egg's
-     * (setEntityId), the block updated, the egg used up (but in creative), the egg's own use not made. On the client
-     * the click goes on to the server as it is.
-     */
+    /** Spawn egg used on a spawner sets its mob and is used up outside creative. */
     public static final class Eggs {
 
         @SubscribeEvent
@@ -770,11 +729,7 @@ public final class TrialSpawners {
         }
     }
 
-    /**
-     * BaseSpawner.setEntityId on 1.7.10's spawner: its entity by its name, alone (no other spawn potentials); the
-     * mod's egg of a kind (a horse's, a wither skeleton) puts the kind in its spawn data, which 1.7.10's spawner spawns
-     * as it is.
-     */
+    /** Sets a vanilla spawner's single mob from an egg, keeping the egg's variant in its spawn data. */
     private static void setVanillaEntity(World world, MobSpawnerBaseLogic logic, ItemStack egg) {
         NBTTagCompound tag = new NBTTagCompound();
         logic.writeToNBT(tag);

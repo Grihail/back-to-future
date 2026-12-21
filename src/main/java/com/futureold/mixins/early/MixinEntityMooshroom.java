@@ -25,12 +25,7 @@ import com.futureold.content.Spec;
 import com.futureold.entity.Cows;
 import com.futureold.entity.Mooshrooms;
 
-/**
- * 26.3's mooshroom on 1.7.10's (entity/Mooshrooms): its variant in its watcher and its save (Type), its stew effects
- * (stew_effects) and the last bolt that struck it, lightning, the bowl and a brown one fed a flower, a bred calf's
- * variant, a brown one's sheared mushrooms. Its sounds, size, eyes and milking with a bucket are the cow's
- * (MixinEntityCow, entity/Cows).
- */
+/** Mooshroom variant, stew effects, lightning swap, bred calf variant and brown mushroom shearing. */
 @Mixin(EntityMooshroom.class)
 public abstract class MixinEntityMooshroom extends EntityCow implements Mooshrooms.Mooshroom {
 

@@ -18,13 +18,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.google.gson.Gson;
 
-/**
- * 26.3's hoes as the tools they are (ToolMaterial.applyToolProperties with mineable/hoe; MixinItemHoe): their material's
- * enchantability (they take Efficiency, Fortune, Silk Touch, Unbreaking at the table: item/VanillaEnchantments), its
- * speed on the blocks of mineable/hoe (default 1), and 1 durability for each block of some hardness they break. The
- * blocks: the mod's whose tool is hoe (block/ModBlocks) and 1.7.10's in the tag (hoes.json of the generator: leaves,
- * hay, sponge).
- */
+/** Hoes as real tools: enchantability, mining speed on mineable/hoe blocks and durability use. */
 public final class Hoes {
 
     private static final class Data {

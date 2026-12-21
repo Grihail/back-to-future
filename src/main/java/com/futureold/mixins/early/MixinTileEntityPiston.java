@@ -19,11 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.block.BlockObserver;
 import com.futureold.block.BlockSticky;
 
-/**
- * 26.3's PistonMovingBlockEntity for moving slime and honey: a slime block on its way sets the motion of what it
- * touches along its way to a block a tick (moveCollidedEntities' bounce), honey moving sideways carries what stands
- * on it (moveStuckEntities). An observer set down at the end of its way starts its signal (BlockObserver.landed).
- */
+/** Moving slime bounces entities, moving honey carries them, and a landed observer fires. */
 @Mixin(TileEntityPiston.class)
 public abstract class MixinTileEntityPiston extends TileEntity {
 

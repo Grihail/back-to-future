@@ -14,13 +14,7 @@ import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The cauldron of powder snow, as 26.3's LayeredCauldronBlock of Precipitation.SNOW: a level 1 to 3 (the meta), filled
- * by snowfall ({@link Cauldrons#precipitation}) or a powder snow bucket (to the full level); an empty bucket takes the
- * snow of a full one (CauldronInteractions.POWDER_SNOW). A burning entity in the snow puts itself out, and melts the
- * snow into water a level lower (handleEntityOnFireInside). Pointed dripstone does not fill it. Drawn as the lava
- * cauldron, with powder snow.
- */
+/** Powder snow cauldron: levels 1-3, filled by snowfall or a bucket; burning entities melt it and are put out. */
 public class BlockPowderSnowCauldron extends BlockCauldron {
 
     public BlockPowderSnowCauldron() {
@@ -63,10 +57,7 @@ public class BlockPowderSnowCauldron extends BlockCauldron {
         return Cauldrons.fillWithBucket(world, x, y, z, player, held);
     }
 
-    /**
-     * In the snow (LayeredCauldronBlock.entityInside, its FILLED_SHAPES: the cauldron's inside from 4 pixels up to 6
-     * and 3 more a level): a burning entity that may interact there melts a level of it into water, and is put out.
-     */
+    /** A burning entity in the snow melts a level into water and is put out. */
     @Override
     public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity e) {
         int level = level(world.getBlockMetadata(x, y, z));

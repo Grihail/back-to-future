@@ -4,10 +4,7 @@ import java.util.Optional;
 
 import com.futureold.worldgen.annotations.Nullable;
 
-/**
- * Shim of 26.3's {@code BlockEntityType} at generation: a kind of the block entity shims, what
- * {@code getBlockEntity(pos, type)} looks for (the desert pyramid's suspicious sand).
- */
+/** Shim of 26.3's BlockEntityType for generation lookups. */
 public final class BlockEntityType<T extends BlockEntity> {
 
     private final Class<T> type;

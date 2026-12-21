@@ -29,12 +29,7 @@ import com.google.gson.Gson;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Copper that ages, as 26.3's WeatheringCopper: families of 8 stages (unaffected, exposed, weathered, oxidized, then
- * the waxed ones) read from copper.json. A random tick may move an unwaxed block one stage on, faster when the copper
- * around it within 4 blocks is older, never while some is younger. Honeycomb waxes, an axe scrapes a stage or the wax
- * off, lightning cleans the copper it strikes and some around it.
- */
+/** Weathering copper in 8-stage families from copper.json: ages on random ticks, honeycomb waxes, axe scrapes. */
 public final class Copper {
 
     /** 26.3's ChangeOverTimeBlock: the chance a random tick tries to age the block. */
@@ -115,10 +110,7 @@ public final class Copper {
             .withVariant(m, 0) : m;
     }
 
-    /**
-     * 26.3's honeycomb DispenseItemBehavior: unwaxed copper in front of a dispenser is waxed (event 3003, the wax-on
-     * sound, one honeycomb used); else the honeycomb is dropped as an item (26.3: super.execute; its success flag is never set false, so the ordinary sound).
-     */
+    /** Dispenser with honeycomb waxes the copper in front of it, else drops the honeycomb. */
     public static void registerDispenser() {
         net.minecraft.block.BlockDispenser.dispenseBehaviorRegistry.putObject(
             ModItems.stack("honeycomb", 1)
@@ -277,8 +269,7 @@ public final class Copper {
         if (held == null || e == null) {
             return;
         }
-        // ServerPlayerGameMode.useItemOn: what opens by hand (doors, trapdoors, chests) is used first, so the item
-        // works on it only while sneaking
+        // Doors, trapdoors and chests open by hand, so the item works on them only while sneaking
         if (!player.isSneaking() && (block instanceof BlockDoor || block instanceof net.minecraft.block.BlockTrapDoor
             || block instanceof BlockCopperChest)) {
             return;
@@ -315,8 +306,7 @@ public final class Copper {
             FutureOld.proxy.sendClick(event);
             return;
         }
-        // item_used_on_block as 26.3's HoneycombItem and BlockTransformer (the block before, the stack before it is
-        // used), then again as ServerPlayerGameMode after it (the block now)
+        // item_used_on_block trigger: before the change with the old block, then after with the new one
         ItemStack used = held.copy();
         com.futureold.advancement.Triggers
             .itemOnBlock(player, "item_used_on_block", world, event.x, event.y, event.z, used);

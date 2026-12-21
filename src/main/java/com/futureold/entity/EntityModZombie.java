@@ -30,21 +30,7 @@ import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.MonsterGoals;
 import com.futureold.item.ModItems;
 
-/**
- * 26.3's Zombie for the mod's zombies (the husk, EntityHusk): its goals (the attack with raised arms, a spear's
- * charges, walking through villages at night, strolling, looking about; avenging itself with the zombies of its kind,
- * hunting players, villagers and iron golems; breaking doors when it can), its attributes (follow range 35, speed 0.23,
- * attack 3, armor 2, the reinforcements' chance), babies (0.49 by 0.98, half again as fast, 2.5 times the
- * experience, maybe on a chicken), reinforcements on hard, its fire when hitting barehanded while burning, villagers it
- * kills turned into zombie villagers (1.7.10's zombie villagers), drowning into another kind (InWaterTime 600, then
- * DrownedConversionTime 300, shaking), 26.4's freezing into another in powder snow without leather armor on
- * (FreezingTime 140, then FrostbiteConversionTime 300, shaking: the frostbite, EntityFrostbite; the husk and the
- * drowned into a zombie), its spawn equipment and attribute bonuses (leaders), picking up items.
- *
- * <p>
- * It stamps on turtle eggs (ZombieAttackTurtleEggGoal) and hunts baby turtles on land. 1.7.10 has no points of
- * interest (villages are 1.7.10's: MonsterGoals.MoveThroughVillage), no left-handed mobs, and no silent flag.
- */
+/** 26.3 zombie base for the mod's zombies: goals, babies, reinforcements, drowning and freezing conversions. */
 public abstract class EntityModZombie extends EntityModMonster {
 
     /** Attributes.SPAWN_REINFORCEMENTS_CHANCE (1.7.10's zombie's name, 0 to 1). */
@@ -300,10 +286,7 @@ public abstract class EntityModZombie extends EntityModMonster {
     /** Its level event on converting (getConversionSound): the sound, played here. */
     protected abstract void playConversionSound();
 
-    /**
-     * ConversionTracker.doConversion: ConversionParams.single (its equipment kept, entity/Conversion), then the
-     * attributes of a converted zombie (handleAttributes) and its sound.
-     */
+    /** Converts the zombie, keeping its equipment, with converted-zombie attributes and sound. */
     private void doDrownedConversion() {
         EntityLiving to = createDrowned();
         Conversion.single(this, to, true);
@@ -371,11 +354,7 @@ public abstract class EntityModZombie extends EntityModMonster {
 
     // ------------------------------------------------------------------ fighting
 
-    /**
-     * hurtServer: on hard, hurt with a target (or by a living thing), within its reinforcements' chance (and mob
-     * spawning on), one of its kind is called within 7 to 40 (50 tries) where it may spawn, out of 7 of any player,
-     * after its target; each call takes 0.05 off the caller's chance and the called one's.
-     */
+    /** On hard, a hurt zombie may call reinforcements of its kind nearby. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (!super.attackEntityFrom(source, amount)) {
@@ -443,11 +422,7 @@ public abstract class EntityModZombie extends EntityModMonster {
     /** A new one of its kind (getType().create). */
     protected abstract EntityModZombie createSameKind();
 
-    /**
-     * doHurtTarget: Mob's hit (1.7.10's EntityMob: the weapon's damage, enchantments, knockback, fire aspect); a hit
-     * with an empty hand while burning sets the target on fire for 2 s per point of regional difficulty, by a chance
-     * of 0.3 per point.
-     */
+    /** Melee hit; barehanded while burning it may set the target on fire. */
     @Override
     public boolean attackEntityAsMob(Entity target) {
         boolean result = super.attackEntityAsMob(target);
@@ -460,10 +435,7 @@ public abstract class EntityModZombie extends EntityModMonster {
         return result;
     }
 
-    /**
-     * killedEntity: on normal (half the time) and hard, a villager it kills becomes a zombie villager
-     * (EntityZombieVillager.convertVillager).
-     */
+    /** On normal (half the time) and hard, a villager it kills becomes a zombie villager. */
     @Override
     public void onKillEntity(EntityLivingBase entity) {
         super.onKillEntity(entity);
@@ -479,11 +451,7 @@ public abstract class EntityModZombie extends EntityModMonster {
         return random.nextFloat() < 0.05F;
     }
 
-    /**
-     * finalizeSpawn: the follow range's bonus; a chance to pick up items (0.55 times the special multiplier); a baby by
-     * 5% (on a chicken: 5% an unridden one within 5, else 5% a new one); doors by 10% of the multiplier; its spawn
-     * equipment and its enchanting (not when converted); a Halloween head; the attribute bonuses.
-     */
+    /** Spawn setup: loot pickup, baby chance, door breaking, equipment, Halloween head, attribute bonuses. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         Monsters.followRangeBonus(this);
@@ -556,11 +524,7 @@ public abstract class EntityModZombie extends EntityModMonster {
         }
     }
 
-    /**
-     * handleAttributes (of any zombie, 1.7.10's too): the reinforcements' chance (random to 0.1), a knockback
-     * resistance bonus (to 0.05), a follow range bonus (above 1, of the total), and by 5% of the multiplier a leader
-     * (more reinforcements, 1 to 4 times more health, healed unless converted, breaking doors).
-     */
+    /** Random attribute bonuses for any zombie, and a 5%-based chance to be a leader. */
     public static void handleAttributes(EntityLiving mob, float difficultyModifier, SpawnReason reason) {
         Random random = mob.getRNG();
         IAttributeInstance reinforcements = mob.getAttributeMap()

@@ -14,12 +14,7 @@ import com.futureold.compat.Hodgepodge;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
-/**
- * The player's inventory screen as 1.7.10's when Hodgepodge moved the crafting grid (compat/Hodgepodge,
- * MixinContainerPlayerCraftingGrid put its slots back): vanilla's texture under the background, not Hodgepodge's,
- * and the crafting title at vanilla's place. Priority 1100, after Hodgepodge's wrappers of the same calls; its shift
- * of the title is a plain offset, taken back whichever wrapper is outside.
- */
+/** Puts back vanilla's inventory texture and crafting title when Hodgepodge moved the grid; priority 1100. */
 @Mixin(value = GuiInventory.class, priority = 1100)
 public abstract class MixinGuiInventoryCraftingGrid extends InventoryEffectRenderer {
 

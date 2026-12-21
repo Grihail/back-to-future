@@ -17,13 +17,7 @@ import org.lwjgl.opengl.GL12;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockConduit;
 
-/**
- * 26.3's ConduitRenderer: inactive, the shell turning slowly; active, the cage bobbing and turning about a slanted
- * axis, the wind about it twice (the second smaller, turned round; every 66 ticks the first lies another way) and the
- * eye facing the camera, open while it hunts. The wind's texture is 26.3's animation (22 frames of 64 x 32, 3 ticks
- * each), which 1.7.10's atlas cannot hold (its frames are square): its frame is picked by the texture matrix.
- * The item (ConduitSpecialRenderer) is the shell.
- */
+/** Conduit renderer: the shell when inactive; cage, wind and eye when active. */
 public final class ConduitRender extends TileEntitySpecialRenderer {
 
     private static final ResourceLocation SHELL = texture("base");
@@ -123,8 +117,7 @@ public final class ConduitRender extends TileEntitySpecialRenderer {
             GL11.glMatrixMode(GL11.GL_TEXTURE);
             GL11.glPopMatrix();
             GL11.glMatrixMode(GL11.GL_MODELVIEW);
-            // the eye: the camera's orientation (rotationYXZ(pi - yaw, -pitch, 0)), then rotationZ(pi).rotateY(pi),
-            // half a turn about X
+            // the eye faces the camera
             GL11.glPushMatrix();
             GL11.glTranslatef(0.5F, 0.3F + hh * 0.2F, 0.5F);
             GL11.glScalef(0.5F, 0.5F, 0.5F);
@@ -140,11 +133,7 @@ public final class ConduitRender extends TileEntitySpecialRenderer {
         GL11.glPopMatrix();
     }
 
-    /**
-     * The item: the shell (ConduitSpecialRenderer) about the middle of 1.7.10's block, in conduit.json's sizes made
-     * relative to a block's (gui 1.0 for 0.625, ground 0.5 for 0.25, third person 0.5 for 0.375, first person 0.8 for
-     * 0.4), as 1.7.10 draws blocks at a block's.
-     */
+    /** The conduit item: its shell, scaled to a block. */
     public static final class ItemShell implements IItemRenderer {
 
         @Override

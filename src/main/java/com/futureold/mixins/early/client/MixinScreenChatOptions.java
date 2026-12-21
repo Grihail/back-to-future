@@ -18,12 +18,7 @@ import com.futureold.ModConfig;
 import com.futureold.client.menu.ChatOptions26;
 import com.futureold.client.menu.Screen26Host;
 
-/**
- * 26.4's screen of the chat settings over 1.7.10's (client/menu/ChatOptions26, from the end of initGui, before Forge's
- * InitGuiEvent.Post, so other mods still add their buttons to this screen, and the list takes them); its own buttons'
- * presses go to it, other mods' to 1.7.10's actionPerformed; drawScreen draws 26.4's background, list and title under
- * the buttons. With 1.7.10's interface (ModConfig.modernInterface false) none of that.
- */
+/** 26.4 chat settings screen over 1.7.10's, unless modernInterface is off. */
 @Mixin(ScreenChatOptions.class)
 public abstract class MixinScreenChatOptions extends GuiScreen {
 

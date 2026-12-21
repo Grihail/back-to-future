@@ -17,11 +17,7 @@ import com.google.gson.Gson;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The 26.3 models of blocks 1.7.10 cannot draw (trapdoors, azaleas, the spore blossom), baked into quads by
- * tools/blocks/generate.py (models.json): per block id and meta, quads of [sprite, cull face, shade face, then four
- * vertices x, y, z (0..1), u, v (0..16)]. Drawn by the client's model renderer.
- */
+/** Baked 26.3 block models (quads from models.json) for blocks 1.7.10 cannot draw. */
 public final class BakedModels {
 
     /** Render type of the client's model renderer (set by the client). */
@@ -35,10 +31,7 @@ public final class BakedModels {
     }
 
     /** A block moved off the middle of its place, as 26.3's OffsetType.XZ (bamboo). */
-    /**
-     * A block drawn from parts of its model chosen by its tile (more states than a meta holds: shelves, the chiseled
-     * bookshelf). The renderer reads the tile, as vanilla's flower pot does.
-     */
+    /** A block whose model parts are picked by its tile. */
     public interface Keyed {
 
         /** The keys of the parts to draw at a place. */
@@ -67,10 +60,7 @@ public final class BakedModels {
         float[][] quads;
     }
 
-    /**
-     * A part of a multipart shape (panes, bars): drawn when the connections (north 1, east 2, south 4, west 8) masked
-     * by {@code mask} equal {@code value}; its quads' sprites are slots (0 the pane or bars, 1 the edge).
-     */
+    /** A multipart shape part, drawn when the masked connections equal the value. */
     public static final class Part {
 
         public final int mask;
@@ -161,10 +151,7 @@ public final class BakedModels {
         return q == null ? new float[0][] : q;
     }
 
-    /**
-     * Registers the sprites of the baked models; blocks call it from registerBlockIcons (the atlas gives back the
-     * sprite already registered under a name, so calling it again is cheap).
-     */
+    /** Registers the baked models' sprites; safe to call again. */
     @SideOnly(Side.CLIENT)
     public static void registerIcons(IIconRegister register) {
         List<String> sprites = file().sprites;

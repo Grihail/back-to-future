@@ -11,10 +11,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * A full block drawn from its 26.3 model with holes in it (mangrove roots): solid to walk on, seen through, the faces
- * between two of them left out as 26.3's skipRendering.
- */
+/** Full block drawn from a 26.3 model with holes (mangrove roots); faces between two of them are skipped. */
 public class BlockModelCube extends Block implements BakedModels.Holder {
 
     private final String name;

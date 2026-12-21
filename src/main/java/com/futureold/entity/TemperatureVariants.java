@@ -9,13 +9,7 @@ import com.futureold.advancement.Biomes26;
 import com.futureold.entity.spawn.BiomeSpawns26;
 import com.futureold.worldgen.platform.LegacyBiome;
 
-/**
- * 26.3's TemperatureVariants spawn conditions (frogs, farm animals): a warm variant in its biome tag, a cold one in its
- * tag, else the temperate fallback, by the biome at the mob's block (SpawnContext.create: a world "Default (26.3)"'s
- * caves are biomes of their own). The biome by its 26.3 name (Biomes26): 1.7.10's, 26.3's of that world and another
- * mod's named as one of 26.3; another mod's of a name 26.3 has not in either tag, by its type: jungles, savannas, the
- * Nether, mesas, hot sandy ones warm; snowy ones and the End cold.
- */
+/** Picks a warm, cold or temperate variant from the biome at the mob. */
 public final class TemperatureVariants {
 
     public static final int TEMPERATE = 0;

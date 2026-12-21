@@ -4,9 +4,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
-/**
- * The age of the head of a growing plant (26.3 cave vines and kelp: {@code age}, 0..25), which does not fit the meta.
- */
+/** Age of a growing plant's head (cave vines, kelp, 0..25), too large for meta. */
 public class TileAge extends TileEntity {
 
     public int age;

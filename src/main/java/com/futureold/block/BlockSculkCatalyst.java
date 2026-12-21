@@ -24,14 +24,7 @@ import com.futureold.content.Spec;
 
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
-/**
- * The sculk catalyst, as 26.3's: a creature dying within 8 blocks that would drop experience gives it that much
- * charge instead; it blooms (its sound, a soul rising) and its spreader (26.3's SculkSpreader at the catalyst's
- * levels) carries the charge over the ground from where the creature died: veins grow over the faces of what sculk
- * can take (sculk_replaceable), a vein turns the block it lies on into sculk for a charge, and charged sculk now and
- * then grows a sensor (a shrieker 1 time in 11, never summoning) where no more than two are near and not within 4
- * blocks of where it started. A cube in all else (meta 1: blooming).
- */
+/** Sculk catalyst: absorbs XP of nearby deaths and spreads sculk, veins and sometimes sensors from there. */
 public class BlockSculkCatalyst extends Block implements BakedModels.Holder, ITileEntityProvider {
 
     /** 26.3's catalyst spreader: growth cost, no-growth radius, charge decay, additional decay, cursors. */

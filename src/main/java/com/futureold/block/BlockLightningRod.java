@@ -15,12 +15,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.content.Spec;
 
-/**
- * The lightning rod, as 26.3's LightningRodBlock, and its copper family's aging, wax and scraping (Copper): it points
- * out of the face it is put against (meta: 1.7.10's sides | 8 powered). The thunderstorm's lightning strikes the
- * nearest rod within 128 blocks that is the top of its column; struck, it gives 15 (strongly to its block) for 8
- * ticks.
- */
+/** Lightning rod: draws lightning within 128 blocks and gives a signal of 15 for 8 ticks. */
 public class BlockLightningRod extends Block implements BakedModels.Holder, ITileEntityProvider, Pistons.Movable {
 
     static final int POWERED = 8;
@@ -164,10 +159,7 @@ public class BlockLightningRod extends Block implements BakedModels.Holder, ITil
         return te != null && te.receiveClientEvent(id, data);
     }
 
-    /**
-     * 26.3's findLightningRod: of the loaded rods within 128 blocks of a lightning (a sphere), the nearest one that is
-     * the top of its column; the lightning then strikes the place above it. Null: none.
-     */
+    /** The nearest loaded rod within 128 blocks that tops its column, or null. */
     public static EntityLightningBolt redirect(World world, double x, double y, double z) {
         Tile best = null;
         double dist = RANGE * RANGE;

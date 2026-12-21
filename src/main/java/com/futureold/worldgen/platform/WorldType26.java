@@ -11,23 +11,12 @@ import io.github.extendedheight.api.IBiomeAtProvider;
 import io.github.extendedheight.api.IVoidEffectsProvider;
 import io.github.extendedheight.api.VoidEffects;
 
-/**
- * The world type with 26.3's generator, as 26.3 names its default preset ("Default"), with the version it is from:
- * "Default (26.3)" (the name is the language files', tools/blocks/generate.py). Its overworld is 26.3's height, −64…319
- * (dimension_type overworld). Made only with ExtendedHeight ({@link WorldTypes26}; without it {@link NormalType26}); the world creation screen shows it
- * first (mixins/early/client/MixinGuiCreateWorld). Its biomes are 26.3's ({@link LegacyBiome}) at a point
- * ({@link Biomes3D}), what the player sees and the mod reads; to other mods its chunks and its chunk manager
- * ({@link WorldChunkManager26}) give their vanilla pairs ({@link VanillaBiomes}).
- */
+/** World type "Default (26.3)" with 26.3's generator and height -64..319; needs ExtendedHeight. */
 public final class WorldType26 extends WorldType implements IVoidEffectsProvider, IBiomeAtProvider {
 
     /** 26.3's overworld: min_y and height of dimension_type/overworld.json. */
     public static final int MIN_Y = -64, MAX_Y = 319;
-    /**
-     * Where a new world keeps its overworld: 26.3's 384 blocks from 0 (Height.shift: 64 above 26.3's y), so that other
-     * mods and vanilla see it from 0, its bedrock at 0, as a vanilla world (docs/world-compat.md). A world made at
-     * −64…319 before keeps that (its range is in its level.dat): its shift is 0.
-     */
+    /** Stored overworld range: from 0, 64 above 26.3's y, so it looks vanilla to other mods. */
     public static final int STORED_MIN_Y = 0, STORED_MAX_Y = MAX_Y - MIN_Y;
 
     private WorldType26() {
@@ -70,11 +59,7 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
         return generator(world, Terrain26.Dimension.OVERWORLD);
     }
 
-    /**
-     * The bottom as 26.3's: the sky and fog darken over the last 32 blocks above the world's bottom and are black under
-     * it (26.3's clear colour scale 1/32 from min_y: ExtendedHeight's fog from minY), and the void's particles are only
-     * under the bedrock, below min_y (ExtendedHeight puts them below particleBaseY + 8), not in the deepslate.
-     */
+    /** Sky darkens over the last 32 blocks above the bottom, and void particles only below it. */
     private static final VoidEffects VOID = VoidEffects.of(true, MIN_Y - 8, 0.5F),
         VOID_SHIFTED = VoidEffects.of(true, STORED_MIN_Y - 8, 0.5F);
 
@@ -101,10 +86,7 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
         return Biomes3D.at(world, x, y, z);
     }
 
-    /**
-     * 26.3's overworld: attribute visual/cloud_height of dimension_type/overworld.json, in 26.3's y: the world's clouds
-     * are drawn Height.shift higher (mixins/early/client/MixinWorldProviderClouds).
-     */
+    /** Cloud height of 26.3's overworld, in 26.3's y. */
     @Override
     public float getCloudHeight() {
         return 192.33F;

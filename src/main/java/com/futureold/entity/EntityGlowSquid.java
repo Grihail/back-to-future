@@ -11,15 +11,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's GlowSquid: a squid (1.7.10's, as entity/Squids makes it: all of 26.3's Squid) with its own sounds, glow ink
- * (glow_squid_ink) and loot (glow ink sacs). It glows: drawn lit by a block light of 15, which a hurt takes away for 5
- * s (DarkTicksRemaining: none while over 10, then growing back to 15), giving off glow particles all the time. It
- * spawns 33 under the sea's level or lower, in water in total darkness (Squids.canSpawnHere); 26.3 has it in the
- * caves of most of the overworld (BiomeDefaultFeatures.caveSpawns: weight 10, 4 to 6), not made.
- * <p>
- * 1.7.10's ways: the light it is drawn by is its getBrightnessForRender (GlowSquidRenderer.getBlockLightLevel).
- */
+/** Glow squid: a squid that glows, dims when hurt, with its own ink and loot. */
 public class EntityGlowSquid extends EntitySquid {
 
     /** DATA_DARK_TICKS_REMAINING (the squid's 16 and 17: Squids). */
@@ -76,10 +68,7 @@ public class EntityGlowSquid extends EntitySquid {
         return hurt;
     }
 
-    /**
-     * GlowSquidRenderer.getBlockLightLevel: clampedLerp(1 - dark / 10, 0, 15) as the block light, the place's when that
-     * is more (unless it is 15).
-     */
+    /** Render brightness from the dark ticks, or the place's light if brighter. */
     @Override
     @SideOnly(Side.CLIENT)
     public int getBrightnessForRender(float partial) {

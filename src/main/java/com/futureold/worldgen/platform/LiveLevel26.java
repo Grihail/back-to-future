@@ -38,25 +38,7 @@ import com.futureold.worldgen.world.level.material.Fluid;
 import com.futureold.worldgen.world.level.material.FluidState;
 import com.futureold.worldgen.world.ticks.LevelTickAccess;
 
-/**
- * 26.3's ServerLevel to what /place puts into a loaded world (command/PlaceCommand, {@link Place26}): a feature, a
- * jigsaw, a structure, a template, written by 26.3's code into columns of 26.3 states read from the world's chunks
- * when first touched (a chunk not loaded is loaded, as ServerLevel.getChunk loads it; {@link LegacyStates#state}, a
- * block the table has not is stone or, if replaceable, air), then put into the world by {@link #commit}.
- * <p>
- * The commit, in the order the blocks were first written: each that differs from the world's goes in with setBlock
- * flag 2 (to the clients; the world makes its tile entity and relights it, also a block lit by its meta), water in a
- * block that holds it (waterlog/Waterlog). Then the neighbours of those written with flag 1 (26.3's UPDATE_NEIGHBORS)
- * or told by the code (a template's updateNeighborsAt) are told, all at once: the order of a column is not the
- * placement's, and a torch told before its wall is in would drop. The ticks asked for are scheduled; a still fluid that
- * can flow flows (26.3's LiquidBlock.onPlace ticks every fluid placed; 1.7.10's still water would wait for a
- * neighbour). The data generation wrote into block entities (a chest's loot, a spawner's mob, a template's data) goes
- * into the world's tile entities ({@link BlockEntities26#applyLive}), the mobs into the world ({@link Entities26}).
- * <p>
- * A cubic world of ExtendedHeight is read 256 blocks above and below the place (its columns have no bottom).
- * <p>
- * Its positions are 26.3's: a world kept above 26.3's y (Height.shift) is read and written that much higher.
- */
+/** A 26.3 level over a loaded world for /place; changes go in by commit. */
 public final class LiveLevel26 implements WorldGenLevel {
 
     private static final int CUBIC_WINDOW = 256;
@@ -417,10 +399,7 @@ public final class LiveLevel26 implements WorldGenLevel {
 
     // ---- fluids ----
 
-    /**
-     * A still fluid of the world (the world's y) that can flow becomes a flowing one with its tick (BlockStaticLiquid.setNotStationary):
-     * a generated chunk's post processing ({@link ChunkProvider26}), 26.3's fluid tick of a placed one.
-     */
+    /** Turns a still fluid that can flow into a flowing one with its tick. */
     static void wake(World world, int x, int y, int z) {
         net.minecraft.block.Block b = world.getBlock(x, y, z);
         if ((b == net.minecraft.init.Blocks.water || b == net.minecraft.init.Blocks.lava) && canFlow(world, x, y, z, b)) {
@@ -431,10 +410,7 @@ public final class LiveLevel26 implements WorldGenLevel {
         }
     }
 
-    /**
-     * Whether a fluid's tick would change something: below or beside it a block it flows into (not one that stops it,
-     * nor its own source), its own fluid lower than a source, or the other fluid (they meet).
-     */
+    /** True if a fluid's tick would change something here. */
     private static boolean canFlow(World world, int x, int y, int z, net.minecraft.block.Block fluid) {
         net.minecraft.block.material.Material own = fluid.getMaterial();
         int[][] sides = { { 0, -1, 0 }, { 1, 0, 0 }, { -1, 0, 0 }, { 0, 0, 1 }, { 0, 0, -1 } };

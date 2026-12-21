@@ -17,12 +17,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 
-/**
- * Vanilla's item frame lying on a floor or under a ceiling, as 26.3's frames may (1.7.10's hang on walls only). It is
- * vanilla's frame in all else (the item, its turns, the drops); its tile is the block it lies on, its turn the way the
- * placer looked (south, west, north, east), the top of the item pointing there. A glow one (glow: the glow item
- * frame's item, entity/EntityGlowItemFrame) is the glow item frame lying so.
- */
+/** Vanilla's item frame lying on a floor or under a ceiling, turned the way the placer looked. */
 public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditionalSpawnData {
 
     /** Under a ceiling (else on a floor). */
@@ -66,9 +61,7 @@ public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditiona
         setPosition(this.field_146063_b + 0.5D, face + (this.ceiling ? -t : t), this.field_146062_d + 0.5D);
     }
 
-    /**
-     * Its box is the frame's, wherever the position comes from (the server's updates reset it to the entity's size).
-     */
+    /** Its box is the frame's, whatever position update came in. */
     @Override
     public void setPosition(double x, double y, double z) {
         super.setPosition(x, y, z);
@@ -201,10 +194,7 @@ public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditiona
         }
     }
 
-    /**
-     * A frame put on the top (face 1) or the bottom (0) of a block, its turn the way the player looks; the server
-     * spawns it. Whether it can be.
-     */
+    /** Places a frame on the top or bottom of a block, turned the way the player looks; whether it could. */
     public static boolean placeFlat(ItemStack held, EntityPlayer player, World world, int x, int y, int z, int face,
         boolean glow) {
         int turn = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;

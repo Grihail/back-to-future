@@ -28,20 +28,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's vex: a small flying monster, 0.4 by 0.8 (eyes at 0.51875), health 14, attack 4, 3 experience (and Mob's 1 to
- * 3 for its sword), fire immune, not undead. It goes through blocks (noPhysics in its own tick: no collisions, no
- * suffocation, no pushing), without gravity; its move control flies it straight at what it wants
- * ({@link VexMoveControl}). Its goals as 26.3's: floats, charges its target (one time in 4 when it flies nowhere and
- * the target is farther than 2: at its eyes, glowing, with the charge's sound; touching it, it hits), flies about
- * where it was bound (within 7 sideways and 5 up and down, to an air block), looks at players within 3 and mobs within
- * 8; it answers what hurt it but raiders (1.7.10's witch too), calling the vexes near on it, takes its owner's target
- * and targets players. An evoker's vex lives 30 to 119 s, then loses 1 health a second (starving). It spawns with an
- * iron sword it never drops (enchanted as Mob's spawn equipment); 1.7.10's iron sword hits for 6 more, 26.3's for 5.
- * The clients draw it full bright (its block light 15) and translucent.
- * <p>
- * Its owner ("owner"), bound place ("bound_pos") and life ("life_ticks", only when limited) are saved as 26.3's.
- */
+/** Vex: a small flying monster that passes through blocks, charges its target and starves after its time. */
 public class EntityVex extends EntityModMonster {
 
     public static final float FLAP_DEGREES_PER_TICK = 45.836624F;
@@ -158,10 +145,7 @@ public class EntityVex extends EntityModMonster {
 
     // ------------------------------------------------------------------ ticks and moving
 
-    /**
-     * tick: through blocks while it ticks (1.7.10's noClip), without gravity; past its life, 1 starving damage a
-     * second.
-     */
+    /** Passes through blocks without gravity; past its life it starves. */
     @Override
     public void onUpdate() {
         this.noClip = true;
@@ -188,12 +172,7 @@ public class EntityVex extends EntityModMonster {
         }
     }
 
-    /**
-     * LivingEntity.travel without gravity (Monster's): in water 0.02 of input and 0.8 of the motion kept, in lava 0.5;
-     * in the air the input at its flying speed (on the ground its walking one), 0.91 of the motion kept sideways (times
-     * the block's slipperiness on the ground) and 0.98 up and down. Only the server moves it; the clients follow its
-     * positions. 1.7.10 has no fluid heights: lava keeps 0.5 of each, as 26.3's deep lava.
-     */
+    /** Moves without gravity, slowed in water and lava; only the server moves it. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -343,10 +322,7 @@ public class EntityVex extends EntityModMonster {
 
     // ------------------------------------------------------------------ AI
 
-    /**
-     * VexMoveControl: toward what it wants, its motion growing by 0.05 times the speed along the way a tick, until it
-     * is nearer than its box's size (then half its motion, waiting); it faces its motion, or its target.
-     */
+    /** Flies straight toward its target place and faces its motion or target. */
     static final class VexMoveControl extends MoveControl {
 
         private final EntityVex vex;
@@ -391,10 +367,7 @@ public class EntityVex extends EntityModMonster {
         }
     }
 
-    /**
-     * VexChargeAttackGoal: with a living target farther than 2, flying nowhere, one time in 4: it flies at its eyes,
-     * charging, with the charge's sound; each tick touching it, it hits it (and charges no more), within 3 it aims anew.
-     */
+    /** Now and then charges at a distant target and hits it on touch. */
     static final class ChargeAttack extends Goal {
 
         private final EntityVex vex;
@@ -457,10 +430,7 @@ public class EntityVex extends EntityModMonster {
         }
     }
 
-    /**
-     * VexRandomMoveGoal: flying nowhere, one time in 4: of three tries about its bound place (or where it is), the
-     * first air block within 7 sideways and 5 up and down, at 0.25 (looking there without a target).
-     */
+    /** Now and then flies to a random air block near its bound place. */
     static final class RandomMove extends Goal {
 
         private final EntityVex vex;
@@ -506,10 +476,7 @@ public class EntityVex extends EntityModMonster {
         }
     }
 
-    /**
-     * VexCopyOwnerTargetGoal: its owner's target (a mob's), when it may go for it (unseen, invisible or not, at any
-     * distance, within its home).
-     */
+    /** Takes its owner's target. */
     static final class CopyOwnerTarget extends Goals.TargetGoal {
 
         private final EntityVex vex;

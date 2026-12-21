@@ -21,12 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.entity.Chickens;
 import com.futureold.entity.ai.TemptAny;
 
-/**
- * 26.3's chicken on 1.7.10's (entity/Chickens): its variant and sound variant in its watcher and its save, its size,
- * tempted and bred by chicken_food, the egg of its variant, its sounds, its loot, a bred chick's variant, a jockey's
- * despawning (removeWhenFarAway: a jockey, ridden or not). Its eyes and baby size: MixinEntityLivingBase and
- * MixinEntityAgeable; its variant on spawning: MixinEntityLiving.
- */
+/** 26.3 chicken on vanilla's: variants, sounds, food, size and eggs. */
 @Mixin(EntityChicken.class)
 public abstract class MixinEntityChicken {
 

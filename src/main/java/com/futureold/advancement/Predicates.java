@@ -44,14 +44,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.grihail.modernposes.api.ModernHands;
 
-/**
- * 26.3's predicates over 1.7.10's world, in the generator's form (tools/blocks/advancements.py): items
- * (ItemPredicate), entities (EntityPredicate and the loot conditions around it: all, any, not), locations
- * (LocationPredicate), blocks (BlockPredicate and the block conditions location_check, match_tool, match_block), damage
- * (DamagePredicate, DamageSourcePredicate), effects (MobEffectsPredicate) and ranges (MinMaxBounds). An entity's
- * predicate is tested from an origin, as 26.3's loot context's (the player of the trigger): its distance is from
- * there.
- */
+/** 26.3's advancement predicates (items, entities, locations, blocks, damage, effects) over the 1.7.10 world. */
 public final class Predicates {
 
     /** How many blocks each lightning bolt set on fire (LightningBolt.blocksSetOnFire), for lightning_strike. */
@@ -121,10 +114,7 @@ public final class Predicates {
         return !p.has("ominous_banner") || OminousBanner.matches(s);
     }
 
-    /**
-     * The item is one of the references; a worn tool or armor too (its damage is its durability, not a variant: the
-     * references name the item undamaged).
-     */
+    /** Whether the item is one of the references, ignoring the damage of tools and armor. */
     static boolean isAny(List<String> refs, ItemStack s) {
         if (Refs.matchesAny(refs, s)) {
             return true;
@@ -206,10 +196,7 @@ public final class Predicates {
         }
     }
 
-    /**
-     * An entity condition: the loot conditions (all, any, not) around entity predicates, tested from an origin (the
-     * player's place). A missing entity matches no predicate.
-     */
+    /** An entity condition (all, any, not around entity predicates), tested from the player's place. */
     public static boolean entity(JsonObject c, Entity e, double ox, double oy, double oz) {
         if (c == null) {
             return true;
@@ -381,10 +368,7 @@ public final class Predicates {
         }
     }
 
-    /**
-     * PlayerPredicate's looking_at: the entity the player's look hits first within 100 blocks
-     * (ProjectileUtil.getEntityHitResult, by each entity's box grown by its pick radius), if the player can see it.
-     */
+    /** The entity the player looks at within 100 blocks, if the player can see it. */
     static Entity lookingAt(EntityPlayer player) {
         Vec3 eye = Vec3.createVectorHelper(player.posX, player.boundingBox.minY + player.getEyeHeight(), player.posZ);
         Vec3 look = player.getLook(1.0F);
@@ -474,10 +458,7 @@ public final class Predicates {
         }
     }
 
-    /**
-     * BlockPredicate: the block's 26.3 name and its state (item/DebugStates by its meta), and what the world keeps
-     * of the state elsewhere: waterlogged (waterlog/Waterlog), a vault's ominous (its tile).
-     */
+    /** BlockPredicate: the block's 26.3 name and state, including waterlogging and an ominous vault. */
     public static boolean block(JsonObject p, World w, int x, int y, int z) {
         if (p == null) {
             return true;
@@ -519,10 +500,7 @@ public final class Predicates {
         return true;
     }
 
-    /**
-     * A block condition (location_check with its offset, match_tool, match_block, and all, any, not of them) at a
-     * block, with the tool used.
-     */
+    /** A block condition (location_check, match_tool, match_block and their all/any/not) at a block. */
     public static boolean blockCondition(JsonObject c, World w, int x, int y, int z, ItemStack tool) {
         if (c == null) {
             return true;

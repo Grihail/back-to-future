@@ -4,13 +4,7 @@ import net.minecraft.client.renderer.texture.TextureUtil;
 
 import com.futureold.compat.angelica.PaddedSprites;
 
-/**
- * 26.4's interpolated texture animations ("interpolate" of a .mcmeta's animation: sculk, magma, prismarine, the
- * command blocks...), which 1.7.10 does not know: between two frames every tick draws their mix
- * (SpriteContents.AnimationState.drawToAtlas, animate_sprite_interpolate.fsh), each mipmap level its own. The key is
- * read by MixinAnimationMetadataSectionSerializer and the mix drawn by MixinTextureAtlasSprite, for resource packs too.
- * With Angelica's NotFine features on, such a sprite is its InterpolatedIcon, which does the same itself.
- */
+/** Smooth texture animations ("interpolate" in .mcmeta): each tick draws a blend of two frames. */
 public final class SmoothSprites {
 
     /** On AnimationMetadataSection: its frames are interpolated. */

@@ -13,10 +13,7 @@ import com.futureold.block.Jukebox;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.4's JukeboxScreen: in a chest over a jukebox the tooltip of the disc that plays next ends with "Playing Next"
- * (white: the line has no style). The slot is known by its very stack, which 1.7.10's screen and NEI both ask.
- */
+/** Adds "Playing Next" to the tooltip of the disc that plays next in a jukebox chest. */
 public final class JukeboxTooltip {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

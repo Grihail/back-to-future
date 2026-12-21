@@ -49,33 +49,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's Allay (with AllayAi): 0.35 by 0.6, eyes at 0.36, health 20, speed and flying speed 0.1, attack 2; it flies
- * (FlyingMoveControl turning 20 degrees a tick, hovering; FlyingPathNavigation, no doors, floats, paths of 48;
- * travelFlying: no gravity, slowed 0.8 in water, 0.5 in lava, 0.91 in air), heals 1 every 10 ticks, never despawns,
- * takes no fall damage (fall_damage_immune) and makes no steps. Its brain: it swims up (0.8), panics when hurt (2.5
- * times as fast), goes for items it wants within 32 (1.75), brings what it carries (2.25) to its note block - the one
- * it heard last, for 600 ticks after its last note, within 1024 - else to its player within 64 (survival or creative),
- * throwing one at a time from within 3 of its eyes (then 60 ticks before it picks up again), keeps within 16 of them
- * when it sees nothing it wants, looks at anyone within 6 now and then and strolls in the air, walks to what it looks
- * at or rests. It wants items like the one it holds (the same item, potions of the same contents) while its one slot
- * has room and mobGriefing is on, picking up those within 1 about. A player gives it an item (one of what he holds:
- * it likes him then), and takes it back with an empty hand (what it carries thrown out where it is, the liking
- * forgotten; given to him as Player.addItem, which loses what does not fit). Its player cannot hurt it. It hears note
- * blocks (allay_can_listen: note_block_play) within 16 through anything but wool, the vibration on its way a tick a
- * block (its particle); dances to a jukebox playing within 10 (JUKEBOX_PLAY) until it stops, the allay is 10 from it,
- * the block is gone, or it panics; dancing, an amethyst shard (duplicates_allays) makes another allay where it is,
- * both resting 6000 ticks (hearts, the amethyst chime). It drops what it holds and carries, nothing else.
- * <p>
- * 1.7.10's ways: the inventory is one stack of its own ({@link #getInventory}), saved as "Inventory"; the dancing and
- * whether it can duplicate are bytes of the DataWatcher; the vibration's particle goes to where its eyes were when it
- * set out (26.3's follows it). 26.3's items are 1.7.10's items with their damage when they have subtypes (wool
- * colors, potions), so the same item means that. Its vibration listener and the jukebox's are a set of the allays of
- * each world, told by the note block (Vibrations.onNote) and the jukebox (block/Jukebox). The advancements of a
- * delivery have no place here. It counts in the creatures' limit (MobCategory.CREATURE). Natural spawns: none in the
- * mod (26.3's pillager outposts and woodland mansions put them in cages: the outposts of the
- * world "Default (26.3)", worldgen/platform/Entities26).
- */
+/** The allay: flies, collects items like the one it holds and brings them to its player or note block. */
 public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sensor.ItemWanter {
 
     public static final float EYE_HEIGHT = 0.36F;
@@ -121,10 +95,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
     private ItemStack inventory;
     private long duplicationCooldown = 0L;
     private int[] jukeboxPos;
-    /**
-     * Mob.aiStep's looting is its own (26.3's reach), not 1.7.10's: canPickUpLoot is false between the move's end and
-     * the end of 1.7.10's onLivingUpdate (its looting), but not while the AI runs.
-     */
+    /** While set (move end to the end of onLivingUpdate) canPickUpLoot is false, so 1.7.10 does not loot. */
     private boolean vanillaLooting;
 
     // VibrationSystem.Data: the candidate of this tick (VibrationSelector) and the one on its way
@@ -353,10 +324,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
         return Optional.empty();
     }
 
-    /**
-     * throwItem: one of what it carries, toward 1 over the place (0.2, 0.3 and 0.2 fast, from 0.2 under its eyes); now
-     * and then (a tick of 7, 0.9) its sound at a pitch of the list.
-     */
+    /** Throws one carried item toward the target, now and then with its sound. */
     private static void throwItem(World level, EntityAllay thrower, Vec3 targetPos) {
         ItemStack item = thrower.removeItem(1);
         if (item != null) {
@@ -452,8 +420,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
     /** aiStep: 1.7.10's then 26.3's looting; healing 1 each 10 ticks; the dance's end; the duplication cooldown. */
     @Override
     public void onLivingUpdate() {
-        // 1.7.10's looting comes after the AI and the move (EntityLiving.onLivingUpdate): off from the move's end
-        // (moveEntityWithHeading) to here, not while the brain asks canPickUpLoot
+        // 1.7.10's looting runs after the AI and the move; it stays off from the move's end to here
         this.vanillaLooting = false;
         super.onLivingUpdate();
         this.vanillaLooting = false;
@@ -472,10 +439,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
 
     // ------------------------------------------------------------------ flying (travelFlying)
 
-    /**
-     * travel: travelFlying at its speed (its move control's), only on the server; the client's walk animation by its
-     * moving sideways (calculateEntityAnimation(false): no omnidirectional air mover), stopped when riding.
-     */
+    /** Flies at its move control's speed on the server only; the client animates the walk. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -570,10 +534,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
             && allayConsidersItemEqual(itemInHand, itemStack);
     }
 
-    /**
-     * allayConsidersItemEqual: the same item (isSameItem: 1.7.10's damage of an item with subtypes is 26.3's item) and
-     * no other potion (a potion's damage, its custom effects).
-     */
+    /** Same item and, for potions, the same effects. */
     private static boolean allayConsidersItemEqual(ItemStack item1, ItemStack item2) {
         if (item1.getItem() != item2.getItem()
             || item1.getHasSubtypes() && item1.getItemDamage() != item2.getItemDamage()) {
@@ -637,10 +598,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
         return all;
     }
 
-    /**
-     * Mob.aiStep's looting (server, able to pick up, mobGriefing on): each item within 1 about (its pickup reach) with
-     * no pickup delay that it wants, by InventoryCarrier.pickUpItem.
-     */
+    /** Picks up wanted items within 1 block. */
     @SuppressWarnings("unchecked")
     private void pickUpLoot() {
         if (this.worldObj.isRemote || !canPickUpLoot()
@@ -678,11 +636,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * mobInteract: dancing, an amethyst shard (duplicates_allays) makes another; an empty hand of its own takes one of
-     * the player's item (it likes him); a full one, the player's empty hand takes it back. A named name tag names it
-     * (Mob.checkAndHandleImportantInteractions); leads are 1.7.10's interactFirst's.
-     */
+    /** Duplicates with an amethyst shard while dancing, takes or returns the player's item. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack interactionItem = player.getCurrentEquippedItem();
@@ -892,10 +846,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
         return dx * dx + dy * dy + dz * dz;
     }
 
-    /**
-     * VibrationSystem.Listener.handleGameEvent: within 16 of its eyes, none on its way, one it may hear (no note block
-     * of its own, or that one within 1024), no wool between; the nearest of a tick is its candidate (VibrationSelector).
-     */
+    /** Hears a note block within 16 blocks with no wool in between; the nearest one wins. */
     private void offerVibration(int x, int y, int z) {
         double sx = x + 0.5D;
         double sy = y + 0.5D;
@@ -929,10 +880,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
         return isCloseEnough(globalPos) && globalPos[1] == x && globalPos[2] == y && globalPos[3] == z;
     }
 
-    /**
-     * VibrationSystem.Ticker: the candidate sets out a tick after it was heard (a tick a block, its particle), arrives
-     * and is heard (onReceiveVibration: hearNoteblock).
-     */
+    /** Sends the heard vibration on its way and receives it on arrival. */
     private void tickVibration() {
         long now = this.worldObj.getTotalWorldTime();
         if (this.currentVibrationPos == null && this.candidatePos != null && this.candidateTick < now) {

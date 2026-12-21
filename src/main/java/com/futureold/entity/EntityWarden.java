@@ -38,19 +38,7 @@ import com.futureold.entity.ai.brain.Sensor;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Warden: 0.9 by 2.9 (1 high while digging or coming up), health 500, speed 0.3, no knockback, a hit of 30
- * (scaled by difficulty) with a knockback of 1.5 that takes down a shield for 5 s, follow range 24, 5 experience,
- * fire-proof, never despawning, gone in peaceful. Its brain (WardenAi): it comes up out of the ground (emerging), digs
- * back in after a minute with nothing to do, sniffs out what is about, goes to see what it heard, roars at what made it
- * angry and fights it (sonic boom, melee). It hears vibrations within 16 (VibrationSystem: the nearest of a tick, a
- * tick a block on its way; not its own kind's, nor what it may not target; projectiles anger it at their shooter); its
- * anger (AngerManagement) rises with what it hears, touches, sniffs and what hurts it. Every 6 s it gives darkness to
- * the players within 20. Its heart beats faster the angrier it is (the client's beat and sound).
- * <p>
- * 1.7.10's ways: its pose is synced data (26.3's Pose); its step sound comes a step (1.7.10's), not every 0.55; the
- * vibration it is about to get is not saved.
- */
+/** Warden: blind, hears vibrations, gets angry, roars, sonic booms and melees. */
 public class EntityWarden extends EntityCreature implements AiMob, BrainMob, IMob, Behaviors.MeleeMob {
 
     /** Pose: standing, emerging, digging, roaring, sniffing. */
@@ -394,10 +382,7 @@ public class EntityWarden extends EntityCreature implements AiMob, BrainMob, IMo
         WardenAi.SonicBoom.setCooldown(this, 200);
     }
 
-    /**
-     * canTargetEntity: a living thing of its world, not a creative player, not of its team, not an armor stand or a
-     * warden, not invulnerable or dying.
-     */
+    /** True if the warden may target this entity. */
     public boolean canTargetEntity(Entity entity) {
         if (!(entity instanceof EntityLivingBase) || entity.worldObj != this.worldObj) {
             return false;
@@ -490,11 +475,7 @@ public class EntityWarden extends EntityCreature implements AiMob, BrainMob, IMo
         }
     }
 
-    /**
-     * Warden.VibrationUser.onReceiveVibration: its tendrils click (2 s of not hearing); a projectile shot from within
-     * 30 angers it at the shooter (10, or 35 if one came within the last 5 s, then its place is where it looks), anything
-     * else at its source (35); not yet angry, it goes to see the place.
-     */
+    /** Vibration heard: tendrils click, anger rises and it goes to investigate. */
     private void onReceiveVibration(double[] pos, Entity source, Entity owner) {
         if (this.isDead || getHealth() <= 0.0F) {
             return;
@@ -545,10 +526,7 @@ public class EntityWarden extends EntityCreature implements AiMob, BrainMob, IMo
         return hurt;
     }
 
-    /**
-     * isInvulnerableTo while digging or coming up (but /kill), then hurtServer: the attacker angers it to 100 more
-     * and, if hit directly or from within 5, becomes its target when it has none.
-     */
+    /** Invulnerable while digging or emerging; an attacker angers it and may become its target. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (isDiggingOrEmerging() && !source.canHarmInCreative()) {

@@ -34,22 +34,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.4's brittle ice (BrittleIceBlock over CrackingIceBlock and IceBlock): ice of age 0 to 3 (the meta), slippery 0.98,
- * translucent, popped by pistons; it does not melt by light (no random ticks), and gone it leaves air, never water
- * (meltsInto). Only Silk Touch takes it (its loot table). Water beside blue ice turns into it (LiquidBlock.
- * shouldSpreadLiquid, MixinBlockLiquidBrittleIce).
- * <p>
- * stepOn: a living entity on it (a player off the spawn protection, a mob with mob griefing; not of the tag
- * does_not_break_brittle_ice), when no tick of the block is scheduled, cracks it a step (slightlyMelt: the age up, with
- * block.brittle_ice.crack, the breaking's pieces at age 0, and a block change vibration); at age 3 it breaks instead
- * (destroyBlock without drops), cracking each brittle ice neighbour a step too (propagateMelting), those that do not
- * break scheduling a tick. Then a tick in 24. The tick does nothing: it only keeps the block from cracking again
- * meanwhile. 1.7.10 calls no stepOn each tick (its onEntityWalking is at a step only), so it is a living entity's
- * update on the ground ({@link Steps}: the block 0.2 under its feet, as 26.4's getOnPos) and a shulker's sitting on it
- * (Shulker.tick); and 1.7.10 cannot ask whether a tick is scheduled, so the 24 ticks are kept here, by the world's time
- * (not saved).
- */
+/** 26.4 brittle ice: cracks a step under living entities and breaks at age 3, leaving air. */
 public class BlockBrittleIce extends BlockIce implements ModBlocks.HasVariants {
 
     private static final int TICK_DELAY = 24;

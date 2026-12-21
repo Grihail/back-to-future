@@ -8,12 +8,7 @@ import com.futureold.client.anim.KeyframeAnimation;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityBreeze;
 
-/**
- * 26.3's BreezeModel: one mesh (createBaseMesh) with three layers, each keeping the cubes of its parts and their
- * children (retainPartsAndChildren), all parts posed alike: the body (head with its eyes, and rods; 32x32), the wind
- * (wind_body; 128x128) and the eyes (32x32). Its idle, shoot, slide, slide back, inhale and jump are 26.3's keyframes
- * (client/anim); it does not look about.
- */
+/** Breeze model: one mesh in three layers (body, wind, eyes) animated by keyframes. */
 final class ModelBreeze extends ModelBase {
 
     enum Layer {

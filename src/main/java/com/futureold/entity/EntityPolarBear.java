@@ -36,23 +36,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's PolarBear: 30 health, speed 0.25, 6 damage (by difficulty for players: 1.7.10's scaling of a mob's damage),
- * follow range 20; 1.4 by 1.4, a baby 0.7 by 0.7 (eyes 0.34375); standing up it is taller on the client (twice at
- * full, PolarBear.getDefaultDimensions). Neutral ({@link NeutralMob}: 20 to 39 s of anger, kept while it has a
- * target): it attacks whoever hurts it (a baby, hurt, alerts the grown bears within 20, 10 up and down, and stops),
- * players within 10 when a baby bear is within 8 (4 up and down; not a baby itself), players it is angry at, and foxes
- * (adults). Its attack (MeleeAttackGoal at 1.25): within its target's width and 3 it stands up, roaring in the last 10
- * ticks before it may strike, and comes down to hit. Babies panic at any panic cause, adults only at the environment's;
- * it follows its parents, strolls, looks at players within 6 and about. It cannot be bred (no food); a group (1 or
- * 2) has its second a baby. It swims at 26.3's speed (travelInWater slowed to 0.98 only). Drops: cod (3 in 4) or
- * salmon, 0 to 2 (Looting more), cooked when it burns or a Fire Aspect weapon kills it. Sounds: its groan (a baby's
- * hum), hurt, death, steps at 0.15, the warning roar (2 s apart). Powder snow does not freeze it.
- * <p>
- * 1.7.10's ways: 26.3's knockback resistance is the default 0 (the wiki's 60% is not in its code); the target goals'
- * mustReach does nothing in 26.3's NearestAttackableTargetGoal, so it is left out; universal anger and its reset goal
- * are not in 1.7.10.
- */
+/** Polar bear: neutral, defends its cubs, stands up and roars before it strikes. */
 public class EntityPolarBear extends EntityModAnimal implements NeutralMob {
 
     private static final int DATA_STANDING_ID = 16;
@@ -197,10 +181,7 @@ public class EntityPolarBear extends EntityModAnimal implements NeutralMob {
         return groupData;
     }
 
-    /**
-     * checkPolarBearSpawnRules: in polar_bears_spawn_on_alternate_blocks (frozen oceans; of other mods, the snowy
-     * oceans) bright enough on ice, else Animal's (on animals_spawnable_on, bright enough); 1.7.10's room to stand.
-     */
+    /** Spawns on ice in frozen oceans, else like other animals. */
     @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(this.posX);
@@ -305,10 +286,7 @@ public class EntityPolarBear extends EntityModAnimal implements NeutralMob {
 
     // ------------------------------------------------------------------ movement
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: 1.7.10's test (pushed by the water), else in water by 26.3's
-     * ({@link Goals#touchesWater}), which sees water a baby is too short for in 1.7.10's.
-     */
+    /** Uses 26.3's water check so a baby is seen in water too. */
     @Override
     public boolean handleWaterMovement() {
         if (super.handleWaterMovement()) {
@@ -323,11 +301,7 @@ public class EntityPolarBear extends EntityModAnimal implements NeutralMob {
         return true;
     }
 
-    /**
-     * travel: in water LivingEntity.travelInWater with getWaterSlowDown 0.98 (0.9 sprinting): 0.02 of its input, the
-     * move, a climb up 0.2 against a ladder, slowed to 0.98 sideways and 0.8 up and down, sinking by a sixteenth of
-     * gravity, out over an edge at 0.3. Elsewhere, and on the client, 1.7.10's.
-     */
+    /** Swims at 26.3's speed in water; 1.7.10 movement elsewhere and on the client. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote || !isInWater() || handleLavaMovement()) {
@@ -431,10 +405,7 @@ public class EntityPolarBear extends EntityModAnimal implements NeutralMob {
         super.onDeath(source);
     }
 
-    /**
-     * loot_table/entities/polar_bear: one pool, cod (weight 3) or salmon (1), 0 to 2 (plus 0 to Looting), cooked when
-     * it burns or the killer's weapon has Fire Aspect (smelts_loot).
-     */
+    /** Drops cod or salmon, cooked if it burns or is killed with Fire Aspect. */
     @Override
     protected void dropFewItems(boolean recentlyHit, int looting) {
         int meta = this.rand.nextInt(4) < 3 ? 0 : 1;
@@ -518,10 +489,7 @@ public class EntityPolarBear extends EntityModAnimal implements NeutralMob {
         }
     }
 
-    /**
-     * PolarBearAttackPlayersGoal: a grown bear, now and then, the nearest player within half its follow range, while a
-     * baby bear is within 8 (4 up and down).
-     */
+    /** Attacks the nearest player while a cub is near. */
     private final class PolarBearAttackPlayersGoal extends Goals.NearestAttackableTarget {
 
         PolarBearAttackPlayersGoal() {
@@ -550,10 +518,7 @@ public class EntityPolarBear extends EntityModAnimal implements NeutralMob {
         }
     }
 
-    /**
-     * PolarBearMeleeAttackGoal (1.25, keeping its target): it strikes when it may, coming down; nearer than its target's
-     * width and 3 it stands up in the last 10 ticks of its wait, roaring; farther it waits on all fours.
-     */
+    /** Stands up and roars just before it strikes. */
     private final class PolarBearMeleeAttackGoal extends Goals.MeleeAttack {
 
         PolarBearMeleeAttackGoal() {

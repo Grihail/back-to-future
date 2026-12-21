@@ -18,13 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.FutureOld;
 import com.futureold.item.ItemModHorseArmor;
 
-/**
- * ZombieHorse.canBeLeashed (skeleton horses alike): the undead too, when tame or not ridden by a mob.
- * <p>
- * 26.3's copper and netherite horse armor worn as vanilla's: armor indexes after vanilla's three
- * (ItemModHorseArmor: their textures, texture keys and armor values added to vanilla's tables), taken by the armor slot, kept in the save,
- * and right-clicked on a horse as vanilla's armor is (the horse's inventory opens, or an untamed horse rears).
- */
+/** Undead horses can be leashed; copper and netherite horse armor works like vanilla's. */
 @Mixin(EntityHorse.class)
 public abstract class MixinEntityHorse {
 
@@ -115,11 +109,7 @@ public abstract class MixinEntityHorse {
     @Shadow
     public abstract int func_110241_cb();
 
-    /**
-     * Entity.interact's shears (Mob.attemptToShearEquipment): not ridden, not sneaking, they take off its body armor,
-     * else its saddle (EquipmentSlot order), not one with Curse of Binding unless in creative; it drops, with its
-     * shearing sound.
-     */
+    /** Shears take off a horse's armor, else its saddle, unless ridden or sneaking. */
     @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
     private void futureold$shearEquipment(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
         EntityHorse horse = (EntityHorse) (Object) this;
@@ -151,10 +141,7 @@ public abstract class MixinEntityHorse {
         }
     }
 
-    /**
-     * onInventoryChanged's armor sound: 26.3's equip sound of horse armor (onEquipItem), at full volume, only for armor
-     * put on, not taken off.
-     */
+    /** Plays the horse armor equip sound only when armor is put on. */
     @org.spongepowered.asm.mixin.injection.Redirect(
         method = "onInventoryChanged",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/passive/EntityHorse;playSound(Ljava/lang/String;FF)V"))

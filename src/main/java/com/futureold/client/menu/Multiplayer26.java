@@ -41,17 +41,7 @@ import io.netty.buffer.ByteBufInputStream;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.base64.Base64;
 
-/**
- * 26.4's multiplayer screen (JoinMultiplayerScreen, ServerSelectionList and its entries) over 1.7.10's GuiMultiplayer
- * (MixinGuiMultiplayer): its server list, LAN search, pinger, buttons and actions stay 1.7.10's, at 26.4's places
- * (Join Server, Direct Connection, Add Server over Edit, Delete, Refresh, Back). The list (rows 305 wide, 36 high,
- * between the header of 33 and the footer of 60) shows each saved server's icon, name, two lines of its MOTD, player
- * count (its version in red when incompatible) and status sprite (ping bars, the pinging animation, unreachable,
- * incompatible) with their tooltips (ping, the players), and Forge's marker of a modded server; the hovered row's icon
- * gets join, move up and move down, clicked as 26.4; the LAN header (the scanning label and its dots) and the LAN
- * worlds under it. Servers are pinged when their row is in view (pingVisibleServers), with 26.4's texts for failures.
- * Enter or Space joins the selected server, Shift+Up/Down move it, F5 refreshes, a double click joins.
- */
+/** Multiplayer screen in 26.4 style over 1.7.10's server list, pinger and LAN search. */
 public final class Multiplayer26 extends Screen26 {
 
     private static final Logger LOG = LogManager.getLogger("futureold");
@@ -647,10 +637,7 @@ public final class Multiplayer26 extends Screen26 {
         return -1;
     }
 
-    /**
-     * keyPressed: F5 refreshes; on the list Enter and Space join, Shift+Up/Down move the server, Up/Down walk the rows
-     * and past the end leave the list without a selection; then the screen's focus keys.
-     */
+    /** F5 refreshes; Enter or Space joins, Shift+Up/Down moves the server, Up/Down walk the rows. */
     @Override
     public boolean key(char typed, int keyCode) {
         if (keyCode == Keyboard.KEY_F5) {

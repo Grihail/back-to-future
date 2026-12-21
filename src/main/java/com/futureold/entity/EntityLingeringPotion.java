@@ -13,10 +13,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 
-/**
- * 26.3's ThrownLingeringPotion: a thrown splash potion (vanilla's, falling as one) of the lingering potion, which
- * leaves its cloud where it hits (Potions.impact). Its damage goes to the clients with it, for its color.
- */
+/** Thrown lingering potion that leaves its cloud where it hits. */
 public class EntityLingeringPotion extends EntityPotion implements IEntityAdditionalSpawnData {
 
     private ItemStack stack;

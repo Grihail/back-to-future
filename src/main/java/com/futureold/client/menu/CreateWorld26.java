@@ -15,18 +15,7 @@ import net.minecraft.world.WorldType;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
-/**
- * 26.4's world creation screen (CreateWorldScreen) over 1.7.10's GuiCreateWorld (MixinGuiCreateWorld): its state,
- * buttons, ids and actions stay; 1.7.10's "more world options" is which tab is shown. A tab bar (MenuTabBar: 24 high,
- * tabs as wide as min(400, width) - 28 shared, even, centered, over tab_header_background) with Game and World — no
- * More: game rules, data packs and experiments 1.7.10 has not; the footer's Create and Cancel (150 wide, 8 apart);
- * each tab's grid in the area between them (GridLayoutTab: centered, a sixth of the free height above). Game: World
- * Name (the box has the focus when the screen opens, its tooltip the save folder), Game Mode, Difficulty (the new
- * world's own, com.futureold.WorldDifficulty; hard and inactive in hardcore) and Allow Cheats, 210 wide; World: World
- * Type (1.7.10's drop-down list of types, client/WorldTypeMenu) and Customize, 150 wide 10 apart, Seed (308) and the
- * switches (SwitchGrid: label left, ON/OFF 44 wide right) Generate Structures and Bonus Chest. Ctrl+Tab and Ctrl+1–9
- * change the tab, Enter creates the world unless a button has the focus.
- */
+/** 26.4 world creation screen over 1.7.10's, with Game and World tabs. */
 public final class CreateWorld26 extends Screen26 {
 
     /** The difficulty button's id, which 1.7.10's screen has none of. */
@@ -50,10 +39,7 @@ public final class CreateWorld26 extends Screen26 {
         return this.host.futureold$moreOptions();
     }
 
-    /**
-     * initGui's end: 1.7.10's buttons made 26.4's at their places in their tabs (the screen points its fields at
-     * them), the difficulty button added, the text boxes 26.4's (text 4 in, no background of their own).
-     */
+    /** Rebuilds 1.7.10's buttons as 26.4 widgets in their tabs and adds the difficulty button. */
     public void init(List<GuiButton> buttons, int width, int height, GuiTextField oldName, GuiTextField oldSeed) {
         this.buttons = buttons;
         this.width = width;
@@ -268,10 +254,7 @@ public final class CreateWorld26 extends Screen26 {
         return x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
     }
 
-    /**
-     * CreateWorldScreen.keyPressed: the tab bar's Ctrl+Tab and Ctrl+1–9 first; a text box takes what it edits (1.7.10
-     * types it; its Enter creates the world); then the screen's focus keys. Escape goes back.
-     */
+    /** Keys: Ctrl+Tab and Ctrl+1-9 switch tabs, text boxes take typing, Escape goes back. */
     @Override
     public boolean key(char typed, int keyCode) {
         if (this.control()) {

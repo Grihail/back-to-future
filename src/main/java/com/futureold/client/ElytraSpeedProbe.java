@@ -15,11 +15,7 @@ import com.futureold.entity.EntityModFirework;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * A check of the glide's speed (client command /elytraspeed, on and off): each second while gliding, the speed flown
- * (by the position, blocks a second), the glide's calls a tick (one in 26.3), the rockets stuck to the player, and
- * what 26.3's updateFallFlyingMovement with as many rockets' pushes (FireworkRocketEntity.tick) comes to at this pitch.
- */
+/** Client command /elytraspeed: logs glide speed each second against what 26.3 would give. */
 public final class ElytraSpeedProbe extends CommandBase {
 
     private static boolean on;

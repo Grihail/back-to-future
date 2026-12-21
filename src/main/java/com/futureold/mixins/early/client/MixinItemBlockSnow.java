@@ -13,12 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * The client's check before it sends a block's placing (canPlaceItemBlockOnSide): 1.7.10 aims it at a clicked snow
- * layer itself whatever its height, so on a full one (8 layers, not replaceable) it failed and nothing was sent, while
- * the server (onItemUse) places beside it. Here, as onItemUse: only a single layer is replaced, a full one is placed
- * on the clicked side, as 26.3's (a full snow layer is not replaceable, snow survives on it).
- */
+/** Client placement check: a full snow layer isn't replaced, so the block goes on its side. */
 @Mixin(ItemBlock.class)
 public abstract class MixinItemBlockSnow {
 

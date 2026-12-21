@@ -4,12 +4,7 @@ import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.util.MathHelper;
 
-/**
- * 26.3's BodyRotationControl (Mob.tickHeadTurn, on both sides): a moving mob's body turns its way and the head
- * within its turn of it; at rest the body follows a head that turned more than 15 degrees as far as needed, and after
- * 10 ticks of a still head turns toward it over 10 more. The mob calls {@link #clientTick} from 1.7.10's
- * func_110146_f, which then turns nothing itself.
- */
+/** Body rotation: the body turns with movement, and at rest follows the head after a while. */
 public class BodyRotationControl {
 
     protected final EntityCreature mob;

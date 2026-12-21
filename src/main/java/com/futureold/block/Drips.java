@@ -16,13 +16,7 @@ import com.futureold.waterlog.Waterlog;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Pointed dripstone moving the fluid above it, as 26.3's PointedDripstoneBlock.maybeTransferFluid: a stalactite hanging
- * from a dripstone block with a water or lava source (or a waterlogged block) on it now and then lets a drop fall from
- * its tip into a cauldron below
- * (water: a level more, lava: a cauldron of lava), the drop landing 50 ticks and a tick per block later; mud above it
- * dries into clay. The client draws the dripping drops ({@link #particles}).
- */
+/** Stalactites under a fluid drip it into a cauldron below; mud above them dries into clay. */
 public final class Drips {
 
     static final int WATER = 1;
@@ -58,10 +52,7 @@ public final class Drips {
         return world.getBlock(x, y, z) == spike && (world.getBlockMetadata(x, y, z) & 8) != 0;
     }
 
-    /**
-     * The y of the root of the stalactite at (x, y, z), the dripstone block it hangs from, or -1 (26.3's
-     * findRootBlock).
-     */
+    /** Y of the dripstone block the stalactite hangs from, or -1. */
     static int root(World world, int x, int y, int z, Block spike) {
         int top = y;
         for (int i = 0; i < REACH && isStalactite(world, x, top + 1, z, spike); i++) {
@@ -190,10 +181,7 @@ public final class Drips {
         }
     }
 
-    /**
-     * 26.3's animateTick: the tip of a stalactite (not merged) drips now and then, more when there is a fluid above it
-     * (its own drops: lava's, or water's).
-     */
+    /** Client drip particles from a stalactite tip, more often with fluid above. */
     static void particles(World world, int x, int y, int z, Block spike, Random random) {
         int meta = world.getBlockMetadata(x, y, z);
         if ((meta & 8) == 0 || (meta & 7) != 0) {
@@ -203,8 +191,7 @@ public final class Drips {
         if (r > 0.12F) {
             return;
         }
-        // 26.3: only a stalactite hanging from a dripstone block drips; with no fluid on the block, now and then
-        // (water's drop, lava's in the nether)
+        // only stalactites hanging from dripstone drip; without fluid above, only now and then
         if (root(world, x, y, z, spike) < 0) {
             return;
         }

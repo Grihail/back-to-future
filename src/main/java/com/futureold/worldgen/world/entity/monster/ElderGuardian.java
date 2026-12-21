@@ -6,11 +6,7 @@ import com.futureold.worldgen.world.entity.EntityType;
 import com.futureold.worldgen.world.entity.Mob;
 import com.futureold.worldgen.world.level.ServerLevelAccessor;
 
-/**
- * Shim of 26.3's {@code ElderGuardian} in generation: an ocean monument's elder guardian, kept as its saved tag; the
- * game makes the mod's elder guardian of it (platform/Entities26), which keeps itself (setPersistenceRequired) and
- * takes its home where it stands (home_pos, home_radius 16), as 26.3's.
- */
+/** Shim of ElderGuardian: a monument's elder guardian kept as its saved tag. */
 public class ElderGuardian extends Mob {
 
     public ElderGuardian(final EntityType<? extends ElderGuardian> type, final ServerLevelAccessor.Level level) {

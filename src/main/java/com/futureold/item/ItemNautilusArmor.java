@@ -3,13 +3,7 @@ package com.futureold.item;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-/**
- * 26.3's nautilus armor (Item.Properties.nautilusArmor): one, for the body of a tamed adult nautilus or zombie
- * nautilus (can_wear_nautilus_armor), of an armor material's body values: armor 4 copper, 5 iron, 7 gold, 11 diamond
- * (toughness 2), 19 netherite (toughness 3, knockback resistance 0.1; fire resistant: item/FireResistant). It takes no
- * damage when its wearer is hurt (setDamageOnHurt(false)); shears take it off. Its look on the nautilus is 26.3's
- * equipment texture (entity/equipment/nautilus_body/&lt;material&gt;).
- */
+/** Nautilus armor: body armor for a tamed nautilus, values by material. */
 public class ItemNautilusArmor extends Item {
 
     public static final String[] MATERIALS = { "copper", "iron", "gold", "diamond", "netherite" };

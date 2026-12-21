@@ -21,24 +21,12 @@ import com.futureold.entity.Glowing;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's entity outline (LevelRenderer's entityOutlineTarget and post_effect/entity_outline.json), for glowing
- * entities (entity/Glowing): each is drawn without depth as 1.7.10 draws it into a target of its own, and where its
- * alpha is not 0 the outline target takes its team's color, opaque (rendertype_outline: the shape is the texture's
- * alpha; drawn apart so no program or lighting another mod puts on entities can tint it), then entity_sobel keeps the silhouette's edge,
- * entity_outline_box_blur softens it across and down (radius 2), and the result is blended over the frame. The
- * shaders are 26.3's, in GLSL 1.20 for 1.7.10's GL. Drawn after the world, before the hand; name tags, shadows and
- * fire are not part of a silhouette (26.3 outlines only the models); an invisible glowing entity shows its outline.
- * Without framebuffers or shaders (1.7.10's OpenGlHelper), there is no outline.
- */
+/** Outline of glowing entities drawn through walls with 26.3's outline shaders; none without shader support. */
 public final class GlowingOutline {
 
     private static final String SCREEN_VSH = "#version 120\nvarying vec2 texCoord;\nvoid main(){\n"
         + "    texCoord = gl_Vertex.xy;\n    gl_Position = vec4(gl_Vertex.xy * 2.0 - 1.0, 0.0, 1.0);\n}\n";
-    /**
-     * rendertype_outline.fsh, as a pass over one entity drawn on its own: where its texture's alpha is not 0, the
-     * team's color, opaque (else nothing, keeping the silhouettes drawn before).
-     */
+    /** Fills an entity's silhouette with its team color where the texture isn't transparent. */
     private static final String SILHOUETTE_FSH = "#version 120\nuniform sampler2D InSampler;\nuniform vec3 Color;\n"
         + "varying vec2 texCoord;\nvoid main(){\n    vec4 color = texture2D(InSampler, texCoord);\n"
         + "    if (color.a == 0.0) {\n        discard;\n    }\n    gl_FragColor = vec4(Color, 1.0);\n}\n";

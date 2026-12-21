@@ -21,12 +21,7 @@ import com.futureold.waterlog.Waterlog;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's CauldronInteractions on vanilla's cauldron (empty or of water) and the mod's of lava and of powder snow: a
- * lava, water or powder snow bucket fills any cauldron to the full (addDefaultInteractions; lava and powder snow not
- * under water), an empty bucket takes what is in a full one; and the snowfall that fills cauldrons with powder snow
- * (CauldronBlock and LayeredCauldronBlock.handlePrecipitation, called by the world's tick: MixinWorldServer).
- */
+/** Cauldron bucket interactions for lava, water and powder snow, and snowfall filling cauldrons. */
 public class Cauldrons {
 
     /** The mod's powder snow bucket. */
@@ -34,11 +29,7 @@ public class Cauldrons {
         return (Item) Item.itemRegistry.getObject(FutureOld.MOD_ID + ":powder_snow_bucket");
     }
 
-    /**
-     * CauldronInteractions.addDefaultInteractions on a cauldron of the mod: a water bucket makes it one of water, a
-     * lava or a powder snow bucket one of lava or of powder snow (not with water above), all full. Whether the bucket
-     * took the click.
-     */
+    /** Fills a mod cauldron from a water, lava or powder snow bucket; returns whether the click was used. */
     public static boolean fillWithBucket(World world, int x, int y, int z, EntityPlayer player, ItemStack held) {
         Item item = held.getItem();
         if (item == Items.water_bucket) {
@@ -100,10 +91,7 @@ public class Cauldrons {
         world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":" + sound, 1.0F, 1.0F);
     }
 
-    /**
-     * ItemUtils.createFilledResult: one of the held stack becomes the result; in creative mode the stack stays, and the
-     * result is added if the inventory has none of it.
-     */
+    /** Swaps one held item for the result; in creative keeps the stack and adds the result if missing. */
     private static void giveFilled(EntityPlayer player, ItemStack held, ItemStack result) {
         if (player.capabilities.isCreativeMode) {
             if (!player.inventory.hasItem(result.getItem())) {
@@ -124,11 +112,7 @@ public class Cauldrons {
             .getMaterial() == Material.water || Waterlog.isWaterlogged(world, x, y + 1, z);
     }
 
-    /**
-     * Whether an entity in a cauldron's place is inside its content of a level (LayeredCauldronBlock's FILLED_SHAPES:
-     * the cauldron with its inside filled from 4 pixels up to 6 and 3 more a level): below the content's top, or over
-     * the walls (outside the inside's 12 pixels).
-     */
+    /** Whether an entity is inside the cauldron's content at this level. */
     public static boolean inContent(Entity e, int x, int y, int z, int level) {
         AxisAlignedBB b = e.boundingBox;
         double in = 2.0D / 16;
@@ -139,11 +123,7 @@ public class Cauldrons {
             || b.maxZ > z + out;
     }
 
-    /**
-     * Entity.mayInteract: a player where it may build (spawn protection), a projectile as its owner (no owner: yes,
-     * a mob: the mobGriefing rule; the projectiles with an owner are 1.7.10's arrows, thrown things and fireballs),
-     * anything else always.
-     */
+    /** Whether an entity may interact here: players by spawn protection, mob projectiles by mobGriefing. */
     public static boolean mayInteract(World world, Entity e, int x, int y, int z) {
         Entity owner;
         if (e instanceof EntityArrow) {
@@ -162,11 +142,7 @@ public class Cauldrons {
             .getGameRuleBooleanValue("mobGriefing");
     }
 
-    /**
-     * The world's tick on the block under the precipitation (ServerLevel.tickPrecipitation; 1.7.10 calls fillWithRain
-     * only where its biome rains, MixinWorldServer also where it snows). Cauldrons by 26.3's Biome.getPrecipitationAt:
-     * snow below a temperature of 0.15 at the height, rain above; others by 1.7.10's rain only.
-     */
+    /** Precipitation tick: fills cauldrons with rain or powder snow by temperature at that height. */
     public static void precipitation(Block block, World world, int x, int y, int z) {
         BiomeGenBase biome = com.futureold.worldgen.platform.Biomes3D.point(world, x, y, z);
         Block powder = ModBlocks.get("powder_snow_cauldron");
@@ -181,8 +157,7 @@ public class Cauldrons {
             block.fillWithRain(world, x, y, z);
             return;
         }
-        // Snow, by 0.1 (shouldHandlePrecipitation): an empty cauldron gets a level of powder snow, the powder snow's a
-        // level more; one of water nothing
+        // Snow, 10% chance: an empty cauldron gets a level of powder snow, a powder snow one gets another
         if (world.rand.nextFloat() >= 0.1F) {
             return;
         }
@@ -219,8 +194,7 @@ public class Cauldrons {
         }
         Item item = held.getItem();
         int meta = world.getBlockMetadata(event.x, event.y, event.z);
-        // 26.3: an empty bucket takes the water of a full cauldron (1.7.10's cannot); a lava or a powder snow bucket
-        // fills a cauldron of water too (1.7.10's: none)
+        // An empty bucket takes water from a full cauldron, and lava or powder snow buckets also fill water ones
         if (!(item == Items.bucket && meta == 3 || item == Items.lava_bucket || item == powderSnowBucket())) {
             return;
         }

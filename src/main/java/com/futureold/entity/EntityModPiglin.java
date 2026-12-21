@@ -30,18 +30,7 @@ import com.futureold.item.Crossbows;
 import com.futureold.item.ItemCrossbow;
 import com.futureold.item.ItemSpear;
 
-/**
- * 26.3's AbstractPiglin (a Monster on its brain: entity/PiglinAi) for the piglin and the piglin brute: 0.6 by 1.95,
- * eyes at 1.79, picks up loot, opens doors (wooden and copper), keeps off fire (FIRE_IN_NEIGHBOR 16, FIRE never). Out
- * of the Nether (26.3's piglins_zombify: every dimension but it) and not immune ("IsImmuneToZombification"), it
- * shakes (the client sees it too) and after 15 s ("TimeInOverworld") turns into a zombified piglin - 1.7.10's zombie
- * pigman - with 10 s of nausea, its equipment and pickup kept, the converted sound; in peaceful no zombified piglin
- * may be made (EntityType.create), so it goes on shaking.
- * <p>
- * Mob's off hand, which 1.7.10's mobs lack, is its own ("Offhand", in its watcher for the clients; its drop chance kept
- * as the hands' are); Mob's left hand is never its main one (1.7.10 has no left-handed mobs). Its riders sit at 2.0125
- * (EntityType.passengerAttachments), it sits 0.7 into what it rides (ridingOffset).
- */
+/** Base piglin: picks up loot, opens doors, avoids fire, zombifies after 15 s outside the Nether. */
 public abstract class EntityModPiglin extends EntityModMonster implements BrainMob, Behaviors.MeleeMob,
     Behaviors.NonMeleeWeaponUser, Behaviors.CrossbowMob, Sensor.ItemWanter, Behaviors.Rider, OffhandMob {
 
@@ -339,10 +328,7 @@ public abstract class EntityModPiglin extends EntityModMonster implements BrainM
 
     protected abstract String convertedSound();
 
-    /**
-     * finishConversion: a zombified piglin of it (ConversionType.SINGLE, equipment and pickup kept), with 10 s of
-     * nausea. 1.7.10's zombie pigman has no off hand: what is held there drops.
-     */
+    /** Turns into a zombie pigman with 10 s of nausea; the off-hand item drops. */
     protected void finishConversion() {
         // EntityType.create: no zombified piglin in peaceful (not allowed there): it stays, shaking
         if (this.worldObj.difficultySetting == EnumDifficulty.PEACEFUL) {

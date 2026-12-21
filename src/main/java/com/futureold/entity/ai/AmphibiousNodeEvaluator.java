@@ -3,11 +3,7 @@ package com.futureold.entity.ai;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-/**
- * 26.3's AmphibiousNodeEvaluator: a walker's cells and water too, up and down through it; while it searches, walking
- * costs the mob 6 and the water's edge 4 (water nothing, which stays). Water by something solid is the water's edge; a
- * mob that prefers shallow water pays 1 more for water 10 under the sea's level.
- */
+/** Amphibious pathing: walking cells plus water, up and down through it. */
 public class AmphibiousNodeEvaluator extends WalkNodeEvaluator {
 
     /** Level.getSeaLevel of 1.7.10's surface (26.3's y: compat/Height.shift). */

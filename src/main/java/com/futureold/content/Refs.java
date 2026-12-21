@@ -10,10 +10,7 @@ import net.minecraftforge.oredict.OreDictionary;
 
 import com.futureold.block.ModBlocks;
 
-/**
- * References to items in the generated files: {@code mod:id:meta} (meta {@code *} = any). An id names an item, or a
- * block whose item is used; doors, whose items are separate, are found through {@link #doorItem}.
- */
+/** Item references in generated files: mod:id:meta, meta * for any. */
 public final class Refs {
 
     private static final Map<Block, Item> DOOR_ITEMS = new HashMap<>();

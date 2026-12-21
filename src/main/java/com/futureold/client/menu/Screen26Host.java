@@ -2,10 +2,7 @@ package com.futureold.client.menu;
 
 import net.minecraft.client.gui.GuiButton;
 
-/**
- * A 1.7.10 screen with a 26.4 one over it (Screen26): every GuiScreen is one (MixinGuiScreenMenu26), with none until
- * its own mixin gives it one.
- */
+/** A 1.7.10 screen that can carry a Screen26 over it. */
 public interface Screen26Host {
 
     Screen26 futureold$screen26();

@@ -10,12 +10,7 @@ import net.minecraft.util.MathHelper;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Not 26.3's (there a vehicle goes through at once, its passengers seeing nothing): the own player riding a vehicle
- * that is in a nether portal is in the portal too (EntityPlayerSP's portal time: the screen's warp, the portal's
- * overlay and trigger sound), as the vehicle waits the player's time there (MixinEntityPortal.getMaxInPortalTime).
- * The client does not move the vehicle, so the portal's block collision never tells its rider.
- */
+/** Shows the portal effect to a player riding a vehicle that stands in a nether portal. */
 public class RiddenPortalEffect {
 
     @SubscribeEvent

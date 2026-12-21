@@ -5,10 +5,7 @@ import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.resources.ResourceKey;
 import com.futureold.worldgen.world.level.levelgen.structure.pools.StructureTemplatePool;
 
-/**
- * Shim of 26.3's {@code Pools} (data generation): the keys of template pools. The pools are 26.3's data files
- * (platform/WorldgenRegistries).
- */
+/** Template pool keys. */
 public final class Pools {
 
     public static final ResourceKey<StructureTemplatePool> EMPTY = createKey("empty");

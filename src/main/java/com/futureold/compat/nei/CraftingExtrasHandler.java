@@ -34,12 +34,7 @@ import com.futureold.recipe.TransmuteRecipe;
 import codechicken.nei.NEIServerUtils;
 import codechicken.nei.recipe.ShapedRecipeHandler;
 
-/**
- * The crafting table's recipes of the mod's own classes, which NEI's crafting handlers skip (they know only shaped and
- * shapeless recipes): tipped arrows, transmuting (shulker boxes' colors), decorated pots, shield decoration,
- * dyeing and explorer maps' cloning. Each grid shown is checked and crafted by the recipe itself, so the result is the crafting table's. Lots of
- * alike recipes (the potions of tipped arrows, the dyes of an armor) are one group.
- */
+/** NEI handler for the mod's own crafting recipe classes: tipped arrows, dyeing, pots, shields and more. */
 public class CraftingExtrasHandler extends ShapedRecipeHandler {
 
     private final Map<CachedRecipe, Object> groups = new IdentityHashMap<>();
@@ -77,10 +72,7 @@ public class CraftingExtrasHandler extends ShapedRecipeHandler {
         return out;
     }
 
-    /**
-     * Adds the recipe of a grid (3 wide, row by row; nulls empty) if the crafting table's recipe takes it. Shown items
-     * may be lists (ore names' items) when {@code shown} is given; the grid then holds their first items.
-     */
+    /** Adds a grid's recipe if the crafting recipe accepts it. */
     private boolean add(IRecipe recipe, ItemStack[] grid, Object[] shown, Object group, ItemStack ingredient) {
         InventoryCrafting inv = new InventoryCrafting(NO_CONTAINER, 3, 3);
         for (int i = 0; i < grid.length; i++) {

@@ -19,14 +19,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * A lead stretched between two fences: not 26.3's (its knots hold only mobs), the mod's own. A lead used on a fence
- * by a player leading no mob there ties its end to that fence and the player holds the rest (a rope from the fence's
- * knot to the hand); used on another fence it is tied there too, a rope between both knots; used on the first fence
- * again it is taken back. The player going more than 12 blocks from the fence snaps it (26.3's LEASH_TOO_FAR_DIST),
- * dropping the lead; a knot or fence gone drops it too. The rope lies at its first knot, keeping both places; 1.7.10
- * does not save knots, so it makes them again.
- */
+/** A lead tied between two fences (the mod's own, not 26.3); snaps past 12 blocks. */
 public class EntityFenceRope extends Entity {
 
     private static final double SNAP_DISTANCE = 12.0D;
@@ -140,10 +133,7 @@ public class EntityFenceRope extends Entity {
         }
     }
 
-    /**
-     * Leashable.dropAllLeashConnections for the rope a player holds (a rocket fired while gliding): it comes off,
-     * silently (the caller plays the lead's break once). True if there was one.
-     */
+    /** Drops the fence rope a player holds, silently; true if there was one. */
     public static boolean dropHeld(EntityPlayer player) {
         EntityFenceRope rope = Tying.pending(player);
         if (rope == null) {
@@ -213,10 +203,7 @@ public class EntityFenceRope extends Entity {
 
     // ------------------------------------------------------------------ knots
 
-    /**
-     * LeashFenceKnotEntity.notifyLeasheeRemoved: a knot nothing holds any more (no mob leashed to it, no rope but the
-     * one going) is gone.
-     */
+    /** Removes a fence knot that no longer holds anything. */
     @SuppressWarnings("unchecked")
     public static void knotReleased(EntityLeashKnot knot, Entity going) {
         if (knot.worldObj.isRemote || knot.isDead) {

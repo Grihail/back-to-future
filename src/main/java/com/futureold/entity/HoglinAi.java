@@ -28,14 +28,7 @@ import com.futureold.entity.ai.brain.NearestVisibleLivingEntities;
 import com.futureold.entity.ai.brain.OneShot;
 import com.futureold.entity.ai.brain.Sensor;
 
-/**
- * 26.3's HoglinAi: its activities (core; idle: kept off a repellent and calm for 10 s near one, breeding at 0.6,
- * attacking the nearest player it may, an adult walking off from an adult piglin within 8, a baby following an adult
- * 5 to 16 off, strolling at 0.4; fight: melee every 2 s, a baby's every 0.75 s, not while breeding; avoid: away from
- * what it fears at 1.3 to 15 off, 5 to 20 s), its anger shared with the adult hoglins it sees, its retreat from piglins
- * that outnumber them, and the sound of each activity. With HoglinSpecificSensor: the nearest repellent (8 across, 4
- * up and down) and the adult piglins and hoglins it sees.
- */
+/** Hoglin AI: activities, shared anger, retreat from outnumbering piglins, and activity sounds. */
 public final class HoglinAi {
 
     public static final int REPELLENT_DETECTION_RANGE_HORIZONTAL = 8;
@@ -146,10 +139,7 @@ public final class HoglinAi {
         }
     }
 
-    /**
-     * onHitTarget: an adult that hits a piglin when piglins outnumber them retreats (and the hoglins it sees with
-     * it), else they all go for what it hit.
-     */
+    /** An adult that hits a piglin retreats if piglins outnumber them, else the hoglins it sees join in. */
     static void onHitTarget(EntityHoglin attackerBody, EntityLivingBase target) {
         if (!attackerBody.isChild()) {
             if (isPiglin(target) && piglinsOutnumberHoglins(attackerBody)) {
@@ -218,10 +208,7 @@ public final class HoglinAi {
         return piglinCount > hoglinCount;
     }
 
-    /**
-     * wasHurtBy: no longer pacified nor breeding; a baby retreats from it, an adult fights back (not a piglin while it
-     * avoids, nor a hoglin; not one much further than its target; one it may attack), with the hoglins it sees.
-     */
+    /** Hurt, a baby retreats and an adult fights back with the hoglins it sees. */
     static void wasHurtBy(EntityHoglin body, EntityLivingBase attacker) {
         Brain<EntityHoglin> brain = body.hoglinBrain();
         brain.eraseMemory(Memory.PACIFIED);
@@ -313,11 +300,7 @@ public final class HoglinAi {
 
     // ------------------------------------------------------------------ HoglinSpecificSensor
 
-    /**
-     * HoglinSpecificSensor: the nearest of hoglin_repellents (8 across, 4 up and down, nearest by Manhattan distance
-     * first; a warped fungus in a flower pot is 26.3's potted one), the nearest adult piglin it sees, the adult hoglins
-     * it sees and how many of each.
-     */
+    /** Senses the nearest repellent and the adult piglins and hoglins it sees. */
     public static final class SpecificSensor extends Sensor<EntityHoglin> {
 
         @Override

@@ -10,11 +10,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 
-/**
- * What 26.3's Mob holds for its AI, for a 1.7.10 creature: the goal and target selectors, the move and look controls,
- * the navigation, the malus of each path type, and the inputs the controls give its travel (the forward one is
- * 1.7.10's moveForward). The creature calls {@link #serverAiStep} from its updateAITasks, in 26.3's order.
- */
+/** 26.3 mob AI holder for a 1.7.10 creature: goals, targets, controls, navigation and path malus. */
 public final class MobAi {
 
     public final EntityCreature mob;
@@ -36,10 +32,7 @@ public final class MobAi {
     public boolean jumping;
     private DamageSource lastDamageSource;
     private long lastDamageStamp;
-    /**
-     * Its own navigation and move control while it rides a mob it controls: then {@link #navigation} and
-     * {@link #moveControl} are the vehicle's (Mob.getNavigation, getMoveControl), its goals steering the vehicle.
-     */
+    /** Its own navigation and move control, kept while it steers a vehicle with the vehicle's. */
     private PathNavigation ownNavigation;
     private MoveControl ownMoveControl;
 
@@ -119,10 +112,7 @@ public final class MobAi {
             target instanceof EntityPlayer && ((EntityPlayer) target).capabilities.disableDamage ? null : target);
     }
 
-    /**
-     * Entity.getControlledVehicle of a mob of the port: the one it rides, when that is a mob of the port whose
-     * controlling passenger it is (AiMob.getControllingPassenger).
-     */
+    /** The vehicle it rides and controls, if that is a ported mob. */
     public MobAi controlledVehicle() {
         net.minecraft.entity.Entity v = this.mob.ridingEntity;
         if (v instanceof AiMob && ((AiMob) v).getControllingPassenger() == this.mob) {
@@ -131,10 +121,7 @@ public final class MobAi {
         return null;
     }
 
-    /**
-     * Mob.getNavigation and getMoveControl: while it controls a vehicle of the port, its goals use the vehicle's (the
-     * vehicle ticks them); its own are back once it gets off.
-     */
+    /** Switches its goals to the controlled vehicle's navigation and move control, and back once off. */
     public void updateControlledVehicle() {
         MobAi vehicle = controlledVehicle();
         if (vehicle != null) {
@@ -177,10 +164,7 @@ public final class MobAi {
         this.jumpControl.tick();
     }
 
-    /**
-     * Mob.doHurtTarget without a weapon: its attack damage dealt as a mob (knockback 0, the attribute's default), the
-     * target its last hurt mob; true if it was hurt.
-     */
+    /** Hits the target with its attack damage; true if it was hurt. */
     public boolean doHurtTarget(net.minecraft.entity.Entity target) {
         float dmg = (float) this.mob.getEntityAttribute(SharedMonsterAttributes.attackDamage)
             .getAttributeValue();
@@ -191,11 +175,7 @@ public final class MobAi {
         return wasHurt;
     }
 
-    /**
-     * Mob.doHurtTarget with what it holds, as 1.7.10's EntityMob.attackEntityAsMob does it (its attack damage with the
-     * held item's, the weapon's enchantments' damage, knockback and fire, thorns' and the like's after-effects), with
-     * 26.3's hurtEnemy (the weapon is worn; one that breaks is gone) and the target its last hurt mob.
-     */
+    /** Hits the target with its held weapon and enchantments, wearing the weapon down; true if it was hurt. */
     public boolean doHurtTargetWithWeapon(net.minecraft.entity.Entity target) {
         float dmg = (float) this.mob.getEntityAttribute(SharedMonsterAttributes.attackDamage)
             .getAttributeValue();

@@ -25,12 +25,7 @@ import net.minecraft.world.World;
 
 import com.google.common.collect.Multimap;
 
-/**
- * What 26.3's Mob and Monster give the mod's humanoid monsters (EntityModZombie, EntityModSkeleton), over 1.7.10's
- * EntityMob: the regional difficulty, the spawn rules, picking up items, the spawned equipment's enchanting, the
- * Halloween heads, the spawn bonus to the follow range, wooden doors. Equipment slots are 1.7.10's (0 the hand, 1 the
- * feet to 4 the head); 1.7.10 mobs have no off hand, so shields are not picked up.
- */
+/** Shared monster logic for the mod's humanoid mobs: spawn rules, picking up items, equipment enchanting. */
 public final class Monsters {
 
     private Monsters() {}
@@ -90,11 +85,7 @@ public final class Monsters {
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * Monster.isDarkEnoughToSpawn in the overworld (monster_spawn_block_light_limit 0, monster_spawn_light_level
-     * uniform 0 to 7): no more sky light than a roll under 32, no block light, and the light (10 below the sky in a
-     * thunderstorm, MAX_LOCAL_RAW_BRIGHTNESS) at most the roll.
-     */
+    /** 26.3's darkness check for monster spawns, with the thunderstorm sky light. */
     public static boolean isDarkEnoughToSpawn(World world, int x, int y, int z, Random random) {
         if (world.getSavedLightValue(EnumSkyBlock.Sky, x, y, z) > random.nextInt(32)) {
             return false;
@@ -116,11 +107,7 @@ public final class Monsters {
         return brightness <= test;
     }
 
-    /**
-     * Monster.checkMonsterSpawnRules (not in peaceful, dark enough, a block below to spawn on: Mob.checkMobSpawnRules)
-     * and the spawn obstruction test (no liquid, nothing in the way). Natural spawns also need the sky
-     * (checkSurfaceMonstersSpawnRules: the mob's CheckSpawn handler; spawners skip it as 26.3's isSpawner).
-     */
+    /** Standard monster spawn rules: not peaceful, dark enough, solid ground, nothing in the way. */
     public static boolean monsterSpawnRules(EntityLiving mob) {
         World w = mob.worldObj;
         if (w.difficultySetting == EnumDifficulty.PEACEFUL) {
@@ -135,10 +122,7 @@ public final class Monsters {
         return mobSpawnRules(mob);
     }
 
-    /**
-     * Monster.checkAnyLightMonsterSpawnRules (not in peaceful, a block below to spawn on: Mob.checkMobSpawnRules) and
-     * the spawn obstruction test, at any light.
-     */
+    /** Monster spawn rules at any light level. */
     public static boolean anyLightMonsterSpawnRules(EntityLiving mob) {
         return mob.worldObj.difficultySetting != EnumDifficulty.PEACEFUL && mobSpawnRules(mob);
     }
@@ -166,11 +150,7 @@ public final class Monsters {
             MathHelper.floor_double(mob.posZ));
     }
 
-    /**
-     * 26.4's checkColdVariantSpawnRules' sky (the stray's, the frostbite's): none needed in a biome of
-     * spawns_cold_variants_underground (the ice caves), else the sky seen from the highest powder snow above its place
-     * (or the place).
-     */
+    /** Cold variants need sky above, except in ice caves. */
     public static boolean coldVariantSeesSky(EntityLiving mob) {
         int x = MathHelper.floor_double(mob.posX);
         int y = MathHelper.floor_double(mob.boundingBox.minY);
@@ -217,10 +197,7 @@ public final class Monsters {
         }
     }
 
-    /**
-     * Mob.populateDefaultEquipmentEnchantments: the weapon (a chance of 0.25 times the special multiplier) and each
-     * armor piece (0.5) enchanted at a cost of 5 plus the multiplier times up to 17 (mob_spawn_equipment).
-     */
+    /** Randomly enchants a spawning mob's weapon and armor. */
     public static void enchantEquipment(EntityLiving mob) {
         float special = specialMultiplier(mob.worldObj, mob.posX, mob.posZ);
         Random r = mob.getRNG();
@@ -245,10 +222,7 @@ public final class Monsters {
 
         boolean hasPreferredWeapon();
 
-        /**
-         * The mob's own Mob.canReplaceCurrentItem before Mob's (the piglin's loved items and preferred weapons): 1 to
-         * replace, -1 not to, 0 for Mob's rules.
-         */
+        /** Mob-specific item preference: 1 replace, -1 keep, 0 use the default rules. */
         default int prefers(ItemStack stack, ItemStack current) {
             return 0;
         }
@@ -259,10 +233,7 @@ public final class Monsters {
         }
     }
 
-    /**
-     * Mob.aiStep's looting (server, mobGriefing on, able to pick up): every item within 1 sideways that it wants and
-     * that has no pickup delay, taken by equipItemIfPossible.
-     */
+    /** Picks up wanted items lying within 1 block (mob griefing must be on). */
     @SuppressWarnings("unchecked")
     public static void pickUpLoot(EntityLiving mob, Picker picker) {
         if (mob.worldObj.isRemote || !mob.canPickUpLoot()
@@ -299,11 +270,7 @@ public final class Monsters {
         }
     }
 
-    /**
-     * Mob.equipItemIfPossible: into its slot (armor and heads where they go, the rest in the hand) if it is better
-     * than what is there (armor that cannot replace goes to an empty hand); what is replaced drops by its chance;
-     * picked up it always drops and the mob stays.
-     */
+    /** Equips an item if it beats the current one; the replaced item drops by its chance. */
     public static ItemStack equipItemIfPossible(EntityLiving mob, Picker picker, ItemStack stack) {
         int slot = EntityLiving.getArmorPosition(stack);
         if (slot < 0) {
@@ -431,10 +398,7 @@ public final class Monsters {
             || b instanceof com.futureold.block.BlockModDoor && ((com.futureold.block.BlockModDoor) b).openByHand();
     }
 
-    /**
-     * DoorBlock.setOpen by a mob: the door opened or shut with its sound (1.7.10's for wooden ones, the copper door's
-     * own) and its vibration.
-     */
+    /** Opens or closes a door for a mob, with its sound and vibration. */
     public static void setDoorOpen(net.minecraft.entity.Entity by, World world, int x, int y, int z, boolean open) {
         Block b = world.getBlock(x, y, z);
         if (!(b instanceof BlockDoor) || isDoorOpen(world, x, y, z) == open) {

@@ -7,18 +7,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 
-/**
- * 26.3's fire and lava for projectiles (Entity.checkInsideBlocks along the move: BaseFireBlock.entityInside's
- * FIRE_IGNITE, igniteForSeconds(8); lava's lavaIgnite, 15 seconds): an arrow or a thrown thing through fire (soul fire
- * too) burns. 1.7.10 moves them without moveEntity, so its own check (World.func_147470_e) never sees them. The
- * blocks along this tick's move (from prevPos), in steps of a quarter block.
- * <p>
- * Not 26.3 (its FlameFeatureRenderer has only the plain flame; Bedrock's way): an entity set burning by soul fire
- * burns with the soul flame, and the flame changes with the fire it goes into next. The client keeps which fire every
- * entity was last in ({@link #entityTick}: its box, as 1.7.10's World.func_147470_e; a projectile also along its path)
- * while it burns (lava and plain fire: the plain flame); Render.renderEntityOnFire and the own player's first-person
- * fire take the soul fire's icons (mixins/early/client/MixinRenderSoulFlame, MixinItemRendererSoulFlame).
- */
+/** Sets projectiles on fire along their move through fire and lava, and tracks soul fire for the soul flame. */
 public final class ProjectileFire {
 
     private ProjectileFire() {}

@@ -7,14 +7,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's wolf models: AdultWolfModel (centered, unlike 1.7.10's ModelWolf, its right legs' texture mirrored; also the
- * armor's, grown by 0.2: ModelLayers.WOLF_ARMOR) and BabyWolfModel (a pup's own, on its 32 by 32 texture).
- * WolfModel.setupAnim: the tail wags with the walk (still when angry) and rises by the wolf's tail angle, the legs swing
- * or it sits (moved by the age scale), the head follows the look, and shaking off water rolls the body, the head (with
- * its tilt when begging), the mane and the tail, each a little later. The pose comes from 1.7.10's wolf, whose shake,
- * tilt and tail are 26.3's (getShakeAngle is WolfRenderState.getBodyRollAngle).
- */
+/** Wolf models, adult and pup, with tail wag, sitting and shaking off water. */
 public class ModelWolf26 extends ModelBase {
 
     /** The frame's partial tick (the renderer sets it). */

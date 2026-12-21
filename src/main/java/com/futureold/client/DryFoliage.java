@@ -9,10 +9,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's dry foliage color (leaf litter): its colormap, read by the biome's temperature and rainfall as vanilla's
- * foliage colormap is, the biomes around blended as 1.7.10 blends grass.
- */
+/** Dry foliage color from its colormap, blended between biomes. */
 public final class DryFoliage {
 
     /** 26.3's DryFoliageColor default, until the colormap is read. */

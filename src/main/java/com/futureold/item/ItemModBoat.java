@@ -19,10 +19,7 @@ import com.futureold.entity.EntityModBoat;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * A boat, raft or chest boat: set where the player looks (on water or ground), facing as the player (26.3's
- * BoatItem).
- */
+/** A boat, raft or chest boat placed where the player looks, facing the player's way. */
 public class ItemModBoat extends Item {
 
     private final int type;
@@ -79,8 +76,7 @@ public class ItemModBoat extends Item {
             player.rotationYaw,
             type,
             chest);
-        // noCollision: its whole box clear of blocks' collision (grass, flowers and corals have none) and of solid
-        // entities (another boat, a shulker); players and mobs do not stop it
+        // The boat's box must be clear of block collision and solid entities; players and mobs don't block it
         if (!world.func_147461_a(boat.boundingBox)
             .isEmpty()) {
             return stack;

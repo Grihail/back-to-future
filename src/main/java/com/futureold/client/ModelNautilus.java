@@ -9,12 +9,7 @@ import com.futureold.client.anim.ModelPart;
 import com.futureold.client.anim.NautilusAnimation;
 import com.futureold.entity.EntityModNautilus;
 
-/**
- * 26.3's NautilusModel (128 by 128; the baby's 64 by 64) and those made from its mesh: ZombieNautilusCoralModel (its
- * corals on the shell, hidden under armor), NautilusArmorModel (the shell 0.01 bigger) and NautilusSaddleModel (the
- * shell's top box 0.2 bigger, alone); 26.3's addOrReplaceChild keeps a replaced part's children, so their body and
- * mouth stay. The body turns with the look (10 degrees at most) and the swim animation plays with the walk.
- */
+/** Nautilus model, with its zombie corals, armor and saddle variants. */
 public class ModelNautilus extends ModelBase {
 
     public enum Kind {

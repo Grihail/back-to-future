@@ -7,10 +7,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.entity.EntityBee;
 
-/**
- * 26.3's AdultBeeModel and BabyBeeModel with BeeModel's animation: in flight the wings beat (120 degrees a tick) and
- * the legs hang; a calm bee bobs; an angry one about to sting rolls over.
- */
+/** Bee models, adult and baby: wings beat in flight, calm bees bob, angry ones roll. */
 public class ModelBee extends ModelBase {
 
     private final boolean baby;

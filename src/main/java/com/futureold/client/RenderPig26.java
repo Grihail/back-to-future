@@ -11,11 +11,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.Pigs;
 import com.futureold.entity.TemperatureVariants;
 
-/**
- * 26.3's PigRenderer for 1.7.10's pig: its variant's model (PigModel, the cold one's ColdPigModel, a piglet's
- * BabyPigModel) and texture (the piglet's its own), shadow 0.7 (halved for a piglet by 1.7.10's renderShadow), and the saddle layer
- * (SimpleEquipmentLayer PIG_SADDLE: the adult PigModel grown by 0.5, whatever the variant; a piglet wears none).
- */
+/** Pig renderer: the variant's model and texture, and the saddle layer on adults. */
 public class RenderPig26 extends RenderLiving {
 
     /** By variant, then the piglets'. */

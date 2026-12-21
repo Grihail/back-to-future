@@ -4,13 +4,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.potion.PotionEffect;
 
-/**
- * 26.3's Mob.convertTo with ConversionType.SINGLE: the new mob takes the old one's place, turn, motion, rider and
- * vehicle, equipment (if kept), fall, hurt time, body turn, ground, leash, absorption, effects, baby, age,
- * persistence, name, invulnerable time and portal cooldown; it is added to the world and the old one removed. The
- * player's recent hit is the caller's (1.7.10's is protected). 1.7.10 has no NoAI, silent, no-gravity, invulnerable
- * flag, entity tags or custom data to copy; its burning flag comes from the burn time (private), not copied.
- */
+/** Turns one mob into another in its place, copying position, equipment, effects, name and so on. */
 public final class Conversion {
 
     private Conversion() {}

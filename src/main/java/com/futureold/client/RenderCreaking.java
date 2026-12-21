@@ -11,11 +11,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityCreaking;
 
-/**
- * 26.3's CreakingRenderer: its texture, shadow 0.6, and its eyes (LivingEntityEmissiveLayer with RenderTypes.eyes:
- * added on at full light, not writing depth, seen when it is invisible too) while it is awake, or blinking as it tears
- * down. Tearing down it is not tipped over nor reddened (its tear-down keeps 1.7.10's deathTime at 0).
- */
+/** Creaking renderer with glowing eyes while awake. */
 final class RenderCreaking extends RenderLiving {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

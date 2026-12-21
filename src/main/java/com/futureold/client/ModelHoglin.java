@@ -7,11 +7,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.HoglinBase;
 
-/**
- * 26.3's HoglinModel (128 by 64) and BabyHoglinModel (64 by 64), of the hoglin and the zoglin alike: the ears flap
- * and the legs swing with the walk, the head turns with its look and butts (from 50 degrees down to 20 up and back)
- * through the attack's 10 ticks; a baby's head comes 2.5 down with it.
- */
+/** Hoglin and zoglin model, adult and baby, with the head butt. */
 public class ModelHoglin extends ModelBase {
 
     private static final float DEFAULT_HEAD_X_ROT = 0.87266463F;

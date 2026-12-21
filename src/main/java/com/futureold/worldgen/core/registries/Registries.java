@@ -31,10 +31,7 @@ import com.futureold.worldgen.world.level.levelgen.material.condition.MaterialCo
 import com.futureold.worldgen.world.level.levelgen.material.rule.MaterialRule;
 import com.futureold.worldgen.world.level.levelgen.synth.NormalNoise;
 
-/**
- * Shim of 26.3's {@code Registries}: the keys of the registries the ported classes name. A line of 26.3's
- * Registries.java is added here as it is when a ported class needs its registry.
- */
+/** Shim of 26.3's Registries: the registry keys the ported classes need. */
 public final class Registries {
 
     public static final Identifier ROOT_REGISTRY_NAME = Identifier.withDefaultNamespace("root");

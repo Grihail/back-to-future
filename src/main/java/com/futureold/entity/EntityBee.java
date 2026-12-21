@@ -54,13 +54,7 @@ import com.futureold.entity.ai.RandomPos;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-/**
- * The bee, as 26.3's Bee: it flies (gravity off once it moved), looks for flowers (bee_attractive) within 5,
- * pollinates one for 20 s and takes the nectar home to its hive or nest within 48 (found within 20), where it stays
- * 2 min (30 s without nectar), at night and in the rain; with nectar it grows the crops it flies over. Hurt, it and
- * the bees about grow angry at whoever did it for 20 to 39 s and sting (poison in normal and hard); a bee that stung
- * dies within a minute. Flowers (bee_food) tempt and breed it.
- */
+/** The bee: pollinates flowers, takes nectar home, grows crops, stings when angry. */
 public class EntityBee extends EntityAnimal implements AiMob {
 
     private static final int FLAG_ROLL = 2;
@@ -676,10 +670,7 @@ public class EntityBee extends EntityAnimal implements AiMob {
         return new EntityBee(this.worldObj);
     }
 
-    /**
-     * mobInteract: a flower with an effect for bees (the wither rose's wither) gives it that effect, eaten; the rest
-     * is Animal's (breeding; a baby grows a tenth of what it has left).
-     */
+    /** A flower with an effect for bees gives it that effect; else Animal's interaction. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack held = player.inventory.getCurrentItem();
@@ -1476,10 +1467,7 @@ public class EntityBee extends EntityAnimal implements AiMob {
         }
     }
 
-    /**
-     * BeePollinateGoal: out of rain and without nectar, to a flower within 5 it can reach, hovering over it and
-     * moving a bit about it; after 20 s of it the bee has nectar (it goes on 1 time in 5), after 30 s it gives up.
-     */
+    /** Pollinate goal: hover over a flower within 5 for 20 s to get nectar, give up after 30 s. */
     private final class PollinateGoal extends BaseBeeGoal {
 
         private int successfulPollinatingTicks;

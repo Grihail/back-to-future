@@ -32,16 +32,7 @@ import com.google.gson.JsonObject;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's BiomeAmbientSoundsHandler: audio/ambient_sounds of the biome at the player (26.3's biome data by its 26.3 name,
- * Biomes26), else of its dimension (dimension_type: the overworld's and the End's are the cave mood, the Nether's
- * biomes have their own; other mods' dimensions as the overworld): the loop, faded in and out over 2 seconds, the
- * additions by their chance a tick, and the mood, which grows in the dark about the player and plays its sound from
- * that way once full. The mood stands for 1.7.10's cave sounds, which are not played ({@code MixinWorldMoodSound}).
- * Also AmbientDesertBlockSoundsPlayer: sand, dry grass and the dead bush in the desert, from their display ticks. Sand's
- * and the bush's sounds are of volume 4, heard 64 blocks off in 26.3: 1.7.10 takes the distance from the volume played
- * with, so they are played at 4.
- */
+/** 26.3 biome ambient sounds (loop, additions, cave mood) and desert block sounds. */
 public final class AmbientSounds26 {
 
     private static final Settings NONE = new Settings(null, new ArrayList<>(), null);
@@ -272,10 +263,7 @@ public final class AmbientSounds26 {
         }
     }
 
-    /**
-     * BiomeAmbientSoundsHandler.LoopSoundInstance: looped at the listener, its volume the fade over 40 ticks; it
-     * stops once faded out. 1.7.10 starts no sound at volume 0: it starts at 1e-4.
-     */
+    /** Looping ambient sound that fades over 40 ticks and stops once silent. */
     private static final class Loop extends MovingSound {
 
         private final EntityPlayer player;
@@ -366,11 +354,7 @@ public final class AmbientSounds26 {
         }
     }
 
-    /**
-     * 26.4's AmbientIceBlockSoundsPlayer (IceBlock.animateTick: ice, brittle ice and frosted ice): 1 time in 10000,
-     * over water (the water block, still or flowing) and under air, with ice (triggers_ambient_ice_block_sounds) in
-     * each of the 8 blocks on the four sides.
-     */
+    /** Ice near water sometimes plays its ambient sound (1 in 10000). */
     public static void ice(World world, int x, int y, int z, Random random) {
         if (random.nextInt(10000) != 0) {
             return;

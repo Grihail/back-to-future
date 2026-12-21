@@ -11,11 +11,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.block.BlockLectern;
 
-/**
- * 26.3's LecternScreen (a BookViewScreen of the lectern's book): its pages as 1.7.10's book screen shows them, the page
- * turned on the server for all (the menu's buttons: 1 back, 2 forward, 3 take the book); Done and Take Book for a player
- * who may build, else Done alone. It does not pause the game.
- */
+/** Lectern screen: shows the book, turns pages on the server, Take Book only for players who may build. */
 public final class LecternGui extends GuiContainer {
 
     private static final ResourceLocation BOOK = new ResourceLocation("textures/gui/book.png");

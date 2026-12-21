@@ -12,11 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityEvokerFangs;
 
-/**
- * 26.3's EvokerFangsRenderer and EvokerFangsModel (64 x 32: a base and two jaws, cutout without culling): nothing
- * until they bite; then turned to their yaw, the jaws snapping shut as the base rises and falls back, shrinking away
- * in the last tenth.
- */
+/** Evoker fangs: hidden until they bite, then the jaws snap shut and sink. */
 public class RenderEvokerFangs extends Render {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

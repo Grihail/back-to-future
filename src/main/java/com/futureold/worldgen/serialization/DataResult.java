@@ -7,10 +7,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
-/**
- * Shim of DataFixerUpper's {@code DataResult} (the mod reads 26.3's data files with its own small codecs): a value, or
- * an error with an optional partial value.
- */
+/** Shim of DataFixerUpper's DataResult: a value or an error. */
 public abstract class DataResult<R> {
 
     private DataResult() {}

@@ -19,14 +19,7 @@ import com.futureold.network.SignNet;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The golden dandelion on a baby (26.3's AgeableMob.mobInteract and Tadpole's, before anything else of the mob's, as
- * horses let it): it stops its growing up, or starts it again, from a newborn's age (a tadpole's: from its start),
- * once in 40 ticks (the particles' time), with its sound and particles (rising or falling glints); a locked one stays
- * in the world. Not on what cannot_be_age_locked holds (undead horses, villagers). The lock is kept as 26.3's
- * "AgeLocked" (vanilla's ageable mobs: MixinEntityAgeable, which stops their age; the tadpole's and squids' own,
- * {@link Grows}).
- */
+/** Golden dandelion on a baby stops or restarts its growing up. */
 public final class AgeLock {
 
     /** EntityAgeable, as MixinEntityAgeable makes it. */

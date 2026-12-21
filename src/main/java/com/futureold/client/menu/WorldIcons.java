@@ -27,13 +27,7 @@ import com.futureold.mixins.early.client.AccessorRenderGlobalTerrain;
 
 import cpw.mods.fml.common.Loader;
 
-/**
- * A world's icon, as 26.4 makes and shows it. GameRenderer.tryTakeScreenshotIfNeeded: in a single-player world
- * without icon.png, once a second, when more than 10 sections were drawn and none waits to be built, the frame just
- * after the world (before the hand's overlay and the HUD: EntityRenderer.renderWorld) is cut to its middle square,
- * scaled to 64 by 64 and written to the world's icon.png off the render thread. FaviconTexture.forWorld: the list
- * shows icon.png when it is 64 by 64, else misc/unknown_server.
- */
+/** World icons: a screenshot of the world saved as its 64x64 icon.png, shown in the world list. */
 public final class WorldIcons {
 
     private static final ExecutorService IO = Executors.newSingleThreadExecutor(r -> {
@@ -150,10 +144,7 @@ public final class WorldIcons {
         });
     }
 
-    /**
-     * FaviconTexture.forWorld and its load: the world's icon.png as a texture, or null (none, or not 64 by 64: the
-     * list then shows misc/unknown_server).
-     */
+    /** Loads a world's icon.png as a texture, or null if it is missing or not 64x64. */
     static ResourceLocation load(String levelId) {
         Minecraft mc = Minecraft.getMinecraft();
         File file = new File(new File(new File(mc.mcDataDir, "saves"), levelId), "icon.png");

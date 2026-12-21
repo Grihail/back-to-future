@@ -9,12 +9,7 @@ import net.minecraft.client.resources.I18n;
 
 import org.lwjgl.opengl.GL11;
 
-/**
- * 26.4's PopupScreen (its Builder with a message and two buttons): the screen behind drawn as it is, the transparent
- * background over it, popup/background (nine-slice, border 6) 18 around the content; the content a column 12 apart in
- * the middle of the screen: the title in bold, the message wrapped to the width less 36, centered, the buttons a row 6
- * apart, as wide as fits (at most 150). Escape goes back to the screen behind.
- */
+/** Popup screen with a title, a wrapped message and a row of buttons; Escape goes back. */
 public final class Popup26 extends GuiScreen26.Content {
 
     private static final int WIDTH = 250, SPACING = 12, BORDER = 18, BUTTON_SPACING = 6;

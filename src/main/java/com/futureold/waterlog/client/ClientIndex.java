@@ -7,11 +7,7 @@ import net.minecraft.block.Block;
 import com.futureold.waterlog.FluidKeys;
 import com.futureold.waterlog.data.ChunkMask;
 
-/**
- * The masks of the client world's chunks by chunk position, for code that runs off the client thread (the chunk
- * meshing threads of Angelica) or that only has an {@code IBlockAccess} (a chunk cache, a world slice). The masks are
- * the same objects as in the client chunks; this map is written on the client thread only.
- */
+/** Client waterlog masks by chunk, readable off the client thread. */
 public final class ClientIndex {
 
     private static final ConcurrentHashMap<Long, ChunkMask> MASKS = new ConcurrentHashMap<>();

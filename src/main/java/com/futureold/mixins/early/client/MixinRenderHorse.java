@@ -15,10 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.FutureOld;
 import com.futureold.item.ItemModHorseArmor;
 
-/**
- * Leather horse armor on the horse (26.3's equipment leather, horse_body: the dyed layer, then its overlay): drawn
- * over the horse in its color (the horse's watcher), as 1.7.10's layered horse texture cannot be dyed.
- */
+/** Draws leather horse armor over the horse in its dye color. */
 @Mixin(RenderHorse.class)
 public abstract class MixinRenderHorse extends RenderLiving {
 

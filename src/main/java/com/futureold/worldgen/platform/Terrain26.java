@@ -50,15 +50,7 @@ import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityVolume
 import com.futureold.worldgen.world.level.levelgen.densityfunction.SamplerContext;
 import com.google.gson.JsonElement;
 
-/**
- * The overworld of 26.3 for a seed, as its chunk statuses BIOMES and NOISE (26.4: noise, surface and carvers in one pass):
- * {@code ChunkGenerator.doCreateBiomes}, {@code NoiseBasedChunkGenerator}'s {@code createFluidPicker}, {@code buildTerrain},
- * {@code generateCarvingMask} and {@code getBaseColumn}, copied as they are over the ported classes, until the ChunkGenerator stage ports those classes whole. A pure function of the
- * seed and the chunk, safe in any thread. A dimension of 26.3's world preset "normal" ({@link Dimension}: the
- * overworld, the Nether, the End): its generator's settings and biome source, its dimension type's height (the
- * chunk's; the noise's is the settings'); a biome of a neighbouring chunk (26.3's region keeps its chunks' biomes) is
- * the same resolver's.
- */
+/** The 26.3 terrain for a seed: biomes, noise, surface and carvers, thread-safe. */
 public final class Terrain26 implements ChunkGenerator {
 
     static {
@@ -94,10 +86,7 @@ public final class Terrain26 implements ChunkGenerator {
     private final NoiseBiomeResolver uncachedBiomeResolver;
     private final Set<Holder<Biome>> possibleBiomes;
     private final Structures26 structures;
-    /**
-     * Chunks' noise biomes, as 26.3's region keeps its chunks' (status BIOMES): made once, then read by the chunk and
-     * its neighbours. A pure function of the position, so dropping them (when there are too many) only costs time.
-     */
+    /** Noise biomes of chunks, made once and shared with neighbors. */
     private final java.util.concurrent.ConcurrentHashMap<Long, Holder<Biome>[]> chunkBiomes = new java.util.concurrent.ConcurrentHashMap<>();
 
     public Terrain26(long seed) {
@@ -247,11 +236,7 @@ public final class Terrain26 implements ChunkGenerator {
         return uncachedBiomeResolver.getNoiseBiome(quartX, Math.max(quartMinY, Math.min(quartMaxY, quartY)), quartZ);
     }
 
-    /**
-     * The chunk as 26.4 has it after NOISE (NoiseBasedChunkGenerator.buildTerrain: noise, surface and carvers in one
-     * pass), then its heightmaps (ChunkStatusTasks.generateNoise: FINAL_HEIGHTMAPS primed, the surfaces copied to the
-     * _WG ones).
-     */
+    /** Builds the chunk's terrain and heightmaps. */
     public ChunkAccess buildTerrain(int chunkX, int chunkZ) {
         ChunkAccess chunk = new ChunkAccess(new ChunkPos(chunkX, chunkZ), levelMinY, levelHeight);
         chunk.setBiomes(biomesOf(chunkX, chunkZ));
@@ -264,8 +249,7 @@ public final class Terrain26 implements ChunkGenerator {
             ContextMap chunkSamplerFields = ContextMap.builder().set(Beardifier.CONTEXT_KEY, structures.beardifier(pos)).build();
             try (NoiseChunk noiseChunk = createNoiseChunk(volume, chunkSamplerFields)) {
                 CarvingMask carvingMask = this.generateCarvingMask(chunk, chunk.getHeightAccessorForGeneration(), randomState.verticalAnchors());
-                // every biome of the source as the possible ones (26.4: those of the 3x3 chunks; a larger set only
-                // keeps more rules in play, it does not change what they place)
+                // all biomes of the source count as possible; that only keeps more rules in play
                 ChunkTerrainBuilder terrainBuilder = new ChunkTerrainBuilder(
                     randomState, noiseChunk.cachingSamplers(), noiseChunk.volumeWithBlocks(), settings.materialRule().value(), chunk, possibleBiomes
                 );
@@ -290,8 +274,7 @@ public final class Terrain26 implements ChunkGenerator {
             this.globalFluidPicker);
     }
 
-    // NoiseBasedChunkGenerator.generateCarvingMask (the carver biome of a source chunk kept like ChunkAccess.carverBiome;
-    // no blender)
+    // carving mask, with the carver biome kept per chunk and no blender
     private CarvingMask generateCarvingMask(final ChunkAccess chunk, final LevelHeightAccessor heightAccessor,
         final VerticalAnchor.Context verticalAnchorContext) {
         if (SharedConstants.DEBUG_DISABLE_CARVERS) {
@@ -387,10 +370,7 @@ public final class Terrain26 implements ChunkGenerator {
         }
     }
 
-    /**
-     * The noise biomes around a chunk as its region has them: the chunk's own, and its neighbours' quarts (BiomeManager
-     * looks one quart out) made once each by the resolver, kept in an array (a quart ring 6×6 around, every height).
-     */
+    /** The noise biomes around a chunk, its neighbors' made once each. */
     private NoiseBiomeResolver regionBiomes(final ChunkAccess chunk) {
         final int ownX = chunk.getPos().x();
         final int ownZ = chunk.getPos().z();
@@ -420,8 +400,7 @@ public final class Terrain26 implements ChunkGenerator {
         };
     }
 
-    // ---- NoiseBasedChunkGenerator.getBaseColumn: a column from the noise alone (structures on the surface: villages,
-    // ruined portals; ChunkGenerator.getFirstFreeHeight reads it) ----
+    // ---- getBaseColumn: a column from the noise alone ----
 
     @Override
     public NoiseColumn getBaseColumn(final int blockX, final int blockZ, final LevelHeightAccessor heightAccessor, final RandomState randomState) {
@@ -451,21 +430,12 @@ public final class Terrain26 implements ChunkGenerator {
         return seed;
     }
 
-    // ---- the column's biome (docs/world-compat.md): one function for the chunk's biome array and the world's chunk
-    // manager, without the chunk ----
+    // ---- the column's biome for chunks and the chunk manager ----
 
-    /**
-     * Quart columns asked: (quartX & 0xFFFFFF) << 32 | (quartZ & 0xFFFFFF) << 8 | the biome's 1.7.10 id, and bit 63;
-     * lossy (a pure function of the position), shared by the worker threads and the server's.
-     */
+    /** Cache of quart column biomes, shared by all threads. */
     private final java.util.concurrent.atomic.AtomicLongArray columnCache = new java.util.concurrent.atomic.AtomicLongArray(1 << 16);
 
-    /**
-     * 26.3's biome of a quart column as the 1.7.10 id of its {@link LegacyBiome}: the noise biome at the column's
-     * preliminary surface (the noise router's preliminary_surface_level, which 26.3's surface rules and aquifers read),
-     * so a cave biome under the surface is not the column's, as the top block's biome was; the Nether's and the End's
-     * sources read no height. A quart's 4×4 columns have one, as 26.3's biomes and 1.7.10's GenLayer.
-     */
+    /** The 26.3 biome of a quart column at its surface, as a 1.7.10 biome id. */
     public int columnBiomeId(int quartX, int quartZ) {
         long key = (long) (quartX & 0xFFFFFF) << 32 | (long) (quartZ & 0xFFFFFF) << 8;
         int slot = (quartX * 0x9E3779B1 ^ quartZ * 0x85EBCA6B) >>> 16;
@@ -535,10 +505,7 @@ public final class Terrain26 implements ChunkGenerator {
         return top;
     }
 
-    /**
-     * The land around a chunk of the overworld: by the noise at the middles of the 3×3 chunks around, so that it is the
-     * same before the chunks are made and after. A quarter of a millisecond a chunk (the middles are shared).
-     */
+    /** The land around an overworld chunk, from the noise at the 3x3 chunk middles. */
     public Land land(int cx, int cz) {
         if (dimension != Dimension.OVERWORLD) {
             return Land.FLAT;
@@ -563,10 +530,7 @@ public final class Terrain26 implements ChunkGenerator {
         return land;
     }
 
-    /**
-     * The 1.7.10 biome other mods see in a quart column: the vanilla pair of its 26.3 biome for its land
-     * ({@link VanillaBiomes#of}). One function for the chunks' biome arrays and the world's chunk manager.
-     */
+    /** The vanilla biome other mods see in a quart column. */
     public net.minecraft.world.biome.BiomeGenBase vanillaBiome(int quartX, int quartZ) {
         LegacyBiome b = LegacyBiome.byId(columnBiomeId(quartX, quartZ));
         return b == null ? net.minecraft.world.biome.BiomeGenBase.plains

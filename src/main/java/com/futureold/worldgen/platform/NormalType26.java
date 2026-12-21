@@ -8,10 +8,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The world type with 26.4's generator in 1.7.10's height, 0…255 ({@link LowWorld}): the type "Default" of new worlds,
- * with ExtendedHeight too ({@link WorldTypes26}); its biomes are as {@link WorldType26}'s.
- */
+/** World type with 26.4's generator at 1.7.10's height 0..255, used for new "Default" worlds. */
 public class NormalType26 extends WorldType {
 
     public NormalType26() {

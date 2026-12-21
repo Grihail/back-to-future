@@ -22,12 +22,7 @@ import com.futureold.entity.ai.MobAi;
 import com.futureold.entity.ai.MoveControl;
 import com.futureold.entity.ai.PathType;
 
-/**
- * 26.3's squid on 1.7.10's (entity/Squids): its goals on the AI port (Mob's controls and navigation, which it never
- * uses), its tick, its size and eyes, its baby age (an AgeableMob's) and lock, its ink and sounds, being touched by
- * water as 26.3's entities are (1.7.10's squid looks for water in a box 0.6 smaller both ways, and is pushed by its
- * flow), moved on the server only, its loot, spawning rules and group's babies, its save.
- */
+/** 26.3 squid on vanilla's: AI port goals, baby age, ink, sounds, water touch, loot. */
 @Mixin(EntitySquid.class)
 public abstract class MixinEntitySquid extends EntityWaterMob
     implements com.futureold.entity.ai.AiMob, Squids.Squid, Squids.Speeds, Squids.Sized {
@@ -185,10 +180,7 @@ public abstract class MixinEntitySquid extends EntityWaterMob
         cir.setReturnValue(this.inWater);
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: in water if its box (but 0.001) touches water up to the water's
-     * height (1.7.10's takes 0.4 off its height: a baby of 0.5 would hardly see it), with 1.7.10's splash.
-     */
+    /** In water if its box touches water, which 1.7.10's shrunken box misses for a baby. */
     @Override
     public boolean handleWaterMovement() {
         if (!com.futureold.entity.ai.Goals.touchesWater(this)) {

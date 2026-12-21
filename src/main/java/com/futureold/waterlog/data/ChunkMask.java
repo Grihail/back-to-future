@@ -2,14 +2,7 @@ package com.futureold.waterlog.data;
 
 import java.util.function.IntConsumer;
 
-/**
- * The waterlogged cells of one chunk column, by section {@code y >> 4}. Any section index is accepted (negative ones
- * too), so the column is not limited to y 0..255: worlds with an extended height (ExtendedHeight, -256..319 and
- * beyond) need nothing special.
- * <p>
- * Threading as in {@link SectionMask}: one writer, lock-free readers. The section table and its first index are one
- * immutable pair, replaced as a whole when the table grows.
- */
+/** Waterlogged cells of one chunk column by section; any height. */
 public final class ChunkMask {
 
     private static final class Table {

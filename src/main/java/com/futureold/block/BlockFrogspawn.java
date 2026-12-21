@@ -25,11 +25,7 @@ import com.futureold.entity.ai.RandomPos;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's FrogspawnBlock: a film on water (1.5 pixels, no collision) that hatches 2 to 5 tadpoles 3 to 10 min after it
- * is put, gone (dropping nothing) when the water under it is, when a falling block falls in it or a piston pushes it.
- * Its item (PlaceOnWaterBlockItem) is put on the water source it is aimed at, not on blocks.
- */
+/** Frogspawn: a film on water that hatches 2-5 tadpoles after 3-10 minutes. */
 public class BlockFrogspawn extends Block implements BakedModels.Holder {
 
     private static final int MIN_HATCH_TICK_DELAY = 3600;

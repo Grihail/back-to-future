@@ -8,13 +8,7 @@ import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
 
-/**
- * Bone meal on nylium, as 26.3's feature nylium_bonemeal: 9 tries (a spread of up to 2 each way, more often near the
- * middle) on the layer above the nylium, each into air over that nylium and only where the plant can stand. Crimson
- * nylium: crimson roots 87, crimson fungus 11, warped fungus 1. Warped nylium: warped roots 85, warped fungus 13,
- * crimson roots and fungus 1 each; 9 tries of nether sprouts; and 1 time in 8 twisting vines, 9 tries in a spread of
- * up to 3 (a block up or down), on netherrack, warped nylium or warped wart.
- */
+/** Bone meal on nylium: scatters roots, fungi, sprouts and twisting vines around. */
 final class NyliumGrowth {
 
     private NyliumGrowth() {}

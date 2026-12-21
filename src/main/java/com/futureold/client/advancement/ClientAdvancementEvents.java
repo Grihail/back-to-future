@@ -16,10 +16,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
 
-/**
- * 26.3's advancements in place of 1.7.10's achievements on the client: the advancements key (L) opens the screen, the
- * pause menu's Achievements button becomes Advancements, leaving a server forgets them.
- */
+/** Advancements replace achievements: L key, pause menu button, cleanup on leaving. */
 public final class ClientAdvancementEvents {
 
     /** 26.3's keyAdvancements. */

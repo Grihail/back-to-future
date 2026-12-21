@@ -15,10 +15,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.entity.EntityOminousItemSpawner;
 
-/**
- * OminousItemSpawnerRenderer: its item as a dropped one, growing to its size over its first 50 ticks, spinning 40
- * degrees a tick, in full light.
- */
+/** Ominous item spawner renderer: its item grows in and spins at full light. */
 public class RenderOminousItemSpawner extends Render {
 
     private static final float ROTATION_SPEED = 40.0F;

@@ -6,12 +6,7 @@ import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
 
-/**
- * The y of a command in a world kept above 26.3's y (Height.shift): what the player types and reads is 26.3's, the
- * world's own is higher. A relative one ({@code ~}) is from the world's y already; an absolute one is 26.3's. Vanilla's
- * commands with a y — /tp, /setblock, /testforblock, /summon, /playsound, /spawnpoint, /setworldspawn — go by here
- * (mixins/early/command), and so do the mod's.
- */
+/** Converts command y between what the player types (26.3) and the world's own y. */
 public final class Coords {
 
     private Coords() {}

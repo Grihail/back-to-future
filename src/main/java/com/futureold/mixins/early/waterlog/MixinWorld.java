@@ -17,10 +17,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.futureold.waterlog.BlockHooks;
 import com.futureold.waterlog.LiquidHooks;
 
-/**
- * The state follows the block changes on both sides (see {@link BlockHooks}); neighbour changes wake waterlogged
- * blocks (server).
- */
+/** Keeps the waterlog state in sync with block changes and wakes waterlogged blocks on neighbor changes. */
 @Mixin(World.class)
 public abstract class MixinWorld {
 
@@ -60,10 +57,7 @@ public abstract class MixinWorld {
         }
     }
 
-    /**
-     * Liquid in a box: waterlogged cells count. Entities use it to tell whether water goes on above them; without it
-     * a swimmer pressing against a block next to a waterlogged column is thrown up as if leaving the water.
-     */
+    /** Waterlogged cells count as liquid, so swimmers aren't thrown up next to them. */
     @Inject(method = "isAnyLiquid", at = @At("RETURN"), cancellable = true, require = 1)
     private void futureold$wlAnyLiquid(AxisAlignedBB box, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ() && LiquidHooks.boxTouchesWaterlogged((World) (Object) this, box)) {

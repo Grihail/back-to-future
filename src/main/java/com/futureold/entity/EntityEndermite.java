@@ -23,17 +23,7 @@ import com.futureold.entity.ai.MoveControl;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Endermite: a small monster (0.4 by 0.3) that bites players, and whoever hurt it (with the other endermites
- * near), trailing portal particles; one that is not persistent (a name tag) is gone after 2400 ticks of life
- * ("Lifetime"). Its body always faces where it looks. It comes from a thrown ender pearl (1 in 20 where the thrower
- * stood, entity/Endermites) and spawners, and endermen hunt it; it is an arthropod (bane of arthropods) and walks on
- * powder snow (entity_tags.json).
- *
- * <p>
- * MovementEmission.EVENTS: its steps make vibrations but no sound (its step sound is never played in 26.3 either).
- * It does not spawn naturally in 26.3, so its spawn rule's "no player within 5" (natural spawns only) never applies.
- */
+/** The endermite: a small monster from ender pearls that despawns after 2400 ticks. */
 public class EntityEndermite extends EntityMob implements AiMob {
 
     private static final int MAX_LIFE = 2400;
@@ -164,11 +154,7 @@ public class EntityEndermite extends EntityMob implements AiMob {
         }
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: in water by 26.3's test ({@link Goals#touchesWater}), pushed by its
-     * current, with the splash of getting in. 1.7.10 takes 0.4 off the top and bottom of the box first, which leaves
-     * nothing of the endermite's 0.3: it never knew it was in water, so it did not float (FloatGoal) and drowned.
-     */
+    /** Uses 26.3's water test so the small endermite floats instead of drowning. */
     @Override
     public boolean handleWaterMovement() {
         if (!Goals.touchesWater(this)) {

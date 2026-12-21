@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.Unique;
 
 import com.futureold.FutureOld;
 
-/**
- * The command block's faces as 26.3's: the front where it faces, the back behind, the sides round (their animated
- * sprites; the arrows of the sides are not turned with it, 1.7.10's cube having no turned faces).
- */
+/** Command block faces as in 26.3: front, back and sides. */
 @Mixin(BlockCommandBlock.class)
 public abstract class MixinBlockCommandBlockIcons extends BlockContainer {
 

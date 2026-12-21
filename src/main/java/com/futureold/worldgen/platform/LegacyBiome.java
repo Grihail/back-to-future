@@ -43,26 +43,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/**
- * A biome of 26.3's overworld, Nether or End as a 1.7.10 biome (26.3's biome → 1.7.10's, as {@link LegacyStates} for blocks): a
- * point of a world "Default (26.3)" is one of these ({@link Biomes3D}), what the player sees and the mod reads; its
- * chunks' biome arrays and its chunk manager hold their {@link #vanilla} pairs instead, for vanilla and other mods
- * ({@link VanillaBiomes}, docs/world-compat.md). Registered in 1.7.10's biome array all the same (its ids keep
- * Biomes3D's quarts and the saved chunks). Read from 26.3's data (worldgen/biome/*.json and the overworld's dimension_type, both sides, no
- * registries): its climate — temperature with 26.3's height and FROZEN adjustment
- * (mixins/early/MixinBiomeGenBaseTemperature), downfall, precipitation — and its look, as 26.3's Biome and the
- * client's BiomeColors give them: grass (the colormap at the base temperature, or the biome's color, then its
- * modifier: dark forest, swamp), foliage and dry foliage, water and its fog (block/WaterLook), the sky (the biome's
- * sky_color for 1.7.10's sky, blended by Forge and ExtendedHeight) and the fog ({@code fog_color}: client/BiomeFog).
- * Mobs: 26.3's natural_mob_spawns of the mobs 1.7.10 has, for other mods (the natural spawning, entity/spawn, reads
- * 26.3's own lists of all the mobs). The Nether's and
- * the End's biomes (tags is_nether, is_end) are their dimensions' in the same world (ChunkProvider26 of the dimension),
- * their columns' biomes: 26.3's sources there read no depth.
- * <p>
- * Ids: config/futureold.cfg, section {@code biomes26}, by default from {@link #FIRST_ID} (free in vanilla and the
- * mods next to it: HBM 80…126); an id another biome has stops the game with what to change. Biomes of later versions
- * ({@link #ADDED}) take theirs after all the others, so that no default id moves.
- */
+/** A 26.3 biome as a 1.7.10 biome, read from 26.3 data; ids from config section {@code biomes26}. */
 public final class LegacyBiome extends BiomeGenBase {
 
     public static final int FIRST_ID = 174;
@@ -75,10 +56,7 @@ public final class LegacyBiome extends BiomeGenBase {
     private static final int DEFAULT_WATER_FOG = 0x050533;
     private static final float DEFAULT_WATER_FOG_END = 96.0F;
 
-    /**
-     * Biomes of versions after the first port (26.3), in the order they came: their default ids follow the End's, so
-     * the others' stay (a config written before has only theirs).
-     */
+    /** Biomes added after the first port; their ids come after the End's so the others don't move. */
     private static final List<String> ADDED = Arrays.asList("ice_caves");
 
     private static final List<LegacyBiome> ALL = new ArrayList<>();
@@ -94,10 +72,7 @@ public final class LegacyBiome extends BiomeGenBase {
     /** 26.3's name, without the namespace. */
     public final String name26;
     public final Dimension dimension;
-    /**
-     * The 1.7.10 biome other mods see in its place ({@link VanillaBiomes}): the chunks' biome arrays and the world's
-     * chunk manager hold it.
-     */
+    /** The vanilla biome other mods see in its place. */
     public BiomeGenBase vanilla;
     private final float temperature26;
     private final float downfall26;
@@ -114,10 +89,7 @@ public final class LegacyBiome extends BiomeGenBase {
     public final int sky;
     public final int fog;
     private final float spawningChance;
-    /**
-     * 26.3's visual/ambient_particles: the particle types (ash, white_ash, crimson_spore, warped_spore) and their
-     * chances, in turn (client/AmbientParticles).
-     */
+    /** Ambient particle types and their chances, in turn. */
     public final String[] ambientParticles;
     public final float[] ambientChances;
 
@@ -174,10 +146,7 @@ public final class LegacyBiome extends BiomeGenBase {
 
     // ------------------------------------------------------------------ the biomes
 
-    /**
-     * Pre-init (both sides), with ExtendedHeight: every biome of 26.3's tag is_overworld, then of is_nether and is_end
-     * (after them: the overworld's ids stay those they had before).
-     */
+    /** Registers all 26.3 overworld, then Nether and End biomes (pre-init, both sides). */
     public static void register() {
         JsonElement dimension = DataPack.read("minecraft", "dimension_type/overworld.json");
         if (dimension != null) {
@@ -206,13 +175,9 @@ public final class LegacyBiome extends BiomeGenBase {
             .getAsInt();
     }
 
-    /**
-     * The biomes of a tag of 26.3, by name (or, {@code added}, those of {@link #ADDED} in its order), their ids from
-     * {@code next} by default; the next id after them.
-     */
+    /** Registers a 26.3 tag's biomes with ids from {@code next}; returns the next free id. */
     private static int register(String tag, Dimension dim, int seaLevel, String dimensionType, int next, boolean added) {
-        // The sky and fog a biome does not set are its dimension's (EnvironmentAttributes: else black): the End's
-        // sky is black, not the overworld's blue
+        // A biome's unset sky and fog come from its dimension, so the End's sky is black
         int dimensionSky = 0, dimensionFog = 0;
         JsonElement dimension = DataPack.read("minecraft", "dimension_type/" + dimensionType + ".json");
         if (dimension != null && dimension.getAsJsonObject().has("attributes")) {

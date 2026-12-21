@@ -16,22 +16,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockLightningRod;
 import com.futureold.entity.EntityTags;
 
-/**
- * The trident's enchantments of 26.3 (enchantment/*.json, for the trident only: enchantable/trident) and what they do:
- * <ul>
- * <li>Loyalty (I to III, weight 5, cost 12 + 7 a level to 50): trident_return_acceleration of its level (entity/
- * EntityThrownTrident comes back);</li>
- * <li>Riptide (I to III, weight 2, cost 17 + 7 a level to 50; not with Loyalty or Channeling: exclusive_set/riptide):
- * trident_spin_attack_strength 1.5, +0.75 a level, and the riptide_1 to 3 sounds (item/ItemTrident, entity/
- * Riptide);</li>
- * <li>Channeling (I, weight 1, cost 25 to 50): a thrown trident that hurts something under the sky in a thunderstorm,
- * or hits a lightning rod under the sky in one, calls a lightning bolt there, with the thunder's sound (5);</li>
- * <li>Impaling (I to V, weight 2, cost 1 + 8 a level to 21 + 8 a level; not with Sharpness, Smite, Bane of
- * Arthropods: exclusive_set/damage): 2.5 more damage a level to sensitive_to_impaling (the aquatic mobs), held or
- * thrown.</li>
- * </ul>
- * Their ids (FixedIds) are the first free ones from 90 (1.7.10's enchantments are numbered), after Lunge's.
- */
+/** Trident enchantments Loyalty, Riptide, Channeling and Impaling and what they do. */
 public final class Tridents {
 
     public static Enchantment LOYALTY;
@@ -151,10 +136,7 @@ public final class Tridents {
         return FutureOld.MOD_ID + ":item.trident." + (level <= 0 ? "throw" : "riptide_" + Math.min(level, 3));
     }
 
-    /**
-     * EnchantmentHelper.modifyDamage of an item's enchantments on a target (the thrown trident's: Impaling, and any
-     * other damage enchantment it was given), as 1.7.10 sums them for a hand (calcModifierLiving), with Impaling's.
-     */
+    /** Damage bonus of an item's enchantments on a target, Impaling included. */
     public static float damageBonus(ItemStack stack, EntityLivingBase target) {
         if (stack == null || !stack.isItemEnchanted()) {
             return 0.0F;
@@ -174,10 +156,7 @@ public final class Tridents {
         return bonus + impalingBonus(stack, target);
     }
 
-    /**
-     * Impaling's damage effect: 2.5 a level to sensitive_to_impaling (an entity type tag: 1.7.10 asks damage
-     * enchantments of the creature attribute only, so MixinEnchantmentHelper adds it to the held item's bonus).
-     */
+    /** Impaling: 2.5 extra damage per level to aquatic mobs. */
     public static float impalingBonus(ItemStack stack, EntityLivingBase target) {
         int level = level(IMPALING, stack);
         return level > 0 && EntityTags.is(target, "sensitive_to_impaling") ? 2.5F * level : 0.0F;
@@ -196,10 +175,7 @@ public final class Tridents {
             MathHelper.floor_double(z));
     }
 
-    /**
-     * Channeling's post_attack, of a thrown trident (direct_attacker trident) that hurt a victim: in a thunderstorm,
-     * with the victim under the sky, a lightning bolt on it and the thunder (5).
-     */
+    /** Channeling: a thrown trident hitting a mob under the sky in a thunderstorm calls lightning. */
     public static void channelOnHit(ItemStack stack, Entity victim, Entity owner) {
         World world = victim.worldObj;
         if (world.isRemote || level(CHANNELING, stack) <= 0 || !thundering(world)
@@ -210,10 +186,7 @@ public final class Tridents {
         world.playSoundAtEntity(victim, FutureOld.MOD_ID + ":item.trident.thunder", 5.0F, 1.0F);
     }
 
-    /**
-     * Channeling's hit_block, of a thrown trident: in a thunderstorm, a lightning rod under the sky hit gets a lightning
-     * bolt at the place (inside the block: its strike is the rod's, block/Copper), and the thunder (5).
-     */
+    /** Channeling: a thrown trident hitting a lightning rod in a thunderstorm calls lightning. */
     public static void channelOnBlock(Entity owner, ItemStack stack, World world, int x, int y, int z, double hx, double hy,
         double hz) {
         if (world.isRemote || level(CHANNELING, stack) <= 0 || !thundering(world)

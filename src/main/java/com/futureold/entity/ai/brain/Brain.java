@@ -21,12 +21,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagInt;
 import net.minecraft.world.World;
 
-/**
- * 26.3's Brain: the mob's memories (each may run out after a time), its sensors, which fill memories every so often,
- * and its behaviors by priority and activity; the core activities run always, one other besides (the default, idle,
- * or the first whose memories are as it needs). A tick forgets what ran out, runs the sensors, starts the behaviors of
- * the active activities that may start and ticks the running ones. Saved as 26.3's "Brain" (the memories 26.3 saves).
- */
+/** 26.3 Brain: memories, sensors and behaviors by activity, saved as "Brain". */
 public final class Brain<E extends EntityCreature> {
 
     /** A memory's value and its time to live (MemorySlot). */
@@ -248,10 +243,7 @@ public final class Brain<E extends EntityCreature> {
         return true;
     }
 
-    /**
-     * addActivity (ActivityData): its behaviors by priority (priorities and behaviors in turn), the memories it needs
-     * and those erased when it stops.
-     */
+    /** Adds an activity's behaviors by priority, with the memories it needs and those it erases. */
     @SuppressWarnings("unchecked")
     public void addActivity(Activity activity, Map<Memory<?>, Memory.Status> conditions,
         Set<Memory<?>> memoriesToEraseWhenStopped, Object... prioritiesAndBehaviors) {

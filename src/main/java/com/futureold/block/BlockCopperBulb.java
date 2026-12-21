@@ -19,11 +19,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Copper bulbs, as 26.3's CopperBulbBlock: a redstone pulse (the rising edge) turns the light on or off; lit, it gives
- * 15, 12, 8 or 4 by how oxidized it is, and 15 to a comparator. Meta = variant << 2 | 1 lit | 2 powered; it ages as
- * the other copper ({@link Copper}). Sprites: plain, lit, powered, lit and powered.
- */
+/** Copper bulb: a redstone pulse toggles the light; brightness drops as it oxidizes. */
 public class BlockCopperBulb extends Block implements ModBlocks.HasVariants {
 
     private final Variants variants;

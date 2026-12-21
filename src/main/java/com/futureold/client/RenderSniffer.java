@@ -8,13 +8,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's SnifferRenderer: the adult or the snifflet's model (AgeableMobRenderer), sniffer.png or snifflet.png;
- * shadow 1.1, times the baby's age scale of 0.5 (MobRenderer.getShadowRadius).
- * <p>
- * 26.3 culls it by its box grown 0.6 (its head reaches out of it): 1.7.10 culls by the box itself, so it is never
- * culled (ignoreFrustumCheck, set by the entity on the client).
- */
+/** Sniffer renderer; never frustum-culled since its head reaches out of its box. */
 public class RenderSniffer extends RenderLiving {
 
     private static final ResourceLocation SNIFFER_LOCATION = new ResourceLocation(

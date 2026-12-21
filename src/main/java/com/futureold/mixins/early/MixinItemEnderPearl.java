@@ -13,11 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's EnderpearlItem.use: thrown in creative too (not used up there), then a cooldown of 1 s (useCooldown 1.0) in
- * which none is thrown. 1.7.10 has no item cooldowns: the end of it is kept in the player's entity data, as the
- * chorus fruit's, and is not drawn on the item.
- */
+/** Ender pearls can be thrown in creative and have a 1 s cooldown. */
 @Mixin(ItemEnderPearl.class)
 public abstract class MixinItemEnderPearl {
 

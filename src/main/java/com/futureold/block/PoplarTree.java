@@ -16,12 +16,7 @@ import net.minecraft.world.World;
 import com.futureold.compat.Height;
 import com.futureold.waterlog.Waterlog;
 
-/**
- * 26.3's poplars (TreeGrower.POPLAR: red, orange and yellow alike), as TreeFeature places them: dirt under the trunk
- * (unless dirt, mud or moss is there), PoplarTrunkPlacer's trunk of 7-11 with 1-4 logs out to the sides 4 under its
- * top, PoplarFoliagePlacer's rhombus-shaped crown (radius 4-7, 5-6 high, holes at the sides) round the trunk's top
- * with logs lying in it, then ShelfMushroomDecorator (40%): shelf mushrooms on the trunk's sides 1-4 above its base.
- */
+/** Poplar tree as 26.3 places it: tall trunk, rhombus crown and shelf mushrooms. */
 final class PoplarTree extends ModTree {
 
     private static final String LOG = "poplar_log";
@@ -159,10 +154,7 @@ final class PoplarTree extends ModTree {
         }
     }
 
-    /**
-     * replaceLeavesWithLog: in the rhombus at that layer, along the two axes at least 4 in from its edge, the tree's
-     * own leaves just grown (natural, dry) become logs lying along the axis.
-     */
+    /** Turns the fresh leaves along the crown's axes into logs. */
     private void logsInCrown(Pos at, int r, int y, int height, boolean flip) {
         Block leaves = ModBlocks.get(this.leavesId);
         for (int dx = -r; dx <= r; dx++) {

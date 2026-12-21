@@ -53,20 +53,7 @@ import com.futureold.entity.ai.brain.WalkTarget;
 import com.futureold.trade.MerchantOffer;
 import com.futureold.trade.Trades;
 
-/**
- * 26.3's villager brain (Villager.BRAIN_PROVIDER, VillagerGoalPackages and their behaviors and sensors) for 1.7.10's
- * villager (MixinEntityVillager, entity/Villagers): its activities by its schedule (villager_schedule: idle, work from
- * 2000, meet from 9000, idle from 11000, rest from 12000; a baby's: idle, play from 3000, idle from 6000, play from
- * 10000, rest from 12000) and its triggers (panic, hiding at a bell's ring). Its places (entity/Pois): a job site taken
- * and claimed (its profession, if it had none), its bed, its bell; its work (restocking, the farmer's composting, bread,
- * harvest and bone meal); sleeping in its bed; meeting at its bell and gossiping; breeding with its food and a free bed
- * for the baby; babies playing tag and jumping on beds; the trades it shows a player holding their costs; gifts to a
- * hero; iron golems called by panicking or gossiping villagers; the village (the sections near taken places) it keeps
- * to. Raids (entity/Raid): a raid near, it turns to pre-raid (before the first wave and between waves: rings its bell
- * when near, goes to its meeting point or strolls fast in the village) or raid (hides, in a bed within 24 - its home
- * else -, after a win goes out under the sky and celebrates, with fireworks); a bell heard during a raid does not make
- * it hide; it sweats now and then (entity event 42: a mod's world event, client/EffectParticles).
- */
+/** Villager brain: schedule, job site, bed, bell, work, breeding, gossip and raid behavior. */
 public final class VillagerAi {
 
     static final float SPEED = 0.5F;
@@ -315,11 +302,7 @@ public final class VillagerAi {
         return world.getBlock(p.x, p.y, p.z) instanceof BlockBed && !bedOccupied(world, p.x, p.y, p.z);
     }
 
-    /**
-     * BedBlock.OCCUPIED of a bed; occupied with no one asleep in it (no villager whose sleeping place it is, no player
-     * sleeping there), it is freed first. Not 26.3's: before the mod kept a villager's sleeping place in its save, one
-     * saved asleep woke on load and left its bed occupied for good, which no villager could sleep in or take again.
-     */
+    /** Whether a bed is occupied; a bed occupied by no one sleeping is freed first. */
     @SuppressWarnings("unchecked")
     static boolean bedOccupied(World level, int x, int y, int z) {
         if (!(level.getBlock(x, y, z) instanceof BlockBed) || !BlockBed.func_149976_c(level.getBlockMetadata(x, y, z))) {
@@ -584,11 +567,7 @@ public final class VillagerAi {
         return (long) x << 38 | (long) (z & 0x3FFFFFF) << 12 | y & 0xFFF;
     }
 
-    /**
-     * VillagerHostilesSensor: the nearest visible hostile within its distance: a drowned, a frostbite, a husk, a vex, a zombie or
-     * zombie villager 8 (1.7.10's zombies, not zombified piglins), a vindicator or a zoglin 10, an evoker or a ravager
-     * 12, a pillager 15 (the illusioner, 12, is not in the mod).
-     */
+    /** Finds the nearest visible hostile within its scare distance. */
     static final class Hostiles extends Sensor.NearestVisibleLivingEntity<EntityVillager> {
 
         static float distance(EntityLivingBase e) {
@@ -785,10 +764,7 @@ public final class VillagerAi {
         return Raids.getRaidAt(body.worldObj, bx(body), by(body), bz(body));
     }
 
-    /**
-     * SetRaidStatus: one time in 20, a raid near makes raid its activity (and default) once its first wave is out and
-     * not between waves, else pre-raid.
-     */
+    /** Now and then switches to raid or pre-raid activity when a raid is near. */
     private static OneShot<EntityVillager> setRaidStatus() {
         return OneShot.create(Collections.emptyMap(), (OneShot.Trigger<EntityVillager>) (level, body, timestamp) -> {
             if (level.rand.nextInt(20) != 0) {
@@ -841,9 +817,7 @@ public final class VillagerAi {
             });
     }
 
-    /**
-     * MoveToSkySeeingSpot.hasNoBlocksAbove: the place sees the sky, nothing that blocks motion above its feet's height.
-     */
+    /** Whether the place sees the sky with nothing blocking above. */
     static boolean hasNoBlocksAbove(World level, EntityLivingBase body, int x, int y, int z) {
         return level.canBlockSeeTheSky(x, y, z)
             && com.futureold.entity.ai.Goals.RandomFloatAround.motionBlockingHeight(level, x, z) <= body.posY;
@@ -909,10 +883,7 @@ public final class VillagerAi {
             5, minimalLook(), 99, resetRaidStatus() };
     }
 
-    /**
-     * CelebrateVillagersSurvivedRaid: in a won raid, under the open sky, for 30 s: its celebrating sound one time in
-     * 100, one time in 200 a firework from its eyes (a burst of a random dye's color, flight 0 to 2).
-     */
+    /** Celebrates a won raid under the open sky with sounds and fireworks. */
     static final class CelebrateVillagersSurvivedRaid extends Behavior<EntityVillager> {
 
         private Raid currentRaid;
@@ -971,10 +942,7 @@ public final class VillagerAi {
         IntPredicate of(EntityVillager body);
     }
 
-    /**
-     * ValidateNearbyPoi: within 16 of its place, the place gone (or no longer of its kind) is forgotten; a bed taken by
-     * someone else while it is awake too, freed unless a villager sleeps there.
-     */
+    /** Forgets a nearby place that is gone, and frees a bed someone else took. */
     private static OneShot<EntityVillager> validateNearbyPoi(PoiTest type, Memory<int[]> memory) {
         return OneShot.create(
             Behaviors.mem(memory, PRESENT),
@@ -1057,10 +1025,7 @@ public final class VillagerAi {
         boolean test(World world, Pois.Poi p);
     }
 
-    /**
-     * AcquirePoi: with neither memory, every 20 to 40 ticks the 5 closest free places of its kind within 48 (a place it
-     * failed waits 40 to 80 ticks more each time, up to 400); the nearest a path reaches is taken, its event sent.
-     */
+    /** Looks for the nearest free place of its kind that a path reaches and takes it. */
     private static OneShot<EntityVillager> acquirePoi(PoiTest type, Memory<int[]> toValidate, Memory<int[]> toAcquire,
         boolean onlyIfAdult, Byte event, PoiValidator valid) {
         long[] nextScheduledStart = { 0L };
@@ -1347,10 +1312,7 @@ public final class VillagerAi {
 
     // ------------------------------------------------------------------ work
 
-    /**
-     * WorkAtPoi (WorkAtComposter for a farmer): at most every 300 ticks, half the time, within 1.73 of its site: its
-     * work sound, its workstation used, restocking.
-     */
+    /** Works at its job site now and then: sound, workstation use, restocking. */
     static final class WorkAtPoi extends Behavior<EntityVillager> {
 
         private final boolean composter;
@@ -1498,10 +1460,7 @@ public final class VillagerAi {
         return !((BlockCrops) w.getBlock(x, y, z)).func_149851_a(w, x, y, z, false);
     }
 
-    /**
-     * HarvestFarmland: a farmer (mobGriefing on) near farmland goes to a ripe crop or empty farmland about it (1 each
-     * way), harvests and plants its seeds, 200 ticks.
-     */
+    /** A farmer harvests ripe crops and plants seeds on nearby farmland. */
     static final class HarvestFarmland extends Behavior<EntityVillager> {
 
         private long nextOkStartTime;
@@ -1580,8 +1539,7 @@ public final class VillagerAi {
             int[] p = this.aboveFarmlandPos;
             if (p == null || closerToCenterThan(new int[] { 0, p[0], p[1], p[2] }, body, 1.0D)) {
                 if (p != null && timestamp > this.nextOkStartTime) {
-                    // the block as it was before this tick's work (26.3's blockState): a crop harvested is planted
-                    // again the next tick, the planted one left the tick after
+                    // The block as it was before this tick's work, so a harvested crop is replanted next tick
                     Block b = level.getBlock(p[0], p[1], p[2]);
                     Block below = level.getBlock(p[0], p[1] - 1, p[2]);
                     boolean crop = isCrop(b);
@@ -1701,11 +1659,7 @@ public final class VillagerAi {
         }
     }
 
-    /**
-     * SetWalkTargetFromBlockMemory: back toward its place when farther than the close distance (from farther than the
-     * far one by steps toward it, 1000 tries); unable to reach it longer than the time, or in another world, it lets it
-     * go.
-     */
+    /** Walks back toward a remembered place, or gives it up if unreachable for too long. */
     private static OneShot<EntityVillager> setWalkTargetFromBlockMemory(Memory<int[]> memory, float speedModifier,
         int closeEnoughDist, int tooFarDistance, int tooLongUnreachableDuration) {
         return OneShot.create(
@@ -1753,10 +1707,7 @@ public final class VillagerAi {
             });
     }
 
-    /**
-     * ShowTradesToPlayer: a player of its interaction target within reach, it holds out (in its arms) the results of
-     * the trades whose costs the player holds, each 40 ticks, looking at them up to 900 ticks.
-     */
+    /** Shows a player the trades whose costs they hold. */
     static final class ShowTradesToPlayer extends Behavior<EntityVillager> {
 
         private final List<ItemStack> displayItems = new ArrayList<>();
@@ -1868,10 +1819,7 @@ public final class VillagerAi {
         }
     }
 
-    /**
-     * GiveGiftToHero: a hero of the village it sees (its timer down: 600 to 6600 ticks between gifts) is gone to (to
-     * within 5) and thrown a gift of its profession's table (a baby's, the unemployed's), looked at 20 ticks first.
-     */
+    /** Walks to a village hero and throws them a gift. */
     static final class GiveGiftToHero extends Behavior<EntityVillager> {
 
         private int timeUntilNextGift = 600;
@@ -1957,10 +1905,7 @@ public final class VillagerAi {
 
     // ------------------------------------------------------------------ play, idle, meet
 
-    /**
-     * InteractWith.of: one of the kind it sees within the range (both passing their tests) is its target of the
-     * memory, looked at and walked to.
-     */
+    /** Targets a visible mob of the kind within range, looks at it and walks to it. */
     private static OneShot<EntityVillager> interactWith(Predicate<EntityLivingBase> type, int range,
         Predicate<EntityLivingBase> selfFilter, Predicate<EntityLivingBase> targetFilter,
         Memory<? super EntityVillager> memory, float speedModifier, int stopDistance) {
@@ -2050,10 +1995,7 @@ public final class VillagerAi {
         return best;
     }
 
-    /**
-     * PlayTagWithOtherKids: one time in 10, a baby chased runs off (in the village, 20 by 8); else it chases one being
-     * chased by 1 to 5 (the least chased), or any baby it sees.
-     */
+    /** Babies play tag: run off when chased, or chase another. */
     private static OneShot<EntityVillager> playTagWithOtherKids() {
         return OneShot.create(
             Behaviors.mem(Memory.VISIBLE_VILLAGER_BABIES, PRESENT, Memory.WALK_TARGET, ABSENT, Memory.LOOK_TARGET,
@@ -2211,10 +2153,7 @@ public final class VillagerAi {
         }
     }
 
-    /**
-     * SleepInBed: at rest within 2 of its bed (not occupied; 100 ticks after being woken), it closes its doors and
-     * sleeps, while at rest and on the bed.
-     */
+    /** Sleeps in its bed when resting nearby. */
     static final class SleepInBed extends Behavior<EntityVillager> {
 
         private long nextOkStartTime;
@@ -2296,10 +2235,7 @@ public final class VillagerAi {
         }
     }
 
-    /**
-     * SetClosestHomeAsWalkTarget: with no home, every 20 ticks toward the nearest bed within 48 that a path reaches (5
-     * tried at a time), unless already within 2.
-     */
+    /** With no home, walks toward the nearest reachable bed. */
     private static OneShot<EntityVillager> setClosestHomeAsWalkTarget(float speedModifier) {
         Map<Long, Long> batchCache = new HashMap<>();
         long[] lastUpdate = { 0L };
@@ -2453,11 +2389,7 @@ public final class VillagerAi {
             });
     }
 
-    /**
-     * TradeWithVillager: with a villager of its interaction target near (within the square root of 5), they gossip,
-     * and it throws half of its spare food (a farmer, or to one wanting it), a farmer half its wheat over 32, and the
-     * items of the other's profession it does not need.
-     */
+    /** Villagers trading gossip and spare food and items. */
     static final class TradeWithVillager extends Behavior<EntityVillager> {
 
         private Set<String> trades = Collections.emptySet();
@@ -2546,10 +2478,7 @@ public final class VillagerAi {
         }
     }
 
-    /**
-     * VillagerMakeLove: with a villager of its breed target that can breed too, 275 to 325 ticks of hearts, then both
-     * eat; a free bed within 48 it reaches is the baby's (else angry particles).
-     */
+    /** Breeds with another villager when a free bed is available for the baby. */
     static final class VillagerMakeLove extends Behavior<EntityVillager> {
 
         private long birthTimestamp;
@@ -2664,10 +2593,7 @@ public final class VillagerAi {
             });
     }
 
-    /**
-     * LocateHidingPlace: a bed within the close distance (and 1), else a random one within the radius, else its home, is
-     * its hiding place, walked to unless there.
-     */
+    /** Picks a nearby bed, a random one or its home as a hiding place and walks there. */
     private static OneShot<EntityVillager> locateHidingPlace(int radius, float speedModifier, int closeEnoughDist) {
         return OneShot.create(
             Behaviors.mem(Memory.WALK_TARGET, ABSENT, Memory.HOME, REGISTERED, Memory.HIDING_PLACE, REGISTERED,
@@ -2711,11 +2637,7 @@ public final class VillagerAi {
             });
     }
 
-    /**
-     * SetHiddenState: hidden the seconds near its hiding place (or 300 ticks after the bell), it goes back to its day.
-     * Not 26.3's: with no hiding place found (no bed within 32 and no home: 1.7.10's villages have no beds) the 300
-     * ticks end it too; 26.3 waits for a hiding place, and ReactToBell keeps the villager hiding, standing, for good.
-     */
+    /** Ends hiding after a while near the hiding place, or after 300 ticks without one. */
     private static OneShot<EntityVillager> setHiddenState(int seconds, int closeEnoughDist) {
         int stayHiddenTicks = seconds * 20;
         int[] ticksHidden = { 0 };

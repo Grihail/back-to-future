@@ -30,20 +30,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's Soul Speed (enchantment/soul_speed.json): boots only (enchantable/foot_armor), levels 1 to 3, weight 1,
- * costs 10 + 10 a level to 25 + 10 a level; a treasure (not from the enchanting table, nor on its books: piglins'
- * bartering gives it). What it does, of the boots' level:
- * <ul>
- * <li>location_changed (each time its block changes; gone when the boots are): not riding, while not flying and on
- * soul_speed_blocks (soul sand, soul soil) - or, once on, while off the ground - its speed is 0.0405 more (0.0105 a
- * level more) and its movement efficiency 1 (soul sand does not slow it: MixinBlockSoulSand); on the ground on them,
- * a chance of 0.04 a level that the boots take a use;</li>
- * <li>tick, every 5 ticks it walks on them on the ground (not flying): a soul particle at its feet thrown back from its
- * movement (the client's), and 35 times in 100 the soul escape sound (0.6, pitch 0.6 to 1).</li>
- * </ul>
- * Its id (FixedIds) is the first free one from 90 (1.7.10's enchantments are numbered), after the crossbow's.
- */
+/** Soul Speed: faster on soul blocks, soul particles and sounds, wears the boots. */
 public final class SoulSpeed extends Enchantment {
 
     /** The speed modifier's id (26.3's "minecraft:enchantment.soul_speed"). */
@@ -201,10 +188,7 @@ public final class SoulSpeed extends Enchantment {
         }
     }
 
-    /**
-     * location_changed: the speed on (or kept) when its terms hold, else off; on the ground on soul blocks a chance of
-     * 0.04 a level that the boots take a use.
-     */
+    /** Turns the soul speed boost on or off and may damage the boots. */
     private static void locationChanged(EntityLivingBase e, IAttributeInstance speed, AttributeModifier on, int lvl,
         boolean soul) {
         boolean active = on != null;
@@ -235,11 +219,7 @@ public final class SoulSpeed extends Enchantment {
         return Math.sqrt(dx * dx + dz * dz) * 20.0D >= 9.999999747378752E-6D;
     }
 
-    /**
-     * The tick's particle (26.3's server sends it; here each client makes it): every 5 ticks on the ground on soul
-     * blocks while moving, not flying - a soul (EmissiveRisingParticle) in its box sideways, 0.1 over its feet, thrown
-     * back at 0.2 of its movement and up at 0.1.
-     */
+    /** Soul particle at the feet every 5 ticks while walking on soul blocks. */
     private static void clientTick(EntityLivingBase e) {
         if (e.ticksExisted % 5 != 0 || !e.onGround || flying(e) || !moving(e) || !onSoulBlock(e)) {
             return;

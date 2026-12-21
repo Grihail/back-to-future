@@ -104,8 +104,7 @@ public final class ModItems {
                     item = new ItemHoneyBottle();
                     break;
                 case "rabbit":
-                    // 26.3's Foods: rabbit 3 (0.3), cooked 5 (0.6), both meat (which wolves eat); the stew 10, its
-                    // bowl given back, 1 to a stack
+                    // rabbit 3 (0.3), cooked 5 (0.6), both meat; the stew 10, bowl returned, stacks to 1
                     item = new ItemFood(3, 0.3F, true);
                     break;
                 case "cooked_rabbit":

@@ -15,11 +15,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.futureold.FutureOld;
 import com.futureold.content.Refs;
 
-/**
- * 26.3's banner patterns (banner.json): all of them, those the loom offers with no item (in its order), those of each
- * pattern item; and a banner's layers, kept in NBT as "Patterns" (a list of P: the pattern, C: its color 0 white to
- * 15 black) on the banner's tile and its item.
- */
+/** Banner patterns and a banner's layers, stored in NBT as "Patterns". */
 public final class BannerPatterns {
 
     /** 26.3's limit of a banner's layers in the loom. */
@@ -148,10 +144,7 @@ public final class BannerPatterns {
         tag.setTag("Patterns", list);
     }
 
-    /**
-     * An item's layers, read once per tag (items are drawn every frame): not to be changed. A changed tag is another
-     * object (ItemStack.copy copies it), so the cache holds no stale layers.
-     */
+    /** An item's layers, cached per NBT tag since items are drawn every frame. */
     public static List<Layer> of(ItemStack s) {
         NBTTagCompound tag = s == null ? null : s.getTagCompound();
         if (tag == null || !tag.hasKey("Patterns", 9)) {

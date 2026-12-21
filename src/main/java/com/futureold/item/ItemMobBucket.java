@@ -26,12 +26,7 @@ import com.futureold.entity.EntitySalmon;
 import com.futureold.entity.EntityTadpole;
 import com.futureold.entity.EntityTropicalFish;
 
-/**
- * 26.3's MobBucketItem of water (the fish's, the tadpole's and the axolotl's buckets): aimed at a block (through fluids) it pours
- * its water by it, as a water bucket, with its empty sound, and lets out the mob kept in it (BucketEntityData; from a
- * bucket, so it stays), which makes its ambient sound; an empty bucket is left (not in creative). The tropical fish's
- * names its fish (TropicalFish.Pattern.addToTooltip: a common one's name, else its pattern and colors).
- */
+/** Water bucket with a mob: pours its water and lets the mob out, leaving an empty bucket. */
 public class ItemMobBucket extends Item {
 
     private final Function<World, EntityLiving> mob;
@@ -85,8 +80,7 @@ public class ItemMobBucket extends Item {
             return stack;
         }
         boolean evaporates = world.provider.isHellWorld;
-        // BucketItem.use/emptyContents: water goes into the block clicked if it holds water, else the one before it
-        // (into it too if it holds water); the nether takes it before anything
+        // Water goes into the clicked block if it can hold water, else the one before it; the Nether evaporates it
         if (!evaporates && Waterlog.canWaterlog(world, hit.blockX, hit.blockY, hit.blockZ)) {
             x = hit.blockX;
             y = hit.blockY;

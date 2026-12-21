@@ -40,16 +40,7 @@ import com.futureold.block.TrialSpawners.Weighted;
 import com.futureold.entity.EntityOminousItemSpawner;
 import com.futureold.entity.Omens;
 
-/**
- * 26.3's trial spawner's tile (TrialSpawnerBlockEntity with its TrialSpawner, TrialSpawnerStateData and
- * TrialSpawnerState): waits for players (not in creative) in 14 blocks in sight, spawns its config's mobs (total and
- * at once by the players), each in sight of it, and when all are dead ejects a reward per player (a loot table of the
- * config's), then cools down 30 minutes; a player with bad omen (turned into trial omen) or trial omen makes it ominous
- * (its ominous config, and items dropped over players and mobs by {@link EntityOminousItemSpawner}). Its state and
- * ominous are the block's meta ({@link BlockTrialSpawner}); its NBT is 26.3's. 1.7.10 has no spawnerBlocksWork rule
- * (spawners always work); a creature's own spawn rules (SpawnPlacements' as a spawner's: monsters' only want it not
- * peaceful) are, but for monsters, its 1.7.10 getCanSpawnHere.
- */
+/** Trial spawner tile: spawns its mobs for nearby players, ejects rewards when all die, then cools down. */
 public class TrialSpawner extends TileEntity {
 
     private static final int DEFAULT_TARGET_COOLDOWN_LENGTH = 36000;
@@ -470,10 +461,7 @@ public class TrialSpawner extends TileEntity {
         }
     }
 
-    /**
-     * PlayerDetector.NO_CREATIVE_PLAYERS: players (not creative, no spectators) whose block is nearer than the range,
-     * with their eyes in sight of its middle if asked.
-     */
+    /** Non-creative players within range, optionally only those in sight of its middle. */
     private List<UUID> detect(boolean lineOfSight) {
         List<UUID> out = new ArrayList<>();
         double r2 = (double) this.requiredPlayerRange * this.requiredPlayerRange;
@@ -641,10 +629,7 @@ public class TrialSpawner extends TileEntity {
         return entity.getUniqueID();
     }
 
-    /**
-     * SpawnPlacements.checkSpawnRules of a trial spawner's spawn: a monster's (not in peaceful: the spawner does not
-     * spawn then) holds; another creature's are its 1.7.10 own.
-     */
+    /** A trial spawner's spawn rules: monsters need non-peaceful, others use their own 1.7.10 rules. */
     private static boolean checkSpawnRules(Entity entity) {
         if (entity instanceof IMob || !(entity instanceof EntityLiving)) {
             return true;
@@ -674,10 +659,7 @@ public class TrialSpawner extends TileEntity {
         return value >= v && value <= v;
     }
 
-    /**
-     * ejectReward: the table's items out of its top (DefaultDispenseItemBehavior.spawnItem upward, accuracy 2, from
-     * 1.2 over its bottom's middle), and the event.
-     */
+    /** Shoots the loot table's items out of its top. */
     private void ejectReward(String table) {
         List<ItemStack> drops = TrialSpawners.roll(table, this.worldObj.rand);
         if (drops.isEmpty()) {
@@ -728,10 +710,7 @@ public class TrialSpawner extends TileEntity {
         this.cooldownEndsAt = time() + TICKS_BETWEEN_ITEM_SPAWNERS;
     }
 
-    /**
-     * getDispensingItems: the ominous config's items to drop, rolled once by a seed of the world's and its place's
-     * (30 by 20 by 30 blocks), each one by its count's weight.
-     */
+    /** The ominous config's items to drop, rolled once by a seed of the world and its place. */
     private List<Weighted<ItemStack>> getDispensingItems() {
         if (this.dispensing != null) {
             return this.dispensing;
@@ -787,10 +766,7 @@ public class TrialSpawner extends TileEntity {
         return positionAbove(e);
     }
 
-    /**
-     * calculatePositionAbove: 2 to 5 blocks over its head, or under the first block in the way; the middle of the block
-     * below that, if nothing to collide with is there.
-     */
+    /** Point 2 to 5 blocks above the entity's head, or under the first block in the way. */
     private double[] positionAbove(Entity e) {
         double top = e.posY + e.height + 2.0F + this.worldObj.rand.nextInt(4);
         MovingObjectPosition hit = this.worldObj.func_147447_a(
@@ -899,10 +875,7 @@ public class TrialSpawner extends TileEntity {
         markUpdated();
     }
 
-    /**
-     * Sets its configs by the names of 26.3's (data/minecraft/trial_spawner, as "minecraft:trial_chamber/breeze/
-     * normal"), for the world's generation; a name the mod has not leaves the config as it is.
-     */
+    /** Sets its configs by 26.3 trial_spawner names; an unknown name leaves the config as it is. */
     public void setConfigs(String normalName, String ominousName) {
         Config n = TrialSpawners.named(normalName);
         if (n != null) {

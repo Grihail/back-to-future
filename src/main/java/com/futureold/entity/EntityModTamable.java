@@ -20,11 +20,7 @@ import com.futureold.entity.ai.MobAi;
 import com.futureold.entity.ai.PathType;
 import com.futureold.entity.ai.WalkNodeEvaluator;
 
-/**
- * 26.3's TamableAnimal over 1.7.10's EntityTameable (the same flags: 4 tame, 1 the sitting pose; the owner's UUID):
- * whether it was ordered to sit (saved as "Sitting") apart from the pose, hearts or smoke when tamed or not (events 7
- * and 6), its owner told of its death, and the way to its owner: teleporting near them when 12 or more away.
- */
+/** TamableAnimal over EntityTameable: sit order, tame effects, death message, teleport to owner. */
 public abstract class EntityModTamable extends EntityTameable implements AiMob {
 
     protected final MobAi ai;
@@ -234,10 +230,7 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
         return false;
     }
 
-    /**
-     * 1.7.10's lead (pulled beyond 6, broken beyond 10), and within its slack 26.3's PathfinderMob
-     * closeRangeLeashBehaviour: it walks up to 2 from the holder unless it panics.
-     */
+    /** 1.7.10's lead, and within its slack it walks to 2 blocks from the holder. */
     @Override
     protected void updateLeashedState() {
         super.updateLeashedState();
@@ -267,10 +260,7 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
         return false;
     }
 
-    /**
-     * 26.3's NonTameRandomTargetGoal: while untamed, the nearest of a kind now and then (NearestAttackableTargetGoal's
-     * interval 10); kept while the target still meets the conditions.
-     */
+    /** While untamed, targets the nearest of a kind now and then. */
     public class NonTameRandomTargetGoal extends Goals.NearestAttackableTarget {
 
         public NonTameRandomTargetGoal(Class<? extends EntityLivingBase> targetType, boolean mustSee,

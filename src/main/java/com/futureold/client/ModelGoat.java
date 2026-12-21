@@ -7,12 +7,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityGoat;
 
-/**
- * 26.3's GoatModel and BabyGoatModel (64 by 64): QuadrupedModel's look and leg swing (1.4 of the walk; a baby's walk
- * goes 3 times as fast, WalkAnimationState's position scale, which 1.7.10's RendererLivingEntity already applies to a
- * child's limb swing), its horns shown as it has them, its head down by
- * getRammingXHeadRot while it lowers it to ram (a baby's tilted 22.5 degrees otherwise).
- */
+/** Goat model, adult and baby, with horns and the head lowered to ram. */
 public class ModelGoat extends ModelBase {
 
     private final boolean baby;

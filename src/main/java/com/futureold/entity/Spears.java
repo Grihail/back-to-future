@@ -32,19 +32,7 @@ import com.futureold.network.SignNet;
 import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * What a spear does, on the server.
- * <ul>
- * <li>The jab (PiercingWeapon.attack): every entity along the look from 2 to 4.5 blocks (6.5 in creative, further by
- * the speed forward), 1/8 of a block of margin, not through blocks, takes the player's attack damage with its
- * enchantments and is knocked back; then Lunge.</li>
- * <li>The charge (KineticWeapon.damageEntities): after the spear is raised, each tick, the same entities, each at most
- * once in 10 ticks: unhorsed while the player is fast enough and the dismounting lasts, knocked back while ..., hurt
- * by 1 + the speed toward it times the spear's multiplier while the relative speed is enough.</li>
- * </ul>
- * 26.3's damage type spear (its death message); a hit with the charge jolts the spear on the clients (SignNet).
- * Netherite spears float in lava and fire (fireResistant).
- */
+/** Spear jab and charge on the server. */
 public final class Spears {
 
     /** Per player: where it was last tick (1.7.10's server does not move players itself, it has no speed). */
@@ -153,12 +141,7 @@ public final class Spears {
         MOB_STABBED.put(mob, new HashMap<>());
     }
 
-    /**
-     * KineticWeapon.damageEntities for a mob's spear (each tick of its use, ticksUsed from its start): as a player's
-     * charge, but the speeds asked of it are a fifth (actionFactor 0.2), its movement is its vehicle's, and it reaches
-     * half as far (the spears' AttackRange mobFactor 0.5: 1 to 2.25). True if it affected any (event 2 of 26.3, the
-     * hit feedback).
-     */
+    /** A mob's spear charge: weaker and shorter than a player's; true if it hit anything. */
     public static boolean mobCharge(EntityLivingBase mob, ItemStack stack, ItemSpear spear, int ticksUsed) {
         int used = ticksUsed;
         if (used < spear.delayTicks(stack)) {
@@ -236,10 +219,7 @@ public final class Spears {
         return out;
     }
 
-    /**
-     * LivingEntity.stabAttack: the damage (the weapon's enchantments added) as a mob's attack, the knockback (0.4 and
-     * its knockback enchantment), the dismount; the weapon hurts the enemy; fire aspect after a hit.
-     */
+    /** A mob's spear stab: damage, knockback, dismount and fire aspect. */
     private static boolean mobStab(EntityLivingBase mob, Entity target, float base, boolean dealsDamage,
         boolean knockback, boolean dismount) {
         ItemStack weapon = mob.getHeldItem();

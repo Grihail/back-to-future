@@ -33,29 +33,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 
-/**
- * 26.3's ThrownTrident over its AbstractArrow (Projectile): 0.5 by 0.5, the trident item it is picked up as (its
- * enchantments count: "item"), an owner (a player by its UUID; a mob only while both are loaded: 1.7.10 has no lookup
- * of entities by UUID).
- * <ul>
- * <li>It flies with a gravity of 0.05 and a drag of 0.99 in the air and in water alike (getWaterInertia 0.99), leaving
- * bubbles in water; it turns to its flight. Along its way a block stops it (Block.COLLIDER: the hit's sound,
- * hit_ground first, then the arrow's), backed off 0.05, in the ground (shaking 7 ticks); a block taken from under it
- * lets it fall. A block hit takes it as a projectile's (a target, a chorus flower, a decorated pot:
- * BlockTarget.projectileHit).</li>
- * <li>Until it has dealt damage (or stayed 4 ticks in the ground) it hits the nearest entity on its way (boxes grown by
- * 0.3; not its owner and what rides with it before leaving them; a breeze turns it back): 8 damage (trident, a
- * projectile; Impaling's more to the aquatic), the target's thorns, Channeling's lightning; then its hit sound and
- * it bounces back (REVERSE at 0.02, 0.2, 0.02) to fall.</li>
- * <li>With Loyalty, once it has dealt damage, or flying back, and its owner is alive: it flies back through everything
- * to the owner's eyes (0.05 a level of pull, 0.015 a level up; its return sound once, 10), a mob's vanishing in reach;
- * an owner gone, it drops as an item if it may be picked up.</li>
- * <li>Picked up (in the ground or flying back, not shaking) by its owner or anyone if it has none, by its pickup rule
- * (allowed, creative only, or never: a drowned's), and by its owner when flying back; the pickup's animation.</li>
- * <li>It vanishes after 1200 ticks in the ground, unless it may be picked up and has Loyalty.</li>
- * </ul>
- * Drawn always (shouldRender), by client/TridentRender.Thrown; its glint is the item's.
- */
+/** Thrown trident: flies, sticks in blocks, hits once then bounces, returns with Loyalty, gets picked up. */
 public class EntityThrownTrident extends Entity implements IProjectile, IEntityAdditionalSpawnData {
 
     /** AbstractArrow.Pickup. */
@@ -229,10 +207,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         return spread * (this.rand.nextDouble() - this.rand.nextDouble());
     }
 
-    /**
-     * Projectile.shootFromRotation: along the source's look (with a pitch offset), then the source's movement added
-     * (its fall left out on the ground).
-     */
+    /** Shoots along the source's look, adding the source's own movement. */
     public void shootFromRotation(Entity source, float xRot, float yRot, float yOffset, float pow, float uncertainty) {
         float r = (float) Math.PI / 180.0F;
         float xd = -MathHelper.sin(yRot * r) * MathHelper.cos(xRot * r);
@@ -447,10 +422,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         return hit;
     }
 
-    /**
-     * AbstractArrow.canHitEntity: alive and pickable, not a player its player owner may not harm, not its owner (and
-     * what rides with it) before it left them.
-     */
+    /** Can hit living, pickable entities, but not its owner before leaving them. */
     private boolean canHitEntity(Entity e) {
         if (e.isDead || !e.canBeCollidedWith()) {
             return false;
@@ -601,11 +573,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         return this.dealtDamage;
     }
 
-    /**
-     * The server's exact state to the clients that track it (SignNet.TridentState), each time it changed: a client's
-     * copy flies on by itself and finds no entity hits, so it would stick where the server's bounced off an entity (a
-     * mob, a painting) and then hang in the air by 1.7.10's sparse positions.
-     */
+    /** Sends the exact server state to tracking clients so they don't get stuck where the server bounced off. */
     private void syncState() {
         if (this.worldObj instanceof WorldServer) {
             com.futureold.network.SignNet.sendTridentState(this);
@@ -753,10 +721,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         this.rotationPitch = this.prevRotationPitch = buf.readFloat();
     }
 
-    /**
-     * Positions from the server's tracker: set at once (as 1.7.10's arrow), its own flight goes on from there; not while
-     * it is in the ground, where the exact state (applyState) put it - the tracker's are 1/32 steps and late.
-     */
+    /** Applies tracker positions at once, except while stuck in the ground. */
     @Override
     public void setPositionAndRotation2(double x, double y, double z, float yaw, float pitch, int steps) {
         if (isInGround() && !isNoPhysics()) {

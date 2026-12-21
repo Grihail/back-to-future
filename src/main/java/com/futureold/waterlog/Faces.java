@@ -11,13 +11,7 @@ import net.minecraft.world.World;
 import com.futureold.waterlog.data.FaceCoverage;
 import com.futureold.waterlog.data.FaceRules;
 
-/**
- * Whether a fluid can pass through a face of a block: the {@code faceOverrides} config entry of the block if it has
- * one, otherwise the face is open unless the collision boxes of the block cover it completely (minecraft.wiki: "Water
- * can flow from a non-full face"). The boxes follow the metadata, so rotated stairs, upper and lower slabs and open and
- * closed trapdoors each get their own faces. Server thread only (blocks change their
- * bounds while they add collision boxes).
- */
+/** Whether fluid passes a block face: config override, else open unless collision covers it. */
 public final class Faces {
 
     public static final int DOWN = 0;

@@ -13,10 +13,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockTarget;
 import com.futureold.entity.EntityDragonFireball;
 
-/**
- * A target hit by a thrown thing or a fireball learns of it (26.3's onProjectileHit; arrows tell it themselves); the
- * dragon's fireball's trail; a breeze turns a fireball back unhit (entity/WindCharges).
- */
+/** Projectile hit callbacks, the dragon fireball's trail and breeze deflection. */
 @Mixin(EntityFireball.class)
 public abstract class MixinEntityFireball {
 
@@ -43,8 +40,7 @@ public abstract class MixinEntityFireball {
     private void futureold$trail(World world, String name, double x, double y, double z, double vx, double vy,
         double vz) {
         if ((Object) this instanceof EntityDragonFireball && "smoke".equals(name)) {
-            // onUpdate runs on the server too: in singleplayer the client proxy would add the particle from the
-            // server thread, into the client's particle lists while the client iterates them
+            // Only on the client, or singleplayer would add particles from the server thread
             if (world.isRemote) FutureOld.proxy.dragonBreath(world, x, y, z, vx, vy, vz, 1.0F);
         } else {
             world.spawnParticle(name, x, y, z, vx, vy, vz);

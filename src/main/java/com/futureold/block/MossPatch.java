@@ -10,12 +10,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-/**
- * Bone meal on a moss block, as 26.3's moss_patch_bonemeal (a vegetation_patch feature placed above it): the floor
- * around, 3 to 5 blocks across without the corners (each edge column 3 times in 4), up to 5 blocks up or down, turns
- * to moss where it is in moss_replaceable, and 6 in 10 of those get a plant from moss_vegetation on top: azalea,
- * flowering azalea, moss carpet, short or tall grass. Pale moss does the same with its own carpet and grass.
- */
+/** Bone meal on a moss block spreads moss and plants around it. */
 final class MossPatch {
 
     /** moss_replaceable of 26.3 among the mod's blocks (stone, dirts, grass and mycelium are vanilla's). */

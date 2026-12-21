@@ -10,11 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
-/**
- * The client checks the sky's light of the columns whose height changed (recheckGaps) when it has the chunks around, as
- * the server does: the check is there, but 1.7.10's client says every chunk exists. At the edge of the view the light the
- * server sent was taken away on the side of a missing chunk. The columns wait in the chunk until then.
- */
+/** The client rechecks sky light gaps only once it has the chunks around, like the server. */
 @Mixin(Chunk.class)
 public abstract class MixinChunkMissingNeighbourGaps {
 

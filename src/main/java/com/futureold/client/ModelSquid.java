@@ -5,11 +5,7 @@ import net.minecraft.entity.Entity;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's SquidModel (createBodyLayer: the body 0.02 bigger, eight tentacles round it) and BabySquidModel (its own
- * smaller body and shorter tentacles, 32 by 32). setupAnim: every tentacle tilts by the angle the renderer gives as
- * ageInTicks (1.7.10's handleRotationFloat).
- */
+/** Squid models, adult and baby; tentacles tilt by the renderer's angle. */
 public class ModelSquid extends ModelBase {
 
     private final ModelPart root;

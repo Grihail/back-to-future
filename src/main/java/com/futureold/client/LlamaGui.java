@@ -13,10 +13,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.entity.ContainerLlama;
 import com.futureold.entity.EntityLlama;
 
-/**
- * 26.3's HorseInventoryScreen of a llama: horse.png's background, its chest's columns (chest_slots), the body slot
- * (with the llama armor icon while empty), the llama following the mouse; its name and the player's inventory.
- */
+/** Llama inventory screen: chest columns, body slot and the llama. */
 final class LlamaGui extends GuiContainer {
 
     private static final ResourceLocation BG = WorkstationGuis.texture("gui/container/horse");

@@ -15,10 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.Paintings;
 
-/**
- * HangingEntityItem.useOn of 26.3 for paintings (entity/Paintings): a painting item of a variant places that one if it
- * fits, and a placed painting sounds (Painting.playPlacementSound: entity.painting.place).
- */
+/** A painting item of a variant places that painting if it fits, with a placement sound. */
 @Mixin(ItemHangingEntity.class)
 public abstract class MixinItemHangingEntity {
 

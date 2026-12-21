@@ -44,25 +44,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's NaturalSpawner, the server's natural spawning of every mob (1.7.10's and the mod's), in a world "Default
- * (26.3)" and in the overworld, Nether and End of other world types: each tick (ServerChunkCache.tickChunks) the
- * mobs counted by category (not the persistent: named, riding), the global cap by the chunks within 8 of players
- * (MAGIC_NUMBER 17²), the local cap of each player within 128 (LocalMobCapCalculator), the spawn potential of
- * spawn_costs (PotentialCalculator: the soul sand valley's), creatures and the like only every 400 ticks and monsters
- * when the server spawns them; in each ticking chunk within 128 of a player (shuffled) and each category a pack from
- * a random point under the surface: 3 groups of up to 4 tries within 6 blocks, 24 from players and the world's spawn,
- * the biome's mobs or a structure's (spawn_overrides; a fortress's on nether bricks), placed on the ground, in water
- * or in lava with their spawn rules (MobTypes26), with room, not too far for those despawning, checkSpawnRules and
- * checkSpawnObstruction, finalizeSpawn (onSpawnWithEgg); and the creatures of a new chunk
- * (spawnMobsForChunkGeneration). The mobs of a point are its biome's 26.3 settings (BiomeSpawns26: 1.7.10's biomes by
- * their 26.3 names) with what other mods add to its 1.7.10 lists, or only those lists for a biome 26.3 has not.
- * <p>
- * 1.7.10's SpawnerAnimals spawns nothing where this runs (not by a mixin: Hodgepodge rewrites that class): its
- * candidates are none (Forge's PotentialSpawns cleared) and its CheckSpawn of the game's mobs denied; Forge's events
- * are this pass's (PotentialSpawns of the 1.7.10 lists, CheckSpawn, SpecialSpawn). Not in ExtendedHeight's cubic
- * world, nor in other mods' dimensions (1.7.10's spawning there).
- */
+/** 26.3 natural spawning: mob caps, packs and chunk-generation spawns, replacing 1.7.10's. */
 public final class NaturalSpawner26 {
 
     private static final int MAGIC_NUMBER = 17 * 17;
@@ -351,10 +333,7 @@ public final class NaturalSpawner26 {
         }
     }
 
-    /**
-     * isValidPositionForMob: not one too far that would despawn, then Forge's CheckSpawn (allowed: nothing more asked),
-     * checkSpawnRules and checkSpawnObstruction (the mod's mob and another mod's: getCanSpawnHere).
-     */
+    /** Checks distance, Forge CheckSpawn, spawn rules and obstruction. */
     private static boolean isValidPositionForMob(World world, EntityLiving mob, MobCategory category, MobTypes26.Type type,
         double distSqr) {
         int despawn = (type != null ? type.category : category).getDespawnDistance();
@@ -477,11 +456,7 @@ public final class NaturalSpawner26 {
         return null;
     }
 
-    /**
-     * NaturalSpawner.mobsAt: a fortress's enemies on its nether bricks, else ChunkGenerator.getMobsAt - a structure's
-     * spawn override (a world "Default (26.3)"'s structures; elsewhere what 1.7.10's chunk provider gives other than
-     * the biome's list: a fortress's are 26.3's, a witch hut's its own), else the biome's.
-     */
+    /** Mobs at a point: structure spawns first, else the biome's. */
     public static List<BiomeSpawns26.Entry> mobsAt(World world, MobCategory category, int x, int y, int z) {
         ChunkProvider26 provider = provider26(world);
         if (provider != null) {
@@ -516,11 +491,7 @@ public final class NaturalSpawner26 {
 
     private static final Map<BiomeGenBase, Map<BiomeGenBase, Map<MobCategory, List<BiomeSpawns26.Entry>>>> BIOME_MOBS = new IdentityHashMap<>();
 
-    /**
-     * The biome's 26.3 mobs and other mods' of its 1.7.10 list; a biome 26.3 has not: its 1.7.10 list. In a world
-     * "Default (26.3)" other mods' are also those they put in the column's vanilla biome (the chunk's array:
-     * worldgen/platform/VanillaBiomes), as they would see them there.
-     */
+    /** Biome mobs: 26.3 list plus other mods' additions, or the 1.7.10 list. */
     static List<BiomeSpawns26.Entry> biomeMobs(World world, MobCategory category, int x, int y, int z) {
         BiomeGenBase biome = Height.biome(world, x, y, z);
         if (biome == null) {
@@ -723,12 +694,7 @@ public final class NaturalSpawner26 {
 
     // ------------------------------------------------------------------ a new chunk's mobs
 
-    /**
-     * NaturalSpawner.spawnMobsForChunkGeneration of a new chunk where this pass runs (not the End's: its noise settings
-     * disable mob generation): its biome's creatures (at the chunk's corner, the world's top), while a roll is under the
-     * biome's creature_world_gen_spawn_probability, at the top (SpawnPlacements' heightmap) of points in the chunk. The
-     * random is WorldgenRandom's decoration seed of the chunk. False where this pass does not run.
-     */
+    /** Spawns a new chunk's creatures during generation; false where this pass doesn't run. */
     public static boolean spawnsForChunkGeneration(World world, int cx, int cz) {
         if (!runsIn(world)) {
             return false;

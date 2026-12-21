@@ -20,11 +20,7 @@ import com.futureold.block.BakedModels;
 import com.futureold.block.BlockModPane;
 import com.futureold.block.Fences;
 
-/**
- * Walls, panes and bars drawn as in 26.3 (called by a mixin on RenderBlocks, for vanilla's blocks too). Walls: a post
- * unless the wall runs straight, sides low (14 pixels) or tall when something stands on them. Panes and bars: the
- * parts of 26.3's multipart models, with the block's own textures.
- */
+/** Walls, panes and bars drawn with 26.3 shapes, vanilla's too. */
 public final class ConnectedRender {
 
     private static final float[] SHADE = { 0.5F, 1.0F, 0.8F, 0.8F, 0.6F, 0.6F };

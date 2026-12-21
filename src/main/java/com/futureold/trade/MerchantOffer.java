@@ -7,14 +7,7 @@ import net.minecraft.util.MathHelper;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 
-/**
- * 26.3's MerchantOffer: what a merchant wants (its first cost's price changing with demand and the special price, the
- * second's not), what it gives, how often until restocked, the merchant's experience it gives, its price multiplier and
- * demand. Saved with 26.3's keys ("buy", "buyB", "sell", "uses", "maxUses", "rewardExp", "specialPrice", "demand",
- * "priceMultiplier", "xp"), the costs as 1.7.10's item stacks (an ItemCost's item, damage and count): 1.7.10's
- * MerchantRecipe has the first five, so a villager saved before the mod keeps its trades (26.3's defaults for the rest,
- * as its codec's).
- */
+/** Merchant offer with costs, result, uses, demand and price multiplier, saved with 26.3 keys. */
 public final class MerchantOffer {
 
     private final ItemCost baseCostA;

@@ -40,10 +40,7 @@ import com.futureold.entity.ai.PathNavigation;
 import com.futureold.entity.ai.RandomPos;
 import com.futureold.entity.ai.WalkNodeEvaluator;
 
-/**
- * 26.3's behaviors of brains (net.minecraft.world.entity.ai.behavior) the mod's mobs use, with BehaviorUtils: each is
- * 26.3's, its memories, durations and numbers as there.
- */
+/** Brain behaviors from 26.3 used by the mod's mobs. */
 public final class Behaviors {
 
     private Behaviors() {}
@@ -125,11 +122,7 @@ public final class Behaviors {
 
     // ------------------------------------------------------------------ core
 
-    /**
-     * AnimalPanic: hurt by what panics it (or still panicking), it remembers it panics (100 to 120 ticks) and runs, at
-     * the speed, each time its path is done to a random place on land within 5 (4 up and down), to water within 5 if
-     * it burns.
-     */
+    /** Runs to random spots when hurt, or to water if burning. */
     public static class AnimalPanic<E extends EntityCreature> extends Behavior<E> {
 
         private final float speedModifier;
@@ -210,9 +203,7 @@ public final class Behaviors {
             return RandomPos.landPos((AiMob) body, 5, 4);
         }
 
-        /**
-         * The nearest water by manhattan distance in the box of 5 (1 up and down), if its own place has no collision.
-         */
+        /** Nearest water within 5 blocks, if the mob's own spot has no collision. */
         private static int[] lookForWater(World level, EntityCreature mob) {
             int[] p = blockPos(mob);
             if (!noCollision(level, p[0], p[1], p[2])) {
@@ -260,11 +251,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * MoveToTargetSink: a path to its walk target (150 to 250 ticks), found again when the target moves over 2 blocks;
-     * a target it can't reach is noted (cant_reach_walk_target_since), and a partial step toward it tried; stuck, it
-     * waits up to 40 ticks.
-     */
+    /** Walks a path to the walk target, repathing when it moves and giving up when unreachable. */
     public static class MoveToTargetSink<E extends EntityCreature> extends Behavior<E> {
 
         private int remainingCooldown;
@@ -445,10 +432,7 @@ public final class Behaviors {
 
     // ------------------------------------------------------------------ idle
 
-    /**
-     * SetEntityLookTargetSometimes: every so often (the interval's ticks) it looks at the nearest visible one of the
-     * kind within the distance.
-     */
+    /** Every so often looks at the nearest visible matching entity. */
     public static <E extends EntityCreature> OneShot<E> setEntityLookTargetSometimes(Predicate<EntityLivingBase> kind,
         float maxDist, int minInterval, int maxInterval) {
         float maxDistSqr = maxDist * maxDist;
@@ -476,10 +460,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * RandomLookAround: with nothing to look at and its gaze not cooling down, it looks a random way within the yaw of
-     * its turn, at a pitch between both, then not again for a time of the interval's (min to max ticks).
-     */
+    /** Looks in a random direction when there's nothing else to look at. */
     public static class RandomLookAround<E extends EntityCreature> extends Behavior<E> {
 
         private final int minInterval;
@@ -529,10 +510,7 @@ public final class Behaviors {
     /** Players (EntityTypes.PLAYER). */
     public static final Predicate<EntityLivingBase> PLAYER = e -> e instanceof EntityPlayer;
 
-    /**
-     * AnimalMakeLove: in love, it and the nearest visible one of its kind that may mate with it (and does not panic)
-     * walk to each other; within 3 after 60 to 110 ticks it breeds (the mob's spawnChildFromBreeding).
-     */
+    /** Two animals in love walk to each other and breed. */
     public static class AnimalMakeLove<E extends EntityCreature> extends Behavior<E> {
 
         private static final int BREED_RANGE = 3;
@@ -645,10 +623,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * FollowTemptation: it follows the player tempting it (looking at it) to within 2.5, and once that ends waits 100
-     * ticks before it may be tempted again.
-     */
+    /** Follows a tempting player, then waits 100 ticks before it can be tempted again. */
     public static class FollowTemptation<E extends EntityCreature> extends Behavior<E> {
 
         public static final int TEMPTATION_COOLDOWN = 100;
@@ -741,10 +716,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * StartAttacking: when it may, it remembers the target it finds as its attack target (one it can attack), its
-     * not reaching its walk target forgotten.
-     */
+    /** Starts attacking the target found, if it can. */
     public static <E extends EntityCreature> OneShot<E> startAttacking(Predicate<E> canAttack,
         Function<E, Optional<EntityLivingBase>> targetFinder) {
         return OneShot.create(
@@ -764,10 +736,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * StopAttackingIfTargetInvalid: the attack target is forgotten once it can't be attacked, is dead or elsewhere, or
-     * it has not been reached for 200 ticks.
-     */
+    /** Forgets the attack target when it's dead, gone, invalid or unreached for 200 ticks. */
     public static <E extends EntityCreature> OneShot<E> stopAttackingIfTargetInvalid() {
         return OneShot.create(
             mem(Memory.ATTACK_TARGET, PRESENT, Memory.CANT_REACH_WALK_TARGET_SINCE, REGISTERED),
@@ -787,10 +756,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * TryFindLand: in water, without a target, every 60 ticks it goes to the nearest place out of the fluid within
-     * the range (not straight up or down) with nothing in it and a sturdy top under it.
-     */
+    /** In water without a target, heads to the nearest dry spot with solid ground. */
     public static <E extends EntityCreature> OneShot<E> tryFindLand(int range, float speedModifier) {
         long[] nextOkStartTime = { 0L };
         return OneShot.create(
@@ -823,10 +789,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * TryFindLandNearLiquid: out of water, without a target, every 40 ticks it goes to the nearest place within the
-     * range (not straight up or down) with nothing in it, something under it, and air beside it over water.
-     */
+    /** On land without a target, heads to a spot next to water. */
     public static <E extends EntityCreature> OneShot<E> tryFindLandNearWater(int range, float speedModifier) {
         long[] nextOkStartTime = { 0L };
         return OneShot.create(
@@ -863,10 +826,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * TryLaySpawnOnFluidNearLand: pregnant, on the ground and out of water, it lays the block on the first water
-     * beside the block under it (north, east, south, west) whose top is open and has air over it.
-     */
+    /** Lays its spawn block on water next to the land it stands on. */
     public static <E extends EntityCreature> OneShot<E> tryLaySpawnOnWaterNearLand(Block spawnBlock, String sound) {
         return OneShot.create(
             mem(Memory.ATTACK_TARGET, ABSENT, Memory.WALK_TARGET, PRESENT, Memory.IS_PREGNANT, PRESENT),
@@ -904,10 +864,7 @@ public final class Behaviors {
             mayStrollFromWater ? b -> true : b -> !b.isInWater());
     }
 
-    /**
-     * RandomStroll.fly: to a random place in the air or water within 10 (7 up and down, at least 2 under the ground's
-     * top), within 90 degrees of its look.
-     */
+    /** Strolls to a random spot in the air or water ahead of it. */
     public static <E extends EntityCreature> OneShot<E> strollFly(float speedModifier) {
         return strollOrSwim(speedModifier, body -> {
             double[] view = viewVector(body);
@@ -1033,10 +990,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * LongJumpMidJump: in the air, mid jump, it keeps its speed (no friction); landed, it slows to a tenth sideways,
-     * plays the landing sound and waits a random time before the next jump.
-     */
+    /** Keeps speed mid long jump; slows and waits after landing. */
     public static class LongJumpMidJump<E extends EntityCreature> extends Behavior<E> {
 
         private final int minCooldown;
@@ -1076,13 +1030,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * LongJumpToRandomPos with LongJumpToPreferredBlock: on the ground, out of water and honey, it picks places
-     * about it (by weight their squared distance; by the chance, those on a preferred block first) it may land on and
-     * can't walk to within 8, works out a jump there (at 65 to 80 degrees, its jump strength times the multiplier at
-     * most, clear all the way), looks there for 40 ticks and jumps. Without preferred blocks it is LongJumpToRandomPos
-     * itself (the goat's).
-     */
+    /** Picks a reachable landing spot it can't walk to, aims, and long-jumps there. */
     public static class LongJumpToPreferredBlock<E extends EntityCreature> extends Behavior<E> {
 
         private static final int FIND_JUMP_TRIES = 20;
@@ -1342,10 +1290,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * LongJumpUtil.calculateJumpVectorForAngle: the speed of a throw at the angle to land at the target (gravity 0.08),
-     * none if over the most or (if asked) not clear along the way.
-     */
+    /** Launch velocity to land on the target at this angle, or null if too fast or blocked. */
     public static Vec3 jumpVectorForAngle(EntityCreature body, Vec3 targetPos, float maxJumpVelocity, int angle,
         boolean checkCollision) {
         double mx = body.posX;
@@ -1447,14 +1392,7 @@ public final class Behaviors {
         boolean snapsHorn(World world, int x, int y, int z);
     }
 
-    /**
-     * RamTarget: with a ram target, it runs there at the speed; the first one of the conditions its box touches is hit
-     * (its attack damage as a mob's, which angers no one — DamageTypeTags.NO_ANGER, the post attack enchantments) and
-     * thrown away along the ram (its speed times 1.65 within 0.2 and 3, a quarter more or less a level of speed or
-     * slowness, times its knockback force, half of it through a shield); with no one there, a block ahead (or over it)
-     * that snaps horns stops it with the impact's sound, and one of its horns breaks off; else it stops having lost or
-     * reached the target. Then its cooldown, the head up (entity event 59). At most 200 ticks.
-     */
+    /** Charges at the ram target; hits and knocks back what it meets, or snaps a horn on a hard block. */
     public static class RamTarget<E extends EntityCreature> extends Behavior<E> {
 
         private static final float RAM_SPEED_FORCE_FACTOR = 1.65F;
@@ -1468,10 +1406,6 @@ public final class Behaviors {
         private double ramDirectionX;
         private double ramDirectionZ;
 
-        /**
-         * @param getTimeBetweenRams its cooldown after a ram ({min, max} ticks)
-         * @param ramTargeting       TargetingConditions.forCombat's selector (line of sight checked too)
-         */
         public RamTarget(Function<E, int[]> getTimeBetweenRams, Predicate<EntityLivingBase> ramTargeting, float speed,
             java.util.function.ToDoubleFunction<E> getKnockbackForce, Function<E, String> getImpactSound,
             Function<E, String> getHornBreakSound) {
@@ -1605,14 +1539,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * PrepareRamNearestTarget: the nearest visible one of the conditions is taken, and a place to ram it from: as far
-     * as it can walk from it each way (up to the most), at least the least away, the nearest of them it can reach.
-     * It walks there looking at the target; there, it lowers its head (entity event 58) and after the prepare time
-     * remembers the far edge of the target's block as its ram target, with the prepare sound. Should the target move
-     * to another block, its head goes up (59) and a new place is found. Without a ram target at its end (160 ticks at
-     * most, or the target gone), its head goes up and it waits the cooldown on failure.
-     */
+    /** Picks the nearest target and a spot in line with it, lowers its head, then sets the ram target. */
     public static class PrepareRamNearestTarget<E extends EntityCreature> extends Behavior<E> {
 
         private final java.util.function.ToIntFunction<E> getCooldownOnFail;
@@ -1795,10 +1722,7 @@ public final class Behaviors {
 
     // ------------------------------------------------------------------ fighting (the warden's)
 
-    /**
-     * MeleeAttack: a target within its melee reach that it sees is hit (the mob's doHurtTarget, its arm swung), looked
-     * at, and the next hit waits the cooldown.
-     */
+    /** Hits a visible target within melee reach, then waits the cooldown. */
     public static <E extends EntityCreature> OneShot<E> meleeAttack(int cooldownBetweenAttacks) {
         return OneShot.create(
             mem(
@@ -1837,10 +1761,7 @@ public final class Behaviors {
         boolean doHurtTarget(net.minecraft.entity.Entity target);
     }
 
-    /**
-     * SetWalkTargetFromAttackTargetIfTargetOutOfReach: a seen target within reach stops the walk; else it walks to
-     * it, looking at it.
-     */
+    /** Walks toward the attack target unless it's already visible and in reach. */
     public static <E extends EntityCreature> OneShot<E> setWalkTargetFromAttackTargetIfTargetOutOfReach(
         float speedModifier) {
         return setWalkTargetFromAttackTargetIfTargetOutOfReach(mob -> speedModifier);
@@ -2033,10 +1954,7 @@ public final class Behaviors {
 
     // ------------------------------------------------------------------ the hoglin's
 
-    /**
-     * BecomePassiveIfMemoryPresent: while the memory is there and it is not yet pacified, it is for the time and
-     * forgets its attack target.
-     */
+    /** Stays passive for a while when the memory is present and forgets its attack target. */
     public static <E extends EntityCreature> OneShot<E> becomePassiveIfMemoryPresent(Memory<?> pacifyingMemory,
         int pacifyDuration) {
         return OneShot.create(
@@ -2071,11 +1989,7 @@ public final class Behaviors {
             e -> Vec3.createVectorHelper(e.posX, e.boundingBox.minY, e.posZ));
     }
 
-    /**
-     * SetWalkTargetAwayFrom: nearer to it than the distance, it walks to a place up to 16 away from it (LandRandomPos,
-     * 10 tries); a walk it has goes on unless it should interrupt it, or keeps going if of the same speed and not
-     * toward it.
-     */
+    /** Walks away from something that is too close. */
     private static <E extends EntityCreature, T> OneShot<E> setWalkTargetAwayFrom(Memory<T> walkAwayFromMemory,
         float speedModifier, int desiredDistance, boolean interruptCurrentWalk, Function<T, Vec3> toPosition) {
         return OneShot.create(
@@ -2115,10 +2029,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * BabyFollowAdult: a baby between the least and the most (plus 1) of the range from the nearest adult walks to it
-     * (to within the least less 1), looking at it.
-     */
+    /** A baby follows the nearest adult when it's too far. */
     public static <E extends EntityCreature> OneShot<E> babyFollowAdult(int minRange, int maxRange,
         float speedModifier) {
         return OneShot.create(
@@ -2145,10 +2056,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * BabyFollowAdult.create(followRange, speedModifier, nearestVisibleType, targetEye): as above, the one it follows
-     * from a memory of its own (the ghastling's nearest player too), walked to and looked at by the eyes if asked.
-     */
+    /** Same as above, following an entity from its own memory. */
     public static <E extends EntityCreature> OneShot<E> babyFollowAdult(int minRange, int maxRange,
         Function<E, Float> speedModifier, Memory<? extends EntityLivingBase> nearestVisibleType, boolean targetEye) {
         return OneShot.create(
@@ -2223,10 +2131,7 @@ public final class Behaviors {
         return stopAttackingIfTargetInvalid((b, t) -> Goals.canAttack(t), (b, t) -> false, onTargetErased, true);
     }
 
-    /**
-     * ValidatePlayDead: its play dead ticks count down; at 0 they are forgotten, with who hurt it, and it goes back to
-     * its default activity.
-     */
+    /** Counts down play dead; at 0 returns to the default activity. */
     public static <E extends EntityCreature> OneShot<E> validatePlayDead() {
         return OneShot.create(
             mem(Memory.PLAY_DEAD_TICKS, PRESENT, Memory.HURT_BY_ENTITY, REGISTERED),
@@ -2245,11 +2150,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * TryFindLiquid (of water): out of water, without a target, every 40 ticks it goes to a water block within the
-     * range (not straight up or down): the first with air over it, else the first not within 1.5 of it. While it
-     * waits, the wait is put 22 ticks on from then (26.3's own).
-     */
+    /** Out of water without a target, heads to nearby water. */
     public static <E extends EntityCreature> OneShot<E> tryFindLiquid(int range, float speedModifier) {
         long[] nextOkStartTime = { 0L };
         return OneShot.create(
@@ -2309,10 +2210,7 @@ public final class Behaviors {
         boolean usesProjectileWeaponInMainHand();
     }
 
-    /**
-     * BehaviorUtils.isWithinAttackRange: with a crossbow it may use, nearer than its range (8) less the margin; else
-     * within melee reach.
-     */
+    /** In attack range: crossbow range if it has one, otherwise melee reach. */
     public static boolean isWithinAttackRange(EntityCreature body, EntityLivingBase target, int margin) {
         if (body instanceof NonMeleeWeaponUser && ((NonMeleeWeaponUser) body).usesProjectileWeaponInMainHand()) {
             double max = com.futureold.item.Crossbows.DEFAULT_RANGE - margin;
@@ -2355,10 +2253,7 @@ public final class Behaviors {
     private static final Map<EntityCreature, EntityLivingBase> UUID_CACHE = new java.util.WeakHashMap<>();
     private static final Map<EntityCreature, long[]> UUID_MISS = new java.util.WeakHashMap<>();
 
-    /**
-     * BehaviorUtils.getLivingEntityFromUUIDMemory: the living one the memory names in its world (ServerLevel.getEntity:
-     * cached; 1.7.10 has no index by UUID, so a name not found is looked for again only every 20 ticks).
-     */
+    /** Living entity named by the UUID memory; a miss is retried only every 20 ticks. */
     public static Optional<EntityLivingBase> livingFromUuidMemory(EntityCreature body, Memory<java.util.UUID> memory) {
         Optional<java.util.UUID> id = Brain.of(body)
             .getMemory(memory);
@@ -2391,18 +2286,12 @@ public final class Behaviors {
         return Optional.empty();
     }
 
-    /**
-     * BehaviorUtils.throwItem: an item from 0.3 under its eyes toward a place (its direction 0.3 long on each axis),
-     * thrown by it, with the usual pickup delay.
-     */
+    /** Throws an item from below the eyes toward a position. */
     public static void throwItem(EntityLivingBase thrower, net.minecraft.item.ItemStack item, Vec3 targetPos) {
         throwItem(thrower, item, targetPos, 0.3F, 0.3F, 0.3F, 0.3F);
     }
 
-    /**
-     * BehaviorUtils.throwItem with its velocity on each axis and the hand's distance under the eyes (the allay's 0.2,
-     * 0.3, 0.2 from 0.2 under).
-     */
+    /** Throws an item with a custom velocity and hand height. */
     public static void throwItem(EntityLivingBase thrower, net.minecraft.item.ItemStack item, Vec3 targetPos,
         float velocityX, float velocityY, float velocityZ, float handYDistanceFromEye) {
         if (item == null || item.stackSize <= 0) {
@@ -2435,12 +2324,7 @@ public final class Behaviors {
         thrower.worldObj.spawnEntityInWorld(itemEntity);
     }
 
-    /**
-     * InteractWithDoor: on a path under way, each new node (else 20 ticks of the same one) it opens the mob door
-     * (mob_interactable_doors: wooden and copper doors) it comes from and the one it goes to, remembering them to close,
-     * then closes those it opened or passed that are not where it is, unless too far (3), gone, shut already or
-     * another of its kind within 2 goes through.
-     */
+    /** Opens mob doors along its path and closes them behind it. */
     public static <E extends EntityCreature> OneShot<E> interactWithDoor() {
         Object[] lastCheckedNode = { null };
         int[] remainingCooldown = { 0 };
@@ -2595,10 +2479,7 @@ public final class Behaviors {
         });
     }
 
-    /**
-     * StartCelebratingIfTargetDead: its attack target dead, it celebrates where it died (dancing too if it wants) for
-     * the time, and forgets its target and anger (a player's only if dead players are forgiven).
-     */
+    /** Celebrates where its target died and forgets the target. */
     public static <E extends EntityCreature> OneShot<E> startCelebratingIfTargetDead(int celebrateDuration,
         java.util.function.BiPredicate<E, EntityLivingBase> dancePredicate) {
         return OneShot.create(
@@ -2648,10 +2529,7 @@ public final class Behaviors {
         });
     }
 
-    /**
-     * GoToWantedItem: when the test holds and no pickup cooldown, it walks (interrupting a walk if asked) to the wanted
-     * item it sees within the distance, if it may pick up loot, looking at it.
-     */
+    /** Walks to a wanted item it can see. */
     public static <E extends EntityCreature> OneShot<E> goToWantedItem(Predicate<E> predicate, float speedModifier,
         boolean interruptOngoingWalk, int maxDistToWalk) {
         return OneShot.create(
@@ -2693,10 +2571,7 @@ public final class Behaviors {
         void throwItem(World level, E thrower, Vec3 targetPos);
     }
 
-    /**
-     * GoAndGiveItemsToTarget: while it has something to give and somewhere to give it, it goes there (within 3) looking
-     * at it; nearer than 3 from its eyes, it throws an item there and the cooldown starts. Runs at most the timeout.
-     */
+    /** Walks to the give target and throws items to it, then starts the cooldown. */
     public static class GoAndGiveItemsToTarget<E extends EntityCreature> extends Behavior<E> {
 
         private static final int CLOSE_ENOUGH_DISTANCE_TO_TARGET = 3;
@@ -2769,10 +2644,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * StayCloseToTarget: when it should and has a target no nearer than too far, it walks to it (within close enough),
-     * looking at it.
-     */
+    /** Walks closer to its target when it's too far. */
     public static <E extends EntityCreature> OneShot<E> stayCloseToTarget(
         Function<EntityCreature, Optional<PositionTracker>> targetPositionGetter, Predicate<EntityCreature> shouldRun,
         int closeEnough, int tooFar, float speedModifier) {
@@ -2819,10 +2691,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * InteractWith.of: one of the kind among those it sees, the nearest within the range is its interaction target,
-     * looked at and walked to (to within the stop distance).
-     */
+    /** Walks to the nearest matching visible entity and looks at it. */
     public static <E extends EntityCreature> OneShot<E> interactWith(Predicate<EntityLivingBase> type,
         int interactionRange, float speedModifier, int stopDistance) {
         int rangeSqr = interactionRange * interactionRange;
@@ -2858,10 +2727,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * BackUpIfTooClose: a target it sees nearer than the distance makes it strafe back from it (no walk target),
-     * looking at it, its body turned to its head.
-     */
+    /** Backs away from a target that's too close. */
     public static <E extends EntityCreature> OneShot<E> backUpIfTooClose(int tooCloseDistance, float strafeSpeed) {
         return OneShot.create(
             mem(
@@ -2922,10 +2788,7 @@ public final class Behaviors {
         void startRiding(net.minecraft.entity.Entity vehicle);
     }
 
-    /**
-     * DismountOrSkipMounting: what it rides (or would) gone, too far (the distance), elsewhere, or one it does not want
-     * to ride makes it get off and forget its ride target.
-     */
+    /** Dismounts or gives up mounting when the ride is gone, too far or unwanted. */
     public static <E extends EntityCreature> OneShot<E> dismountOrSkipMounting(int maxWalkDistToRideTarget,
         java.util.function.BiPredicate<E, net.minecraft.entity.Entity> dontRideIf) {
         return OneShot.create(mem(Memory.RIDE_TARGET, REGISTERED), (OneShot.Trigger<E>) (level, body, timestamp) -> {
@@ -2950,10 +2813,7 @@ public final class Behaviors {
         });
     }
 
-    /**
-     * TriggerGate.triggerOneShuffled: the triggers shuffled by weight (ShufflingList), the first that fires (each with
-     * its memories' terms, as BehaviorBuilder's triggers check them); always done.
-     */
+    /** Runs the first behavior that fires, shuffled by weight. */
     @SafeVarargs
     public static <E extends EntityCreature> OneShot<E> triggerOneShuffled(Object... triggersAndWeights) {
         Random random = new Random();
@@ -2985,10 +2845,7 @@ public final class Behaviors {
         });
     }
 
-    /**
-     * StrollToPoi: within the distance of its place (in its world), every 80 ticks it walks back to it (to within the
-     * close distance); while it waits it is done.
-     */
+    /** Every 80 ticks walks back toward its remembered place when it's too far. */
     public static <E extends EntityCreature> OneShot<E> strollToPoi(Memory<int[]> memoryType, float speedModifier,
         int closeEnoughDist, int maxDistanceFromPoi) {
         long[] nextOkStartTime = { 0L };
@@ -3013,10 +2870,7 @@ public final class Behaviors {
             });
     }
 
-    /**
-     * StrollAroundPoi: within the distance of its place (in its world), every 180 ticks it strolls to a random place on
-     * land within 8 (6 up and down), or stops walking if there is none.
-     */
+    /** Every 180 ticks strolls to a random spot near its remembered place. */
     public static <E extends EntityCreature> OneShot<E> strollAroundPoi(Memory<int[]> memoryType, float speedModifier,
         int maxDistanceFromPoi) {
         long[] nextOkStartTime = { 0L };
@@ -3082,11 +2936,7 @@ public final class Behaviors {
         void stopUsingItem();
     }
 
-    /**
-     * CrossbowAttack (up to 1200 ticks): holding a crossbow, a target it sees within the crossbow's range: it charges
-     * (its use) for the crossbow's charge time, waits 20 to 39 ticks charged, shoots and begins again, looking at the
-     * target; stopping, its use ends and its crossbow is emptied.
-     */
+    /** Charges a crossbow, waits, then shoots at a visible target in range. */
     public static class CrossbowAttack<E extends EntityCreature> extends Behavior<E> {
 
         private static final int UNCHARGED = 0, CHARGING = 1, CHARGED = 2, READY_TO_ATTACK = 3;
@@ -3260,11 +3110,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * SpearAttack: charging with a target and a spear, it raises it (its use, for the kinetic weapon's damage time) and
-     * runs at the target; nearer than the range (or there) it picks a place 6 to 7 away (a mount's 2 more) to run off
-     * to and back; when the time is over, it retreats.
-     */
+    /** Charges at the target with a raised spear, then runs off and back. */
     public static class SpearAttack<E extends EntityCreature> extends Behavior<E> {
 
         private final double speedModifierWhenCharging;
@@ -3367,10 +3213,7 @@ public final class Behaviors {
         }
     }
 
-    /**
-     * SpearRetreat (up to 100 ticks): retreating with a target and a spear, it runs to a place 9 to 11 away from it
-     * (a mount's 2 more), looking at it, until there or 100 ticks; then the spear's turn starts over.
-     */
+    /** Retreats 9-11 blocks from the target for up to 100 ticks, then the spear attack starts over. */
     public static class SpearRetreat<E extends EntityCreature> extends Behavior<E> {
 
         private final double speedModifierWhenRepositioning;

@@ -13,11 +13,7 @@ import net.minecraft.world.World;
 
 import com.futureold.waterlog.Waterlog;
 
-/**
- * What 26.3's TreeFeature and its placers share, for the trees the mod grows (MangroveTree, CherryTree): where a tree
- * may grow (air or replaceable_by_trees), its blocks set keeping the water they grow in, its leaves (natural, not over
- * leaves someone put), the free height it needs (TwoLayersFeatureSize).
- */
+/** Shared tree placement for the mod's trees: where they may grow, water kept, leaves and free height. */
 abstract class ModTree {
 
     /** 26.3's Direction.Plane.HORIZONTAL: north, east, south, west. */

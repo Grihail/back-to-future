@@ -13,10 +13,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityCushion;
 
-/**
- * The cushion: 26.3's CushionModel (a 16 x 4 x 16 pad, 64 x 64) turned as CushionRenderer turns it, with the name it
- * was set with when looked at.
- */
+/** Cushion: a 16 x 4 x 16 pad, with its name when looked at. */
 final class RenderCushion extends Render {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[16];

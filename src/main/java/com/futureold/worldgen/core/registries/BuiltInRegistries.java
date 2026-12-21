@@ -41,11 +41,7 @@ import com.futureold.worldgen.world.level.levelgen.material.MaterialRules;
 import com.futureold.worldgen.world.level.levelgen.material.condition.MaterialCondition;
 import com.futureold.worldgen.world.level.levelgen.material.rule.MaterialRule;
 
-/**
- * Shim of 26.3's {@code BuiltInRegistries}: the registries filled by code that the ported classes name, filled by the
- * same bootstrap methods as in 26.3 (a line of 26.3's BuiltInRegistries.java is added here as it is). Blocks and fluids
- * register themselves (Blocks and Fluids are ported); an id the port has not is the default, with a warning.
- */
+/** Shim of 26.3's BuiltInRegistries, filled by the same bootstrap code; unknown ids fall back with a warning. */
 public final class BuiltInRegistries {
 
     private static final org.apache.logging.log4j.Logger LOGGER = org.apache.logging.log4j.LogManager.getLogger("futureold");

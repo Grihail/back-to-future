@@ -7,13 +7,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityTurtle;
 
-/**
- * 26.3's AdultTurtleModel (128 by 64: its egg belly shown, and the whole a pixel up, while it carries an egg) and
- * BabyTurtleModel (16 by 16), with TurtleModel's look: QuadrupedModel's (the head follows the look, the legs swing
- * 1.4 of the walk), then on land the legs paddle sideways (8 the front ones, 3 the hind; the front ones 4 times as
- * fast and twice as far while it lays), in water the hind legs and the front ones beat slowly (0.6 of the swing).
- * A baby's walk comes tripled from RendererLivingEntity, as WalkAnimationState's position scale.
- */
+/** 26.3's turtle models, adult and baby: legs paddle on land and beat slowly in water. */
 public class ModelTurtle extends ModelBase {
 
     private final ModelPart root;

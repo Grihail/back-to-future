@@ -23,12 +23,7 @@ import com.grihail.modernposes.api.StabItem;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's spears (Item.Properties.spear): the material's durability, repair items and enchantability, an attack
- * damage of the material's bonus (on the player's 1), a jab on the attack key (PiercingWeapon: entity/Spears.jab),
- * a charge on the use key (KineticWeapon: entity/Spears.charge), 26.3's stab as its swing. A sword in 1.7.10's eyes,
- * so the weapon enchantments (and Lunge) go on it; it blocks nothing and digs nothing.
- */
+/** Spears: jab on attack, charge on use; a sword to 1.7.10 so weapon enchantments apply. */
 public class ItemSpear extends ItemSword implements KineticItem, StabItem {
 
     /** 26.3's copper and netherite tool materials (harvest level, uses, speed, damage bonus, enchantability). */

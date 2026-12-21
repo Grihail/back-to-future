@@ -11,11 +11,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.content.Spec;
 
-/**
- * The pressure plates 1.7.10 lacks, as 26.3's PressurePlateBlock: of every wood (pressed by any entity) and of
- * polished blackstone (by living ones only), 15 while pressed (meta 1), clicking with their set's sounds (wood,
- * cherry, bamboo, nether wood, stone).
- */
+/** Pressure plates 1.7.10 lacks: every wood type and polished blackstone, with their own sounds. */
 public class BlockModPressurePlate extends BlockBasePressurePlate {
 
     private final boolean mobsOnly;

@@ -7,12 +7,7 @@ import com.futureold.worldgen.world.entity.Entity;
 import com.futureold.worldgen.world.entity.EntityType;
 import com.futureold.worldgen.world.level.ServerLevelAccessor;
 
-/**
- * Shim of 26.3's {@code ItemFrame} in generation: the elytra's frame on an End city's ship (its data marker "Elytra"),
- * kept as 26.3's saved tag ("block_pos": the frame's own block, "Facing": the side it faces, "Item"); the game makes
- * 1.7.10's frame of it on the block behind (platform/Entities26). The item is named by its 26.3 id (items are the
- * game's).
- */
+/** Shim of 26.3's ItemFrame for the End ship's elytra frame; becomes a vanilla item frame in the world. */
 public class ItemFrame extends Entity {
 
     public static final EntityType<ItemFrame> TYPE = EntityType.of("minecraft:item_frame");

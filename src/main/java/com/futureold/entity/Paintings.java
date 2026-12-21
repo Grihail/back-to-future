@@ -15,17 +15,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.EnumHelper;
 
-/**
- * 26.3's paintings on 1.7.10's EntityPainting: the variants of PaintingVariants (size in blocks, whether they have an
- * author) and the tag painting_variant/placeable (all but earth, wind, water and fire). Each is an EnumArt: 1.7.10's 26
- * by their title, the others added (EnumHelper.addArt) with a title in 1.7.10's way (prairie_ride: PrairieRide), which
- * the saves' "Motive" and S10PacketSpawnPainting carry; 26.3's "variant" (minecraft:kebab) is saved too.
- * <p>
- * Placing (Painting.create): of the placeable variants that fit, one of the largest at random; an art of another mod
- * counts as placeable. A painting item of a variant ({@code EntityTag.variant}, 26.3's painting_variant component: the
- * creative tab's) places that one if it fits (HangingEntityItem.useOn). Drawn from its own texture of 26.3 with the back
- * texture behind (client/PaintingRender).
- */
+/** 26.3 painting variants on 1.7.10's EntityPainting, added as EnumArt values. */
 public final class Paintings {
 
     /** A variant of 26.3: its id (without minecraft:), size in blocks, whether placeable and with an author. */
@@ -177,10 +167,7 @@ public final class Paintings {
         return out;
     }
 
-    /**
-     * Painting.create on a new painting (1.7.10 chose among all arts that fit): of the placeable that fit, one of the
-     * largest area at random. None fits: 26.3 places none; one that does not fit stays, so ItemHangingEntity does not.
-     */
+    /** Picks one of the largest placeable variants that fit, at random. */
     public static void choose(EntityPainting p, int direction, Random random) {
         List<EnumArt> fit = new ArrayList<>();
         EnumArt tried = null;
@@ -221,10 +208,7 @@ public final class Paintings {
                 .getString("variant"));
     }
 
-    /**
-     * HangingEntityItem.useOn: the item's variant replaces the one chosen if one was (none fits: none is placed), and
-     * the painting is placed only if it fits.
-     */
+    /** The item's variant replaces the chosen one; the painting is placed only if it fits. */
     public static void applyItem(EntityPainting p, ItemStack stack, int direction) {
         EnumArt art = ofItem(stack);
         if (art != null && p.onValidSurface()) {
@@ -233,10 +217,7 @@ public final class Paintings {
         }
     }
 
-    /**
-     * CreativeModeTabs.generatePresetPaintings: a painting of each placeable variant, by area then width (26.3's
-     * registry of them is read from the data pack's files, by name).
-     */
+    /** A painting item of each placeable variant for the creative tab, by area then width. */
     public static List<ItemStack> creativeStacks() {
         List<Variant> list = new ArrayList<>();
         for (Variant v : BY_ID.values()) {

@@ -15,11 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.client.TrimRender;
 
-/**
- * An armor item with a trim shows it (26.3's item models [armor]_[material]_trim: the trim's sprite over the item):
- * one render pass more than 1.7.10's (after leather's overlay); without a trim the last pass draws the one before it
- * again.
- */
+/** A trimmed armor item draws its trim in an extra render pass. */
 @Mixin(ItemArmor.class)
 public abstract class MixinItemArmor extends Item {
 

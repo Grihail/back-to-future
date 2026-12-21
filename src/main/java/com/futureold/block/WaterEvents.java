@@ -42,19 +42,12 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Water mechanics of 26.3 that need hooks: bubble columns (over soul sand they lift, over magma they pull down; air
- * does not run out in them; 1.7.10 has no water states, so the column is no block of its own: water sources standing
- * on soul sand or magma are it, at once, not after 26.3's scheduled ticks), concrete powder falling into water, a water bottle turning dirt into mud, and buckets
- * not taking the water out of kelp and seagrass.
- */
+/** Water mechanics: bubble columns, concrete powder in water, water bottles making mud, buckets on kelp. */
 public final class WaterEvents {
 
     // ------------------------------------------------------------------ bubble columns
 
-    /**
-     * The column through the water source at (x, y, z): 1 up (soul sand under the sources), -1 down (magma), 0 none.
-     */
+    /** The bubble column through a water source: 1 up (soul sand), -1 down (magma), 0 none. */
     public static int column(World world, int x, int y, int z) {
         for (int yy = y, bottom = Height.minY(world); yy >= bottom && yy > y - 256; yy--) {
             if (Water.isSource(world, x, yy, z)) {
@@ -72,11 +65,7 @@ public final class WaterEvents {
         return 0;
     }
 
-    /**
-     * 26.3's BubbleColumnBlock.entityInside, for every column cell the entity's box is in: onAboveBubbleColumn when
-     * nothing is above the cell (no collision, no fluid), else onInsideBubbleColumn. {@code move}: whether this side
-     * moves the entity (a player moves on its client, 26.3's canSimulateMovement); the rest is done on both.
-     */
+    /** Pushes the entity in every bubble column cell its box is in; {@code move}: whether this side moves it. */
     public static void push(Entity e, boolean move) {
         // Player: not while flying
         if (e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.isFlying) {
@@ -190,10 +179,7 @@ public final class WaterEvents {
         return e instanceof EntityThrownTrident && ((EntityThrownTrident) e).isInGround();
     }
 
-    /**
-     * Whether the eyes of a living thing are in a bubble column: its air comes back there as out of the water
-     * (MixinEntityLivingBase).
-     */
+    /** Whether a living thing's eyes are in a bubble column, where its air comes back. */
     public static boolean breathes(EntityLivingBase e) {
         int x = MathHelper.floor_double(e.posX);
         int y = MathHelper.floor_double(e.posY + e.getEyeHeight());

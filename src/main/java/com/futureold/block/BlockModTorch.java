@@ -13,10 +13,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The soul and the copper torch, as 26.3's TorchBlock and WallTorchBlock in one (1.7.10's torch: on a wall or on the
- * floor by meta): vanilla's torch with its own light and its own flame (26.3's soul_fire_flame, copper_fire_flame).
- */
+/** Soul and copper torches: vanilla's torch with their own light and flame. */
 public class BlockModTorch extends BlockTorch {
 
     private final String flame;

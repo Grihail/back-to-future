@@ -5,11 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import com.futureold.entity.EntityZombieVillager;
 import com.futureold.trade.Trades;
 
-/**
- * 26.3's ZombieVillagerRenderer: the zombie's (RenderModMonster: poses, armor of its own model, held items, shaking
- * while curing) of ZombieVillagerModel and BabyZombieVillagerModel, then the villager's type, profession and level
- * layers of its own textures (client/VillagerLayers).
- */
+/** Zombie villager renderer with the villager type, profession and level layers. */
 public class RenderZombieVillager extends RenderModMonster {
 
     private final ModelHumanoid26 adultNoHat = ModelZombieVillager.adult(true);

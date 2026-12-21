@@ -10,10 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.block.BlockBarrier;
 
-/**
- * Water's drops under the block it stands on: not through an impermeable one (ClientLevel.trySpawnDripParticles, the
- * impermeable tag; of what 1.7.10 takes for solid on top, the barrier).
- */
+/** Water does not drip through impermeable blocks like the barrier. */
 @Mixin(BlockLiquid.class)
 public abstract class MixinBlockLiquid {
 

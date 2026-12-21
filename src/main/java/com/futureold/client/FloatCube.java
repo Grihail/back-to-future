@@ -6,11 +6,7 @@ import net.minecraft.client.model.PositionTextureVertex;
 import net.minecraft.client.model.TexturedQuad;
 import net.minecraft.client.renderer.Tessellator;
 
-/**
- * 26.3's ModelPart.Cube with what 1.7.10's ModelBox lacks: sizes in fractions of a pixel (and the texture's faces
- * laid out by them) and a deformation of its own on each axis (CubeDeformation(x, y, z)). The faces are laid out as
- * 1.7.10's (the same six as 26.3's); mirrored, the cube is flipped as ModelBox does.
- */
+/** Model cube with fractional sizes and per-axis deformation, as 26.3's ModelPart.Cube. */
 public class FloatCube extends ModelBox {
 
     private final TexturedQuad[] quads = new TexturedQuad[6];

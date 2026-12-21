@@ -8,21 +8,13 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityBee;
 
-/**
- * 26.3's BeeFlyingSoundInstance and BeeAggressiveSoundInstance: a bee's buzz, louder and higher the faster it flies
- * (lower for an adult than a baby), silent at rest; it turns to the angry buzz and back as the bee's anger does.
- */
+/** Bee buzz: louder and higher the faster it flies, switches to the angry buzz when angry. */
 public final class BeeSound extends MovingSound {
 
     /** SoundManager.queueTickingSound: the sounds to start on the next client tick. */
     private static final java.util.List<BeeSound> QUEUE = new java.util.ArrayList<>();
 
-    /**
-     * A bee hums only while it is near the player: 1.7.10 fades every sound out at 16 blocks (26.3's bee loop at 6,
-     * the angry one at 10), and a looping sound farther away is silent but still holds one of the sound system's few
-     * channels; many bees (a hive farm) used them all up and stalled the game for two seconds at a time (Java Sound).
-     * Started within {@link #NEAR}, stopped beyond {@link #FAR}.
-     */
+    /** Bees farther away stop their loop so a big farm doesn't use up every sound channel. */
     private static final double NEAR = 16.0D, FAR = 20.0D;
 
     /** The sound of each bee, while it plays. */

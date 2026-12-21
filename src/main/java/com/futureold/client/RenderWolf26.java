@@ -13,12 +13,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockBanner;
 import com.futureold.entity.Wolves;
 
-/**
- * 26.3's WolfRenderer for 1.7.10's wolf: the adult's or the pup's model (shadow 0.5, halved for a pup by 1.7.10's renderShadow), its variant's
- * texture (WolfVariant: wild, tame or angry, the pup's own), darker while wet (getModelTint by getWetShade: 0.75 up to
- * 1 as it shakes), then WolfArmorLayer (client/WolfArmorRender) and WolfCollarLayer: a tame wolf's collar in its dye's
- * color, the pup's its own.
- */
+/** Wolf renderer: adult or pup model, variant texture, darker when wet, armor and collar layers. */
 public class RenderWolf26 extends RenderLiving {
 
     /** By variant, then wild, tame, angry, then the pup's three. */
@@ -64,10 +59,7 @@ public class RenderWolf26 extends RenderLiving {
         return TEXTURES[Wolves.variant(wolf)][kind + (wolf.isChild() ? 3 : 0)];
     }
 
-    /**
-     * The wolf in its wet shade (1.7.10's getWolfShaking is 26.3's isWet, getShadingWhileShaking its getWetShade), then
-     * its armor posed as it.
-     */
+    /** Draws the wolf darker while wet, then its armor in the same pose. */
     @Override
     protected void renderModel(EntityLivingBase e, float a, float b, float c, float d, float f, float g) {
         EntityWolf wolf = (EntityWolf) e;

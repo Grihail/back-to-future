@@ -37,27 +37,7 @@ import com.futureold.worldgen.world.level.block.entity.SpawnerBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.vault.VaultBlockEntity;
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 
-/**
- * The tile entities of a chunk of the world "Default (26.3)". Its sections are written directly (ChunkProvider26), so
- * 1.7.10 makes no tile entity for them: every block that has one (a sculk sensor, a shrieker, a chest, a spawner) gets
- * it when the chunk is assembled, before it is in the world, with what 26.3's generation wrote into its block entity
- * ({@link BlockEntity}: the loot table of a container or of suspicious sand, a spawner's mob, a nest's bees, a structure template's data).
- * <p>
- * A template's data goes over the tile's own saved tag (the mod's tiles read 26.3's keys: a trial spawner's configs by
- * name, a vault's config, a pot's sherds, a banner's layers and the ominous banner's name as its mark), its items as
- * 1.7.10's ({@link #item}); a head's rotation and kind, of 26.3's block, as its tile's ({@link #skull}); a vault's ominous, a property of
- * 26.3's block, as its tile's. Not through the tiles' setters (TrialSpawner.setConfigs, Vault.setOminous): they mark
- * the tile changed through the world, which would make the chunk again.
- * <p>
- * A container's loot table and seed go into its tile entity by NBT (26.3's "LootTable", "LootTableSeed"), and are
- * rolled as 26.3 rolls them, when the container is first opened or its slots used (block/LootContainers: LootTable.fill
- * with the table's seed, shuffled into random slots, stacks split — {@link #loot} — over the generator's tables,
- * block/TrialSpawners.roll, trial_spawners.json; the player opening it gets player_generates_container_loot). By NBT:
- * the tile entity's own setters would mark the chunk dirty through the world, which has not the chunk yet (and would
- * make it again). A container that keeps no table (a decorated pot) gets its loot rolled here; its exploration maps
- * are made when the chunk is in the world ({@link #explore(net.minecraft.world.WorldServer, Chunk)}). A mineshaft's
- * chest minecart keeps its table the same way (Entities26).
- */
+/** Tile entities of a generated 26.3 chunk, set from generation's data before the chunk is in the world. */
 public final class BlockEntities26 {
 
     private BlockEntities26() {}
@@ -121,11 +101,7 @@ public final class BlockEntities26 {
     private static final List<SkullBlock.Types> SKULL_TYPES = List.of(SkullBlock.Types.SKELETON,
         SkullBlock.Types.WITHER_SKELETON, SkullBlock.Types.ZOMBIE, SkullBlock.Types.PLAYER, SkullBlock.Types.CREEPER);
 
-    /**
-     * A head's data for its tile: 26.3 keeps a head's rotation on the floor in the block state, 1.7.10 in the tile
-     * ({@code Rot}, with the kind, {@code SkullType}; the meta says only floor or which wall). Null for a head 1.7.10
-     * has not (a piglin's, a dragon's: the mod's blocks).
-     */
+    /** A head's rotation and kind for its tile, or null for a head 1.7.10 doesn't have. */
     private static CompoundTag skull(BlockEntity e) {
         com.futureold.worldgen.world.level.block.state.BlockState state = e.getBlockState();
         int type = state.getBlock() instanceof AbstractSkullBlock s ? SKULL_TYPES.indexOf(s.getType()) : -1;
@@ -140,10 +116,7 @@ public final class BlockEntities26 {
         return data;
     }
 
-    /**
-     * Makes the tile entities of the blocks at these positions ({@link #key}, 26.3's y) in the chunk not yet in the
-     * world (server thread), with the generation's data; the world keeps them {@code shift} higher (Height.shift).
-     */
+    /** Makes the tile entities at these positions in a chunk not yet in the world, shifted up by {@code shift}. */
     static void place(World world, Chunk chunk, int[] positions, Map<Integer, Gen> gens, int shift) {
         for (int k : positions) {
             int x = k & 15, z = k >> 4 & 15, y = (k >> 8) + shift;
@@ -172,11 +145,7 @@ public final class BlockEntities26 {
         }
     }
 
-    /**
-     * The generation's data into the tile entity of a block of a loaded world (/place: LiveLevel26, server thread, the
-     * block put there already): the world made its tile entity, or kept it if the block is the same (its saved tag
-     * then gets the data, a container's loot its whole inventory), and is told it changed.
-     */
+    /** Applies generation data to a tile entity in a loaded world (/place). */
     static void applyLive(World world, int x, int y, int z, Gen gen) {
         TileEntity te = world.getTileEntity(x, y, z);
         if (te == null) {
@@ -190,12 +159,7 @@ public final class BlockEntities26 {
         world.markBlockForUpdate(x, y, z);
     }
 
-    /**
-     * The exploration maps of the containers of a chunk in the world (ChunkProvider26.Wake, server thread): their
-     * loot's exploration_map (an abandoned camp's secret chest) is made there, as 26.3 makes it where the container is
-     * (TrialSpawners.explore: a search of structures, which reads the world); until then it is the stack's tag, saved
-     * with the chunk.
-     */
+    /** Makes the exploration maps of the chunk's containers once the chunk is in the world. */
     static void explore(net.minecraft.world.WorldServer world, Chunk chunk) {
         for (Object o : chunk.chunkTileEntityMap.values()) {
             if (o instanceof IInventory && o instanceof TileEntity te) {
@@ -210,10 +174,7 @@ public final class BlockEntities26 {
         }
     }
 
-    /**
-     * The exploration maps of a container in the world (a tile entity's, a chest minecart's: Entities26) at its place
-     * (TrialSpawners.explore).
-     */
+    /** Makes the exploration maps of one container at its place. */
     static void explore(net.minecraft.world.WorldServer world, IInventory inventory, double x, double y, double z) {
         if (com.futureold.block.LootContainers.pending(inventory)) {
             // its loot not rolled yet: reading its slots would roll it (block/LootContainers, which explores then)
@@ -227,10 +188,7 @@ public final class BlockEntities26 {
         }
     }
 
-    /**
-     * 26.3's name of the biome at a block of a chunk not yet in the world (its quarts, Biomes3D, or its column's):
-     * where a container's loot is rolled, for its entries' location_check (TrialSpawners.roll).
-     */
+    /** The 26.3 biome name at a block of a chunk not yet in the world, for loot location checks. */
     private static String biome(World world, Chunk chunk, int x, int y, int z) {
         int wx = (chunk.xPosition << 4) + x, wz = (chunk.zPosition << 4) + z;
         net.minecraft.world.biome.BiomeGenBase b = Biomes3D.at(world, wx, y, wz);
@@ -252,9 +210,7 @@ public final class BlockEntities26 {
             }
         }
         if (gen.lootTable != null && (te instanceof BlockBrushable.Tile || te instanceof com.futureold.block.LootContainers.Holder)) {
-            // suspicious sand or gravel: its table (archaeology.json) is rolled at the first stroke, as 26.3's; a
-            // chest, barrel, dispenser...: when it is first opened or used (block/LootContainers); by NBT, not
-            // setLootTable (it marks the chunk through the world)
+            // Loot table by NBT, not setLootTable, which marks the chunk through the world
             NBTTagCompound nbt = new NBTTagCompound();
             te.writeToNBT(nbt);
             nbt.setString("LootTable", gen.lootTable);
@@ -305,8 +261,7 @@ public final class BlockEntities26 {
                 }
                 NBTBase value = data.getTag(key);
                 if ((key.equals("SpawnData") || key.equals("SpawnPotentials")) && te instanceof TileEntityMobSpawner) {
-                    // a spawner's mob (a woodland mansion's spider): 26.3's {entity: {id}} as 1.7.10's EntityId; 26.3's
-                    // weighted list would be read as entries without a mob
+                    // A spawner's mob: 26.3's {entity: {id}} as 1.7.10's EntityId
                     String name = key.equals("SpawnData")
                         ? TrialSpawners.entityName(data.getCompoundTag(key).getCompoundTag("entity").getString("id")) : null;
                     if (name != null) {
@@ -379,11 +334,7 @@ public final class BlockEntities26 {
         te.readFromNBT(nbt);
     }
 
-    /**
-     * A sign's side of 26.3 ({@code messages}: text components, here their plain text; {@code color};
-     * {@code has_glowing_text}) into its tile's tag: the mod's sign (both sides, color, glow), or 1.7.10's (the front's
-     * four lines).
-     */
+    /** Writes a 26.3 sign side into the tile's tag: the mod's sign keeps both sides, vanilla's the front's lines. */
     private static void signText(TileEntity te, NBTTagCompound nbt, boolean front, NBTTagCompound text) {
         NBTTagList messages = text.getTagList("messages", 10);
         if (messages.tagCount() == 0) {
@@ -427,10 +378,7 @@ public final class BlockEntities26 {
         return json;
     }
 
-    /**
-     * A 26.3 item stack ({id, count}) as 1.7.10's saved stack, or null for an item the game has not. A potion (its
-     * {@code potion_contents}: the igloo's splash potion of weakness) is the mod's (item/ModPotions).
-     */
+    /** A 26.3 item stack as a 1.7.10 saved stack, or null if the game lacks the item; potions are the mod's. */
     private static NBTTagCompound item(NBTTagCompound tag) {
         int count = tag.hasKey("count") ? Math.max(1, tag.getInteger("count")) : 1;
         String id = tag.getString("id");
@@ -456,11 +404,7 @@ public final class BlockEntities26 {
         return stack == null ? null : stack.writeToNBT(new NBTTagCompound());
     }
 
-    /**
-     * A container's loot (a chest's, a chest minecart's: block/LootContainers; a decorated pot's), 26.3's LootTable.fill
-     * with the table's seed over an empty container of the size (TrialSpawners.roll over the generator's tables): its
-     * slots, null where empty.
-     */
+    /** Rolls a container's loot with the table's seed; its slots, null where empty. */
     public static ItemStack[] loot(String table, long seed, int size, String biome) {
         Random random = new Random(seed);
         // the biome where the container is: its entries' location_check is tested at the roll, as 26.3's

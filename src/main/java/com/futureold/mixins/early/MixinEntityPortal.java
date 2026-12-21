@@ -13,23 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.PortalPassengers;
 
-/**
- * Entity.teleportCrossDimension of a vehicle: its passengers off first (ejectPassengers), then with it to the other
- * dimension and on it again there (entity/PortalPassengers); not out of the End with a player on it (canTeleport).
- * A player's travel is EntityPlayerMP's own. While it travels, its old self in the new world is no duplicate of its
- * copy (entity/DuplicateGuard). Its portal cooldown is its first passenger's when that is a player
- * (getDimensionChangingDelay: 10, not 300).
- */
+/** Vehicles go through portals with their passengers, who remount on the other side. */
 @Mixin(Entity.class)
 public abstract class MixinEntityPortal {
 
     @Unique
     private List<Entity> futureold$passengers;
 
-    /**
-     * Not 26.3's (a vehicle's portal time is 0 there): while a player is its first passenger it waits in a nether
-     * portal the player's time (80 ticks, none in creative), the player seeing the portal (client/RiddenPortalEffect).
-     */
+    /** A vehicle with a player in front waits the player's portal time in a nether portal. */
     @Inject(method = "getMaxInPortalTime", at = @At("HEAD"), cancellable = true)
     private void futureold$riderPortalTime(CallbackInfoReturnable<Integer> cir) {
         Entity first = ((Entity) (Object) this).riddenByEntity;

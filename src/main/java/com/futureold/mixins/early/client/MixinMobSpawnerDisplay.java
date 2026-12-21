@@ -10,11 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/**
- * BaseSpawner.getOrCreateDisplayEntity: the spinning mob is made in the spawner's world, not in none (the mod's mobs,
- * which a spawn egg may now put in a spawner, need one to be made), and then left out of it, so that vanilla does not
- * spawn it there (the renderer gives it the world to draw it in).
- */
+/** Spawner display mob is made in the spawner's world but not spawned into it. */
 @Mixin(MobSpawnerBaseLogic.class)
 public abstract class MixinMobSpawnerDisplay {
 

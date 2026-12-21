@@ -17,11 +17,7 @@ import com.futureold.ModConfig;
 import com.futureold.client.menu.Language26;
 import com.futureold.client.menu.Screen26Host;
 
-/**
- * 26.4's language screen over 1.7.10's (client/menu/Language26, from the end of initGui: 1.7.10's Force Unicode Font
- * and Done taken out, its list neither drawn nor clicked, since drawScreen draws 26.4's screen instead); its own
- * buttons' presses are its own. With 1.7.10's interface (ModConfig.modernInterface false) none of that.
- */
+/** Replaces the language screen with 26.4's unless the modern interface is off. */
 @Mixin(GuiLanguage.class)
 public abstract class MixinGuiLanguage extends GuiScreen {
 

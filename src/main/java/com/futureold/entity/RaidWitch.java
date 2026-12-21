@@ -24,16 +24,7 @@ import net.minecraft.village.VillageDoorInfo;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's witch is a Raider; the mod's raid witch is 1.7.10's (MixinEntityWitch: the Raider's data and hooks), its
- * raider goals 26.3's on 1.7.10's AI tasks and navigation: PathfindToRaidGoal (3), RaiderMoveThroughVillageGoal (4),
- * RaiderCelebration (5) - no ObtainRaidLeaderBannerGoal, a witch never leads -, NearestHealableRaiderTargetGoal (2:
- * in an active raid, one time in 2 when its 5 s are up, a raider but a witch in sight, healed by a splash of healing at
- * 4 health or less, else of regeneration, then left), the players targeted (3, one time in 10) only while it heals
- * none (NearestAttackableWitchTargetGoal), and no answering raiders that hurt it (HurtByTargetGoal ignoring Raider).
- * It is in raids only as one of a wave (1.7.10 cannot tell a natural witch's spawn from an egg's: canJoinRaid is set
- * by the raid). Its steps toward a place are 1.7.10's RandomPositionGenerator.findRandomTargetBlockTowards (no angle).
- */
+/** Raid goals for vanilla witches: heal other raiders, travel to the raid, celebrate. */
 public final class RaidWitch {
 
     /** 26.3's reducedTickDelay(200): its goals tick every other tick, the cooldown each tick. */
@@ -108,10 +99,6 @@ public final class RaidWitch {
         EntityModRaider.readRaid(r, tag);
     }
 
-    /**
-     * Witch.performRangedAttack at a raider (not drinking): a splash potion of healing at 4 health or less, else of
-     * regeneration (1.7.10's 16389, 16385), thrown as 1.7.10's witch throws; the target left. True if so.
-     */
     /** Witch.performRangedAttack's sound, after the potion is thrown. */
     public static void witchThrow(EntityWitch witch) {
         witch.worldObj.playSoundEffect(witch.posX, witch.posY, witch.posZ,
@@ -126,6 +113,7 @@ public final class RaidWitch {
                 .nextFloat() * 0.4F);
     }
 
+    /** Throws healing (at 4 health or less) or regeneration at a raider; true if it threw. */
     public static boolean throwAtRaider(EntityWitch witch, EntityLivingBase target) {
         if (!(target instanceof Raider)) {
             return false;

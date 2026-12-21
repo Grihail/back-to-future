@@ -15,11 +15,7 @@ import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
 
-/**
- * 26.3's WalkNodeEvaluator: the 4 cells about one and the diagonal ones between open sides, stepping up as far as
- * the mob jumps (1.125 or its step) and down to the ground within the fall it allows; each cell's type is the worst of
- * the cells the mob's box takes there.
- */
+/** Path cells for walking: four sides and open diagonals, stepping up and dropping within the allowed fall. */
 public class WalkNodeEvaluator extends NodeEvaluator {
 
     /** Plane.HORIZONTAL: north, east, south, west (each one's clockwise is the next). */

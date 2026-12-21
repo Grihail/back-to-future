@@ -10,11 +10,7 @@ import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Salmon (an AbstractSchoolingFish), small, medium or large (Salmon.Variant: half, once, one and a half its
- * 0.7 by 0.4; spawned 30, 50 and 15 to 95), schools of up to 5; drops raw salmon (cooked if burning). Its size is kept
- * in its bucket (26.3's salmon_size component: "type" of its BucketEntityData).
- */
+/** Salmon in three sizes, schooling up to 5; size is kept in its bucket. */
 public class EntitySalmon extends EntityModSchoolingFish {
 
     public static final String[] VARIANTS = { "small", "medium", "large" };

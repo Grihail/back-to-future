@@ -8,20 +8,7 @@ import com.futureold.item.ModEnchantments;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's LivingEntity.travelInWater, where 1.7.10's moves differ: the water movement efficiency (Depth Strider on the
- * feet, a third a level; half of it off the ground) brings the water's drag toward 0.546 and the push of the input
- * toward the walking speed, and dolphin's grace makes the drag 0.96 (entity/DolphinsGrace):
- * <pre>
- * slowDown = sprinting ? 0.9 : 0.8;  speed = 0.02;
- * slowDown += (0.546 - slowDown) * efficiency;  speed += (getSpeed() - speed) * efficiency;
- * if (dolphin's grace) slowDown = 0.96;   // sideways only, the vertical stays 0.8
- * </pre>
- * 1.7.10's own water move (EntityLivingBase.moveEntityWithHeading: input 0.02, 0.04 for the new AI, drag 0.8) takes it
- * there (MixinEntityLivingBase: {@link #speed}, {@link #slowDown}); with neither, it is left as it is. A player's
- * swimming is Modern Poses' (input 0.02, drag 0.8, 0.9 sprinting), which its client runs in place of 1.7.10's: after
- * the move ({@link Ticks}) its motion is brought to 26.3's.
- */
+/** 26.3 underwater movement: Depth Strider and dolphin's grace tweak water drag and speed. */
 public final class WaterMovement {
 
     /** The entity whose 1.7.10 water move ran last, and its age then (the own player's: Modern Poses' did not). */
@@ -65,11 +52,7 @@ public final class WaterMovement {
         return s + (0.54600006F - s) * efficiency;
     }
 
-    /**
-     * The own player's swimming by Modern Poses (its client moves it; Modern Poses ran in place of 1.7.10's move):
-     * the drag Modern Poses gave brought to 26.3's, and the rest of the input's push (26.3's speed over its 0.02) added
-     * as if pushed before the drag.
-     */
+    /** Adjusts the own player's Modern Poses swimming to 26.3's drag and speed. */
     public static final class Ticks {
 
         @SubscribeEvent

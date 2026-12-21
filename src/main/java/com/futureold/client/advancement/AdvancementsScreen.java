@@ -15,11 +15,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.advancement.Advancement;
 import com.futureold.advancement.Progress;
 
-/**
- * 26.3's AdvancementsScreen: the window of 252 by 140 with the selected tab's tree inside, the tabs around it, the
- * title above and Done below (HeaderAndFooterLayout); dragging and the wheel scroll the tree, the advancements key
- * closes it. Opened by that key (ClientAdvancementEvents) and in place of 1.7.10's achievements from the pause menu.
- */
+/** Advancements screen with tabs and a scrollable tree. */
 public final class AdvancementsScreen extends GuiScreen implements ClientAdvancements.Listener {
 
     private static final int HEADER = 33;

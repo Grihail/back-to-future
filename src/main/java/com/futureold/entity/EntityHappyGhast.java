@@ -53,29 +53,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's happy ghast (HappyGhast, HappyGhastAi): 4 by 4 (a ghastling 0.2375 of it, eyes at 2.6 and 0.46875), health 20,
- * flying speed 0.05, follow range 16, tempt range 16, quiet to falls; it does not breed (canFallInLove) and grows up
- * fed snowballs. A grown one floats about (GhastMoveControl, careful: not into blocks, water, lava or what it avoids;
- * RandomFloatAroundGoal near blocks within 16), follows a player with a snowball, or a harness if it wears none, to 7
- * away, and keeps a home where it is (64 about, 32 harnessed or as a ghastling). A ghastling's brain: panic, follow
- * the snowball, the nearest player and the adults it may follow (followable_friendly_mobs) 3 to 16 away, fly about; it
- * breathes under water. It heals 1 a minute and a half, 1 a second in the clouds or the rain.
- * <p>
- * A harness (item/ItemHarness) on a grown one lets up to four players ride it: the first (in front, over its face)
- * steers it to where they look (back at half), up with the jump key, 3.9 times its flying speed; the others sit
- * on its other sides (unseen seats, {@link EntityBoatSeat}), and when the first gets off the next comes forward
- * (26.3's passenger list). Its goggles come down when the first gets on, up when the last gets off; getting off puts
- * one on top. A player standing on it (or one on top of it just now: still_timeout, 10 ticks) stops it, squared to a
- * side: then it is solid to stand on for all ({@link #addCollision}), and so it is to the client's own player above it
- * and, ridden, to other happy ghasts. Shears take its leads off (entity/Leashes), else its harness.
- * <p>
- * Its lead: 26.3's elastic one (pulled back past 10 less both widths, broken past 16), which it holds as well (quad
- * leads to horses: four ropes, the ropes on its harness while it holds one).
- * <p>
- * Not 26.3's: the server moves it under its rider by their keys and look (26.3's client does: 1.7.10 has no packet
- * for a mob's own move), so it answers a tick late.
- */
+/** Happy ghast: grows from a ghastling, carries up to four riders in a harness, solid to stand on when still. */
 public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatVehicle, Leashes.Elastic {
 
     public static final float BABY_SCALE = 0.2375F;
@@ -404,8 +382,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
     @Override
     public void onLivingUpdate() {
         if (this.worldObj.isRemote && staysStill() && this.newPosRotationIncrements > 1) {
-            // ClientboundEntityPositionSyncPacket puts it in place at once: 1.7.10's teleport is eased over 3 ticks,
-            // its box moving under what stands on it
+            // sync its position at once, since 1.7.10 eases teleports over 3 ticks and riders would slip
             this.newPosRotationIncrements = 1;
         }
         super.onLivingUpdate();
@@ -422,10 +399,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         }
     }
 
-    /**
-     * Entity.isInClouds: in a world with clouds, its box reaching the clouds' 4 from their bottom (26.3's cloud
-     * height; 1.7.10's clouds are drawn 0.33 over the world type's cloud height).
-     */
+    /** Whether its box reaches into the clouds. */
     private boolean isInClouds() {
         if (!this.worldObj.provider.isSurfaceWorld()) {
             return false;
@@ -460,8 +434,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
     private void setServerStillTimeout(int timeout) {
         if (this.serverStillTimeout <= 0 && timeout > 0 && this.worldObj instanceof WorldServer
             && this.addedToChunk) {
-            // syncPacketPositionCodec: its place put on the packet's 1/32 grid first, so that the clients' box is the
-            // server's to the last bit (what stands on it stands on the same top on both sides)
+            // snap to the packet's 1/32 grid so clients get the same box as the server
             setPosition(
                 MathHelper.floor_double(this.posX * 32.0D) / 32.0D,
                 MathHelper.floor_double(this.posY * 32.0D) / 32.0D,
@@ -481,10 +454,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         return staysStill() || this.serverStillTimeout > 0;
     }
 
-    /**
-     * scanPlayerAboveGhast: a player whose root vehicle (not a happy ghast) stands within a block about its top, up
-     * to half its height above.
-     */
+    /** Whether a player stands on top of it. */
     private boolean scanPlayerAboveGhast() {
         AxisAlignedBB b = this.boundingBox;
         double minY = b.maxY - 1.0E-5F;
@@ -581,10 +551,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
             : null;
     }
 
-    /**
-     * travel: travelFlying at its flying speed times 5/3 (in water and lava too: 0.8 and 0.5 slowed, the air 0.91),
-     * only on the server. Ridden by its controller (travelRidden): tickRidden, then getRiddenInput.
-     */
+    /** Flies at 5/3 of its flying speed on the server; ridden, it follows the rider's input. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -703,10 +670,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
     private static final List<EntityHappyGhast> CLIENT = new ArrayList<>();
     private static final List<EntityHappyGhast> SERVER = new ArrayList<>();
 
-    /**
-     * canBeCollidedWith(other): a grown one is solid to the client's own player above its top, to other happy
-     * ghasts while ridden, and to all while still.
-     */
+    /** Solid to the client's own player above, to other ghasts while ridden, and to everyone while still. */
     private boolean collidesWith(Entity other) {
         if (isChild() || !isEntityAlive()) {
             return false;
@@ -718,11 +682,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         return passengerCount() > 0 && other instanceof EntityHappyGhast || isOnStillTimeout();
     }
 
-    /**
-     * How far into its top what stands on it may be and still stand on it: 1.7.10 lets a box already in another fall
-     * through it, and its box can rise into a stander (the client's by its eased moves, the server's a tick before it
-     * knows one stands on it). As EntityModBoat's.
-     */
+    /** How far into its top a stander may sink and still stand on it. */
     private static final double SINK = 0.5D;
 
     /** Whether the entity's feet are on its top or a little into it. */
@@ -730,10 +690,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         return e.boundingBox.minY >= this.boundingBox.maxY - SINK;
     }
 
-    /**
-     * What stands a little into its top is put on it (the client's own player there, on the server mobs and items),
-     * as its box rose into them: their moves come by their place, through what they stand on.
-     */
+    /** Puts what sank a little into its top back on it. */
     private void liftStanders() {
         if (isChild() || !isEntityAlive()) {
             return;
@@ -758,10 +715,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         }
     }
 
-    /**
-     * No pushing with what stands on it, or what it is solid to (1.7.10 pushes boxes that meet apart: one a little
-     * into its top pushed it from under their feet, and was pushed off).
-     */
+    /** No pushing with what stands on it or what it is solid to. */
     @Override
     public void applyEntityCollision(Entity other) {
         if (standsOn(other) || collidesWith(other)) {
@@ -784,11 +738,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
             || e.ridingEntity instanceof EntityBoatSeat && ((EntityBoatSeat) e.ridingEntity).vehicle() == this;
     }
 
-    /**
-     * The happy ghasts' boxes that meet a box, for what moves (MixinWorld.getCollidingBoundingBoxes): not its own, not
-     * one it rides, those it may collide with (canCollideWith). The ghasts are kept in a list of each side (one that
-     * has not ticked for a second, or is gone, leaves it), not looked for among the entities.
-     */
+    /** Adds happy ghast boxes that a moving entity collides with. */
     public static void addCollision(World world, Entity mover, AxisAlignedBB box, List<AxisAlignedBB> list) {
         if (mover == null || mover instanceof EntityBoatSeat) {
             return;
@@ -816,8 +766,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
             AxisAlignedBB m = mover.boundingBox;
             if (m.maxX > s.minX && m.minX < s.maxX && m.maxZ > s.minZ && m.minZ < s.maxZ && m.minY < s.maxY
                 && g.standsOn(mover)) {
-                // one a little into its top rests where it is (EntityModBoat's: a box already in another falls
-                // through it in 1.7.10)
+                // one a little into its top rests where it is
                 AxisAlignedBB rest = AxisAlignedBB.getBoundingBox(s.minX, s.minY, s.minZ, s.maxX, m.minY, s.maxZ);
                 if (rest.intersectsWith(box) || box.minY < rest.maxY) {
                     list.add(rest);
@@ -870,11 +819,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         }
     }
 
-    /**
-     * The passengers' changes: one more (addPassenger: the goggles down for the first, still only with a player on
-     * top), one less (removePassenger: still for 10 ticks, the goggles up and no home once none is left); the next
-     * comes forward when the first got off, and each seat knows its place.
-     */
+    /** Updates passengers: goggles, still timer, home, and moving the next one forward. */
     private void tickPassengers() {
         this.seats.removeIf(s -> s.isDead || s.riddenByEntity == null);
         if (this.riddenByEntity == null && !this.seats.isEmpty()) {
@@ -923,10 +868,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         return new double[] { this.posX + x * cos - z * sin, this.posY + a[1] * s, this.posZ + z * cos + x * sin };
     }
 
-    /**
-     * positionRider: the passenger on its place; a player's feet 0.6 under it (its vehicle attachment), a mob's at
-     * it and its riding offset.
-     */
+    /** Places a passenger on its seat. */
     private void placeRider(Entity rider, int index) {
         double[] p = attachment(index);
         double y = rider instanceof EntityPlayer ? p[1] - 0.6D + 0.5D + rider.getYOffset()
@@ -984,10 +926,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         }
     }
 
-    /**
-     * Camera.setup's distance behind a player (MixinEntityRenderer.orientCamera): the more of its own (4) and its
-     * mount's CAMERA_DISTANCE times its scale (a happy ghast's 8).
-     */
+    /** Third-person camera distance: the larger of 4 and the mount's scaled distance. */
     public static float cameraDistance(Entity viewer) {
         float d = 4.0F;
         Entity v = viewer == null ? null : viewer.ridingEntity;
@@ -1040,10 +979,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * Mob.interact: shears (not ridden, not sneaking) take its harness off; a ghastling takes food; a grown one is
-     * given a harness, and with one is ridden (not sneaking). 1.7.10's name tag and lead are their own (false here).
-     */
+    /** Shears take the harness off, a ghastling eats, a grown one takes a harness or a rider. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();
@@ -1244,10 +1180,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         }
     }
 
-    /**
-     * HappyGhast.HappyGhastLookControl: still, squared to the nearest side; asked to look, turned there whole; else
-     * facing its way (Ghast.faceMovementDirection).
-     */
+    /** Look control: squared to a side while still, else facing its movement. */
     private final class HappyGhastLookControl extends LookControl {
 
         HappyGhastLookControl(MobAi ai) {

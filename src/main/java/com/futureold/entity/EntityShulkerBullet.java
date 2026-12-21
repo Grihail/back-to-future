@@ -28,18 +28,7 @@ import com.futureold.block.Vibrations;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's ShulkerBullet: it flies 0.15 a tick block by block toward its target (along one axis at a time, a new one
- * every 10 to 50 ticks, when it lines up with the target or when the way is blocked; never first along the axis of
- * its shulker's face), steering a fifth of the way a tick and a bit faster each one; without a target it falls. It
- * goes through blocks; it bursts on the first block or entity in its way: one it hurts takes 4 and levitates 10 s.
- * Anything that hurts it breaks it. It leaves a trail of end rod sparks, and it is gone in peaceful.
- *
- * <p>
- * 1.7.10's entities have no lookup by UUID: its target and owner are held, and looked for by UUID among the loaded
- * entities only after a load or when the held one is gone (a player who came back to life). Projectile deflection
- * (26.3's breeze, redirected projectiles) is not in 1.7.10.
- */
+/** Shulker bullet: flies block by block toward its target, levitates what it hits. */
 public class EntityShulkerBullet extends Entity {
 
     private static final double SPEED = 0.15D;
@@ -163,11 +152,7 @@ public class EntityShulkerBullet extends Entity {
 
     // ------------------------------------------------------------------ flight
 
-    /**
-     * selectNextMoveDirection: farther than 2 from the target's block (its middle height; without a target, the block
-     * under it), one of the ways toward it whose next block is air (on the axes but the one to avoid), else a random
-     * one (five tries for air); the speed toward there, and 10 to 50 ticks of flight before the next choice.
-     */
+    /** Picks the next axis toward the target whose next block is free, and the flight time. */
     private void selectNextMoveDirection(int avoidAxis, Entity target) {
         double yOffset = 0.5D;
         int tx;
@@ -385,10 +370,7 @@ public class EntityShulkerBullet extends Entity {
         return b.addCoord(x, y, z);
     }
 
-    /**
-     * ProjectileUtil.getHitResultOnMoveVector: the first block with a collision on its way (fluids not), then the
-     * nearest entity it may hit before it (boxes grown by the margin: 0 for 2 ticks, then up to 0.3 in 6 more).
-     */
+    /** The first block or entity hit along its move. */
     private MovingObjectPosition getHitResultOnMoveVector() {
         Vec3 from = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
         Vec3 to = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
@@ -577,9 +559,7 @@ public class EntityShulkerBullet extends Entity {
         destroy();
     }
 
-    /**
-     * onHitEntity: 4 as a mob's projectile; one it hurt gets the effects of its enchantments and 10 s of levitation.
-     */
+    /** Hurts the target for 4 and gives it 10 seconds of levitation. */
     private void onHitEntity(Entity target) {
         Entity owner = getOwner();
         EntityLivingBase livingOwner = owner instanceof EntityLivingBase ? (EntityLivingBase) owner : null;

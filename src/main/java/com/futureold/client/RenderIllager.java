@@ -17,13 +17,7 @@ import com.futureold.entity.EntityPillager;
 import com.futureold.entity.EntitySpellcasterIllager;
 import com.futureold.item.ItemCrossbow;
 
-/**
- * 26.3's IllagerRenderer (PillagerRenderer): the illager model at villagerLikeScale (0.9375, its feet kept), a shadow
- * of 0.5, no armor layer (26.3 draws none on illagers), CustomHeadLayer - a banner worn on the head as its item
- * (template_banner's head display), the rest as 1.7.10 draws heads - and ItemInHandLayer: a crossbow as 26.3's item
- * model by its charge (client/CrossbowRender), other items where 1.7.10 puts them; the vindicator's only while it is
- * aggressive (VindicatorRenderer's layer), the evoker's only while it casts (EvokerRenderer's).
- */
+/** Illager renderer: banner on the head, crossbow by charge, held items shown only when relevant. */
 public class RenderIllager extends RenderBiped {
 
     private final ModelIllager model;
@@ -108,11 +102,7 @@ public class RenderIllager extends RenderBiped {
         }
     }
 
-    /**
-     * CustomHeadLayer with a banner: from the head (translateToHead: 0.25 up, turned about, 0.625 and into the item's
-     * space), template_banner's head display (16 and 7 pixels, turned about, 1.5), from the item's middle; the banner
-     * standing, as its item.
-     */
+    /** Draws a banner worn on the head. */
     private void renderHeadBanner(ItemStack banner) {
         GL11.glPushMatrix();
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);

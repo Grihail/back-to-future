@@ -13,15 +13,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockBanner;
 
-/**
- * 26.3's SheepRenderer for 1.7.10's sheep (AgeableMobRenderer: SheepModel, a lamb's BabySheepModel and its own
- * texture; shadow 0.7, which 1.7.10 halves for a lamb itself) and its layers in their order: SheepWoolUndercoatLayer (an
- * adult's of a color other than white, or jeb_'s: the body model again with the undercoat texture, sheared or not) and
- * SheepWoolLayer (unsheared: SheepFurModel over an adult, the baby model again with the lamb's wool texture), both tinted
- * with SheepRenderState.getWoolColor: ColorLerper.Type.SHEEP's color of the dye (its texture color at 0.75, white's
- * 0xE6E6E6), for a sheep named jeb_ going through the sixteen in 25 ticks each (ColorLerper.getLerpedColor). An
- * invisible sheep's layers are not drawn (26.3 draws their outline when it glows).
- */
+/** Sheep with 26.3 models, undercoat and wool layers tinted by color (jeb_ cycles). */
 public class RenderSheep26 extends RenderLiving {
 
     private static final ResourceLocation SHEEP = texture("sheep");

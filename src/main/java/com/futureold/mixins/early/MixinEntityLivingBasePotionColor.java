@@ -14,12 +14,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.PotionEffects26;
 
-/**
- * The effects' color (the swirls' and nothing else's) without freezing, whose particle is 26.4's own
- * (entity/Freezing); none left, no swirls (0). Its own mixin of a higher priority: Hodgepodge overwrites
- * updatePotionEffects (MixinEntityLivingBase_FixPotionException, priority 1000), and Mixin injects into a method
- * another mixin merged only from a higher priority, applied after it.
- */
+/** Potion swirl color ignores freezing; priority 1100 to apply after Hodgepodge's overwrite. */
 @Mixin(value = EntityLivingBase.class, priority = 1100)
 public abstract class MixinEntityLivingBasePotionColor {
 

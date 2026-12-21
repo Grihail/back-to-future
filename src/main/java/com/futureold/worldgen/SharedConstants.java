@@ -2,10 +2,7 @@ package com.futureold.worldgen;
 
 import com.futureold.worldgen.world.level.ChunkPos;
 
-/**
- * Shim of 26.3's {@code SharedConstants}: the debug switches of world generation, all off as in a released game (26.3
- * turns them on with -DMC_DEBUG_...; the mod does not).
- */
+/** Shim of 26.3's SharedConstants with all world generation debug switches off. */
 public final class SharedConstants {
 
     /** 26.3's data version (its structure templates are saved in it). */

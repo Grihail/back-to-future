@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import com.futureold.compat.Height;
 
-/**
- * Y of Angelica's F3 "Looking At Block" coordinates (2.2.44: LookingAtBlockEntry) in heights of 26.3, as
- * MixinAngelicaDebugPosition.
- */
+/** Angelica F3 "Looking At Block" Y shown in 26.3 heights. */
 @Pseudo
 @Mixin(targets = "com.gtnewhorizons.angelica.debug.screen.entries.LookingAtBlockEntry", remap = false)
 public abstract class MixinAngelicaDebugLookingAt {

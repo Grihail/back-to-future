@@ -8,10 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import com.futureold.entity.VanillaSounds;
 
-/**
- * WitherBoss.customServerAiStep: blocks it breaks are heard as its own (level event 1022, here
- * VanillaSounds.WITHER_BREAK_BLOCK: 1.7.10 takes 1022), not as a zombie breaking a door (1012).
- */
+/** Blocks the wither breaks play its own sound, not a zombie breaking a door. */
 @Mixin(EntityWither.class)
 public abstract class MixinEntityWither {
 

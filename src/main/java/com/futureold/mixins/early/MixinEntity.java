@@ -17,12 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.block.BlockMilk;
 import com.futureold.block.Stuck;
 
-/**
- * Swimming in milk; a bounce off a block (its motion set once the move that hit it is done), and 26.3's
- * stuckSpeedMultiplier: the next
- * move of an entity held by a block (powder snow) is scaled, and its motion
- * dropped, like 1.7.10 does for cobwebs with fixed numbers. Picking a mob gives the mod's egg of its kind.
- */
+/** Swimming in milk, block bounces, powder snow slowdown, and the mod's spawn egg on pick. */
 @Mixin(Entity.class)
 public abstract class MixinEntity implements Stuck {
 
@@ -47,10 +42,6 @@ public abstract class MixinEntity implements Stuck {
     @Shadow
     protected abstract void func_145780_a(int x, int y, int z, net.minecraft.block.Block block);
 
-    /**
-     * In a boat the mouse turns the rider at most 105 degrees aside from the boat, every frame (26.3's
-     * onPassengerTurned): clamped once a tick only, the view went past and jumped back.
-     */
     /** A sprinting entity's particles of the block under it: none of a block without terrain particles (the barrier). */
     @Redirect(
         method = "onEntityUpdate",
@@ -170,12 +161,7 @@ public abstract class MixinEntity implements Stuck {
         this.futureold$moveZ = z * web;
     }
 
-    /**
-     * 26.3's Entity.collide steps up to the lowest of the heights of what it collides with (collectCandidateStepUpHeights)
-     * that gets it further than without the step; 1.7.10 always rises by the whole step height first, so a 1/16 rise
-     * under a lintel (a dirt path before a door, the head then in the wall above it) stopped mobs and players. Vanilla's
-     * step then rises by that height (its step down and its check against the move without a step stay).
-     */
+    /** Steps up only as high as needed, so a low ledge under a lintel does not stop entities. */
     @Redirect(
         method = "moveEntity",
         at = @At(
@@ -242,12 +228,7 @@ public abstract class MixinEntity implements Stuck {
         com.futureold.block.BlockSticky.afterMove((Entity) (Object) this);
     }
 
-    /**
-     * 26.3's Entity.vibrationAndSoundEffectsFromBlock: a step sounds only on the ground and not while swimming. 1.7.10
-     * sounds any block under the feet, so one swimming above the bottom or rubbing it walked; in water only the swim
-     * sound is left (1.7.10 plays it before this). A glider on elytra makes no steps: low over the ground, or skimming
-     * it in free flight (entity/Elytra.skim), it ran.
-     */
+    /** Step sounds only on the ground and not while swimming or gliding. */
     @Redirect(
         method = "moveEntity",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;func_145780_a(IIILnet/minecraft/block/Block;)V"))
@@ -304,10 +285,7 @@ public abstract class MixinEntity implements Stuck {
         }
     }
 
-    /**
-     * Entity.lavaHurt: a hurt from lava is heard (ItemEntity's every 10 ticks: 1.7.10's item already plays its fizz
-     * there, as this — VanillaSounds.Events).
-     */
+    /** Lava hurt plays its sound. */
     @Redirect(
         method = "setOnFireFromLava",
         at = @At(

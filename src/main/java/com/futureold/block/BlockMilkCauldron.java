@@ -15,10 +15,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * A cauldron of milk (not in 26.3; asked for): a milk bucket fills an empty cauldron (BlockMilk), an empty bucket takes
- * the milk back. Drawn as the lava cauldron is, with milk (BlockRenderers.LavaCauldron).
- */
+/** Milk cauldron (not in 26.3): filled and emptied with milk buckets. */
 public class BlockMilkCauldron extends BlockCauldron {
 
     public BlockMilkCauldron() {

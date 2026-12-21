@@ -38,20 +38,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's end gateway (EndGatewayBlock): no item and no drop, unbreakable, light 15, no collision, invisible as a block
- * (client/EndGatewayRender draws its faces and beam), purple portal particles out of each face it shows. An entity in
- * it, not riding and not on its portal cooldown, while the gateway is not cooling down, makes it cool down (its beam
- * flashes, block event 1) and goes to its exit ({@link Tile#portalPosition}) with its speed and look (a thrown ender
- * pearl stops); riders go with their vehicle. Then the entity is on 1.7.10's portal cooldown (300 ticks, a player's 10;
- * on it, a gateway touched starts it again, as 26.3's setAsInsidePortal).
- *
- * <p>
- * Not 26.3's: the teleport is at once, not at the entity's next tick (26.3's gateway has no transition time either);
- * throwables and arrows, which 1.7.10 moves without block collisions, are caught by the gateway's tick from their last
- * move; it cannot be aimed at (not collidable, so that projectiles' traces go through it as 26.3's, which has no
- * collision shape), so a creative player does not break it by hand.
- */
+/** End gateway: invisible, unbreakable block that teleports entities to its exit and then cools down. */
 public class BlockEndGateway extends BlockContainer {
 
     /** LevelEvent.END_GATEWAY_SPAWN: the explosion and the gateway's sound (client/EffectParticles). */
@@ -163,10 +150,7 @@ public class BlockEndGateway extends BlockContainer {
 
     // ------------------------------------------------------------------ placing (live world)
 
-    /**
-     * EndGatewayFeature.place in a loaded world: the gateway at the origin (its exit, if known), bedrock above and
-     * below it and on its sides two up and down, air around.
-     */
+    /** Places a gateway with bedrock above and below it, as EndGatewayFeature does. */
     public static void placeGateway(World world, int ox, int oy, int oz, int[] exit, boolean exact) {
         Block gateway = ModBlocks.get("end_gateway");
         for (int x = ox - 1; x <= ox + 1; x++) {
@@ -193,10 +177,7 @@ public class BlockEndGateway extends BlockContainer {
         }
     }
 
-    /**
-     * EndIslandFeature.place with RandomSource.create(seed) (java.util.Random's sequence): discs of end stone shrinking
-     * downwards from the origin.
-     */
+    /** Places an end island: discs of end stone shrinking downwards from the origin. */
     static void placeIsland(World world, int ox, int oy, int oz, long seed) {
         Random random = new Random(seed);
         float size = random.nextInt(3) + 4.0F;
@@ -251,10 +232,7 @@ public class BlockEndGateway extends BlockContainer {
             catchProjectiles();
         }
 
-        /**
-         * Projectiles 1.7.10 moves without block collisions (throwables, arrows, fireballs) whose last move crossed the
-         * gateway: they enter it.
-         */
+        /** Sends projectiles whose last move crossed the gateway into it. */
         private void catchProjectiles() {
             AxisAlignedBB box = AxisAlignedBB.getBoundingBox(this.xCoord, this.yCoord, this.zCoord, this.xCoord + 1,
                 this.yCoord + 1, this.zCoord + 1);
@@ -307,8 +285,7 @@ public class BlockEndGateway extends BlockContainer {
         /** TeleportTransition: a pearl at rest with no look, others keep theirs (Relative.DELTA, ROTATION). */
         private static void teleport(Entity entity, double x, double y, double z) {
             if (entity instanceof EntityEnderPearl) {
-                // PLACE_PORTAL_TICKET and the pearl's ticket: 1.7.10 ticks an entity only with the chunks within 32
-                // blocks loaded, so they are loaded (else the pearl hangs at the far exit and never lands)
+                // Keep the chunks around the exit loaded, or the pearl hangs there and never lands
                 int cx = MathHelper.floor_double(x) >> 4, cz = MathHelper.floor_double(z) >> 4;
                 for (int dx = -2; dx <= 2; dx++) {
                     for (int dz = -2; dz <= 2; dz++) {
@@ -373,10 +350,7 @@ public class BlockEndGateway extends BlockContainer {
             markDirty();
         }
 
-        /**
-         * getPortalPosition: where an entity entering goes (bottom middle of a block), or null. With no exit in the
-         * End, it finds or makes one on the outer islands, puts a gateway back to here 10 over it.
-         */
+        /** Where an entity entering goes, or null; in the End finds or builds an exit with a gateway back. */
         double[] portalPosition(WorldServer world) {
             if (this.exitPortal == null && world.provider.dimensionId == 1) {
                 int[] exit = findOrCreateValidTeleportPos(world, this.xCoord, this.yCoord, this.zCoord);

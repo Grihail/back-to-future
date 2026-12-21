@@ -13,15 +13,7 @@ import net.minecraft.init.Blocks;
 import com.futureold.FutureOld;
 import com.google.gson.Gson;
 
-/**
- * Block sounds as 26.3's SoundType: {@code futureold:<type>} for each of its types the mod uses, with the type's
- * volume, pitch and five events (break, step, place, hit, fall: often another type's — the lily pad's are the big
- * dripleaf's, the crops' the grass' — or none, silent), from sound_types.json (generate.py, from 26.3's SoundType).
- * 1.7.10's sound type has break, step and place only and hits (PlayerControllerMP.onPlayerDamageBlock) and lands
- * (EntityLivingBase.fall) with the step: those play {@link #hit} and {@link #fall} (MixinPlayerControllerMP,
- * MixinEntityLivingBaseFall), 1.7.10's own types as 26.3's of the same name (other mods' types keep their step). 1.7.10's
- * blocks that 26.3 gives a type 1.7.10 has not (the cobweb, iron, the nether wart...) get it ({@link #applyVanilla}).
- */
+/** Block sounds as 26.3's SoundType, including hit and fall sounds that 1.7.10 lacks. */
 public final class ModSounds {
 
     /** A silent event's name: what plays it plays nothing. */

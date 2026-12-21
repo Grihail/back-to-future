@@ -8,11 +8,7 @@ import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-/**
- * 26.3's HorseInventoryMenu of a llama: its body slot (a carpet, one) at 8, 36, its chest's three rows of columns at
- * 80, 18, the player's inventory at 8, 84. The saddle slot, inactive for llamas in 26.3, is left out. Usable while
- * the llama lives, keeps that inventory (no chest put on or taken off) and the player is within 4 of reach.
- */
+/** Llama inventory container: body slot, chest columns and the player's inventory. */
 public class ContainerLlama extends Container {
 
     private final EntityLlama llama;
@@ -69,10 +65,7 @@ public class ContainerLlama extends Container {
         this.mountInventory.closeInventory();
     }
 
-    /**
-     * AbstractMountInventoryMenu.quickMoveStack: the llama's to the player's (from the end); the player's to the body
-     * slot if it takes it and is empty, else into the chest, else between inventory and hotbar.
-     */
+    /** Shift-click: llama to player, player to the body slot or the chest. */
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         ItemStack clicked = null;

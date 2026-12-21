@@ -33,13 +33,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Small plants drawn as a cross (BlockRenderers.Cross), up to 16 per id: each stands on the blocks of its 26.3 tag and
- * has its own shape. What is special about one (its {@code special}): the wither rose withers what walks into it and
- * smokes; the bush and the red shrub spread to a free side with bone meal; short dry grass grows tall with it, tall dry
- * grass spreads short grass; the eyeblossom opens at night and closes by day, the ones around following it, as 26.3's
- * EyeblossomBlock. The bush is tinted with the grass of the biome, the open eyeblossom glows.
- */
+/** Small cross-drawn plants, up to 16 per id, each with its own soil, shape and special behavior. */
 public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, IGrowable, IShearable {
 
     public static int renderType = 1;
@@ -275,9 +269,7 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
                 }
                 break;
             case "firefly":
-                // FireflyBushBlock.animateTick: its sound at night (timeline day's audio/firefly_bush_sounds: from
-                // 12600 to 23401) under the open sky, fireflies where it is dark. Its sounds' volume of 4 carries them
-                // 64 blocks: 1.7.10 takes the distance from the volume played with
+                // Firefly bush: night sound under open sky, volume 4 so it carries 64 blocks; fireflies in the dark
                 long time = world.getWorldTime() % 24000L;
                 if (random.nextInt(30) == 0 && time >= 12600L
                     && time < 23401L

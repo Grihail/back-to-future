@@ -10,13 +10,7 @@ import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Parched: a skeleton (EntityModSkeleton) of the desert with 16 health that does not burn by day (not in
- * burn_in_daylight), shoots slower (50 ticks between shots on hard, 70 otherwise) and its arrows give weakness for
- * 30 s (Arrow.addEffect: entity/Arrows), and cannot be weakened itself. Its sounds are its own, its texture 26.3's
- * (client/RenderParched). It drops arrows and bones (0 to 2 each, looting adding) and, killed by a player, maybe an
- * arrow of weakness (0 or 1, looting adding, at most 1). 26.3's camel husk is not in the mod: it never rides one.
- */
+/** Parched: a desert skeleton that doesn't burn by day and shoots arrows of weakness. */
 public class EntityParched extends EntityModSkeleton {
 
     /** 1.7.10's damage of the splash potion of weakness (the tipped arrow's potion, as the lingering potion's). */

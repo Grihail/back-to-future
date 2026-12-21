@@ -16,11 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.block.RespawnAnchors;
 
-/**
- * Respawning at a respawn anchor (26.3's PlayerList.respawn with ServerPlayer.findRespawnPositionAndUseSpawnBlock;
- * block/RespawnAnchors): the anchor's dimension even where 1.7.10 lets nobody respawn (the Nether), its place instead
- * of a bed's, then the deplete sound to the player.
- */
+/** Respawns at a respawn anchor in its dimension, even the Nether, and plays the deplete sound. */
 @Mixin(ServerConfigurationManager.class)
 public abstract class MixinServerConfigurationManager {
 

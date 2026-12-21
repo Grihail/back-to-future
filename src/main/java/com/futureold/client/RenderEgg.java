@@ -14,10 +14,7 @@ import org.lwjgl.opengl.GL12;
 
 import com.futureold.entity.Chickens;
 
-/**
- * 26.3's ThrownItemRenderer for the thrown egg: the sprite of its item (an egg, a brown or a blue one, by its variant;
- * MixinEntityEgg), drawn as 1.7.10's RenderSnowball draws one.
- */
+/** Thrown egg drawn with the sprite of its egg variant. */
 public class RenderEgg extends Render {
 
     @Override

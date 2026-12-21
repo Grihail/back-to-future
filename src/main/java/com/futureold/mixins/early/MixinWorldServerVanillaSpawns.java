@@ -9,15 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import com.futureold.entity.spawn.NaturalSpawner26;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
-/**
- * 1.7.10's natural spawning is not run where the mod's 26.3 pass is the world's ({@link NaturalSpawner26#runsIn}): it
- * spawned nothing there (no candidates), but it still walked its random positions first, and those up to 15 blocks
- * past the spawn chunks loaded or generated chunks on the server thread (canCreatureTypeSpawnAtLocation's
- * doesBlockHaveSolidTopSurface) — a new 26.3 column there took 150–700 ms. Not by a mixin on SpawnerAnimals (Hodgepodge
- * and ArchaicFix rewrite it) nor on its call in WorldServer.tick (ExtendedHeight redirects it): the call gets neither
- * hostile nor peaceful, and SpawnerAnimals.findChunksForSpawning returns at once without either. The mod's pass reads
- * World.spawnHostileMobs itself.
- */
+/** Skips 1.7.10's natural spawning where the mod's spawner runs, so it doesn't load chunks. */
 @Mixin(WorldServer.class)
 public abstract class MixinWorldServerVanillaSpawns {
 

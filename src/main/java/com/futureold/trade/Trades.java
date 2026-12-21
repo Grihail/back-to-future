@@ -25,12 +25,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/**
- * 26.3's trades (VillagerTrade, TradeSet, TradeCost, AbstractVillager.addOffersFromTradeSet) from trades.json (the
- * generator's: villager_trade and trade_set of 26.3's data as the mod's items): the trade sets of the professions'
- * levels and of the wandering trader, and the offers a merchant makes of them. 26.3 rolls them with the world's random
- * sequence of the trade set; here the merchant's random, the same rolls in another order.
- */
+/** Villager and wandering trader trades from trades.json. */
 public final class Trades {
 
     /** The file's root: the villager types, the professions (registry order), the trade sets by key. */
@@ -146,11 +141,7 @@ public final class Trades {
 
     // ------------------------------------------------------------------ offers
 
-    /**
-     * AbstractVillager.addOffersFromTradeSet: the set's number of offers, each of a trade at random (one trade once
-     * unless the set allows duplicates); a trade that makes no offer is dropped from the choice. The merchant (or
-     * null) is the loot context's origin (an explorer map's: item/ExplorerMaps).
-     */
+    /** Adds random offers from a trade set to the merchant. */
     public static void addOffersFromTradeSet(Random random, String villagerType, MerchantOffers offers, String key,
         Entity merchant) {
         TradeSet set = set(key);
@@ -175,9 +166,7 @@ public final class Trades {
         }
     }
 
-    /**
-     * VillagerTrade.getOffer: the offer of a trade by a merchant (or null) of a villager type (null: none), or null.
-     */
+    /** Builds the offer of a trade, or null. */
     public static MerchantOffer getOffer(Trade t, Random random, String villagerType, Entity merchant) {
         if (t.types != null && (villagerType == null || !t.types.contains(villagerType))) {
             return null;
@@ -345,8 +334,7 @@ public final class Trades {
                 return new Modified(ArmorTrims.applyDyes(stack, dyes), null);
             }
             case "set_stew_effect": {
-                // SetStewEffectFunction: one of the effects, its duration in seconds (ticks if instantaneous:
-                // saturation)
+// Suspicious stew effect, duration in seconds
                 JsonArray effects = m.getAsJsonArray("effects");
                 if (effects.size() == 0) {
                     return new Modified(stack, null);

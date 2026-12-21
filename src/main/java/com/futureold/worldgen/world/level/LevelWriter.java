@@ -5,10 +5,7 @@ import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.world.entity.Entity;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
-/**
- * Shim of 26.3's {@code LevelWriter}: block writes (a breaker is any object, 26.3's Entity) and the entities
- * generation places (a region keeps their saved tags in their chunk: platform/WorldGenRegion26, LiveLevel26).
- */
+/** Shim of LevelWriter: block writes and entities placed by generation. */
 public interface LevelWriter {
 
     boolean setBlock(BlockPos pos, BlockState state, int updateFlags, int updateLimit);

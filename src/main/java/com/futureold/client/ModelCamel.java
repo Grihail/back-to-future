@@ -11,14 +11,7 @@ import com.futureold.client.anim.KeyframeAnimation;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityCamel;
 
-/**
- * 26.3's CamelModel: AdultCamelModel (128 by 128), BabyCamelModel (64 by 64, its own animations) and CamelSaddleModel
- * (the adult's mesh with the saddle on the body, the bridle and reins on the head, 0.05 bigger; the reins shown while
- * ridden). The head turns with the look (30 degrees aside, -25 to 45 up and down) and lifts with the dash's cooldown
- * (45 degrees at its start, to 70); the walk animation plays with the walk (its speed at most 2, scaled 2.5; a baby's
- * walk 3 times as far, by 1.7.10's renderer), then the sitting, sitting pose, standing up, idle and dash animations
- * by their states.
- */
+/** Camel model: adult, baby and saddle layers with walk, sit, stand and dash animations. */
 public class ModelCamel extends ModelBase {
 
     public enum Kind {
@@ -135,8 +128,7 @@ public class ModelCamel extends ModelBase {
             // CamelRenderer.getJumpCooldown
             float jumpCooldown = Math.max(camel.getJumpCooldown() - partial, 0.0F);
             applyHeadRotation(jumpCooldown, headYaw, headPitch);
-            // WalkAnimationState.position: a baby's 3 times as far (updateWalkAnimation's position scale), which
-            // 1.7.10's RendererLivingEntity already gives a child's limb swing
+// 1.7.10 already scales a baby's limb swing, so pass it as is
             this.walkAnimation.applyWalk(
                 limbSwing,
                 Math.min(limbSwingAmount, 1.0F),

@@ -15,11 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.worldgen.platform.WorldTypes26;
 
-/**
- * A dedicated server's new world of level-type "default" is 26.4's without ExtendedHeight
- * (worldgen/platform/WorldTypes26); the type is read only for a world not made yet. The client's world creation screen
- * chooses it itself (client/MixinGuiCreateWorld).
- */
+/** A dedicated server's new "default" world uses the 26.4 world type. */
 @Mixin(MinecraftServer.class)
 public abstract class MixinMinecraftServerWorldType {
 
@@ -47,10 +43,7 @@ public abstract class MixinMinecraftServerWorldType {
         return WorldTypes26.forNew(type);
     }
 
-    /**
-     * 26.4 keeps no spawn chunks: before the world opens only those where a player appears are made, not 1.7.10's 25x25
-     * (the rest come as the player sees them).
-     */
+    /** Only generate chunks where the player spawns before the world opens, not 1.7.10's 25x25. */
     @Inject(method = "initialWorldChunkLoad", at = @At("HEAD"), cancellable = true)
     private void futureold$spawnChunks(CallbackInfo ci) {
         WorldServer world = this.worldServers[0];

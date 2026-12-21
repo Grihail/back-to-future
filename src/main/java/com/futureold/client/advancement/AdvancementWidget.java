@@ -12,10 +12,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.advancement.Advancement;
 import com.futureold.advancement.Progress;
 
-/**
- * 26.3's AdvancementWidget and AdvancementWidgetType: an advancement's frame and icon at its place, the lines to its
- * parent, and on hover its title bar (filled as far as its progress), progress text and description.
- */
+/** An advancement's frame and icon, lines to its parent, and its title bar and description on hover. */
 final class AdvancementWidget {
 
     private static final int[] TEST_SPLIT_OFFSETS = { 0, 10, -10, 25, -25 };

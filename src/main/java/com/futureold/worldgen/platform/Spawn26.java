@@ -13,12 +13,7 @@ import com.futureold.worldgen.world.level.levelgen.Heightmap;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * A new world of 26.4 ({@link WorldTypes26}) gets its spawn as in 26.3 (MinecraftServer.setInitialSpawn), not by 1.7.10's search
- * for grass (up to 1000 tries at random places, each generating chunks: long, and with no grass yet it never finds): in
- * the chunks after FEATURES ({@link Decorations26}, the world's own), so a tree's leaves can be the spawn as in 26.3.
- * Where a player appears around it is {@link PlayerSpawn26}'s.
- */
+/** Sets a new 26.4 world's spawn as 26.3 does, in decorated chunks, instead of 1.7.10's grass search. */
 public final class Spawn26 {
 
     static {

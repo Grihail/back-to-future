@@ -15,11 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Chickens;
 
-/**
- * 26.3's ThrownEgg on 1.7.10's: the variant of its item (an egg temperate, a brown one warm, a blue one cold) in its
- * watcher, given to the chicks it hatches; its break particles are of its item (ItemParticleOption, handleEntityEvent
- * 3), not 1.7.10's snowball poof. Its sprite: client/RenderEgg.
- */
+/** A thrown egg carries its variant to the chick and breaks into item particles. */
 @Mixin(EntityEgg.class)
 public abstract class MixinEntityEgg {
 

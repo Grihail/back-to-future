@@ -14,10 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.Jukebox;
 
-/**
- * 26.4's JukeboxMenu: a single chest opened over a jukebox tells its player the jukebox's playlist_position (a window
- * property, sent when it opens and when it changes), by which the client finds the disc that plays next.
- */
+/** Sends the jukebox playlist position to the player of a chest above a jukebox. */
 @Mixin(ContainerChest.class)
 public abstract class MixinContainerChest extends Container implements Jukebox.Menu {
 

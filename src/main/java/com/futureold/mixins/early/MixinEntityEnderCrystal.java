@@ -16,11 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.entity.DragonFight;
 import com.futureold.entity.EndCrystal;
 
-/**
- * 26.3's EndCrystal over 1.7.10's: its beam target and base (synced, saved as "beam_target" and "ShowBottom"), its
- * permanent invulnerability ("Invulnerable"), and its hurt: the dragon does not hurt it, anything else breaks it with
- * an explosion of 6 (not when the hurt is an explosion), and the dragon fight hears of it (entity/DragonFight).
- */
+/** Ender crystal with beam target, base and invulnerability; breaking it explodes and notifies the dragon fight. */
 @Mixin(EntityEnderCrystal.class)
 public abstract class MixinEntityEnderCrystal implements EndCrystal {
 

@@ -2,11 +2,7 @@ package com.futureold.entity;
 
 import net.minecraft.entity.item.EntityEnderCrystal;
 
-/**
- * What 26.3's EndCrystal adds to 1.7.10's EntityEnderCrystal (MixinEntityEnderCrystal): a beam target (a block, drawn
- * by client/RenderEndCrystal), whether its base shows, and permanent invulnerability (the crystals a respawn puts on
- * the pillars). 1.7.10's crystal stands with its middle (posY) a block over what holds it.
- */
+/** What the 26.3 end crystal adds: a beam target, base visibility and permanent invulnerability. */
 public interface EndCrystal {
 
     /** The beam target block, or null. */

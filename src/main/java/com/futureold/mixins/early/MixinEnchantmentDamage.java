@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.item.ItemMace;
 
-/**
- * Smite and Bane of Arthropods (enchantable/weapon) go on the mace, Sharpness (enchantable/sharp_weapon) not; at the
- * anvil only (MixinEnchantment).
- */
+/** Smite and Bane of Arthropods go on the mace at the anvil, Sharpness does not. */
 @Mixin(EnchantmentDamage.class)
 public abstract class MixinEnchantmentDamage {
 

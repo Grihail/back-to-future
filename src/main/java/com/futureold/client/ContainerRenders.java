@@ -36,12 +36,7 @@ import com.futureold.block.ModBlocks;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 
-/**
- * The client side of the containers, beds and banners: 26.3's chest (ChestModel: bottom, lid and lock, single or a
- * half), shulker box (ShulkerBoxRenderer: base and a lid rising half a block and turning) and banner (BannerModel and
- * the flag, waving, its cloth tinted with the dye) renderers, their items in 3D, the beds' items (both parts of the
- * 26.3 model) and the shulker box's screen.
- */
+/** Client renderers for chests, shulker boxes, banners and beds, their items, and the shulker box screen. */
 final class ContainerRenders {
 
     private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
@@ -83,10 +78,7 @@ final class ContainerRenders {
 
     // ------------------------------------------------------------------ the chest (26.3's ChestModel, y up)
 
-    /**
-     * A box of 26.3's ModelPart.Cube: its corners in pixels, its faces' UVs unwrapped from (u, v) on a 64 x 64 texture
-     * the way 26.3 does (the same unwrap as 1.7.10's ModelBox, in a space with y up).
-     */
+    /** One model box at the given pixel corner, its UVs unwrapped like 1.7.10's ModelBox. */
     private static void cube(Tessellator t, float x0, float y0, float z0, float w, float h, float d, int u, int v) {
         float[] a = { x0 / 16, y0 / 16, z0 / 16 };
         float[] b = { (x0 + w) / 16, (y0 + h) / 16, (z0 + d) / 16 };
@@ -258,10 +250,7 @@ final class ContainerRenders {
     private static final BannerModel STANDING = new BannerModel(true);
     private static final BannerModel ON_WALL = new BannerModel(false);
 
-    /**
-     * A banner at the origin of its block, turned (degrees), its cloth waving by wave (0 to 1), with its layers of
-     * patterns over the base color.
-     */
+    /** Draws a banner at the block origin, rotated, with its cloth waving and its pattern layers. */
     static void drawBanner(boolean wall, float yRot, int tint, float wave, List<BannerPatterns.Layer> layers) {
         BannerModel m = wall ? ON_WALL : STANDING;
         GL11.glPushMatrix();
@@ -321,10 +310,7 @@ final class ContainerRenders {
 
     // ------------------------------------------------------------------ the shelf's items
 
-    /**
-     * The three items on a shelf, as 26.3's ShelfRenderer: on the shelf's middle line, 5 pixels apart, against the
-     * back board; blocks as small cubes (a quarter), other items flat (3/8 of a block), all centered alike.
-     */
+    /** Draws a shelf's three items along its middle line: blocks as small cubes, other items flat. */
     private static final class ShelfItems extends TileEntitySpecialRenderer {
 
         private final net.minecraft.client.renderer.RenderBlocks blocks = new net.minecraft.client.renderer.RenderBlocks();
@@ -440,8 +426,7 @@ final class ContainerRenders {
             switch (this.what) {
                 case 0: {
                     Block b = Block.getBlockFromItem(stack.getItem());
-                    // A slot shows the south face on the left and the east one on the right: the lock (south in the
-                    // model) turned east, on the right as the shelves' fronts
+                    // slot shows south on the left and east on the right, so turn the lock east like the shelf fronts
                     GL11.glTranslatef(0.5F, 0.0F, 0.5F);
                     GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
                     GL11.glTranslatef(-0.5F, 0.0F, -0.5F);
@@ -472,12 +457,7 @@ final class ContainerRenders {
             GL11.glPopMatrix();
         }
 
-        /**
-         * 26.3's bed item (a composite: the head of the north-facing bed, its foot a block south), in a slot with the
-         * gui transform of 26.3's template_bed: 2, 3 pixels over, turned 30 and 340 degrees, at 0.5325. Cut to the
-         * slot's square, as 26.3 draws a slot's item in its 16 by 16 cell of the gui item atlas (the straw bed's
-         * frills reach out of it).
-         */
+        /** Bed item in a slot, drawn with 26.3's template_bed gui transform and cut to the slot. */
         private static void bedInSlot(ItemStack stack) {
             GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_SCISSOR_BIT);
             clipToSlot();
@@ -531,10 +511,7 @@ final class ContainerRenders {
             GL11.glScissor(left, bottom, Math.max(0, right - left), Math.max(0, top - bottom));
         }
 
-        /**
-         * 26.3's banner item in a slot, with the gui transform of its template_banner: 3.25 pixels down, turned 30 and
-         * 20 degrees, at 0.5325; the standing banner whole, its cloth to the viewer.
-         */
+        /** Banner item in a slot, drawn with 26.3's template_banner gui transform. */
         private static void bannerInSlot(ItemStack stack) {
             GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
             GL11.glDisable(GL11.GL_LIGHTING);

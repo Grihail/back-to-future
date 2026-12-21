@@ -15,11 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.item.Tridents;
 import com.futureold.item.VanillaEnchantments;
 
-/**
- * Impaling's damage (EnchantmentEffectComponents.DAMAGE of an entity type tag: item/Tridents) added to the held
- * item's enchantment bonus on a target (1.7.10 asks damage enchantments of the creature attribute only); 26.3's
- * Thorns and costs of 1.7.10's enchantments.
- */
+/** Adds Impaling damage to the held item's bonus, plus 26.3 Thorns and enchantment costs. */
 @Mixin(EnchantmentHelper.class)
 public abstract class MixinEnchantmentHelper {
 

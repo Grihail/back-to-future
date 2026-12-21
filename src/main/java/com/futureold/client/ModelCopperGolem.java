@@ -8,13 +8,7 @@ import com.futureold.client.anim.KeyframeAnimation;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityCopperGolem;
 
-/**
- * 26.3's CopperGolemModel (64 by 64) and CopperGolemStatueModel: the golem's layer (createBodyLayer) or a statue's
- * pose (createSittingPoseBodyLayer, createRunningPoseBodyLayer, createStarPoseBodyLayer; the standing statue is the
- * golem's). The golem's head turns with the look; it plays the walk animation (the one with an item while it holds
- * one, the arms then kept out), the idle head spin and the four chest interactions by their states. A statue's root
- * is turned over (setupAnim: y 0, z rotated 180) for the block's space.
- */
+/** Copper golem model and its statue poses. */
 public class ModelCopperGolem extends ModelBase {
 
     private static final float MAX_WALK_ANIMATION_SPEED = 2.0F;

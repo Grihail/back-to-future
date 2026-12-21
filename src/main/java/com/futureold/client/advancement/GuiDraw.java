@@ -14,11 +14,7 @@ import org.lwjgl.opengl.GL12;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's GuiGraphics, as much as the advancement screens use: sprites of gui/advancements (stretched, or 26.3's
- * nine_slice of 200 by 26 with a border of 10 — tiled edges and middle — whole or cut to a clip), lines, fills, items
- * without their count and the scissor of the window's inside.
- */
+/** The bits of 26.3's GuiGraphics the advancement screens use: sprites, nine-slice, lines, fills, items, scissor. */
 final class GuiDraw {
 
     private static final RenderItem ITEMS = new RenderItem();
@@ -55,10 +51,7 @@ final class GuiDraw {
         nineSlice(name, x, y, w, h, x, y, x + w, y + h);
     }
 
-    /**
-     * blitSprite(sprite, textureWidth, textureHeight, textureX, textureY, x, y, width, height) of a nine-slice sprite:
-     * the sprite at sw by sh, moved by -u, -v and cut to x, y, w, h.
-     */
+    /** Draws part of a nine-slice sprite: the sprite at sw by sh, moved by -u, -v and cut to x, y, w, h. */
     static void nineSlicePart(String name, int sw, int sh, int u, int v, int x, int y, int w, int h) {
         nineSlice(name, x - u, y - v, sw, sh, x, y, x + w, y + h);
     }

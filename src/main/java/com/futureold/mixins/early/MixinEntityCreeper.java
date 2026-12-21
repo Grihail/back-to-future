@@ -15,13 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.entity.EntityAreaEffectCloud;
 import com.futureold.entity.PotionEffects26;
 
-/**
- * Creeper.explodeCreeper after the explosion: spawnLingeringCloud (a cloud of its effects, radius 2.5 shrinking to 0
- * over 300 ticks, 0.5 less each use, 10 ticks' wait, a quarter of their time) and triggerOnDeathMobEffects(KILLED)
- * (entity/PotionEffects26). Its mobInteract: a fire charge ignites it too (creeper_igniters: flint and steel, which
- * 1.7.10 has, and the fire charge), with item.firecharge.use (1.7.10's mob.ghast.fireball, the same sound), used up
- * but in creative mode.
- */
+/** A creeper leaves a cloud of its effects on exploding, and a fire charge ignites it. */
 @Mixin(EntityCreeper.class)
 public abstract class MixinEntityCreeper {
 

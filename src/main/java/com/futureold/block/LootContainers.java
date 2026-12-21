@@ -15,20 +15,7 @@ import net.minecraft.world.WorldServer;
 import com.futureold.advancement.Triggers;
 import com.futureold.mixins.early.AccessorInventoryLargeChest;
 
-/**
- * 26.3's RandomizableContainer and ContainerEntity's loot: a container that structure generation gave a loot table
- * keeps it with its seed (26.3's {@code LootTable}, {@code LootTableSeed} in its tag) until it is first used, and only
- * then rolls it into its slots (unpackLootTable: LootTable.fill with the seed, at the container's place, so an entry's
- * location_check and an exploration map are made there). Used is: opened by a player (who gets
- * player_generates_container_loot: {@link #opened}, EntityPlayerMP's GUIs, MixinEntityPlayerMPLoot), or any read or
- * change of its slots (a hopper, a comparator, a copper golem, breaking it: getStackInSlot and the rest, with no
- * player). A spectator opens no container (spectator/), so no one opens it without unpacking it.
- * <p>
- * The containers: vanilla's chest, trapped chest, dispenser, dropper and hopper (MixinTileEntityLoot), chest and
- * hopper minecarts (MixinEntityMinecartContainerLoot), the mod's barrel, copper chests and shulker box
- * ({@link TileInventory}). A decorated pot's loot is rolled when it is generated (worldgen BlockEntities26): no player
- * opens it.
- */
+/** Container loot tables are kept with their seed and rolled when a player opens it or a slot is read. */
 public final class LootContainers {
 
     /** 26.3's keys (RandomizableContainer.LOOT_TABLE_TAG, LOOT_TABLE_SEED_TAG). */
@@ -70,10 +57,7 @@ public final class LootContainers {
         h.futureold$setLootSeed(tag.getLong(SEED));
     }
 
-    /**
-     * A player opens the container (createMenu: unpackLootTable with the player); a double chest's halves both, as
-     * 26.3's ChestBlock does.
-     */
+    /** A player opens the container: unpacks its loot, both halves of a double chest. */
     public static void opened(IInventory container, EntityPlayer player) {
         if (container instanceof InventoryLargeChest large) {
             AccessorInventoryLargeChest halves = (AccessorInventoryLargeChest) large;
@@ -84,12 +68,7 @@ public final class LootContainers {
         }
     }
 
-    /**
-     * unpackLootTable / unpackChestVehicleLootTable: the table rolled into the container, on the server, at its place
-     * (a tile entity's block center, an entity's position); {@code player} (or null) gets
-     * player_generates_container_loot. Nothing for a container without a table: cheap, called from every read of a
-     * slot.
-     */
+    /** Rolls the container's loot table into its slots on the server; cheap when there is no table. */
     public static void unpack(Object container, EntityPlayer player) {
         if (!(container instanceof Holder h) || h.futureold$lootTable() == null || !(container instanceof IInventory inventory)) {
             return;
@@ -122,8 +101,7 @@ public final class LootContainers {
         long seed = h.futureold$lootSeed();
         h.futureold$setLootSeed(0L);
         int bx = MathHelper.floor_double(x), by = MathHelper.floor_double(y), bz = MathHelper.floor_double(z);
-        // the biome where the container is, for its entries' location_check (TrialSpawners.roll); no seed: the
-        // world's random (withOptionalRandomSeed)
+        // Biome at the container for location_check; without a seed use the world's random
         ItemStack[] slots = com.futureold.worldgen.platform.BlockEntities26.loot(table, seed == 0L ? world.rand.nextLong() : seed,
             inventory.getSizeInventory(), com.futureold.advancement.Biomes26.name(world, bx, by, bz));
         for (int slot = 0; slot < slots.length; slot++) {

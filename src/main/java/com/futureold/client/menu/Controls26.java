@@ -8,13 +8,7 @@ import net.minecraft.client.settings.GameSettings;
 
 import com.futureold.client.ElytraControls;
 
-/**
- * 26.4's ControlsScreen (an OptionsSubScreen, from the options' Controls..., MixinGuiOptions): Mouse Settings... and
- * Key Binds... (1.7.10's controls screen, GuiControls, which is 26.4's KeyBindsScreen: KeyBinds26), then its switches —
- * of which 1.7.10 has none (sneak and sprint toggles, auto-jump...): only the mod's Elytra Controls
- * (client/ElytraControls), not 26.4's. And 26.4's MouseSettingsScreen (Mouse): 1.7.10's sensitivity and inverted
- * mouse where 26.4 has its sensitivity and Invert Mouse Y, then its touchscreen (26.4 has none).
- */
+/** Controls screen: Mouse Settings, Key Binds and Elytra Controls; and the mouse settings screen. */
 public final class Controls26 extends OptionsSub26 {
 
     private Button26 mouse, keys, elytra;

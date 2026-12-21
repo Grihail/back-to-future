@@ -46,27 +46,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Parrot (a ShoulderRidingEntity, a TamableAnimal): 6 health, speed 0.2, flying speed 0.4, 3 damage (it has no
- * attack); 0.5 by 0.9, eyes at 0.54. Five variants (red_blue, blue, green, yellow_blue, gray: "Variant"), one at
- * random; never a baby, nor bred. Goals: panic (teleporting to a far owner), float, look at players within 8, sit when
- * ordered, follow the owner (from 5 to 1, teleporting from 12), wander - to a free cell over leaves or logs within 3
- * (6 up and down), else flying about, out of water to land -, land on the owner's shoulder (a tame one not ordered to
- * sit, 5 s after it came into the world, touching an owner not flying, in water or powder snow: {@link ShoulderParrots})
- * and follow other mobs within 7 to 3. Its FlyingMoveControl (turning 10 degrees, not hovering: gravity when it stops),
- * FlyingPathNavigation (no doors, floating), fire, the cells next to fire and cocoa barred.
- * <p>
- * Fed seeds of parrot_food untamed, 1 in 10 tames it (hearts, else smoke), with its eating sound; its owner makes it
- * sit or stand while it is on the ground; a cookie (parrot_poisonous_food) poisons (45 s) and kills it, the player's
- * kill. Hurt, it stops sitting. One in 400 ticks (and one on a shoulder in 200) it imitates a mob within 20 of the
- * kinds it knows, at 0.7 and its pitch; one in 1000 of its calls, but in peaceful, is one of those kinds' at random. It
- * takes no fall damage (fall_damage_immune), falls slowed to 0.6 while it flaps, pushes others but not players. It
- * dances by a jukebox playing within 3 (3.46 of it, on the client). Drops: 1 or 2 feathers (Looting more).
- * <p>
- * 1.7.10's ways: travel is 26.3's travelInAir (flying speed 0.02, gravity but for the move control's flight, 0.91 up
- * and down as an omnidirectional air mover) and travelInWater, on the server; in lava 1.7.10's. The client knows it is
- * on the ground by the mod's data watcher (26.3's move packets carry it).
- */
+/** Parrot: flies, imitates mobs, sits on its owner's shoulder, dances by jukeboxes; tamed with seeds. */
 public class EntityParrot extends EntityModTamable {
 
     private static final int DATA_VARIANT_ID = 18;
@@ -317,10 +297,7 @@ public class EntityParrot extends EntityModTamable {
         return this.partyParrot;
     }
 
-    /**
-     * LevelEventHandler.notifyNearbyEntities (client): a jukebox started or stopped; the parrots within 3 of its block
-     * hear it.
-     */
+    /** A jukebox started or stopped: the parrots within 3 dance or stop. */
     public static void recordPlayingNearby(World world, int x, int y, int z, boolean isPlaying) {
         for (Object o : world.getEntitiesWithinAABB(
             EntityParrot.class,
@@ -349,10 +326,7 @@ public class EntityParrot extends EntityModTamable {
 
     // ------------------------------------------------------------------ imitating
 
-    /**
-     * imitateNearbyMobs: alive, half the time, one of the mobs within 20 of the kinds it knows (of the parrot or of
-     * the player it sits on) imitated at 0.7. Whether it did.
-     */
+    /** Half the time imitates a nearby mob it knows; returns whether it did. */
     @SuppressWarnings("unchecked")
     public static boolean imitateNearbyMobs(World world, Entity entity) {
         Random random = world.rand;
@@ -398,10 +372,7 @@ public class EntityParrot extends EntityModTamable {
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * mobInteract: food tames it now and then while it is wild; its owner makes it sit or stand while it is on the
-     * ground; a cookie poisons and kills it. The rest is Animal's (1.7.10's spawn eggs, leads, name tags).
-     */
+    /** Seeds tame it, its owner toggles sitting, a cookie kills it. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();
@@ -479,11 +450,7 @@ public class EntityParrot extends EntityModTamable {
         return false;
     }
 
-    /**
-     * LandOnOwnersShoulderGoal: its owner a player who does not fly and is out of water and powder snow, itself not
-     * ordered to sit and long enough in the world: touching the owner (not sitting nor leashed) it sits on them. It
-     * cannot be stopped once it has.
-     */
+    /** Lands on its owner's shoulder when touching them. */
     private final class LandOnOwnersShoulderGoal extends Goal {
 
         private boolean isSittingOnShoulder;
@@ -519,10 +486,7 @@ public class EntityParrot extends EntityModTamable {
         }
     }
 
-    /**
-     * ParrotWanderGoal (WaterAvoidingRandomFlyingGoal at 1.0): in water a place on land within 15; almost always (but
-     * 1 in 1000) a free cell, with a free one over it, on leaves or logs within 3 (6 up and down); else flying about.
-     */
+    /** Wander: to land from water, else to leaves or logs nearby, else fly about. */
     private final class ParrotWanderGoal extends Goals.WaterAvoidingRandomFlying {
 
         ParrotWanderGoal(double speedModifier) {
@@ -580,13 +544,7 @@ public class EntityParrot extends EntityModTamable {
 
     // ------------------------------------------------------------------ movement
 
-    /**
-     * travel (server): in water LivingEntity.travelInWater (slowed 0.8, 0.8 up and down), in lava 1.7.10's, else
-     * travelInAir: on the ground its speed by the block's friction, in the air the flying speed 0.02, its vertical
-     * input (the move control's), gravity unless the move control flies it (or levitation's lift), 0.91 of its
-     * speed on, up and down too; the wings' sound while it moves over air. The client's walk animation counts the rise
-     * and fall (omnidirectionalAirMover).
-     */
+    /** Server-side movement: swims in water, flies in air with gravity unless the move control flies it. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         double x0 = this.posX;
@@ -686,10 +644,7 @@ public class EntityParrot extends EntityModTamable {
         this.motionZ += z * cos + x * sin;
     }
 
-    /**
-     * applyMovementEmissionAndPlaySound's flapping: flyDist grows by 0.6 of the move; over air (the block 0.2 under
-     * its feet) its wings sound at 0.15 once it went far enough since the last (half its flap speed further).
-     */
+    /** Plays the wing flap sound while moving over air. */
     private void movementEmission(double dx, double dy, double dz) {
         if (this.ridingEntity != null) {
             return;

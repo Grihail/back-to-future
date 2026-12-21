@@ -3,13 +3,7 @@ package com.futureold.item;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-/**
- * 26.3's harness (Items.HARNESS, Equippable.harness): one of the 16 colors, one to a stack, worn in the body slot of
- * an adult happy ghast (can_equip_harness), put on by a click on it or by a dispenser, its sound
- * entity.happy_ghast.equip; shears take it off (entity.happy_ghast.unequip). Its look on the ghast is 26.3's equipment
- * texture (entity/equipment/happy_ghast_body/&lt;color&gt;_harness), its curtain of the color. The wearing is the
- * ghast's (entity/EntityHappyGhast).
- */
+/** Harness: dyed body gear for adult happy ghasts, put on by click or dispenser, removed with shears. */
 public class ItemHarness extends Item {
 
     /** DyeColor's order. */

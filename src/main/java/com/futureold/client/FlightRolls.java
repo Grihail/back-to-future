@@ -15,12 +15,7 @@ import com.grihail.modernposes.api.ModernPoses;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * The body's roll of players gliding in free flight (client/FreeFlight; not 26.3's): Modern Poses lays a glider's body
- * along its look (yaw and pitch); its roll about that axis is turned here, after (MixinRenderPlayerRoll). The own
- * player's is its free flight's frame; another's comes from the server (SignNet.FlightRoll, as its client sends it)
- * and is eased toward over a few ticks.
- */
+/** Body roll of players in free flight: own from the local frame, others' from the server, eased. */
 public class FlightRolls {
 
     /** Others' roll by entity id: the target, the shown one now and at the tick's start. */
@@ -68,10 +63,7 @@ public class FlightRolls {
         return r == null ? 0.0F : r[2] + MathHelper.wrapAngleTo180_float(r[1] - r[2]) * partial;
     }
 
-    /**
-     * RenderPlayer.rotateCorpse, after Modern Poses laid a glider's body along the look: the roll about the body's
-     * axis (its up axis there), as far as the body is laid down.
-     */
+    /** Rolls the gliding body about its axis after Modern Poses laid it along the look. */
     public static void rotateBody(EntityPlayer p, float partial) {
         if (p.isPlayerSleeping() || !ModernPoses.isFallFlying(p)) {
             return;

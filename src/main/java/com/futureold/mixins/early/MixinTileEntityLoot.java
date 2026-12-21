@@ -15,13 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.LootContainers;
 
-/**
- * 26.3's RandomizableContainerBlockEntity over vanilla's chest (and trapped chest), dispenser (and dropper) and hopper:
- * the loot table structure generation gave it is kept with its seed in its tag ("LootTable", "LootTableSeed") and
- * rolled when its slots are first read or changed (getItem, removeItem, removeItemNoUpdate, setItem: a hopper, a
- * comparator, breaking it) or a player opens it (block/LootContainers). The slot reads are hot (hoppers): the unpack
- * goes in through the slot argument, which allocates no callback.
- */
+/** Vanilla containers keep a loot table and seed and roll it on first access or opening. */
 @Mixin({ TileEntityChest.class, TileEntityDispenser.class, TileEntityHopper.class })
 public abstract class MixinTileEntityLoot extends TileEntity implements LootContainers.Holder {
 

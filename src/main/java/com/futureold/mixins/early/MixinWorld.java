@@ -13,19 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * Blocks a piston moves collide where they are drawn: their box lies back toward where they came from, a block out of
- * their own place, which 1.7.10 does not look at (26.3 looks a block beyond the entity's box). So what stands on a
- * moving flying machine does not fall through it. Boats and a happy ghast are stood on, and lava by a strider
- * (EntityStrider.addCollision: LiquidBlock.getCollisionShape of canStandOnFluid).
- * <p>
- * The chunks ticked (random ticks, weather, their light) as 26.3's: within its simulation distance of a player (12, its
- * default; 1.7.10 ticks every chunk within the view distance, 65×65 at 32), and only a chunk whose neighbours are
- * loaded, two chunks out (26.3 ticks a chunk whose neighbours are; 1.7.10's first light of a chunk needs blocks 17 out
- * of every column: short of them it started again every tick). A block at the edge of a ticked chunk (grass spreading,
- * a fluid flowing) asked for a neighbour not loaded yet, which the server then made on its thread (ExtendedHeight makes
- * a player's new chunks in its workers).
- */
+/** Moving piston blocks collide where they are drawn; chunks tick only within simulation distance. */
 @Mixin(World.class)
 public abstract class MixinWorld {
 
@@ -52,8 +40,7 @@ public abstract class MixinWorld {
             pz[i] = MathHelper.floor_double(p.posZ) >> 4;
         }
         java.util.Set<?> forced = net.minecraftforge.common.ForgeChunkManager.getPersistentChunksFor((World) (Object) this).keySet();
-        // one by one through remove(Object): Hodgepodge's set has an iterator that cannot remove, and gives one
-        // pair it changes (copied here)
+        // removed one by one: Hodgepodge's set iterator cannot remove
         java.util.List<net.minecraft.world.ChunkCoordIntPair> out = new java.util.ArrayList<>();
         for (Object o : this.activeChunkSet) {
             net.minecraft.world.ChunkCoordIntPair c = (net.minecraft.world.ChunkCoordIntPair) o;
@@ -75,8 +62,7 @@ public abstract class MixinWorld {
             if (!near || !around) {
                 out.add(new net.minecraft.world.ChunkCoordIntPair(cx, cz));
                 if (around) {
-                    // beyond the simulation distance only its light, as the tick of 1.7.10's chunk does it (its
-                    // first light once, then the gaps its changes left): the land in view lit
+                    // beyond simulation distance, only light the chunk
                     this.chunkProvider.provideChunk(cx, cz).func_150804_b(false);
                 }
             }
@@ -127,10 +113,7 @@ public abstract class MixinWorld {
         return b instanceof com.futureold.block.BlockSoulFire ? Blocks.fire : b;
     }
 
-    /**
-     * The punch's sound: 26.4's destroying of fire (level event 2001, its sound type's breaking, block.fire.extinguish,
-     * without particles), not 1.7.10's fizz (event 1004; 26.3's fire extinguish event).
-     */
+    /** Fire punched out plays the fire breaking sound without particles. */
     @org.spongepowered.asm.mixin.injection.Redirect(
         method = "extinguishFire",
         at = @At(

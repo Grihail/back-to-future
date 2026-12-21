@@ -66,12 +66,7 @@ import com.futureold.content.Spec;
 import com.futureold.waterlog.data.BlockPattern;
 import com.futureold.waterlog.data.BlockRules;
 
-/**
- * Which blocks may hold which fluids: {@link IWaterloggable} first, then the kinds of blocks that hold water (by their
- * class, so other mods' stairs, doors and buttons too), the mod's blocks that do in 26.3 (blocks.json) and the
- * config's and the code's entries; the config's excludedBlocks wins over all these. The kinds are 26.3's
- * (SimpleWaterloggedBlock) and those that the MoreWaterlogging mod gives water to (doors, beds, pistons, heads...).
- */
+/** Which blocks can hold which fluids: interface, block class, blocks.json and config; config exclusions win. */
 public final class Waterloggables {
 
     private static volatile BlockRules rules = BlockRules.parse(Collections.emptyList(), Collections.emptyList());
@@ -164,8 +159,7 @@ public final class Waterloggables {
         if (spec != null && spec.water) {
             return true;
         }
-        // 26.3's, vanilla's and what is made from them (fence gates and hoppers: the Bedrock Edition's and
-        // MoreWaterlogging's)
+        // 26.3's and vanilla's kinds, plus fence gates and hoppers from Bedrock and MoreWaterlogging
         if (b instanceof BlockStairs || b instanceof BlockFence
             || b instanceof BlockFenceGate
             || b instanceof BlockWall

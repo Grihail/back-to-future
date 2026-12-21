@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.advancement.Triggers;
 
-/**
- * Advancements of the server player (advancement/): inventory_changed when a slot of its inventory changes (26.3's
- * InventoryMenu listener), started_riding when it mounts.
- */
+/** Server player advancements: inventory_changed and started_riding. */
 @Mixin(EntityPlayerMP.class)
 public abstract class MixinEntityPlayerMPAdvancements {
 

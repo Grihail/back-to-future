@@ -11,10 +11,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityArmorStand;
 
-/**
- * The armor stand item: sets a stand on the clicked side where two blocks are free, facing the player in steps of
- * 45 degrees (26.3's ArmorStandItem).
- */
+/** Armor stand item: places a stand facing the player in 45 degree steps. */
 public class ItemArmorStand extends Item {
 
     public ItemArmorStand() {

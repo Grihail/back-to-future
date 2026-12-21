@@ -16,22 +16,7 @@ import com.futureold.entity.ai.LookControl;
 import com.futureold.entity.ai.MobAi;
 import com.futureold.entity.ai.MoveControl;
 
-/**
- * 26.3's Ocelot on 1.7.10's EntityOcelot (MixinEntityOcelot; drawn by client/RenderOcelot26). It cannot be tamed: fed
- * its food (ocelot_food: raw cod and salmon) while it is tempted, within 3 blocks, it may come to trust the player (1 in
- * 3: hearts, else smoke; saved as "Trusting"). Its goals on the AI port in place of 1.7.10's tasks (Ocelot.registerGoals):
- * float, tempted at 0.6 (scared off by a quick move unless trusting), avoiding players within 16 (0.8, running at 1.33)
- * unless trusting, leaping at and stalking its target (OcelotAttackGoal), breeding at 0.8 with any ocelot in love (not
- * only tame ones), strolling away from water, looking at players; its targets: chickens, baby turtles on land. Walking
- * at 0.6 it crouches, at 1.33 it runs. 0.6 by 0.7 (a kitten 0.3 by 0.35, eyes at 0.34375), its own sounds at full
- * volume (ambient every 900 ticks at most), no fall damage (fall_damage_immune, 1.7.10's already), no loot; a stray
- * that does not trust goes after 2 minutes. Spawning: no 1.7.10 litter of two kittens (26.3's group gives the
- * kittens: AgeableMobGroupData(1.0), MobTypes26).
- * <p>
- * 1.7.10's tamed ocelots of old worlds are 26.3's EntityCatSplitFix: an ocelot of CatType 1 to 3 loads as the mod's cat
- * of that coat (black, red, siamese) with its owner, sitting and name ({@link #convertTag}, MixinEntityListOcelot); one
- * of CatType 0 with an owner is a trusting ocelot (the fix means to set Trusting, though its own code drops it).
- */
+/** 26.3 ocelot on vanilla's: trusts instead of being tamed, 26.3 goals, sizes and sounds. */
 public final class Ocelots {
 
     /** The ocelot's watcher slot (1.7.10's tamable takes 16 and 17, its skin 18): trusting. */
@@ -139,11 +124,7 @@ public final class Ocelots {
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * Ocelot.mobInteract's own part: tempted and not trusting yet, its food within 3 blocks makes it trust the player
-     * 1 time in 3 (hearts, else smoke: 1.7.10's tame effects, events 7 and 6, as 26.3's 41 and 40). True if done;
-     * else Animal.mobInteract (1.7.10's interact: breeding).
-     */
+    /** Feeding it while tempted makes it trust the player 1 in 3; returns whether handled. */
     public static boolean interact(EntityOcelot o, EntityPlayer player) {
         ItemStack held = player.inventory.getCurrentItem();
         if (isTrusting(o) || !isFood(held) || player.getDistanceSqToEntity(o) >= 9.0D) {
@@ -194,10 +175,7 @@ public final class Ocelots {
         tag.setBoolean("Trusting", isTrusting(o));
     }
 
-    /**
-     * readAdditionalSaveData: Trusting. An ocelot still tamed (1.7.10's, CatType 0: those of 1 to 3 load as cats) is
-     * a trusting one without an owner (EntityCatSplitFix).
-     */
+    /** Reads Trusting; an old tamed ocelot becomes a trusting one. */
     public static void read(EntityOcelot o, NBTTagCompound tag) {
         boolean trusting = tag.getBoolean("Trusting");
         if (o.isTamed()) {
@@ -209,11 +187,7 @@ public final class Ocelots {
         setTrusting(o, trusting);
     }
 
-    /**
-     * EntityCatSplitFix, as an entity is loaded (EntityList.createEntityFromNBT): 1.7.10's ocelot of CatType 1 to 3
-     * (tamed: black, red, siamese) becomes the mod's cat of that coat, keeping the rest (owner, sitting, name, age,
-     * health, its UUID).
-     */
+    /** Converts an old tamed ocelot with a cat type into the mod's cat. */
     public static void convertTag(NBTTagCompound tag) {
         if (!"Ozelot".equals(tag.getString("id"))) {
             return;

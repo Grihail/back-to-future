@@ -15,11 +15,7 @@ import com.futureold.waterlog.client.ClientIndex;
 import com.futureold.waterlog.client.FluidView;
 import com.futureold.waterlog.FluidKeys;
 
-/**
- * Fluids (vanilla liquids and Forge fluid renderers) are rendered against {@link FluidView}: waterlogged cells look
- * like sources, so the surface heights match and there are no faces between water and waterlogged blocks. Works for
- * the vanilla renderer and for Angelica (one {@code RenderBlocks} per meshing task).
- */
+/** Fluids render against FluidView so waterlogged cells look like sources. */
 @Mixin(RenderBlocks.class)
 public abstract class MixinRenderBlocks {
 

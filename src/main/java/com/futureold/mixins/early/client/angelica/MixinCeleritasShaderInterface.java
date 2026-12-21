@@ -17,10 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.client.ChunkFade;
 import com.futureold.client.WorldFog;
 
-/**
- * The uniforms of the mod's patch of Angelica's terrain shader (compat/angelica/CeleritasShaders), set with the
- * program's state: the fade time, and 26.3's fog when it is the world's (client/WorldFog).
- */
+/** Sets the fade time and 26.3 fog uniforms of the patched terrain shader. */
 @Pseudo
 @Mixin(value = DefaultChunkShaderInterface.class, remap = false)
 public abstract class MixinCeleritasShaderInterface {

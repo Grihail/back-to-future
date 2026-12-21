@@ -10,11 +10,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.grihail.modernposes.api.ScopeItem;
 
-/**
- * 26.3's spyglass (SpyglassItem): one to a stack, looked through for up to 1200 ticks, with a sound when raised and
- * when let go. The zoom, the scope's picture and the slow mouse are client/SpyglassClient; the arm at the eye is
- * Modern Poses'.
- */
+/** Spyglass: looked through for up to 1200 ticks. */
 public class ItemSpyglass extends Item implements ScopeItem {
 
     public static final int USE_DURATION = 1200;

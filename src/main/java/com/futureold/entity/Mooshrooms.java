@@ -21,15 +21,7 @@ import com.futureold.content.Spec;
 import com.futureold.item.ItemSuspiciousStew;
 import com.futureold.item.ModItems;
 
-/**
- * 26.3's MushroomCow on 1.7.10's EntityMooshroom (MixinEntityMooshroom; drawn by client/RenderMooshroom26): its
- * variant (MushroomCow.Variant: red, the default, or brown; none chosen when it spawns), lightning turning it into the
- * other (thunderHit: once a bolt, with its sound, and unharmed), a bred calf's (a parent's, or the other colour one time
- * in 1024 of two parents alike), a brown adult fed a flower (SuspiciousEffectHolder: the flowers of the suspicious stew
- * recipes, their effects the recipe's) milked with a bowl into a suspicious stew, the milking sounds, the brown one's
- * mushrooms when sheared (shearing/mooshroom), kept in NBT as 26.3's Type and stew_effects. Its sizes: entity/Cows.
- * Shearing stays 1.7.10's (Forge's IShearable: a cow with its health in its place, the mushrooms dropped by the shears).
- */
+/** Mooshroom: red or brown, lightning swaps the color, brown ones fed a flower give suspicious stew. */
 public final class Mooshrooms {
 
     /** MushroomCow.Variant by id. */
@@ -101,11 +93,7 @@ public final class Mooshrooms {
         setVariant(baby, v);
     }
 
-    /**
-     * mobInteract before the cow's: a bowl milks an adult (a suspicious stew if it was fed a flower, else a mushroom
-     * stew; ItemUtils.createFilledResult without the creative limit), a flower feeds a brown adult. Whether it was
-     * either; anything else goes on to 1.7.10's (shears: Forge's IShearable) and the cow's.
-     */
+    /** A bowl milks an adult, a flower feeds a brown one; returns true if handled. */
     public static boolean interact(EntityMooshroom m, EntityPlayer player) {
         ItemStack held = player.inventory.getCurrentItem();
         if (held == null || m.isChild()) {
@@ -158,10 +146,7 @@ public final class Mooshrooms {
         return true;
     }
 
-    /**
-     * sendParticles at its middle, ALTERNATIVE_WITH_SPEED: each up to 0.5 east and south, rising at up to 0.2 (sent one
-     * by one as 1.7.10's packets of a count of 0, which keep the place and speed).
-     */
+    /** Spawns particles at the mooshroom's middle, one packet each. */
     private static void particles(EntityMooshroom m, String name, int count) {
         if (!(m.worldObj instanceof WorldServer)) {
             return;

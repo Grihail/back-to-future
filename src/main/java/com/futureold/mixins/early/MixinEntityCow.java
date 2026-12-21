@@ -19,13 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.Cows;
 
-/**
- * 26.3's cow on 1.7.10's (entity/Cows): its variant and sound variant in its watcher and its save, its sounds, a bred
- * calf's variant, its size (EntityTypes.COW's 1.4 tall from the start: 1.7.10's server sizes an adult only when its age
- * is set), milking an adult only, with its sound. The mooshroom (a cow in 1.7.10) inherits all of this but its variant
- * and save (entity/Mooshrooms). Its eyes and calf's size: MixinEntityLivingBase and MixinEntityAgeable; its variant on
- * spawning: MixinEntityLiving.
- */
+/** Cow variants, sounds, 26.3 size and adult-only milking on vanilla's cow (logic in entity/Cows). */
 @Mixin(EntityCow.class)
 public abstract class MixinEntityCow extends EntityAnimal {
 

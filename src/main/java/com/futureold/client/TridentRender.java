@@ -24,16 +24,7 @@ import com.grihail.modernposes.api.ModernPoses;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's trident drawn: TridentModel (a pole of 1 x 25 x 1 with its base and three spikes, 32 x 32, entity/trident) as
- * TridentSpecialRenderer draws it (its glint when enchanted), with the display transforms of
- * models/item/trident_in_hand.json, or trident_throwing.json while it is used (the special model's scale 1, -1, -1).
- * In the gui, on the ground and in frames it is the sprite (item/trident). In a player's hands by Modern Poses
- * (HeldModel, its charge and the riptide's spin in the first person too), in a mob's by {@link #onMob} (from 1.7.10's
- * held item, or the mod's monsters' hand: RenderModMonster). The thrown trident (ThrownTridentRenderer) and the
- * riptide's spin around a player (SpinAttackEffectLayer: two boxes of trident_riptide, scaled 0.75 and 1.5, turning
- * 50 and 55 degrees a tick the other way).
- */
+/** Trident rendering: in hand, on mobs, thrown, and the riptide spin. */
 public final class TridentRender implements HeldModel, IItemRenderer {
 
     static final ResourceLocation TEXTURE = new ResourceLocation(FutureOld.MOD_ID, "textures/entity/trident/trident.png");

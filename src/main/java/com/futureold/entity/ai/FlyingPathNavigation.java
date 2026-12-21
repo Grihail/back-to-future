@@ -4,10 +4,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
-/**
- * 26.3's FlyingPathNavigation: paths of the fly node evaluator, followed by the mob's own position (cutting corners
- * where it can see the next one), the wanted place at the node's own height.
- */
+/** Flying navigation: follows a path, cutting corners where it can see the next node. */
 public class FlyingPathNavigation extends PathNavigation {
 
     public FlyingPathNavigation(MobAi ai) {

@@ -14,11 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.ModConfig;
 import com.futureold.client.EffectCards;
 
-/**
- * The effect cards as 26.4's (client/EffectCards): the inventory stays in the middle, whoever moved it in initGui
- * (1.7.10 by 60 pixels; Hodgepodge and NEI put it back), and 1.7.10's drawing of the cards, at the left, draws nothing.
- * With 1.7.10's interface (ModConfig.modernInterface false) 1.7.10's.
- */
+/** Keeps the inventory centered and skips 1.7.10's effect drawing for 26.4 effect cards. */
 @Mixin(InventoryEffectRenderer.class)
 public abstract class MixinInventoryEffectRenderer extends GuiContainer implements EffectCards.Screen {
 

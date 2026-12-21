@@ -7,10 +7,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityLlama;
 
-/**
- * 26.3's LlamaModel (128 by 64) and BabyLlamaModel (64 by 64), grown by a deformation for the decor layer (0.5, a
- * baby's 0.2): the head looks, the legs swing (1.4 of the walk), the chests show on an adult with one.
- */
+/** 26.3's llama models, adult and baby, with chests and a slightly larger copy for the decor layer. */
 public class ModelLlama extends ModelBase {
 
     private final ModelPart root;

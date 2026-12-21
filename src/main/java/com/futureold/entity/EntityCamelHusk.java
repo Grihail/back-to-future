@@ -15,18 +15,7 @@ import com.futureold.content.Refs;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's CamelHusk: an undead camel (a monster of the monster cap, despawning until a player has used it), the camel's
- * size and attributes. It eats a rabbit's foot (camel_husk_food: heals, never in love), never breeds nor is a baby;
- * while a mob is first on it (a husk, then the parched behind it), that mob steers it and it neither panics nor takes a
- * lead; its spear charge goes 4 times as fast (chargeSpeedModifier). It drops 2 to 3 rotten flesh (0 to 1 more a level
- * of looting) and its saddle. Its sounds are its own (its steps at 0.4). It spawns only under a husk (EntityHusk: one in
- * 10 natural husks where it fits, with an iron spear, the parched behind).
- * <p>
- * 26.3's undead tags (zombies, undead, sensitive_to_smite, ignores_poison_and_regen, inverted_healing_and_harm,
- * wither_friends) are 1.7.10's undead creature attribute; can_breathe_under_water is its own. It is not of
- * dismounts_underwater (Forge's shouldDismountInWater).
- */
+/** Camel husk: an undead camel ridden by a husk, eats rabbit's feet, never breeds. */
 public class EntityCamelHusk extends EntityCamel {
 
     public EntityCamelHusk(World world) {
@@ -44,10 +33,7 @@ public class EntityCamelHusk extends EntityCamel {
         return true;
     }
 
-    /**
-     * MobCategory.MONSTER: 1.7.10 counts by class, and an EntityAnimal would count as a creature. Persistent ones are
-     * not counted (NaturalSpawner's).
-     */
+    /** Counts as a monster for spawn caps, unless persistent. */
     @Override
     public boolean isCreatureType(EnumCreatureType type, boolean forSpawnCount) {
         if (forSpawnCount && isNoDespawnRequired()) {

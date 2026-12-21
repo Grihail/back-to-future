@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.EndFlashes;
 
-/**
- * The End's flash on its sky (client/EndFlashes), drawn after the sky's six faces, before the End's branch of
- * renderSky turns the depth mask back on (its second glDepthMask).
- */
+/** Draws the End flash after the sky faces. */
 @Mixin(RenderGlobal.class)
 public abstract class MixinRenderGlobalEndFlash {
 

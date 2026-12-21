@@ -18,10 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.block.Fences;
 
-/**
- * Panes and bars as 26.3's IronBarsBlock: they join panes, bars, walls and full faces, and their shape is a thin post
- * with arms (a lone one is a post, not 1.7.10's cross).
- */
+/** Panes and bars join panes, bars, walls and full faces, and a lone one is a post. */
 @Mixin(BlockPane.class)
 public abstract class MixinBlockPane {
 

@@ -12,11 +12,7 @@ import java.util.Set;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.world.World;
 
-/**
- * 26.3's GateBehavior: behaviors behind one memory condition, tried in their order or shuffled by weight
- * (ShufflingList), the first that starts (RUN_ONE) or all that do (TRY_ALL); it runs while one of them does.
- * {@link #runOne} is 26.3's RunOne.
- */
+/** Behaviors behind one memory condition, running one or all in order or shuffled. */
 public class GateBehavior<E extends EntityCreature> implements BehaviorControl<E> {
 
     public enum OrderPolicy {

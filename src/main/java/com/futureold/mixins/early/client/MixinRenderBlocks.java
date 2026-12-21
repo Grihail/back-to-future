@@ -17,9 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.block.Fences;
 import com.futureold.client.ConnectedRender;
 
-/**
- * Fences tell {@link Fences} which one is drawn; walls, panes and bars are drawn as in 26.3 ({@link ConnectedRender}).
- */
+/** Fences tell Fences which one is drawn; walls, panes and bars drawn as in 26.3. */
 @Mixin(RenderBlocks.class)
 public abstract class MixinRenderBlocks {
 
@@ -36,10 +34,7 @@ public abstract class MixinRenderBlocks {
     @Shadow
     public net.minecraft.world.IBlockAccess blockAccess;
 
-    /**
-     * Fire the client puts on soul sand or soul soil, until the server's soul fire (MixinBlockFire) replaces it, is
-     * drawn as soul fire: no frame of plain fire.
-     */
+    /** Client-side fire on soul sand or soil is drawn as soul fire right away. */
     @org.spongepowered.asm.mixin.injection.Redirect(
         method = "renderBlockFire",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/block/BlockFire;getFireIcon(I)Lnet/minecraft/util/IIcon;"))
@@ -53,10 +48,7 @@ public abstract class MixinRenderBlocks {
         return fire.getFireIcon(layer);
     }
 
-    /**
-     * The mod's plants in a pot (MixinBlockFlowerPot, block/Pots) are drawn as vanilla's crossed ones; those of a
-     * potted model (azaleas, the propagule) by it, after the pot.
-     */
+    /** The mod's potted plants drawn as crossed squares or by their potted model. */
     @org.spongepowered.asm.mixin.injection.Redirect(
         method = "renderBlockFlowerpot",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;getRenderType()I"))
@@ -121,8 +113,7 @@ public abstract class MixinRenderBlocks {
             com.futureold.client.ItemShapes.wall(block, meta, (RenderBlocks) (Object) this);
             ci.cancel();
         } else if (type == 35 && block instanceof net.minecraft.block.BlockAnvil) {
-            // The anvil item turned a quarter, as 26.3's (its block model facing north); 1.7.10's item keeps
-            // orientation 0 whatever the meta
+            // anvil item turned a quarter, as 26.3's
             org.lwjgl.opengl.GL11.glPushMatrix();
             org.lwjgl.opengl.GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
             org.lwjgl.opengl.GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
@@ -133,10 +124,7 @@ public abstract class MixinRenderBlocks {
         }
     }
 
-    /**
-     * The ripe pod's texture of 26.3 (cocoa_stage2 model): the sides at u 8..16 and the top 8 wide; 1.7.10's texture
-     * had them a pixel to the left (sides u 7..15, top 7 wide). Younger pods are laid out alike in both.
-     */
+    /** Ripe cocoa texture coordinates shifted a pixel right, as 26.3's. */
     @org.spongepowered.asm.mixin.injection.Redirect(
         method = "renderBlockCocoa",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/util/IIcon;getInterpolatedU(D)F", ordinal = 0))

@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/**
- * Consumables.PUFFERFISH: Poison II 60 s, Hunger III 15 s, Nausea I 15 s (1.7.10: Poison IV, Nausea II); the
- * durations and Hunger are 1.7.10's already.
- */
+/** Pufferfish gives Poison II and Nausea I, as in 26.3. */
 @Mixin(ItemFishFood.class)
 public abstract class MixinItemFishFood {
 

@@ -10,13 +10,7 @@ import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's TropicalFish (an AbstractSchoolingFish): 0.5 by 0.4, of a pattern (6 on the small body, 6 on the large),
- * a body color and a pattern color, packed as 26.3's (pattern | base << 16 | pattern color << 24, "Variant"). Spawned,
- * 9 times in 10 it is one of the 22 common fish (the same for its whole group), else any pattern and colors. Drops a
- * tropical fish (1.7.10's clownfish). Its variant is kept in its bucket ("Variant" of its BucketEntityData, for the
- * bucket's name of it: item/ItemMobBucket).
- */
+/** Tropical fish with a pattern and two colors packed into one variant int, kept in its bucket. */
 public class EntityTropicalFish extends EntityModSchoolingFish {
 
     /** TropicalFish.Pattern, in its order: name, large body, index on it. */

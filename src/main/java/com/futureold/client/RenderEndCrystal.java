@@ -14,11 +14,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.entity.EndCrystal;
 
-/**
- * 1.7.10's end crystal drawing with 26.3's EndCrystalRenderer additions: the base only when the crystal shows it, and
- * its beam (EnderDragonRenderer.submitCrystalBeams) from 2 over its target's middle down to the crystal. Drawn even
- * out of sight while it beams.
- */
+/** End crystal renderer with its base when shown and its beam to its target. */
 public class RenderEndCrystal extends Render {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

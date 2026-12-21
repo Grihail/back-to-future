@@ -44,15 +44,7 @@ import com.google.gson.Gson;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's creaking heart (meta: the axis as a log's, Y 0, X 4, Z 8 | the state: uprooted 0, dormant 1, awake 2; NATURAL
- * is its tile's). Between two pale oak logs of its axis it is no more uprooted: dormant by day, awake by night
- * (26.3's creaking_active of the day timeline, the eyeblossom's), when an awake one with a player within 32 spawns its
- * creaking ({@link EntityCreaking}) within 16 across and 8 up and down. It sounds now and then by night, walled in by
- * pale oak logs. Broken by a player or blown up, its creaking dies; a natural one gives 20 to 24 experience to a
- * player not in creative. The comparator reads how near its creaking is. A full block that conducts power; pistons
- * do not move it (1.7.10 moves no block with a tile).
- */
+/** Creaking heart: between pale oak logs it wakes at night and spawns its creaking. */
 public class BlockCreakingHeart extends Block implements BakedModels.Holder {
 
     public static final int UPROOTED = 0, DORMANT = 1, AWAKE = 2;
@@ -310,11 +302,7 @@ public class BlockCreakingHeart extends Block implements BakedModels.Holder {
 
     // ------------------------------------------------------------------ in a tree (generation)
 
-    /**
-     * CreakingHeartDecorator (probability 1, PALE_OAK_CREAKING's: the pale garden's trees, not those grown from
-     * saplings): a log of the tree with logs on all six sides, chosen at random, made a dormant natural heart.
-     * For the world's generator (the world "Default (26.3)" and another generating mod).
-     */
+    /** Turns a random fully enclosed log of a pale oak tree into a dormant natural heart. */
     public static boolean decorateTree(World world, List<int[]> logs, Random random, float probability) {
         if (logs.isEmpty() || random.nextFloat() >= probability) {
             return false;
@@ -342,12 +330,7 @@ public class BlockCreakingHeart extends Block implements BakedModels.Holder {
         return false;
     }
 
-    /**
-     * 26.3's CreakingHeartBlockEntity: its creaking (the entity, or its UUID until found again: 30 ticks after loading,
-     * then forgotten), spawned when it is awake, a player is near and monsters spawn; lost when the day comes (unless
-     * it keeps from despawning), when it wanders off over 34 or a player stands in it. Hurt by a player, the creaking
-     * calls its heart: trails between them, growls coming home over 5 s, resin clumps on the logs by night.
-     */
+    /** Heart tile: tracks its creaking, spawns it at night and loses it by day or when it strays. */
     public static class Tile extends TileEntity {
 
         private static final int PLAYER_DETECTION_RANGE = 32;
@@ -530,10 +513,7 @@ public class BlockCreakingHeart extends Block implements BakedModels.Holder {
             return null;
         }
 
-        /**
-         * spawnProtector: SpawnUtil.trySpawnMob (5 tries, within 16 across, from 8 above down to 8 below,
-         * ON_TOP_OF_COLLIDER_NO_LEAVES, its room free), as a spawner's; it appears with a puff and is bound here.
-         */
+        /** Tries to spawn the creaking nearby and binds it to this heart. */
         private EntityCreaking spawnProtector() {
             World world = this.worldObj;
             Random random = world.rand;
@@ -633,10 +613,7 @@ public class BlockCreakingHeart extends Block implements BakedModels.Holder {
             return new double[] { (b.minX + b.maxX) / 2.0D, (b.minY + b.maxY) / 2.0D, (b.minZ + b.maxZ) / 2.0D };
         }
 
-        /**
-         * spreadResin: through the pale oak logs about it (breadth first, 2 deep, 64 at most), the first face beside
-         * one (sides in random order) that is air, still water or a clump without it gets a resin clump.
-         */
+        /** Puts a resin clump on a free face next to a nearby pale oak log. */
         private int[] spreadResin() {
             World world = this.worldObj;
             Random random = world.rand;

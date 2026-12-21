@@ -22,15 +22,7 @@ import com.grihail.modernposes.api.HeldModel;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The spyglass on the client: looking through it in the first person narrows the view to a tenth
- * (AbstractClientPlayer.getFieldOfViewModifier), slows the mouse to the sensitivity without its factor of 8
- * (MouseHandler.turnPlayer, MixinEntityRenderer) and covers the screen with the scope (Hud's spyglass overlay, growing
- * from half to 1.125 of the screen's shorter side). In the hands its spyglass_in_hand model, at the eye while used.
- * Not 26.3 (ModConfig.spyglassScrollZoom): the mouse wheel zooms from 2x to 50x instead of scrolling the hotbar, the
- * mouse slowed in step, each step with the spyglass's sound (in: use, out: stop_using), higher the closer it looks;
- * the zoom stays for the next look.
- */
+/** Spyglass on the client: zoom, slower mouse, scope overlay; the wheel changes zoom from 2x to 50x. */
 public final class SpyglassClient implements HeldModel {
 
     private static final ResourceLocation SCOPE = new ResourceLocation(
@@ -70,10 +62,7 @@ public final class SpyglassClient implements HeldModel {
         return ModConfig.spyglassScrollZoom ? zoom : DEFAULT_ZOOM;
     }
 
-    /**
-     * The mouse's factor of 8 (EntityRenderer.updateCameraAndRender); 1 while scoping at 26.3's zoom, unless smooth
-     * camera; at another zoom in step with it.
-     */
+    /** Mouse speed factor while scoping, scaled with the current zoom. */
     public static float mouseFactor(float vanilla) {
         return scoping() && !Minecraft.getMinecraft().gameSettings.smoothCamera
             ? Math.min(vanilla, DEFAULT_ZOOM / zoom())

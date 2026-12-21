@@ -3,10 +3,7 @@ package com.futureold.entity.ai;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
 
-/**
- * 26.3's LookControl: turns the head toward what the mob looks at for 2 ticks after it is asked, else back toward the
- * body; the pitch goes back to level each tick unless the mob says not to.
- */
+/** Turns the head toward the look target for 2 ticks, otherwise back toward the body. */
 public class LookControl {
 
     protected final MobAi ai;
@@ -93,11 +90,7 @@ public class LookControl {
         return true;
     }
 
-    /**
-     * 26.3's SmoothSwimmingLookControl: the head turns toward what it looks at (20 degrees past it, the pitch 10
-     * under), else back to level (with no path) and to the body; the body follows the head 4 degrees a tick past the
-     * most it may turn from it.
-     */
+    /** Smooth head turning for swimmers; the body follows the head. */
     public static class SmoothSwimming extends LookControl {
 
         private final int maxYRotFromCenter;

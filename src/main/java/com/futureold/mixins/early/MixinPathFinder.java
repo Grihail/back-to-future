@@ -11,11 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.Monsters;
 
-/**
- * Vanilla mobs' paths (1.7.10's PathFinder knows only the oak door) take the mod's doors that mobs open (26.3's
- * mob_interactable_doors: wooden and copper ones, Monsters.isMobDoor) for doors: a door the mob may pass is passable,
- * open or shut as its metadata says (vanilla's door reads only that).
- */
+/** Vanilla pathfinding treats the mod's mob-openable doors as doors, open or shut by their meta. */
 @Mixin(PathFinder.class)
 public abstract class MixinPathFinder {
 

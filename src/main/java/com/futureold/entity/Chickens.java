@@ -16,15 +16,7 @@ import com.futureold.block.Vibrations;
 import com.futureold.content.Refs;
 import com.google.gson.Gson;
 
-/**
- * 26.3's Chicken on 1.7.10's EntityChicken (MixinEntityChicken; drawn by client/RenderChicken): its variant
- * (ChickenVariants: temperate, warm, cold; of its biome when it spawns, a parent's when bred, its egg's when hatched)
- * and its sound variant (ChickenSoundVariants: classic or picky, at random when it spawns; a baby's are its own);
- * the egg of its variant it lays (gameplay/chicken_lay: an egg, a brown or a blue one) with its vibration, its
- * EggLayTime kept; its food (chicken_food: what tempts it and breeds it), its 26.3 size (0.4 by 0.7, eyes at 0.644; a
- * baby 0.3 by 0.4, eyes at 0.28125), its loot (entities/chicken). Its goals stay 1.7.10's, which are 26.3's but for
- * the tempting item (EntityAITempt of one item; see TemptAny).
- */
+/** 26.3 chicken on vanilla's: variants, sound variants, colored eggs, food, size and loot. */
 public final class Chickens {
 
     /** ChickenVariants in 26.3's order of the mod (the temperate first: the default). */
@@ -107,10 +99,7 @@ public final class Chickens {
             .updateObject(DATA_SOUND_VARIANT, (byte) variant);
     }
 
-    /**
-     * finalizeSpawn: the variant of its biome (VariantUtils.selectVariantToSpawn: warm or cold in their farm animal
-     * tags, else temperate), sounds at random. Not on breeding or hatching (26.3 makes those chickens without it).
-     */
+    /** Picks the variant by biome and the sound variant at random on spawn. */
     public static void finalizeSpawn(EntityChicken c) {
         setVariant(c, TemperatureVariants.farmAnimalAt(c));
         setSoundVariant(c, c.getRNG().nextInt(SOUND_VARIANTS.length));
@@ -221,10 +210,7 @@ public final class Chickens {
         return c.isChild() ? BABY_EYE_HEIGHT : EYE_HEIGHT;
     }
 
-    /**
-     * entities/chicken: 0 to 2 feathers and a raw chicken (cooked when it burns, as Fire Aspect sets it burning), each
-     * one more by round(looting × a random 0 to 1).
-     */
+    /** Drops 0-2 feathers and a raw or cooked chicken, plus looting. */
     public static void dropLoot(EntityChicken c, int looting) {
         int feathers = c.getRNG()
             .nextInt(3) + Math.round(

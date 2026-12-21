@@ -25,13 +25,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The big dripleaf, as 26.3's BigDripleafBlock and BigDripleafStemBlock: a leaf on top of a stem (meta: facing south,
- * west, north, east; the leaf's tilt << 2). What stands on the leaf tilts it: unstable, after 10 ticks partly, after
- * 10 more fully (nothing to stand on), and after 100 back; an arrow tilts it fully at once, a redstone signal keeps it
- * level. It stands on the dirt and the moss of 26.3's supports_big_dripleaf, a leaf put on a leaf turns the lower one
- * into stem; a stem without a stem or the soil below and the plant above drops a leaf. Bone meal grows it one block.
- */
+/** Big dripleaf leaf and stem: meta is facing plus tilt; tilts under weight, a signal keeps it level. */
 public class BlockBigDripleaf extends Block implements IGrowable, BakedModels.Holder {
 
     static final int NONE = 0;
@@ -51,8 +45,7 @@ public class BlockBigDripleaf extends Block implements IGrowable, BakedModels.Ho
         super(material);
         this.name = spec.name;
         this.stem = spec.name.equals("big_dripleaf_stem");
-        // Its place is mostly in water: it dims the light as water does (WaterLook), or a plant at the top of the water
-        // would let the sky's light down to the bottom (the height map passes what lets all light through)
+        // Dims light like water, so a plant at the surface doesn't let skylight reach the bottom.
         setLightOpacity(1);
     }
 

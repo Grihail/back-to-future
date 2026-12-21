@@ -18,16 +18,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's End flashes (EndFlashState, in the End's sky — skybox end): every 600 ticks of the End's clock (here the
- * world's total time) a flash at a random offset (0 to 200) lasting 100 to 380 ticks, its brightness a sine over it,
- * at a random place in the sky (x angle -60 to 10, y angle -180 to 180), all from the interval's seed. It is drawn on
- * the End's sky (SkyRenderer.renderEndFlash: the sprite end_flash at 100 blocks, scale 60, added to the sky —
- * MixinRenderGlobalEndFlash), lights the world with the End's sky light color #ac60cd (lightmap.fsh's sky factor plus
- * the brightness, a third of it while the dragon's bar makes world fog — MixinEntityRendererLightmap; the End of
- * 1.7.10 keeps no sky light, so the whole world, as 26.3's open ground) and is heard from its direction 30 ticks after
- * it starts (DirectionalSoundInstance, weather.end_flash).
- */
+/** End sky flashes: a sprite, a burst of sky light and a distant sound every so often. */
 public final class EndFlashes {
 
     private static final ResourceLocation SPRITE = new ResourceLocation(FutureOld.MOD_ID, "textures/environment/end_flash.png");

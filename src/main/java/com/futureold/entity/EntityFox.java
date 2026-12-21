@@ -54,29 +54,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Fox: 10 health, speed 0.3, 2 damage (a held weapon's more, with its enchantments), follow range 32, a fall
- * safe to 5; 0.6 by 0.7, a baby 0.6 of that. Red, or snow in the snowy biomes (spawns_snow_foxes); a group shares the
- * first's variant, the third on are babies; one in 5 spawns with something in its mouth (an emerald 5%, an egg 15%, a
- * rabbit's foot or hide 20%, wheat, leather 20% each, a feather the rest). Its goals: floating, climbing out of powder
- * snow (it walks on it), lying face down after a pounce into snow, panic at 2.2 (not defending), breeding (the babies
- * trust the players who bred their parents), fleeing players (not sneaking, not trusted) within 16, wild wolves and
- * polar bears within 8, stalking chickens and rabbits (crouching within 6 to pounce, its path clear), seeking shelter (by day under
- * the sky, not in a village; at once in a thunderstorm), the bite at 1.2, sleeping by day under cover with no one about
- * (alertable: monsters, chickens, rabbits, untamed tamables, players not sneaking nor trusted within 12), following
- * adults, strolling through villages at night, eating sweet and glow berries (mob griefing), leaping, strolling,
- * looking for items within 8, looking at players within 24, and sitting to look about now and then. It hunts chickens,
- * rabbits and turtles' babies on land (a snow fox fish first; set when it spawns or loads, as 26.3's, so a bred one hunts
- * once loaded again) and defends the players it trusts from what hurt them. It picks up one item at a time into its
- * mouth (food over the rest, spitting out what it held), eats food after 30 s (its effects, entity/MobFood: a chorus
- * fruit teleports it), drops what it holds when it dies; sweet berry bushes do not hurt it. Sounds: its squeak, a
- * screech at night with no player within 16, snoring, aggro while defending, bite, eat, sniff, spit, teleport.
- * <p>
- * 1.7.10's ways: its trusted players are kept on the server only (26.3 sends them, unread); powder snow is the tick
- * before's (BlockPowderSnow.wasIn); a target's motion direction is its facing for any living thing in 26.3, so the
- * pounce's test of it is left out; it drinks honey and eats stew as 26.3's would, other mods' foods without effects.
- * The held item drops with mob loot (1.7.10's dropEquipment), not always.
- */
+/** Fox: hunts small animals, sleeps by day, carries items in its mouth, trusts its breeders. */
 public class EntityFox extends EntityModAnimal implements FallDamage {
 
     public static final String[] VARIANTS = { "red", "snow" };
@@ -265,10 +243,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         return FALL_DAMAGE_REDUCTION;
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: 1.7.10's test (pushed by the water), else in water by 26.3's
-     * ({@link Goals#touchesWater}), which sees water a baby is too short for in 1.7.10's.
-     */
+    /** In water by 26.3's test too, which also sees water too shallow for a baby. */
     @Override
     public boolean handleWaterMovement() {
         if (super.handleWaterMovement()) {
@@ -324,11 +299,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
 
     // ------------------------------------------------------------------ the AI step
 
-    /**
-     * aiStep: on the server, food in its mouth is eaten after 30 s (its sound and crumbs in the last 2), and without a
-     * live target it stops crouching and being interested; asleep it does not move; 1.7.10's looting replaced by
-     * 26.3's (pickUpItem); defending, it growls now and then.
-     */
+    /** Eats held food after 30 s, stops crouching without a target, doesn't move while asleep. */
     @Override
     public void onLivingUpdate() {
         if (!this.worldObj.isRemote && isEntityAlive()) {
@@ -455,10 +426,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
 
     // ------------------------------------------------------------------ spawning and variants
 
-    /**
-     * populateDefaultEquipmentSlots: one time in 5 something in its mouth (an emerald, an egg, a rabbit's foot or
-     * hide, wheat, leather, a feather).
-     */
+    /** One in 5 spawns with an item in its mouth. */
     private void populateDefaultEquipmentSlots() {
         if (this.rand.nextFloat() < 0.2F) {
             float odds = this.rand.nextFloat();
@@ -492,10 +460,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         }
     }
 
-    /**
-     * finalizeSpawn: the variant of its biome, or its group's; the third of a group on are babies; its target goals;
-     * what it holds in its mouth.
-     */
+    /** Sets the variant by biome or group, makes later group members babies, picks a held item. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         int variant = variantOf(
@@ -745,10 +710,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
 
     // ------------------------------------------------------------------ items
 
-    /**
-     * canHoldItem: an empty mouth, or food over what is not, unless it has just picked something up (ticksSinceEaten
-     * still 0).
-     */
+    /** Can hold an item if its mouth is empty or the item is food and it isn't. */
     public boolean canHoldItem(ItemStack itemStack) {
         ItemStack held = getHeldItem();
         return held == null
@@ -776,9 +738,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         this.worldObj.spawnEntityInWorld(new EntityItem(this.worldObj, this.posX, this.posY, this.posZ, itemStack));
     }
 
-    /**
-     * pickUpItem: one of the stack into its mouth (the rest dropped there), what it held spat out; a guaranteed drop.
-     */
+    /** Takes one item into its mouth and spits out what it held. */
     private void pickUpItem(EntityItem entity) {
         ItemStack itemStack = entity.getEntityItem();
         if (canHoldItem(itemStack)) {
@@ -1030,10 +990,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         }
     }
 
-    /**
-     * FoxBreedGoal: the states of both cleared; the baby trusts the players who made them fall in love (each counts
-     * an animal bred).
-     */
+    /** Breeding: the baby trusts the players who bred its parents. */
     private final class FoxBreedGoal extends Goals.Breed {
 
         FoxBreedGoal(double speedModifier) {
@@ -1148,10 +1105,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         }
     }
 
-    /**
-     * FoxPounceGoal (a JumpGoal): fully crouched with its path clear, it leaps at its target (0.8 toward it, 0.9 up),
-     * pitched with its flight; within 2 it bites; landing in snow it lies face down and gives up its target.
-     */
+    /** Pounce: leaps at the target when crouched with a clear path, then bites or lands in snow. */
     private final class FoxPounceGoal extends Goal {
 
         FoxPounceGoal() {
@@ -1263,10 +1217,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         return from + a * MathHelper.wrapAngleTo180_float(to - from);
     }
 
-    /**
-     * FoxBehaviorGoal's tests: under cover (no sky over the top of its box, a place it does not mind), and something
-     * alertable within 12 (6 up and down) it could attack, seen or not.
-     */
+    /** Whether it is under cover. */
     private boolean hasShelter() {
         int x = MathHelper.floor_double(this.posX);
         int y = MathHelper.floor_double(this.boundingBox.maxY);
@@ -1285,10 +1236,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         return false;
     }
 
-    /**
-     * FoxAlertableEntitiesSelector: not foxes; chickens, rabbits, monsters (1.7.10's, and the warden); untamed
-     * tamables; else not a creative player nor one it trusts, awake and not sneaking.
-     */
+    /** Things that keep a fox alert: prey, monsters, untamed animals, players not sneaking or trusted. */
     private boolean isAlertable(EntityLivingBase target) {
         if (target instanceof EntityFox) {
             return false;
@@ -1313,10 +1261,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         return !sleeping && !target.isSneaking();
     }
 
-    /**
-     * SeekShelterGoal (a FleeSunGoal): not asleep nor with a target; in a thunderstorm under the sky at once, else
-     * every 5 s by day under the sky, out of villages, to a shaded place within 10.
-     */
+    /** Seek shelter from the sun by day or at once in a thunderstorm. */
     private final class SeekShelterGoal extends MonsterGoals.FleeSun {
 
         private int interval = reducedTickDelay(100);
@@ -1382,10 +1327,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         }
     }
 
-    /**
-     * SleepGoal: still, after a wait (up to 7 s), by day under cover with nothing alertable about and not in powder
-     * snow, it lies down to sleep (going on while that holds).
-     */
+    /** Sleeps by day under cover when nothing alertable is around. */
     private final class SleepGoal extends Goal {
 
         private final int waitTimeBeforeSleep = reducedTickDelay(140);
@@ -1488,12 +1430,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         }
     }
 
-    /**
-     * FoxEatBerriesGoal: awake, to a grown sweet berry bush (age 2 or more) or cave vines with glow berries within 12
-     * (1 up and down) at 1.2, sniffing on the way; there 2 s, it picks them (mob griefing): a vine's berries as a
-     * player's; of a bush 1 or 2 berries (3 at age 3), one into an empty mouth, the rest dropped, the bush back to
-     * age 1.
-     */
+    /** Goes to ripe berry bushes or glow berry vines and picks the berries. */
     private final class FoxEatBerriesGoal extends Goals.MoveToBlock {
 
         private static final int WAIT_TICKS = 40;
@@ -1580,10 +1517,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         }
     }
 
-    /**
-     * FoxSearchForItemsGoal: with an empty mouth, no target, not hurt lately and free to move, now and then it goes at
-     * 1.2 to an item within 8.
-     */
+    /** Goes to an item within 8 when its mouth is empty. */
     private final class FoxSearchForItemsGoal extends Goal {
 
         FoxSearchForItemsGoal() {
@@ -1650,10 +1584,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         }
     }
 
-    /**
-     * PerchAndSearchGoal: not hurt lately, awake, without a target or a path, nothing alertable about, not pouncing
-     * nor crouching, now and then (2%) it sits and looks about 2 to 4 times, 4 to 5 s each.
-     */
+    /** Sometimes sits and looks around. */
     private final class PerchAndSearchGoal extends Goal {
 
         private double relX;
@@ -1717,10 +1648,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
         }
     }
 
-    /**
-     * DefendTrustedTargetGoal: now and then, what last hurt the first trusted one in the world (once a hurt), if it
-     * may attack it: it targets it, growls, defends and wakes.
-     */
+    /** Attacks what last hurt a trusted player. */
     private final class DefendTrustedTargetGoal extends Goals.NearestAttackableTarget {
 
         private final Predicate<EntityLivingBase> subselector;

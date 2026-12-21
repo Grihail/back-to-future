@@ -22,17 +22,7 @@ import com.grihail.modernposes.api.HornItem;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's goat horn (InstrumentItem): uncommon, one to a stack, its instrument (26.3's registry instrument/: a sound, a
- * use duration of 7 s, a range of 256) its damage, in the goat_horns tag's order (Ponder, Sing, Seek, Feel; the
- * screaming goats' Admire, Call, Yearn, Dream), the first by default (Items.GOAT_HORN's ponder_goat_horn). Used, it
- * plays the instrument's sound at range / 16 (heard 256 away), makes a vibration (INSTRUMENT_PLAY, frequency 3) and
- * is held up for the use duration, no horn playing again for as long; the instrument's name is its tooltip.
- * <p>
- * 1.7.10's ways: no item cooldowns, so the end of it is kept in the player's entity data (as the wind charge's) and is
- * not drawn on the item; the sound stays where it was played (26.3's follows the player). The arm's TOOT_HORN pose is
- * Modern Poses' ({@link HornItem}); the horn in the hand, raised while played, is client/GoatHornRender.
- */
+/** Goat horn: plays its instrument's sound far away with a vibration, then can't be played for 7 s. */
 public class ItemGoatHorn extends Item implements HornItem {
 
     private static final String COOLDOWN = FutureOld.MOD_ID + ":goat_horn_cooldown";
@@ -86,10 +76,7 @@ public class ItemGoatHorn extends Item implements HornItem {
         return instrument == null ? 0 : MathHelper.floor_float(instrument.use_duration * 20.0F);
     }
 
-    /**
-     * use: with an instrument and no horn just played, held up, played, then none for the use duration; the item
-     * used stat.
-     */
+    /** Plays the horn if no horn was just played, then starts the cooldown. */
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
         Instrument instrument = instrument(stack);
@@ -108,10 +95,7 @@ public class ItemGoatHorn extends Item implements HornItem {
         return stack;
     }
 
-    /**
-     * play: the sound at range / 16 for all but the player from the server, for the player by its own client; the
-     * vibration.
-     */
+    /** Plays the sound for everyone but the player from the server, and for the player on its client. */
     private static void play(World world, EntityPlayer player, Instrument instrument) {
         String sound = FutureOld.MOD_ID + ":" + instrument.sound;
         float volume = instrument.range / 16.0F;

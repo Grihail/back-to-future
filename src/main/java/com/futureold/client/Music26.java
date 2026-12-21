@@ -30,21 +30,7 @@ import com.futureold.worldgen.platform.DataPack;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/**
- * 26.3's music (MusicManager, Minecraft.getSituationalMusic) in place of 1.7.10's MusicTicker (MixinMusicTicker): the
- * credits' on the credits, the menu's without a player, the dragon's in the End while its bar is up (the bar that
- * makes world fog — WorldFog.dragonFog), else the background music of the biome at the camera (attribute
- * audio/background_music of 26.3's biome data, by 26.3's name of the biome — Biomes26, at the block, without the
- * Gaussian blend: the attribute is not interpolated) or, without one, the dimension's (dimension_type: the overworld's
- * game and creative music — other mods' dimensions as the overworld, as 1.7.10 —, the End's, none in the Nether), its
- * underwater music with the eyes in water, its creative music to a flying creative player. A song plays to its end
- * unless the new music replaces it (replace_current_music: menu, credits, dragon, End); the next one after the
- * music's delay, at most the frequency's (musicFrequency in config/futureold.cfg, 26.3's Music Frequency). The
- * biome's audio/music_volume (0 in the pale garden) fades the music to it, and out when it is 0 (fadePlaying: the
- * music's own volume, read by the sound each tick, for 26.3's gain of the category). Its events are 1.7.10's where
- * 1.7.10 has them (vanilla_pack.py gives them 26.3's sounds), else the mod's of the same name (generate.py). 26.3's
- * "now playing" toast is off by default (musicToast: never): none here.
- */
+/** 26.3 music in place of MusicTicker: credits, menu, dragon, biome or dimension music, with fading volume. */
 public final class Music26 {
 
     /** MusicManager.STARTING_DELAY. */
@@ -341,10 +327,7 @@ public final class Music26 {
         }
     }
 
-    /**
-     * SimpleSoundInstance.forMusic (1.7.10's PositionedSoundRecord.func_147673_a): everywhere, at the fade's gain —
-     * a tickable sound has its volume read each tick (SoundManager.updateAllSounds).
-     */
+    /** A music track whose volume is read each tick so it can fade. */
     private static final class Track extends PositionedSound implements ITickableSound {
 
         Track(ResourceLocation sound) {

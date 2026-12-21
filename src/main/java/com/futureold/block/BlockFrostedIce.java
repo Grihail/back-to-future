@@ -22,26 +22,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's frosted ice (FrostedIceBlock over IceBlock), which Frost Walker lays on water (item/FrostWalker): ice of age 0
- * to 3 (the meta), slippery 0.98, its own sound (26.4's), strength 0.5, dimming the light by 1, no item and nothing
- * dropped (its loot table is empty). It melts by scheduled ticks, not random ones:
- * <ul>
- * <li>placed, a tick in 60 to 120; on a tick, 1 time in 3 or with fewer than 4 frosted ice neighbours, if the light (in
- * the End the block light only, else the brighter of the block and the sky's) is over 11 - age - 1, it ages by one (at
- * age 3 it melts) - and once it melted, each frosted ice neighbour ages too, those that do not melt ticking again in 20
- * to 40; else a tick in 20 to 40; aging is a block change vibration (26.4's CrackingIceBlock.slightlyMelt);</li>
- * <li>a frosted ice block gone (neighborChanged of a neighbour that was frosted ice: {@link #breakBlock}, as 1.7.10
- * tells its neighbours the new block, not the old one), each frosted ice neighbour with fewer than 2 such neighbours
- * melts;</li>
- * <li>melting (IceBlock.melt): its block_destroy game event, then water (air in the Nether, where water evaporates);
- * </li>
- * <li>broken by a player (IceBlock.playerDestroy): without Silk Touch water where the block under it blocks motion or is
- * a liquid (ice_melts_when_destroyed_above), air in the Nether.</li>
- * </ul>
- * Only polar bears spawn on it (isValidSpawn); 1.7.10 does not say which creature asks, so none does. Its ambient sound
- * over water (26.4's IceBlock.animateTick) is MixinBlockDesertSounds'.
- */
+/** Frosted ice from Frost Walker: ages and melts by scheduled ticks in light, drops nothing. */
 public class BlockFrostedIce extends BlockIce implements ModBlocks.HasVariants {
 
     private final Variants variants;

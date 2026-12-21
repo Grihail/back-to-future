@@ -10,13 +10,7 @@ import org.lwjgl.util.glu.Project;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.4's title panorama (Panorama, CubeMap): its six faces of the ice spikes (gui/title/background/panorama_0..5,
- * from 26.4's assets) as a cube around the camera, sharp (1.7.10 blurred and smeared its own), with a perspective of
- * 85 degrees, 10 degrees down, turning 0.1 degree a tick of real time (panoramaSpeed 1), one turn shared by every
- * screen that draws it; then panorama_overlay stretched over the screen. 26.4 samples a cube map, linearly; the six
- * quads with their faces, linear and clamped, are the same picture.
- */
+/** Title screen panorama: the six faces of a cube around the camera, slowly turning, with an overlay. */
 public final class Panorama26 {
 
     private static final ResourceLocation[] FACES = new ResourceLocation[6];

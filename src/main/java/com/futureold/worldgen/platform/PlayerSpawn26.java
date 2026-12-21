@@ -14,16 +14,7 @@ import net.minecraft.world.WorldSettings;
 import com.futureold.compat.Height;
 import com.futureold.waterlog.Waterlog;
 
-/**
- * Where a player appears in a world of {@link WorldType26} (first join, and a respawn with no bed): 26.3's
- * PlayerSpawnFinder in place of Forge's WorldProvider.getRandomizedSpawnPoint (mixins/early/MixinWorldProvider): a
- * random column within the respawn radius whose top motion-blocking block has a full top face (leaves too, so a player
- * can appear on a tree as in 26.3; 1.7.10's getTopSolidOrLiquidBlock skips leaves), with room for the player and no
- * liquid; tried in 26.3's order (a coprime step from a random start), else the spawn itself, raised out of blocks.
- * <p>
- * In 1.7.10's world, as 26.3's would see it: motion-blocking is a material that blocks movement or a liquid, the
- * ocean floor one that blocks movement, a full face one collision box over the whole top of the block.
- */
+/** Where a player appears in a {@link WorldType26} world: 26.3's PlayerSpawnFinder. */
 public final class PlayerSpawn26 {
 
     /** 26.3's game rule respawn_radius by default (1.7.10 has no such rule). */

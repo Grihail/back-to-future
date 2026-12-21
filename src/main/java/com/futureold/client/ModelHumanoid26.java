@@ -14,15 +14,7 @@ import com.futureold.entity.EntityModSkeleton;
 import com.futureold.entity.EntityModZombie;
 import com.futureold.item.ItemSpear;
 
-/**
- * 26.3's HumanoidModel for the mod's zombies and skeletons, over 1.7.10's ModelBiped (so 1.7.10's renderer draws
- * armor, held items and heads with it): the layers of 26.3 (the 64x64 humanoid, the parched's two bodies, the new
- * baby zombie, the armor of adults and of babies) and HumanoidModel.setupAnim (walking, riding, the arms' poses: a
- * bow drawn, a spear held; the swing, a whack or a spear's stab; the arms' bobbing), with ZombieModel's raised arms
- * (AnimationUtils.animateZombieArms) or SkeletonModel's swing when it fights without a bow; the piglins'
- * (AbstractPiglinModel's ears, PiglinModel's arm poses: dancing, a melee weapon raised and swung down, the crossbow
- * held or charged, an item admired). A mob is right-handed (1.7.10 has no left-handed mobs).
- */
+/** 26.3 humanoid model for the mod's zombies, skeletons and piglins on top of ModelBiped. */
 public class ModelHumanoid26 extends ModelBiped {
 
     public enum Kind {
@@ -181,8 +173,7 @@ public class ModelHumanoid26 extends ModelBiped {
             leftLeg.rotateAngleY = -PI / 10.0F;
             leftLeg.rotateAngleZ = -0.07853982F;
         }
-        // the arms' poses: the main (right) arm's pose takes the lead when it uses its item, else the off hand's
-        // (empty, which leaves the other arm be)
+        // The arm using its item takes the lead, else the off hand's pose
         if (this.usingItem) {
             poseRightArm();
             if (!rightPoseAffectsOffhand()) {
@@ -210,9 +201,7 @@ public class ModelHumanoid26 extends ModelBiped {
         copy(head, this.bipedHeadwear);
     }
 
-    /**
-     * AbstractPiglinModel.setupAnim (the ears flapping by age and walk) and PiglinModel.setupAnim (the arm poses).
-     */
+    /** Piglin ears and arm poses. */
     private void piglinAnim(float pos, float speed, float age) {
         if (this.rightEar != null) {
             float defaultAngle = this.earAngleDeg * PI / 180.0F;
@@ -402,10 +391,7 @@ public class ModelHumanoid26 extends ModelBiped {
         }
     }
 
-    /**
-     * AnimationUtils.animateZombieArms (not with a spear): raised, the higher when aggressive; a baby with an item
-     * keeps them down; an arm raising a trident keeps its pose.
-     */
+    /** Zombie arms raised, higher when aggressive. */
     private void animateZombieArms() {
         if (this.spear != null) {
             return;
@@ -605,10 +591,7 @@ public class ModelHumanoid26 extends ModelBiped {
         return m;
     }
 
-    /**
-     * SkeletonModel.createBodyLayer (the stray's, the bogged's under its mushrooms): HumanoidModel's head and body
-     * (64 x 32) with thin arms and legs, the left ones mirrored.
-     */
+    /** Skeleton model: humanoid head and body with thin limbs. */
     public static ModelHumanoid26 skeleton() {
         ModelHumanoid26 m = new ModelHumanoid26(Kind.SKELETON, 32, true);
         ModelBiped humanoid = new ModelBiped(0.0F, 0.0F, 64, 32);
@@ -659,10 +642,7 @@ public class ModelHumanoid26 extends ModelBiped {
         m.mushrooms.addChild(r);
     }
 
-    /**
-     * DrownedModel.createBodyLayer: HumanoidModel's (64 x 64, its deformation: 0 or the outer layer's 0.25) with its
-     * own left arm and leg.
-     */
+    /** Drowned model: humanoid with its own left arm and leg. */
     public static ModelHumanoid26 drowned(float g) {
         ModelHumanoid26 m = new ModelHumanoid26(Kind.ZOMBIE, g, 64);
         m.bipedLeftArm = part(m, 32, 48);
@@ -709,20 +689,13 @@ public class ModelHumanoid26 extends ModelBiped {
         return m;
     }
 
-    /**
-     * HumanoidModel.createBabyArmorMesh (no arm offset) with BABY_ARMOR_PARTS_PER_SLOT: the head (slot 0, the outer
-     * deformation -0.1, 0.5, 0.3), the body and arms (1, outer), the legs and waist (2, inner -0.1, 0.3, 0.3), the feet
-     * (3, outer) - the other parts kept empty (retainExactParts). Its texture is the baby's (humanoid_baby, 64x64).
-     */
+    /** Baby armor model for a slot. */
     public static ModelHumanoid26 babyArmor(int slot) {
         return babyArmor(Kind.ZOMBIE, slot, new float[] { -0.1F, 0.5F, 0.3F }, new float[] { -0.1F, 0.3F, 0.3F }, 0.0F,
             0.0F);
     }
 
-    /**
-     * HumanoidModel.createBabyArmorMesh of the outer and inner deformations (x, y, z) and an arm offset (x, y):
-     * AbstractPiglinModel.createBabyArmorMeshSet's is 0.7 all round, the arms 0.5 out and 0.5 up.
-     */
+    /** Baby armor model with given inflation and arm offset. */
     public static ModelHumanoid26 babyArmor(Kind kind, int slot, float[] outer, float[] inner, float armX, float armY) {
         ModelHumanoid26 m = new ModelHumanoid26(kind, 64, true);
         float[] g = slot == 2 ? inner : outer;
@@ -774,10 +747,7 @@ public class ModelHumanoid26 extends ModelBiped {
         return m;
     }
 
-    /**
-     * AdultPiglinModel.createBodyLayer: PlayerModel's mesh (wide arms, sleeves and pants) without the jacket or hat,
-     * AbstractPiglinModel's head (snout, tusks) with its ears (64 x 64).
-     */
+    /** Adult piglin model. */
     public static ModelHumanoid26 adultPiglin() {
         ModelHumanoid26 m = new ModelHumanoid26(Kind.PIGLIN, 64, true);
         m.bipedHead = part(m, 0, 0);

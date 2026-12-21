@@ -6,10 +6,7 @@ import net.minecraft.util.Vec3;
 
 import com.futureold.compat.Height;
 
-/**
- * 26.3's GroundPathNavigation: walking paths (the walk node evaluator) to the surface over or under the target, while
- * on the ground, swimming or riding; a swimmer counts from the water's surface.
- */
+/** Ground navigation: walking paths to the target's surface. */
 public class GroundPathNavigation extends PathNavigation {
 
     private boolean avoidSun;

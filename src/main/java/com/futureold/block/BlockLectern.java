@@ -36,14 +36,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's LecternBlock and LecternBlockEntity: a book and quill or a written book (lectern_books) put on it is read by
- * anyone (client/LecternGui, 26.3's LecternScreen: its pages, Done and Take Book for a player who may build); turning a
- * page gives a pulse of 2 ticks (strong to the block below, weak around) and the page turn's sound (level event 1043);
- * a comparator reads 1 to 15 by how far the book is read. Broken, it drops its book. The librarian's job site
- * (entity/Pois). Its meta: facing (south, west, north, east) | 4 has a book | 8 powered; its book drawn open over it
- * (client/LecternRender, 26.3's LecternRenderer with the enchanting table's book).
- */
+/** Lectern: holds a book anyone can read, pulses redstone on page turn, comparator reads progress. */
 public class BlockLectern extends BlockContainer implements BakedModels.Holder {
 
     public static final int GUI = 12;
@@ -454,10 +447,7 @@ public class BlockLectern extends BlockContainer implements BakedModels.Holder {
         }
     }
 
-    /**
-     * LecternMenu: the book (a slot far off the screen) and the page (a progress bar of the menu); the buttons 1 back,
-     * 2 forward, 3 take the book, 100 and up a page.
-     */
+    /** Lectern menu: the book slot, the page, and buttons for back, forward, take and go to page. */
     public static final class ContainerLectern extends Container {
 
         private final Tile tile;

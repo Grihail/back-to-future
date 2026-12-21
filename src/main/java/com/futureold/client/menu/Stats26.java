@@ -26,16 +26,7 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
-/**
- * 26.4's statistics screen (StatsScreen) over 1.7.10's GuiStats (MixinGuiStats: its request for the statistics, their
- * arrival and Done, id 0, stay 1.7.10's). A tab bar (MenuTabBar: 24 high, three tabs as wide as min(400, width) - 28
- * shared, even, centered, over tab_header_background): General, Items and Mobs; the footer's Done (200); each tab's
- * list (rows 280 wide, no background or separators of its own) between them. Until the statistics come, General is
- * the only active tab and the area shows LoadingDotsWidget; then General lists the general statistics by name
- * (selectable), Items the items with a statistic (ItemStatisticsList: a header of sorting buttons, one column of each
- * statistic 1.7.10 keeps — mined, broken, crafted, used), Mobs the mobs killed or killed by (selectable); a tab with
- * nothing to show is inactive (gui.stats.none_found). Ctrl+Tab and Ctrl+1–3 change the tab.
- */
+/** Statistics screen with General, Items and Mobs tabs over 1.7.10's GuiStats. */
 public final class Stats26 extends Screen26 {
 
     private static final int TAB_BAR = 24, FOOTER = 33, TAB_COUNT = 3, ROW_WIDTH = 280;

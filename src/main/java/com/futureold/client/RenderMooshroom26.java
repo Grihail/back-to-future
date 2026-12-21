@@ -15,12 +15,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.Mooshrooms;
 
-/**
- * 26.3's MushroomCowRenderer for 1.7.10's mooshroom: CowModel and a calf's BabyCowModel, its variant's texture (the
- * calf's its own), shadow 0.7, and MushroomCowMushroomLayer: an adult's three mushrooms of its variant, two on its back
- * and one on its head, not drawn when it is invisible (1.7.10's cross of a mushroom drawn as an item is centred where
- * 26.3's block model is moved by half a block, and is as big).
- */
+/** Mooshroom with 26.3 cow models and mushrooms on its back and head. */
 public class RenderMooshroom26 extends RenderLiving {
 
     /** By variant, then the calves'. */

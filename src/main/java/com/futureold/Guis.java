@@ -13,11 +13,7 @@ import com.futureold.block.BlockStonecutter;
 
 import cpw.mods.fml.common.network.IGuiHandler;
 
-/**
- * The mod's containers with a GUI of their own: the shulker box, the smoker and blast furnace (vanilla's furnace
- * screen), the stonecutter, the grindstone, the loom and the smithing table (their screens are the client proxy's),
- * a llama's and a nautilus's inventory, a merchant's trades (its entity id for x).
- */
+/** GUI handler for the mod's containers: shulker box, furnaces, workstations, llama, nautilus and merchant. */
 public final class Guis implements IGuiHandler {
 
     @Override

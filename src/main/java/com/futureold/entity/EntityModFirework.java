@@ -27,22 +27,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 
-/**
- * 26.3's FireworkRocketEntity, for every rocket (1.7.10's own does not hit anything nor hurt): a projectile with an
- * owner, its flight 10 per flight duration plus 0 to 11 ticks.
- * <ul>
- * <li>Stuck to an entity (a gliding player's boost, entity/Elytra.useRocket): it holds to the hand and, while they
- * glide, pushes them along the look each tick (0.1 of the look plus half the way to 1.5 times the look); not drawn,
- * not saved (26.3 does not keep whom it is stuck to).</li>
- * <li>Else it climbs, faster each tick (×1.15 across, +0.04 up; ×1 across against a wall), or, shot at an angle (from a
- * dispenser), flies straight as shot. A wall does not take its speed.</li>
- * </ul>
- * On its way (a stuck one too) it hits an entity (not its owner), which explodes it, or a block: the block takes the
- * hit as a projectile's (a target's signal, a chorus flower or a decorated pot broken: block/BlockTarget.projectileHit)
- * and what is inside it, and the rocket explodes if it has explosions. It explodes at the end of its flight. Its
- * explosions hurt (5 plus 2 each) whom it is stuck to and those within 5 blocks it sees, by how near; the explosion is
- * a vibration. The sparks behind and the explosion's particles are 1.7.10's (the same shapes).
- */
+/** 26.3 firework rocket: flies or boosts a gliding player, hits entities and blocks, explosions hurt. */
 public class EntityModFirework extends EntityFireworkRocket implements IEntityAdditionalSpawnData {
 
     /** The rocket's item stays in vanilla's watcher slot 8; whether it was shot at an angle. */
@@ -127,10 +112,7 @@ public class EntityModFirework extends EntityFireworkRocket implements IEntityAd
         return this.dataWatcher.getWatchableObjectByte(DATA_SHOT_AT_ANGLE) != 0;
     }
 
-    /**
-     * Projectile.shoot: along a direction, at a speed, with the spread of the uncertainty (a dispenser's 1: 0.0172275
-     * a unit, triangular).
-     */
+    /** Shoots the rocket along a direction with spread. */
     public void shoot(double x, double y, double z, float speed, float uncertainty) {
         double len = Math.sqrt(x * x + y * y + z * z);
         this.motionX = (x / len + triangle(0.0172275D * uncertainty)) * speed;
@@ -238,10 +220,7 @@ public class EntityModFirework extends EntityFireworkRocket implements IEntityAd
         }
     }
 
-    /**
-     * ProjectileUtil.getHitResultOnMoveVector and hitTargetOrDeflectSelf: an entity that can be hit (not the owner)
-     * on its way, else the block.
-     */
+    /** Hits the first entity on its way (not the owner), else the block. */
     private void hit() {
         Vec3 from = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
         Vec3 to = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);

@@ -5,19 +5,7 @@ import java.util.Map;
 
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 
-/**
- * 26.3's FEATURES step over the columns of {@link Terrain26}: a chunk is done when the chunks next to it (3×3) have had
- * their features, as 26.3 holds a chunk until its neighbours' features have written into it. A column is decorated in
- * a region of its 3×3 terrain ({@link WorldGenRegion26}); decorations go one at a time (they write into neighbours),
- * terrains in any thread.
- * <p>
- * Columns are kept by last use. A column holds what its decorated neighbours wrote into it until its chunk goes into
- * the world ({@link #placed}), as 26.3 keeps a proto chunk: dropped before, it would be made again from the bare terrain
- * while its neighbours, decorated, would not write again: their trees cut at the chunk's border. So over
- * {@link #CAPACITY} the columns placed are dropped first (nothing writes into a placed chunk any more: its neighbours
- * are all decorated), and they stay known as decorated ({@link #placed}). Only over {@link #HARD_CAPACITY} (columns
- * asked for ahead and never placed) is the oldest of the others dropped, its neighbours' features in it then lost.
- */
+/** Feature step over Terrain26 columns: a chunk is done once its 3x3 neighbours have their features. */
 public final class Decorations26 {
 
     private static final int CAPACITY = 2048;
@@ -64,8 +52,7 @@ public final class Decorations26 {
 
     /** The chunk after FEATURES: its own and its neighbours' features in it. */
     public ChunkAccess finished(int cx, int cz) {
-        // the terrains its neighbours' features need: those no thread has begun are made here, then the others' are
-        // waited for (threads making chunks next to each other share the work)
+        // Make the neighbour terrains no thread has started, then wait for the others
         for (int dz = -2; dz <= 2; dz++) {
             for (int dx = -2; dx <= 2; dx++) {
                 if (Math.abs(dx) < 2 && Math.abs(dz) < 2 || needed(cx, cz, dx, dz)) {
@@ -85,14 +72,7 @@ public final class Decorations26 {
         return c.chunk();
     }
 
-    /**
-     * Not 26.3: the faces of glow lichen, sculk veins and the like (MultifaceBlock) and of vines that lost their support
-     * go, as 26.3's updateShape takes them when a neighbour changes; one without a face left is air. 26.3 leaves them in
-     * the air (MC-266736, MC-269405): a neighbour's feature writes them into a chunk before that chunk's structure or
-     * feature takes their support away, and structures do not update their neighbours' shapes (a jigsaw piece's known
-     * shape, a stronghold's placeBlock). Done once the chunk's neighbours are decorated (nothing writes into it any
-     * more), from the top down (a vine's side is also held by the vine above).
-     */
+    /** Whether a multiface block still has any face. */
     private static boolean hasAnyFace(com.futureold.worldgen.world.level.block.state.BlockState state) {
         for (com.futureold.worldgen.core.Direction d : com.futureold.worldgen.core.Direction.values()) {
             if (com.futureold.worldgen.world.level.block.MultifaceBlock.hasFace(state, d)) {
@@ -240,10 +220,7 @@ public final class Decorations26 {
         }
     }
 
-    /**
-     * The chunk of the column is in the world (server thread, when it is assembled): nothing will write into it again,
-     * its column can be dropped and is not decorated again.
-     */
+    /** The column's chunk is in the world: drop the column, it won't be decorated again. */
     public void placed(int cx, int cz) {
         placed.add(key(cx, cz));
     }

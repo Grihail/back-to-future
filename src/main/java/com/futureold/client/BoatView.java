@@ -7,10 +7,7 @@ import com.futureold.entity.EntityModBoat;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * In a boat the sprint key does nothing in 26.3; in 1.7.10 it still makes the player sprint, which widens the view.
- * The view is kept as without the sprint (its 30% more speed taken out of vanilla's getFOVMultiplier).
- */
+/** Removes the sprint FOV boost in a boat, where 26.3 does not sprint. */
 public final class BoatView {
 
     @SubscribeEvent

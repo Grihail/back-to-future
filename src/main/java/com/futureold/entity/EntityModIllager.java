@@ -8,12 +8,7 @@ import net.minecraft.world.World;
 
 import com.futureold.entity.ai.MonsterGoals;
 
-/**
- * 26.3's AbstractIllager over the mod's Raider: its arm pose (crossed by default; the client's model, client/
- * ModelIllager), no attacking baby villagers (canAttack), and the illager_friends for allies while neither has a team
- * (considersEntityAsAlly: they do not target each other). Not undead (1.7.10's EntityMob of the mod is). Its
- * RaiderOpenDoorGoal ({@link RaiderOpenDoor}) opens doors only in an active raid (26.3 gives it the vindicator only).
- */
+/** Illager base: arm pose, no attacking baby villagers, illager allies, opens doors in raids. */
 public abstract class EntityModIllager extends EntityModRaider {
 
     /** 26.3's AbstractIllager.IllagerArmPose. */
@@ -47,11 +42,7 @@ public abstract class EntityModIllager extends EntityModRaider {
             && !(other instanceof EntityLivingBase && ((EntityLivingBase) other).getTeam() != null);
     }
 
-    /**
-     * AbstractIllager.RaiderOpenDoorGoal (OpenDoorGoal, the door not closed after): in an active raid, bumping into a
-     * wooden door on its way, it opens it - and, as 26.3's OpenDoorGoal stops right after, shuts it the next time its
-     * goals are looked at.
-     */
+    /** Opens wooden doors on its way during an active raid and shuts them after. */
     public static class RaiderOpenDoor extends MonsterGoals.DoorInteract {
 
         private final EntityModRaider raider;

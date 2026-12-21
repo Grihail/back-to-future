@@ -28,21 +28,7 @@ import com.futureold.entity.EntityTurtle;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's TurtleEggBlock (meta: eggs - 1 | hatch << 2, hatch 0 to 2), drawn from its models, each place turned one of
- * the four ways of its blockstate as 26.3 picks it (Mth.getSeed of the place). One egg is 9 by 9 and 7 high, more a
- * column 14 wide. Using an egg on eggs (not sneaking) adds one, up to 4. On sand (the sand tag: sand, red sand,
- * suspicious sand) it shows bone meal's particles when put, and a random tick cracks it now and then (the hatch chance
- * of the day timeline: 1 from tick 21062 to 21905 of a surface world's day, else 0.002), the crack sound each time; the
- * third hatches the eggs, a baby turtle each (home here), with their break particles. Walked on (not sneaking) it
- * loses an egg 1 time in 100 a tick, landed on 1 in 3 (not by zombies); never by turtles or bats; a player not in spawn
- * protection, another living thing with mob griefing. A player's breaking takes one egg (its sound; the rest stay);
- * only Silk Touch drops one. A turtle with an egg lays these (EntityTurtle); zombies stamp on them (ZombieAttackTurtleEgg).
- * <p>
- * 1.7.10's ways: 26.3's stepOn (each tick on it) is onEntityCollidedWithBlock of an entity on the ground whose feet are
- * in its place (1.7.10's onEntityWalking comes once a block walked); the particles at placing are 1.7.10's bone meal
- * event (2005), which spreads them as 26.3's spawnParticleInBlock does.
- */
+/** Turtle eggs: up to 4, hatch on sand over time, break when stepped on; Silk Touch drops one. */
 public class BlockTurtleEgg extends Block implements BakedModels.Holder, BakedModels.Keyed {
 
     public static final int MAX_HATCH_LEVEL = 2;
@@ -181,10 +167,7 @@ public class BlockTurtleEgg extends Block implements BakedModels.Holder, BakedMo
         onPlace(world, x, y, z);
     }
 
-    /**
-     * 26.3 calls onPlace on every change of the state, 1.7.10 onBlockAdded only when the block is put: a change of the
-     * meta calls it here.
-     */
+    /** Called on every meta change, since 1.7.10's onBlockAdded runs only on placement. */
     static void onPlace(World world, int x, int y, int z) {
         if (onSand(world, x, y, z) && !world.isRemote) {
             world.playAuxSFX(PLACEMENT_PARTICLES, x, y, z, 15);
@@ -317,10 +300,7 @@ public class BlockTurtleEgg extends Block implements BakedModels.Holder, BakedMo
             .getGameRuleBooleanValue("mobGriefing");
     }
 
-    /**
-     * playerDestroy: the drops (one egg, with Silk Touch only), then one egg fewer where it was (the block is already
-     * gone: decreaseEggs puts the rest back).
-     */
+    /** Drops one egg only with Silk Touch, then puts back the remaining eggs. */
     @Override
     public void harvestBlock(World world, EntityPlayer player, int x, int y, int z, int meta) {
         super.harvestBlock(world, player, x, y, z, meta);

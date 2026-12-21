@@ -28,16 +28,7 @@ import com.futureold.command.StructureLocators;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-/**
- * 26.3's explorer maps (ExplorationMapFunction, MapItem.applyNewSavedData and renderBiomePreviewMap,
- * MapItemSavedData.addTargetDecoration) on 1.7.10's maps: a map of its own item (item/ItemExplorerMap: its damage is
- * its map's id, as filled_map's), centered on the nearest structure of its destination (command/StructureLocators),
- * its biomes' water outlined, the structure's mark on it.
- * <p>
- * As 26.3's MAP_DECORATIONS, the mark is the stack's (its tag {@link #TAG}: id, type, x, z, rot of 26.3, and where
- * it is on the map, worked out when made: 1.7.10's client knows no map's center), drawn by client/ExplorerMapRender.
- * Structures a map leads to are claimed (26.3's StructureStart references; skip_existing_chunks), per dimension.
- */
+/** Explorer maps centered on the nearest structure, with water outlined and a target mark. */
 public final class ExplorerMaps {
 
     /** The stack's marks (26.3's map_decorations component). */
@@ -69,11 +60,7 @@ public final class ExplorerMaps {
         return decorations;
     }
 
-    /**
-     * ExplorationMapFunction.run from a place: the map of the nearest structure of the destination (26.3's ids
-     * without the namespace) within the search radius, with its mark; the stack as it was if none is found (26.3's
-     * map_id filter then discards it: {@link #hasMap}).
-     */
+    /** Makes the map of the nearest destination structure; returns the stack unchanged if none is found. */
     public static ItemStack explore(WorldServer world, ItemStack stack, double x, double y, double z,
         Collection<String> destination, String decoration, int zoom, int searchRadius, boolean skipKnown) {
         if (stack == null || !(stack.getItem() instanceof ItemMap)) {
@@ -143,10 +130,7 @@ public final class ExplorerMaps {
     private static final int HIGH = 2;
     private static final int LOWEST = 3;
 
-    /**
-     * MapItem.renderBiomePreviewMap: the water of the biomes (tag water_on_map_outlines) about the map's center
-     * outlined in orange and its shores brown. 26.3 takes the biome at the sea level, here the column's.
-     */
+    /** Outlines the water of biomes around the map's center in orange, shores brown. */
     private static void renderBiomePreviewMap(WorldServer world, MapData data) {
         if (world.provider.dimensionId != data.dimension) {
             return;
@@ -219,10 +203,7 @@ public final class ExplorerMaps {
         data.markDirty();
     }
 
-    /**
-     * MapItemSavedData.addTargetDecoration: the mark of a place on the stack (its key's one replaced), facing 180°;
-     * where it is on the map as MapItemSavedData.addDecoration puts it (unlimited tracking: at the edge when outside).
-     */
+    /** Adds the target mark to the stack, with its place on the map. */
     private static void addTargetDecoration(ItemStack stack, MapData data, int x, int z, String key, String type) {
         if (!stack.hasTagCompound()) {
             stack.setTagCompound(new NBTTagCompound());

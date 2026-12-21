@@ -8,10 +8,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's GoatRenderer: the adult or the baby model (AgeableMobRenderer), goat.png or goat_baby.png; shadow 0.7, times
- * the baby's age scale of 0.55 (MobRenderer.getShadowRadius).
- */
+/** Goat renderer: adult or baby model and texture, smaller shadow for a baby. */
 public class RenderGoat extends RenderLiving {
 
     private static final ResourceLocation GOAT_LOCATION = new ResourceLocation(

@@ -22,15 +22,7 @@ import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's AreaEffectCloud: a flat cloud (as wide as twice its radius, half a block high) that, once its wait is over,
- * every 5 ticks gives its effects (a potion's, by 1.7.10's damage, and its own, each lasting its duration scale's
- * part) to the living in it who aren't given them again for 20 ticks, shrinking by its radius on use and per tick,
- * gone when its radius is under half a block or its time is up. The lingering potion's (its potion's color, spell
- * particles) and the dragon's fireball's (dragon breath) are made by them. Its owner is kept by UUID, as 26.3's;
- * whether that is the dragon (whose breath a bottle takes, MixinItemGlassBottle) is kept too, since 1.7.10 finds an
- * entity by UUID only by looking through the world.
- */
+/** Area effect cloud: applies its effects to the living inside every 5 ticks and shrinks over time. */
 public class EntityAreaEffectCloud extends Entity {
 
     private static final int RADIUS = 16;
@@ -180,10 +172,7 @@ public class EntityAreaEffectCloud extends Entity {
         return this.dataWatcher.getWatchableObjectByte(WAITING) != 0;
     }
 
-    /**
-     * PotionContents.forEachEffect: the potion's effects, then its own, each lasting scale of its time (1 tick or
-     * more).
-     */
+    /** The potion's effects and its own, with durations scaled. */
     private List<PotionEffect> effects(float scale) {
         List<PotionEffect> out = new ArrayList<>();
         List<?> potionEffects = this.potion == 0 ? null : Items.potionitem.getEffects(this.potion);

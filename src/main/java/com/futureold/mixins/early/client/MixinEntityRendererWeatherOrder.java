@@ -9,11 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.ParticleOrder;
 
-/**
- * The rain and snow: vanilla's call before the water skipped when they are drawn after it (client/ParticleOrder,
- * {@link MixinEntityRenderer}). Its own mixin at priority 1100: Dynamic Surroundings replaces renderRainSnow by an
- * overwrite at 1001, and a mixin injects into a method another mixin merged only from a higher priority.
- */
+/** Skips vanilla's rain and snow before the water; priority 1100 to apply after Dynamic Surroundings. */
 @Mixin(value = EntityRenderer.class, priority = 1100)
 public abstract class MixinEntityRendererWeatherOrder {
 

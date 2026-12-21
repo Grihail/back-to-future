@@ -13,12 +13,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityIceBall;
 
-/**
- * 26.4's IceBallItem (stacks to 16, no cooldown): thrown from the eyes the way the player looks at 1.5 (uncertainty 1,
- * with the player's own movement: Projectile.spawnProjectileFromRotation), the throw's sound (0.5, 0.4 / (0.8 to
- * 1.2)), one used up (not in creative). A dispenser shoots it as default_projectile (ShootProjectileDispenseBehavior
- * .DEFAULT: 0.7 out of its middle and 0.1 up, power 1.1, uncertainty 6, the launch sound).
- */
+/** Ice ball item: thrown where the player looks; dispensers shoot it too. */
 public class ItemIceBall extends Item {
 
     /** IceBallItem.PROJECTILE_SHOOT_POWER. */
@@ -39,8 +34,7 @@ public class ItemIceBall extends Item {
             0.4F / (world.rand.nextFloat() * 0.4F + 0.8F));
         if (!world.isRemote) {
             EntityIceBall ball = new EntityIceBall(world, player);
-            // Projectile.shootFromRotation (xRot, yRot, 0): the way of the angles, and the thrower's movement added
-            // (not its vertical one on the ground: getKnownMovement)
+            // Direction from the angles plus the thrower's own movement
             float rad = (float) (Math.PI / 180.0D);
             float xRot = player.rotationPitch;
             float yRot = player.rotationYaw;

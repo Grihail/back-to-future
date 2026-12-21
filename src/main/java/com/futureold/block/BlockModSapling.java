@@ -10,11 +10,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.content.Spec;
 
-/**
- * Saplings, as 26.3's SaplingBlock (meta: stage): on what supports vegetation; in light 9 above it, on a random tick
- * one time in 7 or with bone meal (45%), it goes to stage 1, then grows its tree (the variant's special: cherry,
- * poplar, pale_oak: from four in a square only). Drawn as vanilla's sapling, crossed.
- */
+/** Saplings: a stage on random ticks or bone meal, then the tree. */
 public class BlockModSapling extends BlockBush implements IGrowable {
 
     private final Spec.VariantSpec spec;
@@ -65,10 +61,7 @@ public class BlockModSapling extends BlockBush implements IGrowable {
         }
     }
 
-    /**
-     * The shortest tree must fit under the top of the world (its base height: the cherry's and the poplar's 7, the
-     * pale oak's 6); the pale oak grows only from four saplings in a square (26.3's canGrow).
-     */
+    /** Bone meal works only if the shortest tree fits, and pale oak only from four in a square. */
     @Override
     public boolean func_149851_a(World world, int x, int y, int z, boolean client) {
         if ("pale_oak".equals(this.spec.special)) {

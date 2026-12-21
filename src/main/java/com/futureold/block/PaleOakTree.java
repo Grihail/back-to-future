@@ -12,12 +12,7 @@ import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
 
-/**
- * 26.3's pale oak (TreeGrower.PALE_OAK: only pale_oak_bonemeal, from four saplings in a square), as TreeFeature places
- * it: dirt under the four (unless dirt, mud or moss is there), DarkOakTrunkPlacer's trunk of 2x2, 6-9 high, leaning 0-2
- * blocks near its top, with short branches round it (each of the 12 places by it one time in 3), DarkOakFoliagePlacer's
- * flat crown over the trunk and over each branch.
- */
+/** Pale oak grown from four saplings: a 2x2 dark oak trunk with branches and a flat crown. */
 final class PaleOakTree extends ModTree {
 
     private static final String LOG = "pale_oak_log";
@@ -27,10 +22,7 @@ final class PaleOakTree extends ModTree {
         super(world, random, tags);
     }
 
-    /**
-     * 26.3's TreeGrower.growTree with a mega tree only: the square of four saplings (the one at (x, z) among them) its
-     * north-west corner first found, they make way and the tree grows there; they come back if it fails.
-     */
+    /** Grows the tree from a 2x2 of saplings, putting them back if it fails. */
     static void grow(World world, int x, int y, int z, Random random, Block sapling, Map<String, List<String>> tags) {
         int[] corner = square(world, x, y, z, sapling);
         if (corner == null) {

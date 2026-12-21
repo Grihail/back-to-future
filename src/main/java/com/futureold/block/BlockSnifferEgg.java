@@ -21,18 +21,7 @@ import com.futureold.entity.EntitySniffer;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's SnifferEggBlock (meta: hatch 0 to 2), drawn from its models, 14 by 12 pixels and a block high: put down (or
- * cracked further), it ticks again in a third of its hatch time and up to 300 ticks more, the time 24000 ticks or 12000
- * on a block that boosts it (sniffer_egg_hatch_boost: moss), which shows its egg crack particles on every face (level
- * event 3009). Each tick cracks it once more (its crack sound), the third hatches a baby sniffer at its middle, facing
- * anywhere (the hatch sound; the egg broken without drops). Mobs path round it (isPathfindable false); it drops
- * itself.
- * Its item is flat and uncommon; a sniffer lays one when bred (EntitySniffer).
- * <p>
- * 1.7.10 calls onBlockAdded only when the block is put, not when its meta changes: the tick after a crack schedules
- * the next itself, as 26.3's onPlace of the new state.
- */
+/** Sniffer egg (meta: cracks 0-2): cracks on scheduled ticks, faster on moss, and hatches a baby sniffer. */
 public class BlockSnifferEgg extends Block implements BakedModels.Holder {
 
     public static final int MAX_HATCH_LEVEL = 2;

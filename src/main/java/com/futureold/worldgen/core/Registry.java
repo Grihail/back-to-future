@@ -22,13 +22,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/**
- * Shim of 26.3's {@code Registry}: entries by id. A built-in registry is filled by code ({@link #register}); a data
- * registry ({@link #data}) makes an entry for an id asked that has a data file (none without: a jigsaw's pool that is
- * an alias of a structure, placed by /place jigsaw without them, is "Empty or non-existent" as in 26.3) and reads its
- * value from 26.3's data file on first use;
- * tags of both are read from 26.3's tag files ({@code tags/<registry>/}).
- */
+/** Registry shim: entries by id, data entries read from 26.3 files on first use. */
 public class Registry<T> implements HolderGetter<T>, Iterable<T> {
 
     private final ResourceKey<? extends Registry<T>> key;
@@ -112,8 +106,7 @@ public class Registry<T> implements HolderGetter<T>, Iterable<T> {
         if (ref == null && loader != null && (exists == null || exists.test(id))) {
             ref = byId.computeIfAbsent(id, i -> new Holder.Reference<>(this, ResourceKey.create(key, i), () -> {
                 T v = loader.apply(i);
-                // a default for an id not in the port (air for a block) keeps its own id: overwritten, air would be
-                // named and tagged as the missing block (piston_head)
+                // Keep a default's own id, or air would be named and tagged as the missing block
                 idOfValue.putIfAbsent(v, i);
                 return v;
             }));

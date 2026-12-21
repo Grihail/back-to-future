@@ -14,11 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.Monsters;
 
-/**
- * Vanilla's door goals (1.7.10's know only the oak door) with the mod's doors: villagers open those mobs open (26.3's
- * InteractWithDoor: mob_interactable_doors, wooden and copper - Monsters.isMobDoor), zombies break wooden ones
- * (DoorInteractGoal: DoorBlock.isWoodenDoor).
- */
+/** Vanilla door goals work with the mod's doors. */
 @Mixin(EntityAIDoorInteract.class)
 public abstract class MixinEntityAIDoorInteract {
 

@@ -7,11 +7,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.Elytra;
 
-/**
- * 26.3's ElytraOnPlayerSoundInstance: the wind of the own player's glide, looping, silent for the first second, then
- * fading in over the next; louder (and above 0.8 higher) the faster the flight; it ends a second after the glide does
- * not go on.
- */
+/** Elytra wind sound that fades in and grows louder with flight speed. */
 public class ElytraSound extends MovingSound {
 
     private final EntityPlayer player;

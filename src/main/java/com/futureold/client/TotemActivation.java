@@ -16,12 +16,7 @@ import org.lwjgl.util.glu.Project;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's ItemActivation and ScreenEffectRenderer.renderItemActivationAnimation: an item (the totem) used for the own
- * player flies before the eyes for 40 ticks - out from a random side and back, spun about, full bright - in the hand's
- * perspective (fov 70 as 1.7.10's hand) after the hand, unless the GUI is hidden. 1.7.10 has no 3D HUD pass: it is
- * drawn before the GUI (RenderGameOverlayEvent.Pre of ALL), in its own projection with the depth cleared.
- */
+/** Totem flying before the eyes after it saves the player. */
 public final class TotemActivation {
 
     public static final int ANIMATION_LENGTH = 40;

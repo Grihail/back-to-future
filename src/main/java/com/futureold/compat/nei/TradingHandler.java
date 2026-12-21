@@ -28,12 +28,7 @@ import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.GuiRecipe;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
-/**
- * Trading (trade/Trades: 26.3's villager trades and the wandering trader's): each trade of each profession's level and
- * of the trader's sets, its costs and result (random enchantments, potions, stew effects and dyes as their kinds:
- * the result cycles through them, or says so), under whom it is made; its uses before restocking, the villager's
- * experience, the villager types that make it. One group a trade set. Its catalysts: the job sites and the eggs.
- */
+/** NEI trading tab: villager and wandering trader trades with costs, results and who makes them. */
 public class TradingHandler extends TemplateRecipeHandler {
 
     static final String ID = "futureold.trading";

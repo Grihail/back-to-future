@@ -20,12 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.entity.DragonAi;
 import com.futureold.entity.DragonFight;
 
-/**
- * 26.3's ender dragon on 1.7.10's (entity/DragonAi): its phases instead of onLivingUpdate's flight (the client still
- * interpolates the server's place first, as 1.7.10 did), the phase synced to the client (DATA_PHASE) and saved
- * ("DragonPhase"), its damage (hurt by part, sitting, the killing blow sending it to the portal), no knockback while it
- * sits. Its death is 26.3's (entity/DragonFight.tickDeath).
- */
+/** Runs the dragon on 26.3's phase AI and saves and syncs its phase. */
 @Mixin(EntityDragon.class)
 public abstract class MixinEntityDragon extends EntityLiving implements DragonAi.Holder {
 

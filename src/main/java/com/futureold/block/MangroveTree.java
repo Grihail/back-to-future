@@ -14,14 +14,7 @@ import net.minecraft.world.World;
 import com.futureold.compat.Height;
 import com.futureold.waterlog.Waterlog;
 
-/**
- * 26.3's mangrove trees (TreeGrower.MANGROVE: mangrove 15, tall_mangrove 85), grown from a propagule as TreeFeature
- * places them: MangroveRootPlacer lifts the trunk 1-3 blocks (3-7) and sends roots down from under it and its four
- * sides to the ground (muddy ones in mud, moss carpet over half of them), UpwardsBranchingTrunkPlacer raises the trunk
- * (2 + 0-1 + 0-4 logs; 4 + 0-1 + 0-9) with upward branches, RandomSpreadFoliagePlacer scatters 70 leaves around each
- * branch's end, then vines hang from the leaves and propagules under them (14%). The beehive (1%) is left out: 1.7.10
- * has no bees. Its leaves are natural (they decay away from logs); roots and leaves keep the water they grow in.
- */
+/** Mangrove tree grown from a propagule: raised roots, branching trunk, vines and propagules. */
 final class MangroveTree extends ModTree {
 
     private static final int LEAF_RADIUS = 3;
@@ -233,8 +226,7 @@ final class MangroveTree extends ModTree {
 
     /** LeaveVineDecorator (12.5% a side): vines down from the leaves, up to 5 long; 1.7.10's vine faces by bit. */
     private void vines(List<Pos> sorted) {
-        // West of a leaf it hangs on its east face (8), east on its west (2), north on its south (1), south on its
-        // north (4)
+// Vine side bits facing the leaf from west, east, north and south
         int[][] sides = { { -1, 0, 8 }, { 1, 0, 2 }, { 0, -1, 1 }, { 0, 1, 4 } };
         for (Pos leaf : sorted) {
             for (int[] s : sides) {
@@ -257,10 +249,7 @@ final class MangroveTree extends ModTree {
         }
     }
 
-    /**
-     * AttachedToLeavesDecorator: under the leaves, in a random order, a hanging propagule of a random age where two
-     * blocks below are air (14%), none within a block of another.
-     */
+    /** Hangs propagules under random leaves with air below. */
     private void propagules(List<Pos> sorted) {
         List<Pos> shuffled = new ArrayList<>(sorted);
         Collections.shuffle(shuffled, this.random);

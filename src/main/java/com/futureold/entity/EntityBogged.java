@@ -23,16 +23,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Bogged: a skeleton (EntityModSkeleton) of the swamps with 16 health that burns by day (burn_in_daylight),
- * shoots slower (50 ticks between shots on hard, 70 otherwise) and whose arrows poison for 5 s (Arrow.addEffect:
- * entity/Arrows). Shears on one not yet sheared (Shearable) shear it: its sound, two mushrooms from its head (loot_table/
- * shearing/bogged: a brown or a red one each, bogged_shear.json) dropped at its height, sheared for good ("sheared",
- * its mushrooms gone from its model: client/ModelHumanoid26.bogged), a vibration, a use of the shears; a dispenser of
- * shears does it too (entity/ShearsDispensing). Its sounds are its own, its texture and overlay 26.3's. It drops
- * arrows and bones (0 to 2 each, looting adding) and, killed by a player, maybe an arrow of poison (0 or 1, looting
- * adding, at most 1).
- */
+/** Bogged: a swamp skeleton with poison arrows, can be sheared for mushrooms. */
 public class EntityBogged extends EntityModSkeleton {
 
     private static final int DATA_SHEARED = 17;

@@ -21,13 +21,7 @@ import com.grihail.modernposes.api.RaisedBlockItem;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's shield (Items.SHIELD, ShieldItem): 336 durability, mended with planks, raised with the use key for as long as
- * it is held; what it stops is entity/Shields. A banner makes it decorated (recipe/ShieldDecorationRecipe): its base
- * color is kept in "Base" (a color 0 to 15), its layers as the banner's (BannerPatterns), and the base color names it.
- * Its look is client/ShieldRender; the second hand and the raised arm are Modern Poses'. Its sprite only serves the
- * particles (26.3's particle texture, dark oak planks).
- */
+/** Shield: raised with the use key, blocks per entity/Shields, decorated with a banner. */
 public class ItemShield extends Item implements OffhandItem, RaisedBlockItem {
 
     /** A use as long as 26.3's (72000 ticks: until it is let go). */

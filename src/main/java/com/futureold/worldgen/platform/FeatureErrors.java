@@ -8,10 +8,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.futureold.worldgen.world.level.levelgen.placement.PlacedFeature;
 
-/**
- * A placed feature or structure that failed (a part of 26.3 the port has not yet): in the log once, the chunk goes on
- * without it.
- */
+/** Logs a failed feature or structure once and lets the chunk go on. */
 final class FeatureErrors {
 
     private static final Logger LOG = LogManager.getLogger("futureold-worldgen");

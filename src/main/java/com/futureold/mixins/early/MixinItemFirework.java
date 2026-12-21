@@ -13,11 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.Elytra;
 
-/**
- * 26.3's FireworkRocketItem: used on a block it fires the mod's rocket (entity/EntityModFirework, its owner the
- * player) from the clicked point 0.15 out of the face, one used up (none in creative); while gliding it is not placed
- * there (useOn passes) but pushes the player (use, entity/Elytra.useRocket).
- */
+/** Firework on a block fires the mod's rocket; while gliding it boosts the player instead. */
 @Mixin(ItemFirework.class)
 public abstract class MixinItemFirework extends Item {
 

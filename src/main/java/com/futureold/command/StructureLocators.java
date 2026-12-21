@@ -34,19 +34,7 @@ import com.futureold.mixins.early.AccessorMapGenStronghold;
 import com.futureold.mixins.early.AccessorMapGenStructure;
 import com.futureold.mixins.early.AccessorMapGenVillage;
 
-/**
- * Where the structures of a world's generator start, for /locate structure (26.3's ChunkGenerator.findNearestMapStructure):
- * the generators of placements in rings ({@link Locator#ring}) are asked ring by ring, out from the chunk of the place,
- * up to 100, and the nearest of the first ring that has one is the answer; those of concentric rings ({@link Locator#all})
- * are compared with it. Nothing is generated: a generator tells where it would start one, by its seed and biomes.
- * <p>
- * The world's own 1.7.10 generators are found in its chunk provider (any of its fields, or lists, holding a
- * MapGenStructure: vanilla's overworld, flat and Nether ones, and another mod's that keeps vanilla's generators), and
- * named as 26.3's structures: a village by the biome it is in (has_structure/village_* of 26.3), mineshaft or
- * mineshaft_mesa, a temple as 1.7.10 chooses it, stronghold, fortress. Another mod's generator of its own tells of its
- * structures with {@link #register}. The world type "Default (26.3)"
- * tells of its ported ones (worldgen/platform/Locate26.registerStructures).
- */
+/** Where a world's generators would start structures, for /locate structure. */
 public final class StructureLocators {
 
     /** A structure that would start: its locate position (26.3's StructurePlacement.getLocatePos: x, z) and 26.3 id. */
@@ -66,17 +54,10 @@ public final class StructureLocators {
     /** The structures of a world's generator, by 26.3's ids (without the namespace). */
     public interface Locator {
 
-        /**
-         * The structures of the wanted ids on the ring {@code radius} (0: the cell of the chunk) of the generator's
-         * placement cells about a chunk (26.3's random spread: cells of spacing chunks), or null.
-         */
+        /** The wanted structures on ring {@code radius} of placement cells around a chunk, or null. */
         List<Found> ring(World world, Set<String> wanted, int chunkX, int chunkZ, int radius);
 
-        /**
-         * {@link #ring} for a search of {@code maxRadius} rings that leaves out what {@code skip} (or null) tests: a
-         * locator that searches all its rings at once (worldgen/platform/Locate26, 26.3's findNearestMapStructure
-         * with skipKnownStructures) skips them itself and gives the nearest of the others.
-         */
+        /** {@link #ring} that leaves out what {@code skip} tests, for a search of {@code maxRadius} rings. */
         default List<Found> ring(World world, Set<String> wanted, int chunkX, int chunkZ, int radius, int maxRadius,
             java.util.function.Predicate<Found> skip) {
             return ring(world, wanted, chunkX, chunkZ, radius);
@@ -106,12 +87,7 @@ public final class StructureLocators {
         return nearest(world, wanted, x, z, MAX_RADIUS, null);
     }
 
-    /**
-     * The nearest of the wanted structures to a block (x, z) within {@code radius} rings of placement cells, or null:
-     * 26.3's findNearestMapStructure with its search radius; {@code skip} (or null) leaves out structures, as its
-     * skipKnownStructures those an explorer map already leads to (item/ExplorerMaps); a locator that searches all its
-     * rings at once (worldgen/platform/Locate26) skips them in its search.
-     */
+    /** The nearest wanted structure within {@code radius} rings, or null; {@code skip} leaves some out. */
     public static Found nearest(World world, Set<String> wanted, int x, int z, int radius,
         java.util.function.Predicate<Found> skip) {
         if (!world.getWorldInfo().isMapFeaturesEnabled()) {

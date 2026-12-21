@@ -19,11 +19,7 @@ import com.futureold.ModConfig;
 import com.futureold.client.menu.Message26;
 import com.futureold.client.menu.Screen26Host;
 
-/**
- * 26.4's ConfirmScreen (two buttons) or AlertScreen (one) over 1.7.10's "Broadcasting unavailable"
- * (client/menu/Message26, from the end of initGui, with 1.7.10's title and wrapped lines); drawScreen draws it
- * instead of 1.7.10's texts. With 1.7.10's interface (ModConfig.modernInterface false) none of that.
- */
+/** 26.4 message screen over 1.7.10's broadcasting unavailable screen. */
 @Mixin(GuiStreamUnavailable.class)
 public abstract class MixinGuiStreamUnavailable extends GuiScreen {
 

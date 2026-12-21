@@ -8,11 +8,7 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 
-/**
- * 26.3's TransmuteRecipe of one input and one material (material count 1, the result's count 1): the two anywhere in
- * the grid, nothing else; the result is its item with the input's data (a dyed shulker box keeps its items and name).
- * It does not match when the result would be the input itself (a box dyed its own color).
- */
+/** One input plus one material gives the result with the input's data, like dyeing a shulker box. */
 public class TransmuteRecipe implements IRecipe {
 
     /** An item (any damage if the wildcard) or an ore dictionary name. */

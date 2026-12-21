@@ -16,10 +16,7 @@ import com.futureold.entity.EntityPufferfish;
 import com.futureold.entity.EntitySalmon;
 import com.futureold.entity.EntityTropicalFish;
 
-/**
- * 26.3's fish renderers (Cod-, Salmon-, TropicalFish-, PufferfishRenderer): textures of entity/fish, their shadows, and
- * their setupRotations: the body sways (4.3° by its age), and out of water it lies on its side.
- */
+/** Fish renderer: their textures and shadows; the body sways and lies on its side out of water. */
 class RenderFish extends RenderLiving {
 
     private static ResourceLocation texture(String name) {
@@ -80,10 +77,7 @@ class RenderFish extends RenderLiving {
         }
     }
 
-    /**
-     * TropicalFishRenderer: the small or large body (tropical_a, tropical_b) tinted with its body color, and over it
-     * (TropicalFishPatternLayer) its pattern on a model grown by 0.008, tinted with the pattern color.
-     */
+    /** Tropical fish: tinted small or large body with a tinted pattern layer over it. */
     static final class Tropical extends RenderFish {
 
         private final ModelBase[] bodies = { new ModelFish.Tropical(false, 0.0F), new ModelFish.Tropical(true, 0.0F) };

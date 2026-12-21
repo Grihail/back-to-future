@@ -37,11 +37,7 @@ import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
 import io.netty.buffer.ByteBuf;
 
-/**
- * The signs' text over the network: the server opens a side's editor on a client, the client sends the text back.
- * Vanilla's own sign packet would cut lines to 15 characters; 26.3 limits them by width (90 or 60 pixels), which the
- * editor checks. The messages arrive on the network thread: their work is done on the next tick.
- */
+/** The mod's network channel: sign text and the other custom packets. */
 public final class SignNet {
 
     /** A line's length at most: what fits 90 pixels of the narrowest letters. */
@@ -100,8 +96,7 @@ public final class SignNet {
             .register(new SignNet.Ticks());
     }
 
-    // ------------------------------------------------------------------ the numbers of effects, enchantments and
-    // biomes (FixedIds): the server's, at the login
+    // --- effect, enchantment and biome ids (FixedIds), sent at login
 
     public static void sendIds(EntityPlayerMP player) {
         IdsMsg msg = new IdsMsg();
@@ -144,8 +139,7 @@ public final class SignNet {
         }
     }
 
-    // ------------------------------------------------------------------ waterlogging (waterlog/): the cells holding a
-    // fluid, a chunk's after the chunk itself, then each change
+    // --- waterlogging: a chunk's fluid cells after the chunk, then each change
 
     /** The chunk was just sent to the player: its waterlogged cells, if any. */
     public static void sendWaterlogChunk(EntityPlayerMP player, Chunk chunk) {
@@ -199,8 +193,7 @@ public final class SignNet {
         }
     }
 
-    // ------------------------------------------------------------------ the world's own difficulty, from the options
-    // screen in the world (26.4's ServerboundChangeDifficultyPacket; com.futureold.WorldDifficulty)
+    // --- the world's own difficulty, from the options screen
 
     /** The own player changed the world's difficulty (client). */
     public static void setDifficulty(EnumDifficulty difficulty) {
@@ -315,8 +308,7 @@ public final class SignNet {
         }
     }
 
-    // ------------------------------------------------------------------ Bedrock's snowy leaves: the phase of the
-    // dimension's frost (block/SnowyLeaves, client/SnowyLeaves)
+    // --- snowy leaves: the dimension's frost phase
 
     /** The frost of the player's dimension's leaves, 0..8 (server). */
     public static void sendSnowyLeaves(EntityPlayerMP player, int step) {
@@ -355,8 +347,7 @@ public final class SignNet {
         }
     }
 
-    // ------------------------------------------------------------------ the raid's boss bar (26.3's
-    // ClientboundBossEventPacket of a raid: 1.7.10 has one boss bar, a boss entity's; client/RaidBars)
+    // --- the raid's boss bar
 
     /** An operation on a raid's bar (entity/Raid.Bar) to a player: add, remove, its progress or its name (server). */
     public static void sendRaidBar(EntityPlayerMP player, int op, java.util.UUID id, IChatComponent name,
@@ -416,8 +407,7 @@ public final class SignNet {
         }
     }
 
-    // ------------------------------------------------------------------ biomes by quarts (26.3's chunk packet carries
-    // its biomes: worldgen/platform/Biomes3D)
+    // --- biomes by quarts for each sent chunk
 
     /** A chunk's biomes by quarts, to a player who now watches it (server). */
     public static void sendBiomes3D(EntityPlayerMP player, int cx, int cz, byte[] quarts) {
@@ -463,13 +453,9 @@ public final class SignNet {
         }
     }
 
-    // ------------------------------------------------------------------ advancements (26.3's
-    // ClientboundUpdateAdvancementsPacket: the client has the advancements themselves, advancement/Advancements)
+    // --- advancements
 
-    /**
-     * The advancements a player now sees and no longer sees, and the criteria done of those whose progress changed
-     * (with when; the others are not); reset: all anew; show: toasts for those done now (server).
-     */
+    /** Advancements the player now sees or lost, and criteria done; reset sends all, show raises toasts. */
     public static void sendAdvancements(EntityPlayerMP player, boolean reset, java.util.List<String> added,
         java.util.List<String> removed, java.util.Map<String, java.util.Map<String, Long>> progress, boolean show) {
         net.sendTo(new AdvancementsMsg(reset, added, removed, progress, show), player);
@@ -550,8 +536,7 @@ public final class SignNet {
         }
     }
 
-    // ------------------------------------------------------------------ trading (26.3's ClientboundMerchantOffersPacket,
-    // ServerboundSelectTradePacket)
+    // --- trading offers and trade selection
 
     /** sendMerchantOffers: a trading screen's offers, the merchant's level and experience (server). */
     public static void sendMerchantOffers(EntityPlayerMP player, int windowId, com.futureold.trade.MerchantOffers offers,
@@ -692,10 +677,7 @@ public final class SignNet {
         }
     }
 
-    /**
-     * The parrots on a player's shoulders (26.3's DATA_SHOULDER_PARROT_LEFT/RIGHT), for the clients that see it and its
-     * own, or only one (server): their variants, -1 for none.
-     */
+    /** Parrots on a player's shoulders, as variants (-1 for none), to watchers or to one player. */
     public static void sendShoulders(EntityPlayer player, int left, int right, EntityPlayerMP only) {
         Shoulders m = new Shoulders(player.getEntityId(), left, right);
         if (only != null) {
@@ -932,10 +914,7 @@ public final class SignNet {
         }
     }
 
-    /**
-     * The trails between a creaking heart and its creaking (26.3's TrailParticleOption sent with sendParticles, forced:
-     * seen within 512): from and to of each (six numbers), its lifetime, one color (server).
-     */
+    /** Trails between a creaking heart and its creaking, seen within 512. */
     public static void sendTrails(net.minecraft.world.World world, double x, double y, double z, int color,
         double[] trails, int[] lifetimes) {
         net.sendToAllAround(
@@ -943,10 +922,7 @@ public final class SignNet {
             new NetworkRegistry.TargetPoint(world.provider.dimensionId, x, y, z, 512.0D));
     }
 
-    /**
-     * A tearing creaking's crumbs (26.3's BLOCK_CRUMBLE sent with sendParticles: seen within 32): the count about the
-     * middle, spread by the three, of pale oak wood or (heart) the awake creaking heart (server).
-     */
+    /** Crumbs of a tearing creaking or heart, seen within 32. */
     public static void sendCrumble(net.minecraft.world.World world, double x, double y, double z, double xs, double ys,
         double zs, int count, boolean heart) {
         net.sendToAllAround(
@@ -1020,10 +996,7 @@ public final class SignNet {
         }
     }
 
-    /**
-     * ClientboundGameEventPacket.GUARDIAN_ELDER_EFFECT: the elder guardian's ghost before the player's eyes, with its
-     * curse's sound unless the guardian is silent (server).
-     */
+    /** Elder guardian's ghost before the player's eyes, with the curse sound unless silent. */
     public static void sendElderCurse(EntityPlayerMP player, boolean sound) {
         net.sendTo(new ElderCurse(sound), player);
     }
@@ -1058,10 +1031,7 @@ public final class SignNet {
         }
     }
 
-    /**
-     * ClientboundExplodePacket of a wind burst: where, whether large (its gusts), whose (the sound), and the push the
-     * player took, or null (server).
-     */
+    /** A wind burst: where, how large, whose, and the push the player took (or null). */
     public static void sendWindBurst(EntityPlayerMP player, double x, double y, double z, boolean large,
         boolean breeze, double[] knockback) {
         net.sendTo(new WindBurst(x, y, z, large, breeze, knockback), player);
@@ -1281,10 +1251,7 @@ public final class SignNet {
         }
     }
 
-    /**
-     * A thrown trident's exact state when it changed (a hit, a bounce, a fall, its way back), to the clients that track
-     * it (server): 1.7.10's tracker sends a position every 20 ticks in 1/32 steps, and the clients find no entity hits.
-     */
+    /** Sends a thrown trident's exact state when it changes, since the tracker is too coarse. */
     public static void sendTridentState(com.futureold.entity.EntityThrownTrident trident) {
         TridentState m = new TridentState(trident);
         for (Object o : ((net.minecraft.world.WorldServer) trident.worldObj).getEntityTracker()

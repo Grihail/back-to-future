@@ -34,29 +34,7 @@ import com.futureold.worldgen.platform.Biomes3D;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * Bedrock's snowy leaves (not 26.3's), as the wiki tells them (Leaves, "Snowy leaves"; Snowfall, "Effects"): in a
- * biome of base temperature below 0.15 (not the temperature at the height: warm biomes' leaves stay green where it
- * snows up high), the biome-tinted leaves (oak, spruce, birch, jungle, acacia, dark oak, mangrove; not cherry, azalea,
- * pale oak or poplar, whose color is their texture's) open to the sky are blended toward white in eight steps while it
- * snows and back after it (the phase — block/SnowyLeaves, from the server); the leaves' falling particles take the same
- * color. Only with fancy graphics: with fast ones the leaves stay green though the phase goes on, and switched back
- * they are at the phase of the time. Off by the video setting "Snowy Leaves" (config/futureold.cfg snowyLeaves).
- *
- * <p>
- * How white: Bedrock's terrain shader colors leaves (its SEASONS branch) by its season texture times two —
- * {@code diffuse.rgb *= mix(vec3(1.0), texture2D(TEXTURE_2, uv).rgb * 2.0, color.b)} — so fully frosted leaves are
- * their texture twice as light, cut at white, not the bare texture a white tint gives. A vertex color here goes up to
- * 1 only: frosted leaves are drawn with their texture made twice as light ({@link Sprites}, RenderBlocks.getBlockIcon)
- * and a tint of half the blend toward that double white ({@link #blendBright}).
- * <p>
- * The color: RenderBlocks.renderStandardBlock (MixinRenderBlocksSnowyLeaves); under Angelica the vertex colors of its
- * blended foliage (MixinCeleritasSnowyLeaves), for the block the renderer last asked about ({@link #rendering}).
- * Bedrock's frost at its full (the white of the season texture) is not published: twice the texture is the shader's
- * most, what the wiki's screenshots show.
- * "Open to the sky": up the column to where snow lies only leaves and what lets snow through (Bedrock's snow passes
- * leaves), read from the client's world ({@link #openToSky}).
- */
+/** Bedrock-style snowy leaves: tinted leaves open to the sky whiten while it snows in cold biomes. */
 public final class SnowyLeaves {
 
     /** The phase from the server, 0..8. */
@@ -165,12 +143,7 @@ public final class SnowyLeaves {
         return biome.temperature < 0.15F;
     }
 
-    /**
-     * Snow comes down to the leaves: up the column to its precipitation height (1.7.10's: snow lies on the top leaves)
-     * only leaves and what lets snow through. Read from the client's chunk, not the renderer's access: Angelica builds a
-     * section from a copy of it and two blocks about, beyond which it is air in the dark. In ExtendedHeight's cubic
-     * world (no precipitation height) — at or above its index's surface (leaves under leaves stay green there).
-     */
+    /** True if snow can reach these leaves from above. */
     private static boolean openToSky(IBlockAccess access, int x, int y, int z) {
         World world = Minecraft.getMinecraft().theWorld;
         if (world == null) {
@@ -194,10 +167,7 @@ public final class SnowyLeaves {
         return true;
     }
 
-    /**
-     * A tint for the frosted twin of the texture (twice as light): half the color blended toward Bedrock's twice-white
-     * by the frost 0..8, (c (8 - f) + 510 f) / 16 — at 8 the twin as it is.
-     */
+    /** Tint for the twice-as-light texture, blended by frost 0..8. */
     public static int blendBright(int color, int frost) {
         if (frost <= 0) {
             return color;
@@ -358,10 +328,7 @@ public final class SnowyLeaves {
         }
     }
 
-    /**
-     * The chunks about the player with a cold biome are built again (only they can have frosted leaves), as far as
-     * they are drawn.
-     */
+    /** Rebuilds the drawn chunks with cold biomes, the only ones with frosted leaves. */
     private static void redraw() {
         Minecraft mc = Minecraft.getMinecraft();
         World world = mc.theWorld;

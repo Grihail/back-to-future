@@ -24,14 +24,7 @@ import com.futureold.entity.EntityHappyGhast;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's dried ghast (DriedGhastBlock): 10 pixels wide and high, broken at once, facing the player who placed it
- * (meta: facing south, west, north, east | hydration &lt;&lt; 2). Holding water (waterlogged), each random tick that
- * finds none waiting schedules one 5000 ticks on, which hydrates it a step (its sound) or, at 3, makes it a ghastling
- * facing its way; dry, the same tick dries it a step. Dry it sends white smoke and, on soul sand or soul soil, its
- * dryness' sound; in water happy sparks and its rehydrating sound. Its placing sound (in water its own), and the
- * soak's when water is put in it.
- */
+/** Dried ghast: hydrates step by step while waterlogged and becomes a ghastling, dries out otherwise. */
 public class BlockDriedGhast extends Block implements BakedModels.Holder {
 
     public static final int MAX_HYDRATION_LEVEL = 3;

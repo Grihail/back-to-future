@@ -21,19 +21,7 @@ import com.futureold.entity.SulfurCubes;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * What 26.3's Frost Walker (enchantment/frost_walker.json, {@link ModEnchantments#FROST_WALKER}) does, worn on the feet
- * of any living thing:
- * <ul>
- * <li>location_changed (each time its block changes, and when the boots are put on), on the ground and not riding:
- * replace_disk of frosted ice (age 0) in the layer under it, radius 3 + 1 a level (at most 16), each block whose center
- * is horizontally nearer than the radius, of water that is a source with air above and no entity in the way
- * (unobstructed); each placed block is a block_place game event (block/Vibrations, frequency 13).</li>
- * <li>damage_immunity: no damage of burn_from_stepping (campfire, hot_floor, sulfur_cube_hot) unless it bypasses
- * invulnerability (none of them does).</li>
- * </ul>
- * The ice melts on its own (block/BlockFrostedIce).
- */
+/** Frost Walker: freezes water under the wearer and blocks damage from hot floors. */
 public final class FrostWalker {
 
     /** LivingEntity.lastPos (and the boots it last had: equipping them runs the effect too). */
@@ -70,10 +58,7 @@ public final class FrostWalker {
         freezeDisk(e, MathHelper.clamp_float(3.0F + (level - 1), 0.0F, 16.0F));
     }
 
-    /**
-     * ReplaceDisk.apply of frosted ice (age 0): height 1, offset (0, -1, 0), the predicate below, a block_place event
-     * each. Also the cold sulfur cube's (entity/EntitySulfurCube, radius from sulfur_cubes.json).
-     */
+    /** Freezes a disk of water under the entity into frosted ice. */
     public static void freezeDisk(EntityLivingBase e, float radius) {
         Block ice = ModBlocks.get("frosted_ice");
         if (ice == null) {
@@ -96,10 +81,7 @@ public final class FrostWalker {
         }
     }
 
-    /**
-     * The disk's predicate: air above (#air), a water block (minecraft:water) whose fluid is a source (meta 0), and
-     * unobstructed (no entity that blocks building in its box).
-     */
+    /** Whether a block can freeze: still water with air above and nothing in the way. */
     private static boolean canFreeze(World w, int x, int y, int z) {
         if (!w.isAirBlock(x, y + 1, z)) {
             return false;

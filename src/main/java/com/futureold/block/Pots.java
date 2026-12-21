@@ -7,12 +7,7 @@ import java.util.Set;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
-/**
- * The mod's plants 26.3 puts in a flower pot (its potted_&lt;plant&gt; blocks), taken by vanilla's pot
- * (MixinBlockFlowerPot): crossed as vanilla's flowers, or (azaleas, the mangrove propagule) drawn from 26.3's potted
- * model without its pot (models.json keyed "potted", MixinRenderBlocks). Bamboo's item places no block, which
- * vanilla's pot refuses: it goes in by {@link BambooPotter}, and the pot keeps the item.
- */
+/** Mod plants accepted by vanilla flower pots; bamboo goes in through BambooPotter. */
 public final class Pots {
 
     private static final Set<String> POTTABLE = new HashSet<>(
@@ -86,8 +81,7 @@ public final class Pots {
                 event.world.markBlockForUpdate(event.x, event.y, event.z);
             } else {
                 pot.markDirty();
-                // A meta of its own (vanilla's pot keeps the plant's damage there, which bamboo's 0 does not change):
-                // the change makes every client draw the pot again, its plant with it
+                // Change the meta so every client redraws the pot with its plant
                 event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, BAMBOO_META, 3);
                 event.world.markBlockForUpdate(event.x, event.y, event.z);
                 if (!event.entityPlayer.capabilities.isCreativeMode) {

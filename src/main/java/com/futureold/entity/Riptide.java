@@ -19,20 +19,7 @@ import com.futureold.item.ItemTrident;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's auto spin attack of a player on a riptide trident (LivingEntity.autoSpinAttackTicks, autoSpinAttackDmg,
- * autoSpinAttackItemStack; Player.startAutoSpinAttack): for its ticks (20) it checks the box swept since the last tick
- * (checkAutoSpinAttack): the first living thing in it is attacked as the player attacks (doAutoAttackOnTouch:
- * Player.attack with the spin's damage, 8, for the attack damage, with the trident used), the spin ends and the
- * movement turns back at a fifth; a wall ends it too. The player is in Modern Poses' spin_attack pose (0.6 by 0.6, drawn
- * spinning along the look: the own client asks for it, compat/Poses, others see the pose).
- *
- * <p>
- * Both sides keep it, as 26.3's (the item's release runs on both): the own client turns its movement back and ends the
- * spin, the server attacks. The server's box swept is the one between its ticks (the client's moves come between
- * them), as the box before and after travel in 26.3's aiStep. A spin is not saved (26.3 keeps only the flag). A trident
- * in creative breaks no blocks (Tool.canDestroyBlocksInCreative false; 1.7.10 asks it of swords only).
- */
+/** Riptide spin attack: hits the first living thing in its path, then bounces back. */
 public final class Riptide {
 
     private static final UUID SPIN_DAMAGE = UUID.fromString("5b1e0f0e-7a6d-4c2b-9b8c-3f6a2d1e4c70");

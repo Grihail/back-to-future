@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.advancement.Triggers;
 
-/**
- * item_used_on_block (advancement/): a block used, or an item used on it, did something (26.3's
- * ServerPlayerGameMode.useItemOn: the item as it was, the block clicked as it is now).
- */
+/** Fires item_used_on_block when using an item on a block actually did something. */
 @Mixin(ItemInWorldManager.class)
 public abstract class MixinItemInWorldManagerAdvancements {
 

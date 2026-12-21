@@ -9,12 +9,7 @@ import org.lwjgl.opengl.GL20;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.4's menu background blur (Screen.extractBlurredBackground, post_effect/blur.json): what is drawn so far — the
- * panorama — blurred by post/box_blur across and down, three times, from the frame into a target of its own and back,
- * with the radius of 26.4's default menuBackgroundBlurriness (5). The shader is 26.4's in GLSL 1.20. Without
- * framebuffers or shaders (1.7.10's OpenGlHelper) the panorama stays sharp.
- */
+/** Menu background blur of the panorama, as 26.4's box blur; stays sharp without shaders. */
 public final class MenuBlur {
 
     /** Options.menuBackgroundBlurriness's default. */

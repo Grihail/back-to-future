@@ -7,12 +7,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityHappyGhast;
 
-/**
- * 26.3's HappyGhastModel (64 by 64, scaled by 4; the ghastling's of the same mesh with an inner body, scaled by
- * 0.2375 more), its ropes (RopesLayer: the mesh 0.2 bigger) and HappyGhastHarnessModel (the harness and its goggles,
- * down while ridden, up at 45 degrees else; the ghastling's harness scaled down twice, as 26.3's layer is). A
- * harnessed body is squeezed to 0.9375; the nine tentacles swing.
- */
+/** Happy ghast model with ropes and harness (goggles down while ridden); tentacles swing. */
 public class ModelHappyGhast extends ModelBase {
 
     public enum Kind {

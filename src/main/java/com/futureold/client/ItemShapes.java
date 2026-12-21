@@ -6,13 +6,7 @@ import net.minecraft.client.renderer.Tessellator;
 
 import org.lwjgl.opengl.GL11;
 
-/**
- * Stairs and walls as items, as 26.3 shows them: a slot of 1.7.10 sees the block turned half round from 26.3's (its
- * south and east faces where 26.3 shows north and west), so 26.3's stairs (the high half east) have it west here, and
- * its wall (the side along north and south) keeps that way, where 1.7.10's ran east and west; fences already ran as
- * 26.3's. Vanilla's are drawn by it too (MixinRenderBlocks), the mod's stairs by their renderer, the mod's walls being
- * vanilla's kind.
- */
+/** Stairs and walls as items, turned the way 26.3 shows them. */
 public final class ItemShapes {
 
     private ItemShapes() {}

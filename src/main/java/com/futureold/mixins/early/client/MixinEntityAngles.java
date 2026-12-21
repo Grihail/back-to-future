@@ -7,10 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * The mouse turns a rider in a boat no further than the boat lets it (EntityModBoat.clampRider). Entity.setAngles is
- * the client's (the mouse), so the mixin is the client's: a dedicated server has no such method.
- */
+/** Limits how far the mouse turns a rider in a boat. */
 @Mixin(Entity.class)
 public abstract class MixinEntityAngles {
 

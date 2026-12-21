@@ -10,11 +10,7 @@ import net.minecraft.util.DamageSource;
 
 import com.futureold.block.ModBlocks;
 
-/**
- * 26.3's fire-resistant items (Item.Properties.fireResistant: the damage_resistant component of tag is_fire): as
- * items in the world they do not burn in fire or lava, and float up in lava (MixinEntityItem); worn, fire does not
- * wear them (entity/Armor).
- */
+/** Fire-resistant items: don't burn as items, float in lava, and fire doesn't wear them as armor. */
 public final class FireResistant {
 
     /** Items.java's fireResistant() ones the mod has. */

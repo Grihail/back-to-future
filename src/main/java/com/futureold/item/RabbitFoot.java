@@ -7,12 +7,7 @@ import net.minecraft.potion.PotionHelper;
 
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
-/**
- * 26.3's potion of leaping (PotionBrewing: awkward potion and a rabbit's foot; redstone makes it long, glowstone
- * strong, a fermented spider eye turns it to slowness), made in 1.7.10's brewing as 1.8 made it there: the foot sets
- * the potion's bits to 11 (jump boost), which glowstone can raise a level. Its durations are 1.7.10's for every potion
- * (3:00, 8:00 long, 1:30 strong), as 26.3's.
- */
+/** Potion of leaping brewed from a rabbit's foot, using 1.7.10's potion bits. */
 public final class RabbitFoot {
 
     /** The foot's change of a potion's bits (1.8's rabbitFootEffect). */

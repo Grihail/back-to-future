@@ -39,11 +39,7 @@ import com.futureold.block.BlockCampfire;
 import com.futureold.block.ModBlocks;
 import com.futureold.waterlog.Waterlog;
 
-/**
- * 26.3's WalkNodeEvaluator.getPathTypeFromState for 1.7.10's blocks and the mod's: what a block is to a path. 26.3
- * asks whether a block is pathfindable on land: not when its collision is a full block, nor for the kinds that say
- * so whatever their shape (beds, chests, slabs, stairs, panes...).
- */
+/** What a block is to a path, as 26.3's WalkNodeEvaluator.getPathTypeFromState. */
 public final class PathTypes {
 
     private PathTypes() {}

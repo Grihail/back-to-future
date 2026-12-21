@@ -10,10 +10,7 @@ import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 /** Shim of 26.3's {@code ServerLevelAccessor}: in generation, the region (WorldGenLevel). */
 public interface ServerLevelAccessor extends LevelAccessor {
 
-    /**
-     * 26.3's BlockGetter.getBlockEntity: the entity of the block at a position (made for a block that has one: a chest,
-     * a spawner, a dispenser), or null.
-     */
+    /** The block entity at a position, or null. */
     @Nullable
     BlockEntity getBlockEntity(BlockPos pos);
 
@@ -26,10 +23,7 @@ public interface ServerLevelAccessor extends LevelAccessor {
     /** What 26.3 reaches through {@code getLevel()}: the level's seed and generator. */
     Level getLevel();
 
-    /**
-     * 26.3's: a structure's mob with its passengers (generation's have none), kept in its chunk until the game makes it
-     * (platform/Entities26).
-     */
+    /** Keeps a structure's mob in its chunk until the game makes it. */
     default void addFreshEntityWithPassengers(final Entity entity) {
         this.addFreshEntity(entity);
     }

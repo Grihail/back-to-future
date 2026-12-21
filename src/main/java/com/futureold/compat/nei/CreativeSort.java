@@ -16,13 +16,7 @@ import com.futureold.item.CreativeOrder;
 import codechicken.nei.NEIClientConfig;
 import codechicken.nei.api.API;
 
-/**
- * NEI's item panel in the order of the creative tabs (item/CreativeOrder: 26.4's). NEI sorts by the mod, then by the
- * item's number, so the mod's blocks and items came after all of vanilla's, in the order they were registered, not
- * beside their kind: the discs, the planks, the eggs. Vanilla's and the mod's that no tab lists come after those, and
- * other mods' after them, by NEI's own orders. It is one more of NEI's sort orders, put first once; moved in NEI's
- * options, it stays where it was moved.
- */
+/** NEI item panel sorted in creative tab order. */
 final class CreativeSort implements Comparator<ItemStack> {
 
     private static final String NAME = "futureold.itemsort.creative";

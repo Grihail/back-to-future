@@ -4,11 +4,7 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's BreezeWindCharge, the one a breeze shoots ({@link EntityBreeze}): from its firing height, a burst of radius 3
- * (AbstractWindCharge's calculator: no damage, an even push), large gusts, the breeze's burst sound; it works on blocks
- * only when mobs may grief.
- */
+/** Wind charge shot by a breeze: radius 3 burst, affects blocks only when mobs may grief. */
 public class EntityBreezeWindCharge extends EntityAbstractWindCharge {
 
     private static final float RADIUS = 3.0F;

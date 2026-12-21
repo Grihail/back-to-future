@@ -9,16 +9,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.chunk.Chunk;
 
-/**
- * The chunk manager of a world "Default (26.3)" (its overworld: {@link WorldType26#getChunkManager}): what other mods
- * ask of the biomes before and after a chunk is made (structures by world.getWorldChunkManager().getBiomeGenAt, villages
- * by areBiomesViable, a spawn by findBiomePosition) is 26.3's land in 1.7.10's biomes ({@link VanillaBiomes}), the same
- * function as the chunks' biome arrays ({@link Terrain26#vanillaBiome}): for every column getBiomeGenAt is the chunk's
- * biome there, before the chunk is made and after. As 1.7.10's: blocks for getBiomeGenAt and loadBlockGeneratorData,
- * quarts (its GenLayer's scale) for getBiomesForGeneration, areBiomesViable and findBiomePosition.
- * <p>
- * The client has no seed: it answers from the chunks it has (their arrays are the server's), else plains.
- */
+/** Overworld chunk manager of a 26.3 world: answers with the vanilla biomes of 26.3 terrain. */
 public final class WorldChunkManager26 extends WorldChunkManager {
 
     private final World world;

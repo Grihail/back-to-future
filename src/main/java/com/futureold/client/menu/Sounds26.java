@@ -9,12 +9,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiScreenOptionsSounds;
 import net.minecraft.client.resources.I18n;
 
-/**
- * 26.4's SoundOptionsScreen (an OptionsSubScreen) over 1.7.10's music and sounds (GuiScreenOptionsSounds,
- * MixinGuiScreenOptionsSounds): the master volume 310 wide (addBig), then the other categories two in a row in
- * 1.7.10's order (26.4 has more of them and its own switches, which 1.7.10 has not). 1.7.10's own buttons go; other
- * mods' stay (OptionsSub26 takes them into the list).
- */
+/** 26.4 sound options: master volume on top, other categories two per row. */
 public final class Sounds26 extends OptionsSub26 {
 
     public Sounds26(GuiScreen screen, GuiScreen parent) {
@@ -56,10 +51,7 @@ public final class Sounds26 extends OptionsSub26 {
         }
     }
 
-    /**
-     * The slider of a sound category's volume (SoundOptionsScreen's OptionInstance of SoundSource): the volume set and
-     * the options saved as it moves, as 1.7.10's; its label 1.7.10's ("Music: 50%", "Off" at 0).
-     */
+    /** Volume slider for one sound category. */
     static final class Volume extends Slider26 {
 
         private final SoundCategory category;

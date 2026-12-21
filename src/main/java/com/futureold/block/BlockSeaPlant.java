@@ -26,13 +26,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Kelp and seagrass, as 26.3: they only live in water, a full one (a source, which the plant then
- * holds: waterlog/Waterlog), on a full top face that is not magma. Kelp: the head (the top block) and the body under it, which turn into
- * each other as 26.3's GrowingPlantBlock; the head grows up into water on random ticks (chance 0.14, until its age,
- * kept by a {@link TileAge}, reaches 25); bone meal grows it one block, shears stop it. Seagrass: shears take it;
- * bone meal makes tall seagrass (meta 0 the lower half, 8 the upper).
- */
+/** Kelp and seagrass: live only in a water source, grow on random ticks and with bone meal, shears stop them. */
 public class BlockSeaPlant extends Block implements IGrowable, IShearable, ModBlocks.HasVariants, BakedModels.Holder {
 
     static final int MAX_AGE = 25;

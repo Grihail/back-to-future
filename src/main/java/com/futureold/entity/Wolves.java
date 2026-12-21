@@ -9,23 +9,13 @@ import com.futureold.FutureOld;
 import com.futureold.advancement.Biomes26;
 import com.futureold.entity.spawn.BiomeSpawns26;
 
-/**
- * 26.3's wolf variants on 1.7.10's EntityWolf (MixinEntityWolf; drawn by client/RenderWolf26): its variant
- * (WolfVariants: the pale one and eight of their biomes) and its sound variant (WolfSoundVariants: seven sets, at
- * random), in its watcher and its save as 26.3's ("variant", "sound_variant"; a wolf saved before them is pale and
- * classic, as 26.3's DataFixer makes an old wolf). A spawning wolf takes the variant of its biome, and a pack the
- * first one's (Wolf.finalizeSpawn, WolfPackData); a bred pup one parent's or the other's, its sounds at random
- * (getBreedOffspring).
- */
+/** Wolf variants and sound variants on vanilla wolves, by biome, pack and parents. */
 public final class Wolves {
 
     /** WolfVariants in their bootstrap's order (the pale one first: the default). */
     public static final String[] VARIANTS = { "pale", "spotted", "snowy", "black", "ashen", "rusty", "woods", "chestnut",
         "striped" };
-    /**
-     * WolfVariants.bootstrap's spawn conditions, by the variant: a biome tag ("#") or a biome, at priority 1 (the pale
-     * one: the fallback, at 0).
-     */
+    /** Biome or biome tag for each variant; the pale one is the fallback. */
     private static final String[] BIOMES = { null, "#is_savanna", "grove", "old_growth_pine_taiga", "snowy_taiga",
         "#is_jungle", "forest", "old_growth_spruce_taiga", "#is_badlands" };
     /** WolfSoundVariants.SoundSet: the variants' names. */
@@ -87,11 +77,7 @@ public final class Wolves {
                 .nextInt(SOUND_VARIANTS.length));
     }
 
-    /**
-     * finalizeSpawn: the pack's variant, else the one of its biome (VariantUtils.selectVariantToSpawn: the highest
-     * priority among those whose condition holds at its block, the pale one if none), which the rest of the pack takes;
-     * its sounds at random. Returns the group's data.
-     */
+    /** Picks the pack's variant or the biome's, and random sounds; returns the group data. */
     public static IEntityLivingData finalizeSpawn(EntityWolf w, IEntityLivingData groupData) {
         if (groupData instanceof PackData) {
             setVariant(w, ((PackData) groupData).variant);
@@ -163,19 +149,13 @@ public final class Wolves {
 
     // ------------------------------------------------------------------ the sounds
 
-    /**
-     * A sound of its set (WolfSoundVariant.WolfSoundSet): the adult's of its sound variant, a pup's the baby wolf's
-     * whatever its variant.
-     */
+    /** A sound from its sound variant, or the pup's set for a baby. */
     public static String sound(EntityWolf w, String event) {
         String set = w.isChild() ? "baby_wolf" : SOUND_SETS[soundVariant(w)];
         return FutureOld.MOD_ID + ":entity." + set + "." + event;
     }
 
-    /**
-     * getAmbientSound: growling when angry; else one time in three whining (a tame wolf below half its health: 26.3's
-     * 20 of its tame 40, here 10 of 1.7.10's tame 20) or panting; else its bark.
-     */
+    /** Growls when angry, sometimes whines or pants, else barks. */
     public static String ambient(EntityWolf w) {
         if (w.isAngry()) {
             return sound(w, "growl");

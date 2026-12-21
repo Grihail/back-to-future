@@ -17,19 +17,7 @@ import com.futureold.worldgen.platform.LegacyBiome;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
-/**
- * The numbers of the mod's effects and enchantments. 1.7.10 saves both by number (blocks and items by name: FML keeps
- * those), so a number taken once is kept in config/futureold.cfg (potion_ids, enchantment_ids), whatever mods come or go:
- * the first launch takes the first free ones, in the order and from the numbers the mod always did, so the worlds of
- * older versions keep theirs.
- * <ul>
- * <li>An effect whose number another mod took moves to a free one (effects pass; at the end of loading too: 1.7.10 lets
- * a later effect overwrite an earlier one without a word).</li>
- * <li>An enchantment does not: items keep it for good, and the number would name the other mod's. The game stops and
- * says what to change, as with a biome's (LegacyBiome).</li>
- * <li>A client whose numbers are not its server's is told so and let go ({@link Events}).</li>
- * </ul>
- */
+/** The mod's effect and enchantment ids, fixed once in config/futureold.cfg so worlds keep them. */
 public final class FixedIds {
 
     private static final String POTIONS = "potion_ids";

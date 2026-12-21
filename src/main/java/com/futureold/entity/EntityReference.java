@@ -7,11 +7,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
-/**
- * 26.3's EntityReference of a living entity: its UUID, saved as 26.3's int array, and the entity once found (gone when
- * it is removed). 26.3 finds it in the level's map by UUID; 1.7.10 has none but the loaded entity list, so a lookup
- * that finds nothing is tried again only a second later, not each tick.
- */
+/** Reference to a living entity by UUID, looked up again at most once a second. */
 public final class EntityReference {
 
     private static final int RETRY_TICKS = 20;

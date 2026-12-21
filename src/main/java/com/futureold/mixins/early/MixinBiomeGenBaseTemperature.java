@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.worldgen.platform.LegacyBiome;
 
-/**
- * 26.3's biomes keep 26.3's temperature at a block (rain or snow, ice, the snow line 17 above the sea, the frozen
- * oceans' warmer patches): getFloatTemperature is final in 1.7.10 (worldgen/platform/LegacyBiome).
- */
+/** Lets 26.3's biomes use their own temperature, since getFloatTemperature is final in 1.7.10. */
 @Mixin(BiomeGenBase.class)
 public abstract class MixinBiomeGenBaseTemperature {
 

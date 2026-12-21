@@ -12,12 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.EquipSounds;
 
-/**
- * The equip sounds of 26.3 (entity/EquipSounds) where 1.7.10's server finds a slot changed to send it to the clients
- * (EntityLivingBase.onUpdate compares each slot with the copy it keeps), not in the entity's first update: what it
- * wears when it comes into the world (loaded, spawned, a player joining or respawning) is no change, as 26.3's
- * firstTick.
- */
+/** 26.3 equip sounds when the server sees a slot change, not on the entity's first update. */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBaseEquipSounds {
 

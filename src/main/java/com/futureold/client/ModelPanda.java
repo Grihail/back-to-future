@@ -7,11 +7,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityPanda;
 
-/**
- * 26.3's PandaModel and BabyPandaModel (64 by 64), with QuadrupedModel's walk: unhappy it shakes its head and paws,
- * sneezing its head goes down and back, sitting the body rises (eating it chews, scared it hides its face), on its
- * back and rolling the legs paddle.
- */
+/** Panda and baby panda model with their sneeze, sit, roll and unhappy poses. */
 public class ModelPanda extends ModelBase {
 
     private final boolean baby;

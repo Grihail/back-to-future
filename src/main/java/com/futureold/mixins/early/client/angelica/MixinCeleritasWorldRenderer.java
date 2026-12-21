@@ -15,11 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.client.RenderCulling;
 import com.gtnewhorizons.angelica.rendering.celeritas.CeleritasWorldRenderer;
 
-/**
- * Celeritas's entity culling (its visible sections about the entity's box) keeps an entity that skips the frustum
- * test (ignoreFrustumCheck: a fence's rope, a sniffer) and one RenderCulling puts in view by its other boxes (a boat
- * with its riders, a lead with its holder), as vanilla's test does with the mod.
- */
+/** Keeps entities that skip the frustum check or that RenderCulling marks as visible. */
 @Pseudo
 @Mixin(value = CeleritasWorldRenderer.class, remap = false)
 public abstract class MixinCeleritasWorldRenderer {

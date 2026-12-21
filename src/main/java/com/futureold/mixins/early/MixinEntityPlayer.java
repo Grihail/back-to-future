@@ -24,16 +24,7 @@ import com.futureold.entity.Shields;
 import com.futureold.item.ItemBundle;
 import com.futureold.item.ItemHoneyBottle;
 
-/**
- * The honey bottle sounds as 26.3's when drunk (1.7.10 plays random.drink for every drink). A bed spawn set (a bed,
- * /spawnpoint) replaces the respawn anchor's point, as 26.3 keeps one respawn point (block/RespawnAnchors). A bundle
- * being emptied stays in use when its stack is replaced by the server's copy (26.3's LivingEntity.updatingUsingItem
- * keeps using the same item; 1.7.10 stops when the stack is another object). The straw bed (block/BlockStrawBed):
- * one lies in it lower (getSleepHeight), and its sleeper's waking (LivingEntity.stopSleeping: onStopSleeping) takes it
- * away and sets no spawn point (its rule's can_set_spawn never; the anchor stays). A hit of no damage from a weapon of
- * knocks_back_players_even_with_zero_damage (a snowball, Shields.knocksBackPlayers) still hurts the player, so it
- * knocks them back (26.4's Player.hurtServer; 1.7.10 gave up on any hit of 0).
- */
+/** Player tweaks: honey bottle sounds, one respawn point, bundle use, straw bed, zero-damage knockback. */
 @Mixin(EntityPlayer.class)
 public abstract class MixinEntityPlayer {
 
@@ -58,8 +49,7 @@ public abstract class MixinEntityPlayer {
 
     @Inject(method = "onUpdate", at = @At("HEAD"))
     private void futureold$sameBundle(CallbackInfo ci) {
-        // a crossbow too: charged, the server sends its new stack, and the client let go of it, so the held key shot it
-        // and charged it again and again
+        // Also the crossbow: without this a held key shot it and charged it again and again
         if (this.itemInUse != null && (this.itemInUse.getItem() instanceof ItemBundle
             || this.itemInUse.getItem() instanceof com.futureold.item.ItemCrossbow)) {
             ItemStack held = this.inventory.getCurrentItem();

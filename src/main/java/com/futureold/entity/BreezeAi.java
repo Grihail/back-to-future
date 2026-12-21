@@ -34,13 +34,7 @@ import com.futureold.entity.ai.brain.Sensor;
 import com.futureold.entity.ai.brain.WalkTarget;
 import com.futureold.item.ItemWindCharge;
 
-/**
- * 26.3's BreezeAi and its behaviors (Shoot, LongJump, ShootWhenStuck, Slide, BreezeAi.SlideToTargetSink), BreezeUtil
- * and BreezeAttackEntitySensor, for {@link EntityBreeze}. Its activities: core (it swims when the water is over its
- * eyes, looks where it should), idle (it takes the nearest it may attack, or what hurt it, for its target; it slides
- * to its walk target; it waits or strolls), fight (with a target and no walk target: it forgets a target it has not
- * been able to attack for 100 ticks; it shoots, jumps far, shoots when stuck, slides about the target).
- */
+/** Breeze AI: activities, sensors and behaviors for shooting, long jumps and sliding. */
 public final class BreezeAi {
 
     public static final float SPEED_MULTIPLIER_WHEN_SLIDING = 0.6F;
@@ -121,10 +115,7 @@ public final class BreezeAi {
 
     // ------------------------------------------------------------------ targeting
 
-    /**
-     * Sensor.isEntityAttackable (TargetingConditions.forCombat().range(16), not testing invisibility for its current
-     * target): one it may attack (Breeze.canAttack), within 16, seen.
-     */
+    /** Whether the breeze may attack the target within 16 and sees it. */
     static boolean isEntityAttackable(EntityBreeze body, EntityLivingBase target) {
         boolean current = body.getBrain()
             .isMemoryValue(Memory.ATTACK_TARGET, target);
@@ -143,10 +134,7 @@ public final class BreezeAi {
         };
     }
 
-    /**
-     * BreezeAttackEntitySensor: the living about it (NearestLivingEntitySensor), and of them the nearest it may attack
-     * (not a creative player).
-     */
+    /** Sensor for nearby living entities and the nearest the breeze may attack. */
     static final class AttackEntitySensor extends Sensor.NearestLivingEntities<EntityBreeze> {
 
         @Override
@@ -248,11 +236,7 @@ public final class BreezeAi {
         }
     }
 
-    /**
-     * Shoot: standing, a target within 16 (else it forgets it means to shoot): it inhales (15 ticks, the shooting
-     * pose), shoots a wind charge at the target (0.7, spread by the difficulty: 5 less 4 a level), recovers 4 ticks;
-     * then 10 ticks before the next.
-     */
+    /** Inhales, shoots a wind charge at a target within 16, then waits before the next. */
     private static final class Shoot extends Behavior<EntityBreeze> {
 
         private static final int SHOOT_INITIAL_DELAY_TICKS = 15;
@@ -361,14 +345,7 @@ public final class BreezeAi {
         }
     }
 
-    /**
-     * LongJump: on the ground or in water (not deeper than its eyes, nor in lava), with a target within its follow
-     * range (else forgotten) and more than 4 away, room 4 blocks over it (air or water; not on honey), to a surface
-     * 4 to 8 behind the target (within 10 up or down; not dangerous; seen from it, or 4 above it): it inhales 10
-     * ticks (charging, looking there), then jumps at one of 40, 55, 60, 75 or 80 degrees that gets there within
-     * 0.0583 times its follow range a tick (jump boost added), without friction; landed (or in water once it left
-     * it), the land sound, 10 ticks (2 hurt) before the next jump and it means to shoot.
-     */
+    /** Inhales, then jumps without friction to a surface 4 to 8 behind the target. */
     private static final class LongJump extends Behavior<EntityBreeze> {
 
         private static final int REQUIRED_AIR_BLOCKS_ABOVE = 4;
@@ -442,10 +419,7 @@ public final class BreezeAi {
             return true;
         }
 
-        /**
-         * EntityType.isBlockDangerous: a burning block (not fire-proof: fire, lava, magma, a lit campfire, a lava
-         * cauldron), a wither rose, a sweet berry bush, a cactus, powder snow.
-         */
+        /** Whether the block is dangerous to stand on (burning, wither rose, berry bush, cactus, powder snow). */
         private static boolean isBlockDangerous(World level, EntityBreeze breeze, int x, int y, int z) {
             net.minecraft.block.Block b = level.getBlock(x, y, z);
             String id = ModBlocks.idAt(level, x, y, z);
@@ -543,10 +517,7 @@ public final class BreezeAi {
             return isJumping && (landedOnGround || landedInWater);
         }
 
-        /**
-         * snapToSurface: the block over the first collision box within 10 under the point, else within 10 over it;
-         * none if neither.
-         */
+        /** The block over the first surface within 10 below the point, else above it; null if neither. */
         private static int[] snapToSurface(EntityBreeze entity, Vec3 target) {
             MovingObjectPosition below = entity.worldObj.func_147447_a(
                 Vec3.createVectorHelper(target.xCoord, target.yCoord, target.zCoord),
@@ -650,10 +621,7 @@ public final class BreezeAi {
         }
     }
 
-    /**
-     * Slide: on the ground, out of water, standing: within 4 of the target, away from it (5 by 5) if it is seen and
-     * farther from the target; else 4 to 8 behind the target, or between 4 and 8 from it on the way to it.
-     */
+    /** Slides away from a close target, or to 4 to 8 behind it. */
     private static final class Slide extends Behavior<EntityBreeze> {
 
         Slide() {

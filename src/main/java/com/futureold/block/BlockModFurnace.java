@@ -24,11 +24,7 @@ import com.futureold.recipe.Workstations;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The smoker and the blast furnace, as 26.3's: furnaces that cook only their own recipes (food; ores, raw metal and
- * metal gear) twice as fast, burning their fuel twice as fast, in vanilla's furnace screen. Meta: facing south, west,
- * north, east | 4 lit (light 13, smoke and flames, their crackle).
- */
+/** Smoker and blast furnace: cook only their own recipes twice as fast, burning fuel twice as fast. */
 public class BlockModFurnace extends BlockContainer implements BakedModels.Holder {
 
     public static final int GUI = 2;

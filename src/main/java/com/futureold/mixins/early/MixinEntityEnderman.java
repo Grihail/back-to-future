@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.entity.EntityEndermite;
 import com.futureold.entity.Endermites;
 
-/**
- * Enderman's NearestAttackableTargetGoal of endermites (entity/Endermites) when it has no player to attack; it
- * screams at it, as 26.3's setTarget makes it creepy.
- */
+/** Endermen target endermites when they have no player and scream at them. */
 @Mixin(EntityEnderman.class)
 public abstract class MixinEntityEnderman {
 

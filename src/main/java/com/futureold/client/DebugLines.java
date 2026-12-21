@@ -6,13 +6,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The mod's lines on the F3 screen (left, after the game's): Bedrock's snowy leaves (the phase, and for the leaves
- * looked at why they are or are not frosted — client/SnowyLeaves), 26.3's fog in the open (client/WorldFog) and, in a
- * world "Default (26.3)", the vanilla biome other mods see at the player (the chunk's array: worldgen/platform/
- * VanillaBiomes) next to 26.3's. In a world kept above 26.3's y (compat/Height.shift) the game's "y:" line is 26.3's y,
- * what the player types into commands, and the y other mods see is told after it.
- */
+/** The mod's lines on the F3 screen: snowy leaves, 26.3 fog, vanilla biome and shifted y. */
 public final class DebugLines {
 
     @SubscribeEvent

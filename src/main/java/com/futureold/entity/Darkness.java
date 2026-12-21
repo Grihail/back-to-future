@@ -15,13 +15,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's darkness effect (MobEffects.DARKNESS: harmful, color 0x292721, blending in and out over 22 ticks), which
- * 1.7.10 lacks: the warden and the sculk shrieker give it. Its look is the client's (client/DarknessClient: the light
- * pulsing darker, the fog closing in to 15 blocks and darkening). Its id (FixedIds) is the first free one after levitation's;
- * its icon is 26.3's sprite, drawn by the effect itself. 1.7.10 has no effects without particles: a player in
- * darkness shows its (dark) particles.
- */
+/** The darkness effect: given by the warden and the shrieker; its look is in client/DarknessClient. */
 public final class Darkness extends Potion {
 
     private static final int COLOR = 0x292721;
@@ -47,10 +41,7 @@ public final class Darkness extends Potion {
         return DARKNESS == null ? null : e.getActivePotionEffect(DARKNESS);
     }
 
-    /**
-     * Warden.applyDarknessAround (MobEffectUtil.addEffectToPlayersAround): 13 s of darkness to the survival and
-     * adventure players within the radius that have none, or whose ends within 10 s.
-     */
+    /** Gives 13 s of darkness to survival and adventure players within the radius who don't have it. */
     @SuppressWarnings("unchecked")
     public static void applyAround(World world, double x, double y, double z, Entity source, double radius) {
         if (DARKNESS == null || world.isRemote) {

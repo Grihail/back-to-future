@@ -22,11 +22,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.grihail.modernposes.api.ModernHands;
 
-/**
- * 26.3's CriteriaTriggers: where the game fires each, with what, and how each matches its conditions (their
- * TriggerInstance.matches). A criterion's "player" condition is tested on the player first (SimpleCriterionTrigger).
- * Only a server player who is a real one has advancements.
- */
+/** Advancement triggers: where the game fires each one and how it matches its conditions. */
 public final class Triggers {
 
     private Triggers() {}
@@ -97,10 +93,7 @@ public final class Triggers {
 
     // ------------------------------------------------------------------ items
 
-    /**
-     * inventory_changed: one item predicate is tested on the stack that changed, more on the whole inventory (each by
-     * a stack of its own; the off hand's too).
-     */
+    /** inventory_changed: tests the changed stack, or the whole inventory when there are several predicates. */
     public static void inventoryChanged(EntityPlayer p, ItemStack changed) {
         fire(p, "inventory_changed", c -> {
             JsonArray items = c.getAsJsonArray("items");
@@ -239,10 +232,7 @@ public final class Triggers {
 
     // ------------------------------------------------------------------ blocks
 
-    /**
-     * placed_block, item_used_on_block, allay_drop_item_on_block (ItemUsedOnLocationTrigger): the block's
-     * conditions there, with the item.
-     */
+    /** placed_block, item_used_on_block and allay_drop_item_on_block: the block there and the item. */
     public static void itemOnBlock(EntityPlayer p, String trigger, World w, int x, int y, int z, ItemStack tool) {
         fire(p, trigger, c -> Predicates.blockCondition(obj(c, "location"), w, x, y, z, tool));
     }
@@ -388,10 +378,7 @@ public final class Triggers {
             c -> Predicates.entity(obj(c, "zombie"), zombie, p) && Predicates.entity(obj(c, "villager"), villager, p));
     }
 
-    /**
-     * killed_by_arrow: the mobs one shot of a crossbow killed (each predicate by a victim of its own), how many kinds,
-     * the weapon.
-     */
+    /** killed_by_arrow: the mobs one crossbow shot killed, their kinds and the weapon. */
     public static void killedByArrow(EntityPlayer p, Collection<Entity> victims, ItemStack weapon) {
         Set<String> kinds = new HashSet<>();
         for (Entity v : victims) {
@@ -507,10 +494,7 @@ public final class Triggers {
                     .equals(to)));
     }
 
-    /**
-     * nether_travel, fall_from_height, ride_entity_in_lava (DistanceTrigger): where it began and how far the player
-     * is from there.
-     */
+    /** Distance triggers: where it began and how far the player is now. */
     public static void distance(EntityPlayer p, String trigger, double[] start) {
         fire(
             p,

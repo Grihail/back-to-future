@@ -8,11 +8,7 @@ import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.world.level.block.Mirror;
 import com.futureold.worldgen.world.level.block.Rotation;
 
-/**
- * Shim of 26.3's {@code Entity} in generation: a mob of a structure template, its saved tag (26.3's format) and what
- * placing it changes (position, rotation). A proto chunk keeps it as its tag ({@link #save}); the game makes its mob
- * when the chunk is in the world (platform/Entities26). Members are 26.3's.
- */
+/** Generation shim of a structure mob, kept as its tag until the chunk is in the world. */
 public class Entity {
 
     private final EntityType<?> type;

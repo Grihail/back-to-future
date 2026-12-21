@@ -8,10 +8,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntitySniffer;
 
-/**
- * 26.3's SnifferSoundInstance: the digging sound (entity.sniffer.digging, once, fading linearly) at the sniffer, while
- * it digs or searches (canPlayDiggingSound), at 1 and pitch 1.
- */
+/** Sniffer digging sound that plays while it digs or searches. */
 public final class SnifferSound extends MovingSound {
 
     private final EntitySniffer sniffer;

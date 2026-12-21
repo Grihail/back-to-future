@@ -24,13 +24,7 @@ import com.futureold.block.WaterLook;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Under water as in 26.3: the fog of the biome's water (its color, from 8 blocks behind to 96 ahead, a quarter of
- * that at first: the eyes get used to the water over 30 seconds, LocalPlayer.getWaterVision, and the color brightens
- * with them), the faint moving overlay
- * (26.3's texture, a fifth as strong as 1.7.10's), and the sounds: going in and out, the muffled loop with its sounds
- * now and then, and 26.3's water ambience. Swimming and splashing sound as 26.3's (WaterSounds, on both sides).
- */
+/** Under water as in 26.3: biome water fog the eyes adjust to, a faint overlay and ambient sounds. */
 public final class WaterView {
 
     private static final ResourceLocation OVERLAY = new ResourceLocation(
@@ -197,8 +191,7 @@ public final class WaterView {
         } else {
             this.fog = want;
         }
-        // 26.3's FogRenderer: as the eyes get used to the water, the color brightens to its fullest (the brightest of
-        // red, green, blue at 1): the dark 050533 becomes a bright blue
+        // The fog brightens as the eyes adjust to the water
         float u = vision();
         float r = this.fog[0];
         float g = this.fog[1];

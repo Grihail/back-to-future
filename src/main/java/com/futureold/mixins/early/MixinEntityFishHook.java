@@ -10,11 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.PotionEffects26;
 
-/**
- * FishingHook's loot: its luck is Luck of the Sea's and the angler's (Player.getLuck: luck and bad luck,
- * entity/PotionEffects26). 1.7.10 weighs junk and treasure by Luck of the Sea alone (Forge's FishingHooks): the
- * angler's luck counts as more levels of it (less under bad luck).
- */
+/** Fishing loot counts the angler's luck as extra Luck of the Sea levels. */
 @Mixin(EntityFishHook.class)
 public abstract class MixinEntityFishHook {
 

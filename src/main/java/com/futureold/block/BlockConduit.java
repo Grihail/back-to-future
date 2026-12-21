@@ -40,13 +40,7 @@ import com.google.gson.Gson;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's conduit (ConduitBlock, ConduitBlockEntity): a 6-pixel cube that holds water (waterlog/Waterlog). Its
- * {@link Tile} looks every 2 seconds at the water about it and its frame of prismarine and sea lanterns; active, it
- * gives conduit power ({@link ConduitPower}) to players in water or rain about it, and with the whole frame (42
- * blocks) it hunts the monsters in water near it. Drawn by the client's block entity renderer
- * (client/ConduitRender), its block's sprite only giving the particles.
- */
+/** The conduit: powers players in water around it and hunts monsters with a full frame. */
 public class BlockConduit extends Block implements ITileEntityProvider {
 
     /** Block.cube(6.0): 6 pixels across, in the middle of the block. */
@@ -395,10 +389,7 @@ public class BlockConduit extends Block implements ITileEntityProvider {
             return (this.activeRotation + partial) * -0.0375F;
         }
 
-        /**
-         * The wind and the cage reach out to the block's faces and a little above it: drawn while any of it is in
-         * view.
-         */
+        /** Render box reaches past the block so the wind and cage stay drawn. */
         @Override
         @SideOnly(Side.CLIENT)
         public AxisAlignedBB getRenderBoundingBox() {

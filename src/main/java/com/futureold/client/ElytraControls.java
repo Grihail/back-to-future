@@ -12,13 +12,7 @@ import net.minecraft.client.resources.I18n;
 import com.futureold.FutureOld;
 import com.futureold.ModConfig;
 
-/**
- * The elytra controls (ModConfig.elytraFreeFlight: vanilla, as 26.3's, or realistic, client/FreeFlight) as a game
- * option: a line "elytraControls:vanilla|realistic" of options.txt, which 1.7.10 skips when it reads the file and
- * which is written back after it saves it (MixinGameSettingsChunkFade); set in the controls (client/menu/Controls26,
- * and 1.7.10's GuiControls: MixinGuiControls). The mod's config had it before (elytraControls in client): its value
- * moves here once.
- */
+/** Elytra controls option (vanilla or realistic), stored as a line in options.txt. */
 public final class ElytraControls {
 
     public static final String KEY = "elytraControls";

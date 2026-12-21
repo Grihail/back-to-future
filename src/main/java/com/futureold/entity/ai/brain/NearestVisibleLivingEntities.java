@@ -9,10 +9,7 @@ import java.util.function.Predicate;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
 
-/**
- * 26.3's NearestVisibleLivingEntities: the living entities about the mob, nearest first, of which those it can target
- * (Sensor.isEntityTargetable, worked out once each) are the visible ones.
- */
+/** Living entities around the mob, nearest first; the visible ones are those it can target. */
 public final class NearestVisibleLivingEntities {
 
     private final List<EntityLivingBase> nearbyEntities;

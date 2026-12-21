@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.BeeNests;
 
-/**
- * A vanilla oak or birch sapling near flowers grows 26.3's tree with bees: before it grows the flowers are looked for
- * (TreeGrower.hasFlowers), after it a nest may go on the tree (BeeNests).
- */
+/** Vanilla oak and birch saplings near flowers may grow a bee nest. */
 @Mixin(BlockSapling.class)
 public abstract class MixinBlockSapling {
 

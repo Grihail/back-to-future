@@ -17,32 +17,11 @@ import net.minecraft.world.WorldServer;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's portals for vehicles (Entity.teleportCrossDimension): a vehicle uses a portal with its passengers on it
- * (canUsePortal: not being a passenger is enough; 1.7.10's nether and end portals let in only what neither rides nor
- * is ridden, MixinBlockPortal and MixinBlockEndPortal), its passengers going with it to the other dimension and
- * getting on it again there, in their order (startRiding of the new one). A vehicle with a player that has not seen
- * the credits does not leave the End (canTeleport; 1.7.10 does not remember the credits, so with a player on it
- * never). Not 26.3's (its vehicle's portal wait is 0): with a player first on it, a vehicle waits the player's time
- * in a nether portal (80 ticks, none in creative), the player seeing the portal (MixinEntityPortal,
- * client/RiddenPortalEffect).
- * <p>
- * 1.7.10's ways: the passengers travel at the server tick's end (not in the world's entity loop, which a player's
- * transfer would break), as 1.7.10 sends them (a player transferred to the other dimension, a mob made
- * anew there by Entity.travelToDimension, its own passengers carried the same way), each next to the portal the
- * vehicle came out of, and set by the vehicle. A player gets on again once its client knows the vehicle (it is
- * tracked for it: 1.7.10's client drops a ride on an entity it has not seen), at most 5 s later; the others with
- * it, in their order. Each gets the portal cooldown, as the vehicle has, so that it is not taken back meanwhile. A
- * vehicle's cooldown is its first passenger's when that is a player (getDimensionChangingDelay: 10 ticks, not 300;
- * MixinEntityPortal), so it goes back through at once, as 26.3's, after 10 ticks out of the portal.
- */
+/** Vehicles go through portals with their passengers, who get back on in the other dimension. */
 public class PortalPassengers {
 
     private static final int MAX_WAIT_TICKS = 100;
-    /**
-     * Entities in Entity.travelToDimension now: transferEntityToWorld puts the old one in the new world, alive, before
-     * its copy (the same UUID) comes in, which is no duplicate (DuplicateGuard).
-     */
+    /** Entities being moved by travelToDimension right now, so their copies aren't taken as duplicates. */
     private static final Set<Entity> TRAVELLING = Collections.newSetFromMap(new IdentityHashMap<>());
 
     public static void startTravel(Entity e) {
@@ -98,10 +77,7 @@ public class PortalPassengers {
             : new ArrayList<>();
     }
 
-    /**
-     * Whether the entity may go to the dimension (Entity.canTeleport): a seat never (its vehicle goes), out of the End
-     * not with a player on it.
-     */
+    /** Whether the entity may go to that dimension: seats never, out of the End not with a player on it. */
     public static boolean canTravel(Entity entity, int dimension) {
         if (entity instanceof EntityBoatSeat) {
             return false;
@@ -125,10 +101,7 @@ public class PortalPassengers {
         return out;
     }
 
-    /**
-     * After the vehicle went: each passenger to the same dimension (with the portal cooldown), set by the new vehicle,
-     * to get on it again.
-     */
+    /** Sends each passenger to the vehicle's dimension to get back on. */
     public static void carry(Entity vehicle, List<Entity> passengers, int dimension) {
         Entity newVehicle = replacement(vehicle);
         if (newVehicle == null) {
@@ -149,11 +122,7 @@ public class PortalPassengers {
         }
     }
 
-    /**
-     * The passengers go at the server tick's end, out of the worlds' entity loops: a player's transfer takes it out of
-     * its world's entity list at once (removePlayerEntityDangerously), which the loop of the vehicle's world, at the
-     * vehicle now, does not expect (1.7.10's players change dimension in their own update, the network's).
-     */
+    /** Moves a passenger at the end of the server tick, outside the entity loops. */
     private static void transfer(Transfer t) {
         Entity newVehicle = t.vehicle;
         List<Entity> moved = new ArrayList<>(t.passengers.size());
@@ -195,10 +164,7 @@ public class PortalPassengers {
         }
     }
 
-    /**
-     * The entity Entity.travelToDimension made of this one in its new dimension (the same UUID: copyDataFrom), the
-     * latest one there.
-     */
+    /** The new entity travelToDimension made from this one. */
     private static Entity replacement(Entity old) {
         if (!old.isDead) {
             return null;

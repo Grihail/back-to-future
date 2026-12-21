@@ -17,20 +17,7 @@ import paulscode.sound.Channel;
 import paulscode.sound.Library;
 import paulscode.sound.Source;
 
-/**
- * With every channel busy, a new sound is not played (as 26.3's channel pool does) instead of taking the channel of a
- * sound still playing. Under Java Sound (Sound Switcher puts it first) taking a channel closes its clip, and a clip
- * closed while it drains its last buffer stalls the sound thread, and with it the game, for two seconds: the JDK's
- * DirectClip.implClose waits for the clip's thread under the mixer's lock, which that thread needs to stop itself.
- * <p>
- * The pool is 26.3's, not paulscode's 28: 26.3 asks OpenAL for its sources (255) and keeps 8 for streaming, so some
- * 247 sounds play at once. With 28, the ambient sounds of a trial chamber's dozens of spawners took every channel, and
- * the player's own (fireworks, elytra wind, blocks) did not play. Under Java Sound every channel that played keeps an
- * open clip, and each open clip a thread of its own, so there 128. A backend that cannot make more stops the pool
- * early (Library.init: a null channel).
- * <p>
- * A sound left without a channel is logged (at most every 5 s) with what holds the channels.
- */
+/** Doesn't steal busy sound channels and raises the channel pool to 247 (128 under Java Sound). */
 @Mixin(value = Library.class, remap = false)
 public abstract class MixinSoundLibrary {
 

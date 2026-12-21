@@ -6,11 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/**
- * 1.7.10's cave sound, which the server plays at a dark spot near a player now and then: not played, 26.3's mood is
- * the client's (BiomeAmbientSoundsHandler, client/AmbientSounds26). Its countdown still runs. Not required: a mod that
- * rewrites the method keeps 1.7.10's sound.
- */
+/** Mutes the server's 1.7.10 cave sound; the client plays 26.3's mood instead. */
 @Mixin(World.class)
 public abstract class MixinWorldMoodSound {
 

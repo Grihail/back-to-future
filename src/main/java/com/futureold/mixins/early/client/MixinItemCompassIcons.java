@@ -14,12 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.client.CompassNeedles;
 import com.futureold.item.Compasses;
 
-/**
- * The lodestone compass (1.7.10's compass, a plain Item, with a tracker: item/Compasses) on the client: its needle
- * points to its lodestone (client/CompassNeedles) instead of 1.7.10's animated sprite, which points to the spawn, and
- * it glints (CompassItem.isFoil). In a slot or a frame — getIconIndex; in a player's hand — Forge's getIcon with the
- * player.
- */
+/** Lodestone compass on the client: its needle points to its lodestone and it glints. */
 @Mixin(Item.class)
 public abstract class MixinItemCompassIcons {
 

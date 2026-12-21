@@ -27,12 +27,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.ArmorStandPoses;
 import com.futureold.entity.EntityArmorStand;
 
-/**
- * The armor stand as Bedrock Edition's (its geometry.armor_stand: Java's ArmorStandModel with arms, the head on the
- * body), in its pose (entity/ArmorStandPoses): the body's rotation turns all but the base plate, about the body's top,
- * as the parts are the body's children there. The armor on it as on a player, in the same pose; the held item in its
- * right hand and a block or skull on its head as RenderBiped draws them; the shake when hit.
- */
+/** Armor stand drawn as in Bedrock, in its pose, with armor and held items. */
 final class RenderArmorStand extends RendererLivingEntity {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(
@@ -263,11 +258,7 @@ final class RenderArmorStand extends RendererLivingEntity {
     /** spear_in_hand.json's thirdperson_righthand (as RenderModMonster's). */
     private static final float[] SPEAR_THIRD_RIGHT = { 5, 270, -40, 0, 2, 2, 1.7F, 1.7F, 0.85F };
 
-    /**
-     * An item in a hand, as Modern Poses draws a player's (HandRender.atArm): an item with a held model (the shield,
-     * the trident, ...) by 26.3's ItemInHandLayer for its hand; the rest as RenderBiped.renderEquippedItems, the left
-     * hand's mirrored.
-     */
+    /** Draws an item in the stand's hand, as Modern Poses draws a player's. */
     private void renderInHand(EntityLivingBase e, ItemStack held, int pose, boolean left, float partial) {
         if (held == null || held.getItem() == null) {
             return;

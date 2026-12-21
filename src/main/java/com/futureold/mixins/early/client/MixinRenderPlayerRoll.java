@@ -8,10 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * A free-flying glider's body rolled about its axis (client/FlightRolls). After Modern Poses' own TAIL injection, which
- * lays the body along the look: a higher priority is applied later, its call nearer the return.
- */
+/** Rolls a free-flying glider's body; runs after Modern Poses' pose. */
 @Mixin(value = RenderPlayer.class, priority = 1500)
 public abstract class MixinRenderPlayerRoll {
 

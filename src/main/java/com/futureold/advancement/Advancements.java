@@ -16,11 +16,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-/**
- * 26.3's advancements (ServerAdvancementManager and its AdvancementTree), the same on both sides: read from
- * advancements.json (tools/blocks/advancements.py), the tree built and laid out once (TreeNodePosition). The client
- * draws the advancements the server tells it are visible at these places (26.3's server sends them).
- */
+/** 26.3's advancement tree, loaded from advancements.json and laid out once, same on both sides. */
 public final class Advancements {
 
     private static Map<String, Advancement> byId;

@@ -8,13 +8,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
-/**
- * 26.3's ominous banner (Raid.getOminousBannerInstance): a white banner of eight layers (getBannerComponentPatch) with
- * its own name (item_name block.minecraft.ominous_banner), uncommon, its layers left out of the tooltip
- * (tooltip_display). 1.7.10's stacks have no components: those three are one mark, "Ominous", next to the layers; a
- * placed banner keeps it in its tile and gives it back when broken (the banner loot table copies item_name,
- * tooltip_display and rarity). Patrol captains wear it (entity/EntityModRaider).
- */
+/** Ominous banner: a white banner with eight layers, its own name and hidden layers, marked "Ominous". */
 public final class OminousBanner {
 
     /** The mark of the ominous banner's item_name, tooltip_display and rarity. */
@@ -63,10 +57,7 @@ public final class OminousBanner {
                 .getBoolean(TAG);
     }
 
-    /**
-     * ItemStack.matches with the ominous banner: one white banner, its tag the very one of getOminousBannerInstance
-     * (a renamed one or another's layers do not match).
-     */
+    /** True if the stack is exactly the ominous banner. */
     public static boolean matches(ItemStack s) {
         if (s == null || s.stackSize != 1 || s.getItem() != white() || !s.hasTagCompound()) {
             return false;

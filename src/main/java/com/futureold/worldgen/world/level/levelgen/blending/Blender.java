@@ -4,10 +4,7 @@ import com.futureold.worldgen.util.context.ContextKey;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensitySampler;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityVolume;
 
-/**
- * Shim of 26.3's {@code Blender}, which blends new terrain into chunks of worlds made before 1.18. The mod's world
- * has no such chunks, so it is always 26.3's empty blender.
- */
+/** Shim of 26.3's {@code Blender}: always empty, there are no pre-1.18 chunks. */
 public final class Blender {
 
     public static final ContextKey<Blender> CONTEXT_KEY = ContextKey.vanilla("blender");

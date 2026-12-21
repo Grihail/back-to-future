@@ -22,20 +22,7 @@ import net.minecraftforge.event.world.NoteBlockEvent;
 import com.futureold.FutureOld;
 import com.futureold.content.Refs;
 
-/**
- * 26.3's note block (NoteBlock, NoteBlockInstrument) on 1.7.10's (MixinBlockNote, MixinTileEntityNote): the instrument
- * is the one of the block under it (every block's own - note_blocks.json, from 26.3's block properties; a block of
- * another mod, 1.7.10's by its material), but a mob head over it gives its own (it imitates its mob), and plays even
- * though not air is over it. A tunable instrument (any but the heads) plays at its note's pitch (2^((note-12)/12)) with
- * its note particle; a head at 1, without. A player head (custom_head) plays its note_block_sound, which 1.7.10's
- * heads have none of: it is silent. Volume 3, records. Heads in the hand (noteblock_top_instruments) clicked on its
- * top are put there, not tuning it. Each note heard is NOTE_BLOCK_PLAY (sculk, wardens, allays).
- * <p>
- * 1.7.10's ways: the instrument is worked out when it plays (26.3 keeps it in the block's state, updated when the
- * block over or under it changes: the same). It goes to the clients as the block event's id (26.3's instrument's
- * ordinal); Forge's NoteBlockEvent.Play is still posted for other mods, with 1.7.10's instrument (26.3's first five
- * are 1.7.10's five, the rest the harp), and may cancel the note or change it.
- */
+/** 26.3's note block: instrument from the block below or a mob head above, plus vibrations. */
 public final class NoteBlocks {
 
     /** NoteBlockInstrument.Type. */
@@ -140,11 +127,7 @@ public final class NoteBlocks {
         return a;
     }
 
-    /**
-     * BlockState.instrument of a block in the world: 1.7.10's skulls by their kind (skeleton, wither skeleton, zombie,
-     * player, creeper), the table's, else 1.7.10's material (stone the bass drum, sand the snare, glass the hat, wood
-     * the bass, the rest the harp).
-     */
+    /** Instrument of the block at this position: skull kind, then the table, then 1.7.10's material. */
     static int instrument(IBlockAccess world, int x, int y, int z) {
         Block block = world.getBlock(x, y, z);
         if (block == Blocks.skull) {
@@ -195,10 +178,7 @@ public final class NoteBlocks {
 
     // ------------------------------------------------------------------ playing
 
-    /**
-     * playNote (TileEntityNote.triggerNote: a punch, a click or a signal): with a head over it or air there, its block
-     * event (instrument, note), and NOTE_BLOCK_PLAY.
-     */
+    /** Plays the note if a head is on top or the space above is air, and emits a vibration. */
     public static void playNote(World world, int x, int y, int z, TileEntityNote tile) {
         int instrument = instrumentOf(world, x, y, z);
         if (worksAboveNoteBlock(instrument) || world.getBlock(x, y + 1, z)
@@ -209,10 +189,7 @@ public final class NoteBlocks {
         }
     }
 
-    /**
-     * triggerEvent (BlockNote.onBlockEventReceived): Forge's event first (1.7.10's instrument), then the sound - a
-     * tunable one at the note's pitch with its particle; a player head has no sound of its own here.
-     */
+    /** Fires Forge's event first, then plays the sound (at the note's pitch for tunable instruments). */
     public static boolean triggerEvent(World world, int x, int y, int z, int instrument, int note) {
         if (instrument < 0 || instrument >= NAMES.length) {
             return false;

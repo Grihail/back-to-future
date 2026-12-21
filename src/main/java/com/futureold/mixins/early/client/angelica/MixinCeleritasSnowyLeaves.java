@@ -10,11 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.client.SnowyLeaves;
 import com.gtnewhorizons.angelica.rendering.celeritas.BiomeVertexBlender;
 
-/**
- * Bedrock's snowy leaves under Angelica (client/SnowyLeaves): its blended foliage replaces the leaves' tint vertex by
- * vertex (the leaves' colorMultiplier then gives white), so each vertex's biome color is blended toward Bedrock's white
- * by the frost of the block being drawn (MixinRenderBlocksSnowyLeaves keeps it), for its frosted sprite if it has one.
- */
+/** Snowy leaves under Angelica: blends each vertex's foliage color toward white by the frost. */
 @Pseudo
 @Mixin(value = BiomeVertexBlender.class, remap = false)
 public abstract class MixinCeleritasSnowyLeaves {

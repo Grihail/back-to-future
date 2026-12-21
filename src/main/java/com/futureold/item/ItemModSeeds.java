@@ -11,12 +11,7 @@ import net.minecraft.world.World;
 
 import com.futureold.block.ModBlocks;
 
-/**
- * 26.3's seeds of a crop (an ItemNameBlockItem of it: the torchflower seeds, the pitcher pod): used on a block, it puts
- * the crop where BlockItem.place does (the block used on if replaceable, else beside the face used) when the crop may
- * stand there (canSurvive: farmland, light) and no entity is in its way, with its place sound. Chickens are tempted,
- * bred and grown with both (chicken_food: entity/Chickens).
- */
+/** Crop seeds that plant their crop where it can grow. */
 public class ItemModSeeds extends ItemSeeds {
 
     private final String crop;

@@ -7,12 +7,7 @@ import com.futureold.worldgen.world.entity.Entity;
 import com.futureold.worldgen.world.entity.EntityType;
 import com.futureold.worldgen.world.level.ServerLevelAccessor;
 
-/**
- * Shim of 26.3's {@code EndCrystal} in generation: the crystal on an End spike (EndSpikeFeature), its place, beam target
- * and invulnerability. The proto chunk keeps its saved tag ("beam_target", "ShowBottom", "Invulnerable", as 26.3's and
- * the mod's crystal read them: mixins/early/MixinEntityEnderCrystal); the game makes 1.7.10's crystal of it
- * (platform/Entities26). Members are 26.3's.
- */
+/** Shim of 26.3's EndCrystal in generation, saved so the game makes a 1.7.10 crystal from it. */
 public class EndCrystal extends Entity {
 
     private @Nullable BlockPos beamTarget;

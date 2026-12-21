@@ -15,11 +15,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityFox;
 
-/**
- * 26.3's FoxRenderer: the adult or the baby model (shadow 0.4, halved for a baby), the texture of its variant, asleep
- * or not, of its age; pouncing or face down it is turned by its pitch. FoxHeldItemLayer: the item in its mouth, at the
- * head (three quarters for a baby), turned with it, drawn as 1.7.10's dropped item (26.3 draws its ground display).
- */
+/** Fox renderer: variant texture, sleep and pounce poses, and the item in its mouth. */
 public class RenderFox extends RenderLiving {
 
     /** [variant][asleep][baby]. */

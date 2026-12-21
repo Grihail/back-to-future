@@ -17,10 +17,7 @@ import com.futureold.block.ModBlocks;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The bucket of powder snow: sets the snow and gives the bucket back. An empty bucket takes powder snow up (its
- * {@link FillBucketEvent} is handled here), as powder snow drops nothing when broken.
- */
+/** Powder snow bucket: places the snow; an empty bucket picks powder snow up. */
 public class ItemPowderSnowBucket extends Item {
 
     public ItemPowderSnowBucket() {

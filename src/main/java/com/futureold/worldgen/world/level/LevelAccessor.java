@@ -7,10 +7,7 @@ import com.futureold.worldgen.world.level.block.Block;
 import com.futureold.worldgen.world.level.block.Blocks;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
-/**
- * Shim of 26.3's {@code LevelAccessor}: ticks are scheduled for the game to run when the chunk is loaded; sounds,
- * particles and level events are not generation's.
- */
+/** Shim of 26.3's LevelAccessor: scheduled ticks run when the chunk loads; no sounds or particles. */
 public interface LevelAccessor extends CommonLevelAccessor, ScheduledTickAccess {
 
     RandomSource getRandom();

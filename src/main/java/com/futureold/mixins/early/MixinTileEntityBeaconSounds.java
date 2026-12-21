@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's beacon sounds (BeaconBlockEntity): its hum every 80 ticks while it shines, on and off when its beam comes or
- * goes (1.7.10's field_146015_k: a base and the sky), off when it is removed, and the power chosen in its window.
- */
+/** Beacon sounds: ambient hum while active, activate and deactivate, and power select. */
 @Mixin(TileEntityBeacon.class)
 public abstract class MixinTileEntityBeaconSounds extends TileEntity {
 

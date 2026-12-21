@@ -7,11 +7,7 @@ import net.minecraft.item.ItemStack;
 import com.futureold.FixedIds;
 import com.futureold.FutureOld;
 
-/**
- * 26.3's Lunge (enchantment/lunge.json): spears only, levels 1 to 3, weight 5, costs 5 + 8 per level above the first
- * up to 25 + 8 per level. What it does after a jab is entity/Spears.lunge. Its id (FixedIds) is the first free one from
- * {@link #ID} (1.7.10's enchantments are numbered).
- */
+/** Lunge enchantment for spears, levels 1-3; the effect itself is in Spears.lunge. */
 public class EnchantmentLunge extends Enchantment {
 
     public static Enchantment LUNGE;

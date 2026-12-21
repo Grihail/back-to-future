@@ -26,11 +26,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Pale hanging moss, as 26.3's HangingMossBlock: hangs under the face of a block (or leaves, or more of it), its
- * lowest block the tip (meta 1, kept up to date), drawn as a cross; no collision, replaceable. Bone meal adds a block
- * under the tip. Taken with shears or silk touch only. Under pale oak it rustles now and then.
- */
+/** Pale hanging moss: hangs under a block, the lowest one is the tip, grows down with bone meal. */
 public class BlockHangingMoss extends Block implements IGrowable, IShearable {
 
     static final int TIP = 1;

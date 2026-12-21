@@ -9,17 +9,7 @@ import com.futureold.FutureOld;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.4's freezing effect (FreezingMobEffect, PotionEffects26.FREEZING): its frost is powder snow's
- * (block/BlockPowderSnow: a tick more each tick, 1.5 a hurt fully frozen, leather armor and burning keep it out, the
- * shiver); immune_to_freezing (the undead, the snow golem, the polar bear) cannot have it (LivingEntity.canBeAffected:
- * MixinEntityLivingBase); its particle is 26.4's freezing, one of the mob's effects' particles (LivingEntity
- * .tickEffects: one in 4, 15 invisible, 5 times fewer ambient), and none of 1.7.10's swirls of its color
- * (MixinEntityLivingBase: the effects' color without it).
- * <p>
- * Not 26.3: touching fire (fire, soul fire, lava: World.func_147470_e, as 1.7.10's catching fire; a lit campfire:
- * BlockCampfire) takes the effect off at once; in 26.4 fire only keeps it from freezing.
- */
+/** 26.4 freezing effect: freezes like powder snow; touching fire removes it. */
 public final class Freezing {
 
     private Freezing() {}
@@ -29,10 +19,7 @@ public final class Freezing {
         return PotionEffects26.FREEZING != null && e.isPotionActive(PotionEffects26.FREEZING);
     }
 
-    /**
-     * immune_to_freezing (entity_tags.json, by 1.7.10's names): the zombie and skeleton horses of #undead share the
-     * horse's name, so they go by their kind.
-     */
+    /** True if the entity is immune to freezing. */
     public static boolean immune(EntityLivingBase e) {
         return EntityTags.is(e, "immune_to_freezing") || e instanceof EntityHorse && ((EntityHorse) e).getHorseType() >= 3;
     }

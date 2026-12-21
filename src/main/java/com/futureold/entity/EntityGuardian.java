@@ -35,31 +35,7 @@ import com.futureold.entity.ai.WaterBoundPathNavigation;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Guardian: a monster of the water (0.85 by 0.85, eyes at the middle), health 30, speed 0.5, attack 6, 10
- * experience; it swims about in bursts (GuardianMoveControl), likes water and light (getWalkTargetValue), and keeps
- * near its home if it has one. Players, squid and axolotls more than 3 away that it sees (one look in 5 ticks) it
- * fires its beam at: it stops, stares, and 4 s after the beam lights (attackTime from -10 to 80) hurts the target 1
- * by magic (3 on hard; 2 more for an elder), and then 6 by its attack; out of sight, the target is dropped. A
- * guardian that is not swimming hurts what hits it from close by 2 (thorns: not for magic, thorns nor explosions).
- * Out of water it hops about at random, never drowning (can_breathe_under_water). Its spikes come out while it
- * stays still and go in while it swims; its tail beats, its eye follows the viewer or its target, bubbles trail it
- * and its beam (client).
- * <p>
- * Water is 26.3's water (FluidTags.WATER): a waterlogged block too.
- * <p>
- * Drops (loot_table/entities/guardian): 0 to 2 prismarine shards, one of a cod (2), prismarine crystals (2) or
- * nothing (1), each with looting; killed by a player, 2.5% (looting 3.5% and 1% a level more) a fish of the fishing
- * table (cod 60, salmon 25, tropical fish 2, pufferfish 13). The cod is cooked if it burns or its killer's weapon
- * has fire aspect (smelts_loot).
- * <p>
- * 1.7.10's ways: there are no ocean monuments (26.3 spawns guardians only in their box, monsters 2 to 4 in water), so
- * it comes only from its egg and spawners; its spawn rule takes water at its place as 26.3's for natural spawns (a
- * spawner's is not told apart). Impaling (aquatic, sensitive_to_impaling) has no trident here. The beam's sound
- * stops with the beam: 26.3 lets every beam's silent loop play on until the guardian is gone, which 1.7.10's few
- * channels would run out of. The flop sound on landing is played by the change of its height, as the client does
- * not move mobs here. 1.7.10 has no silent mobs (isSilent), so it is never quiet.
- */
+/** Guardian: swims in water, fires its beam at players, squid and axolotls, thorns when not swimming. */
 public class EntityGuardian extends EntityMob implements AiMob, Preview {
 
     protected static final int ATTACK_TIME = 80;
@@ -257,14 +233,7 @@ public class EntityGuardian extends EntityMob implements AiMob, Preview {
     /** Mob.customServerAiStep (the elder curses players about). */
     protected void customServerAiStep() {}
 
-    /**
-     * aiStep. On the client: the tail beats (fast out of water, the flop sound as it rises from the ground; quicker
-     * when swimming), the spikes go in when it swims and out when it stays (at random out of water), bubbles behind it
-     * while it swims in water, and while it has a beam's target the beam's time counts up to the attack's, it looks
-     * at the target and bubbles run along the beam. In water its air is full; on the ground it hops at random (both
-     * sides in 26.3; the server's here, as the client does not move mobs). With a beam's target its body takes its
-     * head's turn.
-     */
+    /** Tail, spikes, bubbles and beam on the client; full air in water, hops on land. */
     @Override
     public void onLivingUpdate() {
         if (isEntityAlive()) {
@@ -419,10 +388,7 @@ public class EntityGuardian extends EntityMob implements AiMob, Preview {
         }
     }
 
-    /**
-     * travel: only the server moves it; in water travelInWater (its input at 0.1, slowed to 0.9, sinking 0.005 while
-     * it is not swimming and has no target), else 1.7.10's (in the air, in lava).
-     */
+    /** Only the server moves it; in water it swims slowly and sinks while idle. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -476,11 +442,7 @@ public class EntityGuardian extends EntityMob implements AiMob, Preview {
         this.motionZ += z * cos + x * sin;
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: in water by 26.3's test ({@link Goals#touchesWater}), pushed by its
-     * current, with the splash of getting in. 1.7.10 takes 0.4 off the top and bottom of the box first, which leaves a
-     * guardian's 0.85 a sliver: half out at the surface it would not know it was in water.
-     */
+    /** In water by 26.3's test, since 1.7.10's misses a guardian half out at the surface. */
     @Override
     public boolean handleWaterMovement() {
         if (!Goals.touchesWater(this)) {
@@ -526,10 +488,7 @@ public class EntityGuardian extends EntityMob implements AiMob, Preview {
 
     // ------------------------------------------------------------------ hurt
 
-    /**
-     * hurtServer: not swimming, what hit it from close by (a living direct attacker) is hurt 2 by its thorns, unless
-     * the hit was magic, thorns or an explosion (avoids_guardian_thorns); a hit sends it strolling.
-     */
+    /** When not swimming, hurts close attackers by 2 unless the hit was magic, thorns or an explosion. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (!this.worldObj.isRemote) {
@@ -558,10 +517,7 @@ public class EntityGuardian extends EntityMob implements AiMob, Preview {
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * checkGuardianSpawnRules and checkSpawnObstruction: not in peaceful, in water over water, out of the sky's
-     * sight under water (or 1 in 20 where it is seen), with no entity in the way.
-     */
+    /** Spawns in water, not in peaceful, mostly out of the sky's sight. */
     @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(this.posX);
@@ -711,11 +667,7 @@ public class EntityGuardian extends EntityMob implements AiMob, Preview {
 
     // ------------------------------------------------------------------ AI
 
-    /**
-     * GuardianAttackGoal: while it has a living target (and, but for an elder, more than 3 away), it stops and stares;
-     * the beam lights 10 ticks in, and at the attack's duration the target is hurt and let go; out of sight, let go
-     * at once. Its end clears the beam and the target and sends it strolling.
-     */
+    /** Beam attack: stops, stares and hurts the target at the end of the charge. */
     private final class GuardianAttackGoal extends Goal {
 
         private int attackTime;
@@ -794,11 +746,7 @@ public class EntityGuardian extends EntityMob implements AiMob, Preview {
         }
     }
 
-    /**
-     * GuardianMoveControl: toward its wanted place it turns (90 a tick, the body too), eases its speed to the wanted
-     * (an eighth a tick), wobbles side to side and up and down, rises or sinks toward it, and eases its look ahead
-     * of it; it says it is swimming. Without a path it stops and says so.
-     */
+    /** Swim movement: turns and eases toward its target place with a wobble. */
     private final class GuardianMoveControl extends MoveControl {
 
         GuardianMoveControl() {

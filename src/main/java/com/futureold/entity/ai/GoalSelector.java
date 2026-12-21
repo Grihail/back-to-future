@@ -3,10 +3,7 @@ package com.futureold.entity.ai;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/**
- * 26.3's GoalSelector: each full tick stops the goals that may not go on, then starts, in the order they were added,
- * those that may run and whose controls are free or held by a goal of a lower priority (a higher number), which stops.
- */
+/** 26.3's GoalSelector: stops goals that can't continue, then starts those whose controls are free. */
 public class GoalSelector {
 
     private static final int FLAG_COUNT = 4;

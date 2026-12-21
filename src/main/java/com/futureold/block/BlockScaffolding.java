@@ -30,17 +30,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's ScaffoldingBlock. meta: its distance from a support (0-7) | 8 bottom (BlockStateProperties.BOTTOM); it holds
- * water (waterlog/Waterlog). Each change next to it looks again a tick later: the distance
- * is 0 on a sturdy top, else the one below's or a side's + 1; at 7 it breaks (dropping itself), or falls if it was
- * already at 7. It is solid (its top and four posts) only for what stands on it and does not sneak (the descending of
- * 26.3's CollisionContext); a bottom one away from its support also has its floor for what is in it. One climbs it as a
- * ladder, holding jump, and sneaks down through it (MixinEntityLivingBase: moveEntityWithHeading, as LivingEntity's
- * handleOnClimbable and handleRelativeFrictionAndCalculateMovement); a fall off it has its death message
- * (entity/FallLocations). Its item (ItemScaffolding) builds on: up, or the way one looks over its top, up to 7 out.
- * 1.7.10 aims at a block by one box: it is picked by its whole block, which 26.3 does only holding scaffolding.
- */
+/** Scaffolding: meta is distance from support | 8 bottom; solid only from above when not sneaking. */
 public class BlockScaffolding extends Block implements BakedModels.Holder {
 
     public static final int STABILITY_MAX_DISTANCE = 7;
@@ -246,11 +236,7 @@ public class BlockScaffolding extends Block implements BakedModels.Holder {
         return 0;
     }
 
-    /**
-     * 26.3's ScaffoldingBlockItem: on scaffolding it puts the new one at the end of a line of them (up; sneaking, the
-     * way of the face clicked; over the top, the way one looks), at most 7 out sideways; elsewhere only where it has a
-     * support within 7. It does not need to stay where it goes (mustSurvive false): out of reach it falls.
-     */
+    /** Scaffolding item: extends a line of scaffolding up to 7 out, or places where a support is within 7. */
     public static class ItemScaffolding extends ItemBlock {
 
         public ItemScaffolding(Block block) {

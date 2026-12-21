@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Endermites;
 
-/**
- * ThrownEnderpearl's endermite: maybe one where the thrower stood, before it is moved (entity/Endermites); the
- * teleport is heard where the pearl landed, after it.
- */
+/** Ender pearl may spawn an endermite where the thrower stood; teleport sound plays where it landed. */
 @Mixin(EntityEnderPearl.class)
 public abstract class MixinEntityEnderPearl {
 

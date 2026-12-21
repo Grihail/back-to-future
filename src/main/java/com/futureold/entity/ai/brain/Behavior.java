@@ -6,10 +6,7 @@ import java.util.Set;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.world.World;
 
-/**
- * 26.3's Behavior: it starts when its memories are as it needs and its own conditions hold, runs for a random time
- * between its least and most (60 ticks by default) while it may, and stops.
- */
+/** Brain behavior: starts when its memories and conditions are met, runs for a random time, then stops. */
 public abstract class Behavior<E extends EntityCreature> implements BehaviorControl<E> {
 
     public static final int DEFAULT_DURATION = 60;

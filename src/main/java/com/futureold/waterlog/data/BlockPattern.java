@@ -3,10 +3,7 @@ package com.futureold.waterlog.data;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/**
- * One entry of the block lists in the config: {@code modid:name} (any metadata) or {@code modid:name:meta}, where
- * meta is 0..15 or {@code *}; {@code modid} and {@code name} may contain {@code *} (any characters).
- */
+/** A config block list entry: {@code modid:name} or {@code modid:name:meta}, with {@code *} as a wildcard. */
 public final class BlockPattern {
 
     public static final int ALL_META = 0xFFFF;

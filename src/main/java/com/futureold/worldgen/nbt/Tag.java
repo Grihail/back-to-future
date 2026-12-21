@@ -4,11 +4,7 @@ import java.util.Optional;
 
 import com.google.gson.JsonElement;
 
-/**
- * Shim of 26.3's {@code Tag}: the named binary tags of a structure template (26.3's .nbt files, read by
- * {@link NbtIo}) and of what generation writes into a block entity or a mob. Its members are 26.3's; {@link #toJson} is
- * the shim's, for the codecs that only read JSON.
- */
+/** Named binary tag shim for structure templates and generated block entity and mob data. */
 public interface Tag {
 
     byte TAG_END = 0;

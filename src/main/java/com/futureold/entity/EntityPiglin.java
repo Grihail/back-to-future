@@ -26,17 +26,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Piglin: health 16, speed 0.35, attack 5, 5 experience; its brain {@link PiglinAi}'s. A baby (one in 5 that
- * spawn, "IsBaby": 0.49 by 0.98, eyes at 0.78, 20% faster) holds nothing at first; an adult has a crossbow half the
- * time, else a golden sword (a golden spear one time in 10), and each golden armor piece one time in 10, enchanted by
- * the regional difficulty. It carries an inventory of 8 ("Inventory", dropped when it dies or turns), uses a crossbow
- * (CrossbowAttackMob: power 1.6) and a spear, and its arm poses are PiglinArmPose (dancing, admiring, a melee weapon
- * raised, the crossbow charged or held). A baby piglin riding a hoglin sits on the top of up to three riders.
- * <p>
- * 1.7.10's ways: it stays in peaceful (EntityMob would remove it; it is not notInPeaceful); the loot table is empty
- * (all it drops is its equipment and inventory).
- */
+/** Piglin: gold-loving mob run by PiglinAi, with crossbow or golden sword and an inventory. */
 public class EntityPiglin extends EntityModPiglin {
 
     private static final UUID SPEED_MODIFIER_BABY_ID = UUID.fromString("766bfa64-11f3-11ea-8d71-362b9e155667");
@@ -233,10 +223,7 @@ public class EntityPiglin extends EntityModPiglin {
         return !isBaby();
     }
 
-    /**
-     * canReplaceCurrentItem: a loved item or preferred weapon replaces what is neither, and is not replaced by one;
-     * else Mob's rules.
-     */
+    /** A loved item or preferred weapon replaces anything else and is not replaced. */
     @Override
     public int prefers(ItemStack stack, ItemStack current) {
         boolean newWanted = PiglinAi.isLovedItem(stack) || isPreferredWeapon(stack);
@@ -396,10 +383,7 @@ public class EntityPiglin extends EntityModPiglin {
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * finalizeSpawn: a baby one time in 5, else an adult with its weapon; its first hunt later; golden armor pieces
-     * (adults, one time in 10 each) and enchantments by the regional difficulty; Mob's follow range bonus.
-     */
+    /** Spawns as a baby 1 in 5, else an adult with a weapon and maybe golden armor. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         Monsters.followRangeBonus(this);

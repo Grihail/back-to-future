@@ -11,12 +11,7 @@ import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
 
-/**
- * 26.3's cherry tree (TreeGrower.CHERRY; its cherry_bees_005 only adds a beehive, which 1.7.10 has no bees for), as
- * TreeFeature places it: dirt under the trunk (unless dirt, mud or moss is there), CherryTrunkPlacer's trunk of 7-8
- * with one to three branches bending out and up to the sides, CherryFoliagePlacer's rounded crown of radius 4 over each
- * branch's end with leaves hanging under its two lowest layers.
- */
+/** Cherry tree grown from a sapling, with branching trunk and hanging leaves. */
 final class CherryTree extends ModTree {
 
     private static final String LOG = "cherry_log";
@@ -165,10 +160,7 @@ final class CherryTree extends ModTree {
         }
     }
 
-    /**
-     * placeLeavesRowWithHangingLeavesBelow: the row, then along each of its edges a leaf hanging under the leaves
-     * of the row (1 in 6), and a second under it (1 in 3), within 7 blocks of the log under the crown.
-     */
+    /** Places a leaf row with leaves randomly hanging below its edges. */
     private void rowWithHanging(Pos at, int r, int y) {
         row(at, r, y);
         Pos log = at.add(0, -1, 0);

@@ -19,10 +19,7 @@ public final class WaterlogState {
         return ((WaterlogChunk) chunk).futureold$wlMaskOrNull();
     }
 
-    /**
-     * The loaded chunk of the block, null if it is not loaded (never loads or generates a chunk). On the client the
-     * provider answers "exists" for every chunk and hands out the shared empty chunk for missing ones: null too.
-     */
+    /** Loaded chunk at this block, or null; never loads or generates one. */
     public static Chunk loadedChunk(World world, int x, int z) {
         int cx = x >> 4;
         int cz = z >> 4;
@@ -55,11 +52,7 @@ public final class WaterlogState {
         return FluidKeys.fluid(key(world, x, y, z));
     }
 
-    /**
-     * Sets or clears the state without any check, then syncs and notifies as the flags say. Server only.
-     *
-     * @return whether the state changed
-     */
+    /** Sets or clears the state without checks, then syncs; returns whether it changed. Server only. */
     public static boolean setKey(World world, int x, int y, int z, int key, int flags) {
         if (world.isRemote) {
             ChunkMask mask = FutureOld.proxy.waterlogMask(x >> 4, z >> 4, key >= 0);

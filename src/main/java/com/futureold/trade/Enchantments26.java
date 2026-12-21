@@ -17,11 +17,7 @@ import net.minecraft.util.WeightedRandom;
 import com.futureold.FutureOld;
 import com.futureold.item.VanillaEnchantments;
 
-/**
- * 26.3's enchantments by name as 1.7.10's (vanilla's by their ids, the mod's by their names "futureold.<name>"; one
- * 1.7.10 lacks is none), and 26.3's EnchantmentHelper.enchantItem/selectEnchantment over a set of them, with 1.7.10's
- * enchantabilities, weights, costs and compatibilities (26.3's are data; the algorithm is the same).
- */
+/** Enchantments by 26.3 name, and 26.3's enchanting algorithm using 1.7.10's data. */
 public final class Enchantments26 {
 
     private static final Map<String, Integer> VANILLA = new HashMap<>();
@@ -148,11 +144,7 @@ public final class Enchantments26 {
         return a != b && a.canApplyTogether(b) && b.canApplyTogether(a);
     }
 
-    /**
-     * getAvailableEnchantmentResults: each enchantment of the set that is for the item (its primary items: 1.7.10's
-     * enchanting table's - a treasure's, kept off the table and its books, are its supported ones; a book takes any)
-     * at its highest level the cost reaches.
-     */
+    /** Enchantments from the set that fit the item, each at the highest level the cost allows. */
     private static List<EnchantmentData> getAvailableEnchantmentResults(int cost, ItemStack stack,
         List<Enchantment> source) {
         List<EnchantmentData> out = new ArrayList<>();

@@ -15,11 +15,7 @@ import net.minecraft.world.World;
 
 import com.futureold.content.Spec;
 
-/**
- * 26.3's suspicious stew (Items.SUSPICIOUS_STEW, Foods.SUSPICIOUS_STEW: a stew of 6, always edible, one to a stack,
- * the bowl back): eaten, it gives the effects its recipe's flower put in it (26.3's suspicious_stew_effects, kept as
- * NBT "Effects": EffectId, EffectDuration), shown in its tooltip in creative mode only, as 26.3's.
- */
+/** Suspicious stew: gives the effects stored in its NBT; tooltip shows them only in creative. */
 public class ItemSuspiciousStew extends ItemSoup {
 
     public ItemSuspiciousStew() {

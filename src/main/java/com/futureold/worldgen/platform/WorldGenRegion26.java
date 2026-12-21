@@ -23,12 +23,7 @@ import com.futureold.worldgen.world.level.material.Fluid;
 import com.futureold.worldgen.world.level.material.FluidState;
 import com.futureold.worldgen.world.ticks.LevelTickAccess;
 
-/**
- * 26.3's WorldGenRegion at the FEATURES step: the 3×3 chunks around one (its write radius 1), with its random and
- * biomes. Ticks asked for are kept in the chunk (ChunkAccess.postProcessing has the fluids to wake), and so are the
- * data of block entities and a structure's mobs (the game makes them: BlockEntities26, Entities26); light and points
- * of interest are the game's.
- */
+/** 26.3 world-gen region of 3x3 chunks for the features step. */
 final class WorldGenRegion26 implements WorldGenLevel {
 
     private static final Identifier WORLDGEN_REGION_RANDOM = Identifier.withDefaultNamespace("worldgen_region_random");
@@ -189,15 +184,7 @@ final class WorldGenRegion26 implements WorldGenLevel {
 
     // ---- block entities: what generation writes into a block's entity is kept in its chunk (BlockEntities26 in the game) ----
 
-    /**
-     * 26.3's WorldGenRegion.getBlockEntity over a proto chunk: the chunk's entity of the block, made on first use from
-     * the block (26.3 makes it from the dummy tag setBlock left), for the blocks whose entity generation writes into: a
-     * container's loot table (a chest, a copper chest, a dispenser, a barrel, a hopper, a decorated pot), a spawner's mob, a brushable
-     * block's loot table (suspicious sand and gravel), a bee nest's bees, a structure template's data (a trial spawner's configs, a vault's
-     * config, a pot's sherds, a banner's patterns, a furnace's or brewing stand's items, a head's rotation, a sign's
-     * text). Null for another block: the
-     * template's data of it is not kept.
-     */
+    /** Block entity for generation data (loot, spawner, template data), or null. */
     @Override
     public com.futureold.worldgen.world.level.block.entity.@Nullable BlockEntity getBlockEntity(final BlockPos pos) {
         ChunkAccess chunk = getChunk(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));

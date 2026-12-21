@@ -12,12 +12,7 @@ import com.grihail.modernposes.api.Hand;
 import com.grihail.modernposes.api.HeldModel;
 import com.grihail.modernposes.api.ModernHands;
 
-/**
- * The crossbow in hands as 26.3's models/item/crossbow.json displays it (thirdperson 90 down, turned 60 / 30, moved
- * 2, 0.1, -3, 0.9 big; firstperson turned 55 / 35, 0.68 big), its sprite of items/crossbow.json (the charge, else the
- * pull while used: ItemCrossbow.icon). A player's hands by Modern Poses (HeldModel; the arms' crossbow poses are Modern
- * Poses' to give), a mob's by its renderer (RenderModMonster).
- */
+/** Crossbow in hand with 26.3's display transforms and charge sprites. */
 public final class CrossbowRender implements HeldModel {
 
     private static final float[] THIRD_RIGHT = { -90, 0, -60, 2, 0.1F, -3, 0.9F, 0.9F, 0.9F };

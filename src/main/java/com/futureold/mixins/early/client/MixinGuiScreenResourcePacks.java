@@ -19,12 +19,7 @@ import com.futureold.client.menu.Button26;
 import com.futureold.client.menu.Packs26;
 import com.futureold.client.menu.Screen26Host;
 
-/**
- * 1.7.10's resource packs screen as 26.4's (client/menu/Packs26, from the end of initGui): its two lists stay the
- * model, Open Pack Folder (2) and Done (1) stay its own, made Button26 in 26.4's footer; Done with nothing changed
- * only goes back (26.4 reloads the resources only for a change). Drawing and clicks are 26.4's (1.7.10's lists are
- * not drawn).
- */
+/** Resource packs screen drawn as 26.4's; Done reloads only when something changed. */
 @Mixin(GuiScreenResourcePacks.class)
 public abstract class MixinGuiScreenResourcePacks extends GuiScreen {
 

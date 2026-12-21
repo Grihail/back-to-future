@@ -47,26 +47,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Axolotl, run by its brain (AxolotlAi): it swims and walks (amphibious paths; quick in water, slow on land),
- * goes back to water within 6 when out of it, follows players holding a bucket of tropical fish (axolotl_food), which
- * it breeds and grows with (the bucket leaves a water bucket), babies follow adults. It hunts what is in water within
- * 8: drowned (none in 1.7.10) and guardians always (axolotl_always_hostiles), fish, squid and tadpoles
- * (axolotl_hunt_targets) unless it hunted within 2 min (its hunting cooldown, set when a fight ends). When a player
- * kills what it fights, the player gets 5 s more regeneration (2 min at most) and loses mining fatigue. Hurt in water
- * by a mob or a projectile it may play dead for 10 s (regeneration; nothing takes it for an enemy then). Out of water
- * and rain it dries out in 5 min (6000 ticks of air), then is hurt 2 a second; a water splash potion gives 1800
- * ticks back. Variants: lucy, wild, gold, cyan (spawning), blue (one baby in 1200). A water bucket takes it up (its
- * variant, age, age lock and hunting cooldown kept); let out of a bucket or named it stays.
- * <p>
- * Spawning: 26.3's lush caves only (in water over clay, groups of 4 to 6, a group's third and later ones babies;
- * natural spawning: entity/spawn; lush caves are only in the world "Default (26.3)"). The wiki speaks of clay
- * less than five blocks below; 26.3's checkAxolotlSpawnRules wants it just under the spawning place.
- * <p>
- * 1.7.10's ways: the killer of its target is the target's last damage source's (a mob of the mod's) or the target's
- * revenge target (1.7.10 keeps no damage source); 26.3's own spawn category (axolotls) 1.7.10 has not, so it counts in
- * none of 1.7.10's.
- */
+/** Axolotl: brain-driven, hunts in water, plays dead, dries out on land; spawns only in lush caves. */
 public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMob, Behaviors.MeleeMob {
 
     /** Axolotl.Variant: LUCY, WILD, GOLD, CYAN (common), BLUE (rare). */
@@ -311,10 +292,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
             .orElse(false);
     }
 
-    /**
-     * AxolotlAi.updateActivity: unless it plays dead, the first of play dead, fight and idle; a fight just ended
-     * gives the hunting cooldown.
-     */
+    /** Picks the activity: play dead, fight or idle; a finished fight starts the hunting cooldown. */
     private void updateActivity() {
         Activity oldActivity = this.brain.getActiveNonCoreActivity()
             .orElse(null);
@@ -344,10 +322,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
                 .orElse(null);
     }
 
-    /**
-     * onStopAttacking: a target that died by a player within 20 gives that player its support (the killer: see the
-     * class's note).
-     */
+    /** When its target was killed by a player, gives that player regeneration and removes mining fatigue. */
     private static void onStopAttacking(EntityAxolotl body, EntityLivingBase target) {
         if (target.getHealth() > 0.0F) {
             return;
@@ -405,10 +380,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         return hurt;
     }
 
-    /**
-     * hurtServer: in water, hurt by something (a mob or a projectile), not playing dead and not killed by it, a third
-     * of the time when the damage beats a roll of 0 to 2 or it is under half its health: it plays dead 10 s.
-     */
+    /** Sometimes plays dead for 10 s when hurt in water. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (!this.worldObj.isRemote) {
@@ -435,10 +407,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         this.dataWatcher.updateObject(DATA_PLAYING_DEAD, (byte) (playingDead ? 1 : 0));
     }
 
-    /**
-     * baseTick: on the server its air (handleAirSupply: out of water and rain a tick less, at -20 back to 0 and hurt
-     * 2 by drying out; wet, full); on the client its animations.
-     */
+    /** Server: air drains out of water and hurts when dry; client: animations. */
     @Override
     public void onEntityUpdate() {
         int airSupply = getAir();
@@ -517,10 +486,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
 
     // ------------------------------------------------------------------ moving
 
-    /**
-     * travel: in water travelInWater (its speed, no gravity, slowed to 0.9); in lava LivingEntity's; in the air
-     * travelInAir; then the walk animation. Only the server moves it (26.3's isControlledByLocalInstance).
-     */
+    /** Swims in water, walks on land; only the server moves it. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         float up = this.ai.yya;
@@ -610,10 +576,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         this.motionZ += z * cos + x * sin;
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: in water by 26.3's test ({@link Goals#touchesWater}), not 1.7.10's
-     * (too short for it), with the splash of getting in; else vanilla's (milk).
-     */
+    /** Uses 26.3's "touching water" check instead of 1.7.10's deeper one. */
     @Override
     public boolean handleWaterMovement() {
         if (!Goals.touchesWater(this)) {
@@ -705,10 +668,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         }
     }
 
-    /**
-     * finalizeSpawn: one of its group's two common variants; the group's third and later ones babies (26.3 counts the
-     * group before the one spawning). A bucket's ({@link #finalizeFromBucket}): nothing.
-     */
+    /** Picks a group variant on spawn; the third and later in a group are babies. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         boolean isBaby = false;
@@ -736,10 +696,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         return false;
     }
 
-    /**
-     * checkAxolotlSpawnRules (axolotls_spawnable_on under it), SpawnPlacementTypes.IN_WATER (water there, no redstone
-     * conductor over it), checkSpawnObstruction (nothing in its place).
-     */
+    /** Spawns in water over the right block with nothing in the way. */
     @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(this.posX);
@@ -758,10 +715,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         return false;
     }
 
-    /**
-     * getBreedOffspring: an axolotl of one parent's variant, one in 1200 the rare one (blue); it stays (persistence
-     * required).
-     */
+    /** Baby takes a parent's variant, 1 in 1200 is blue. */
     @Override
     public EntityAgeable createChild(EntityAgeable partner) {
         EntityAxolotl baby = new EntityAxolotl(this.worldObj);
@@ -943,10 +897,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         }
     }
 
-    /**
-     * PlayDead: hurt by someone and told to play dead, in water: it forgets where it walked and looked and gets 10 s
-     * of regeneration; it goes on while in water and its play dead ticks last (200 ticks at most).
-     */
+    /** Play dead for up to 10 s in water, with regeneration. */
     private static final class PlayDead extends Behavior<EntityAxolotl> {
 
         PlayDead() {

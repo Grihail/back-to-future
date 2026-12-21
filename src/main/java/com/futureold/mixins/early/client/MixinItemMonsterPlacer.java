@@ -14,10 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.client.SpawnEggs;
 
-/**
- * Vanilla's spawn eggs drawn with 26.3's own sprite of each (1.7.10 tints one sprite twice); eggs of other mods'
- * creatures stay as they are.
- */
+/** Vanilla spawn eggs use 26.3's per-mob sprites; other mods' eggs are untouched. */
 @Mixin(ItemMonsterPlacer.class)
 public abstract class MixinItemMonsterPlacer {
 

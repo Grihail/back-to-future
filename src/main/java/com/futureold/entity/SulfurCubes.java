@@ -35,14 +35,7 @@ import com.futureold.FutureOld;
 import com.futureold.content.Refs;
 import com.google.gson.Gson;
 
-/**
- * What 26.3's sulfur cube is made of besides itself (entity/EntitySulfurCube): its archetypes
- * (SulfurCubeArchetype, data/minecraft/sulfur_cube_archetype: sulfur_cubes.json of the generator), the attributes 26.3
- * added for them (bounciness, friction_modifier, air_drag_modifier, explosion_knockback_resistance; only the cube has
- * them in the mod), the hot cube's damage (sulfur_cube_hot) and the dispensers' behaviors: a swallowable block is fed
- * to a cube in front (SulfurCubeBlockDispenseItemBehavior, TNT's too: DispenseItemBehavior's TNT one feeds it first),
- * the bucket of sulfur cube lets one out (the filled bucket behavior).
- */
+/** Sulfur cube data: archetypes, their attributes, hot damage and dispenser behaviors. */
 public final class SulfurCubes {
 
     private SulfurCubes() {}
@@ -88,10 +81,7 @@ public final class SulfurCubes {
         }
     }
 
-    /**
-     * ServerExplosion.hurtEntities' (1 - explosion_knockback_resistance) on what 1.7.10's explosion pushes an entity by
-     * (MixinExplosion, after blast protection's EnchantmentProtection.func_92092_a): only entities that have it.
-     */
+    /** Scales explosion knockback by (1 - explosion_knockback_resistance), for entities that have it. */
     public static double explosionKnockback(Entity entity, double knock) {
         if (entity instanceof EntityLivingBase) {
             IAttributeInstance a = ((EntityLivingBase) entity).getEntityAttribute(EXPLOSION_KNOCKBACK_RESISTANCE);
@@ -150,11 +140,7 @@ public final class SulfurCubes {
         }
     }
 
-    /**
-     * The one location based effect 26.4 has (the generator checks): the cold archetype's replace_disk of frosted ice
-     * (age 0) under it, Frost Walker's (item/FrostWalker.freezeDisk: height 1, offset (0, -1, 0), air above, water
-     * source, unobstructed, block_place), on the ground and not riding; its radius here.
-     */
+    /** The cold archetype's effect: a disk of frosted ice under it on the ground, like Frost Walker. */
     public static final class LocationEffect {
 
         public String type;
@@ -279,12 +265,7 @@ public final class SulfurCubes {
 
     // ------------------------------------------------------------------ the hot cube's damage
 
-    /**
-     * Damage type sulfur_cube_hot: burning (fire damage: fire resistance stops it), exhaustion 0.1, scaled by difficulty
-     * when a living non-player causes it (1.7.10's EntityDamageSource does); death messages sulfurCubeHot. It is in
-     * is_fire, no_knockback, bypasses_shield (entity/Shields), panic_causes and panic_environmental_causes
-     * (entity/ai/Goals), and in sulfur_cube_with_block_immune_to: a cube holding a block takes none.
-     */
+    /** The sulfur_cube_hot damage source: burning, scaled by difficulty when a mob causes it. */
     public static DamageSource hotDamage(Entity cube) {
         DamageSource s = cube == null ? new DamageSource(HOT) {
 
@@ -304,12 +285,7 @@ public final class SulfurCubes {
 
     public static final String HOT = "sulfurCubeHot";
 
-    /**
-     * sulfur_cube_with_block_immune_to, by 1.7.10's damage types and the mod's: arrow, cactus, dry_out, fall,
-     * falling_anvil, falling_block, falling_stalactite, freeze, mace_smash, hot_floor, mob_attack and mob_attack_no_aggro,
-     * mob_projectile, spit and wind_charge (all 1.7.10's "mob"), player_attack, spear, stalagmite, sting,
-     * sulfur_cube_hot, sweet_berry_bush, thrown, trident; and #is_explosion (isExplosion).
-     */
+    /** Damage types a cube holding a block is immune to. */
     private static final Set<String> IMMUNE_WITH_BLOCK = new HashSet<>(
         Arrays.asList(
             "arrow",
@@ -336,10 +312,7 @@ public final class SulfurCubes {
         return source.isExplosion() || IMMUNE_WITH_BLOCK.contains(source.getDamageType());
     }
 
-    /**
-     * no_knockback, by 1.7.10's damage types and the mod's (explosions by isExplosion; ender_pearl is 1.7.10's fall,
-     * already in).
-     */
+    /** Damage types that cause no knockback. */
     private static final Set<String> NO_KNOCKBACK = new HashSet<>(
         Arrays.asList(
             "badRespawnPoint",
@@ -376,12 +349,7 @@ public final class SulfurCubes {
 
     // ------------------------------------------------------------------ dispensers
 
-    /**
-     * DispenserBlock.getDispenseMethod: a swallowable block without a behavior of its own (and TNT, whose behavior
-     * feeds a cube first) is fed to the first cube whose box takes up the block in front
-     * (SulfurCubeBlockDispenseItemBehavior.dispenseBlock: equipItem); else the old behavior. The bucket of sulfur cube
-     * lets one out in front (the filled bucket behavior), leaving an empty bucket.
-     */
+    /** Dispenser behaviors: feed a swallowable block to a cube in front, or let a cube out of its bucket. */
     public static void registerDispensers() {
         Set<Item> done = new HashSet<>();
         for (String ref : data().swallowable) {

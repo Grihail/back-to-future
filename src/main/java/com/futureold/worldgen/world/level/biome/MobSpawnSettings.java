@@ -7,10 +7,7 @@ import com.futureold.worldgen.util.valueproviders.IntProvider;
 import com.futureold.worldgen.util.valueproviders.IntProviders;
 import com.futureold.worldgen.world.entity.EntityType;
 
-/**
- * Shim of 26.3's {@code MobSpawnSettings}: its spawner data, as a structure's spawn overrides name them (a biome's mobs
- * are read by platform/LegacyBiome). The mob is its 26.3 id.
- */
+/** Generation shim of spawner data for structure spawn overrides. */
 public final class MobSpawnSettings {
 
     private MobSpawnSettings() {}

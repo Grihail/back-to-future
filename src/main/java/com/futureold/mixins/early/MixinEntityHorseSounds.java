@@ -14,12 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.VanillaSounds;
 
-/**
- * 26.3's sounds of the horses (Horse, Donkey, Mule, ZombieHorse, SkeletonHorse): a foal's own, the mule's own (1.7.10
- * gives it the donkey's), the donkey's and mule's chest and jump, eating (1.7.10's "eating" is no event), the zombie
- * horse's anger, the skeleton horse's jump in water. Its ambient, hurt and death — entity/VanillaSounds; its sounds in
- * water — MixinEntity.getSwimSound.
- */
+/** 26.3 horse sounds: foals, mules, chests, jumps, eating, zombie horse anger. */
 @Mixin(EntityHorse.class)
 public abstract class MixinEntityHorseSounds implements VanillaSounds.Gallop {
 

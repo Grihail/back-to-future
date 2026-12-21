@@ -35,31 +35,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Panda: 20 health (a weak one's 10), speed 0.15 (a lazy one's 0.07), 6 damage (by difficulty for players:
- * 1.7.10's scaling of a mob's damage); 1.3 by 1.25, a baby 0.65 by 0.625 (eyes 0.28125). Two genes, main and hidden
- * ("MainGene", "HiddenGene", by name), give its personality (Panda.Gene: a recessive main gene - brown, weak - shows
- * only when both are it, else normal), a gene at random 1 in 16 lazy, worried, playful or aggressive, 5 in 16 weak, 2
- * brown, the rest normal; a baby takes one of each parent's at random, each mutating 1 in 32. In a group (of 1 or 2)
- * after the first, 1 in 5 is a baby.
- * <p>
- * Goals: float; panic at the environment's causes (not while sitting); breed - only with bamboo within 8 (3 up),
- * else it shakes its head unhappy (its bleat at 29 and 14 of 32 ticks, 30 s apart) and looks at the nearest player;
- * attack (1.2), tempted by bamboo, a worried one avoids players (8) and monsters (4); sit to eat what it holds or go
- * for bamboo or cake on the ground within 6; a lazy one lies on its back, a baby sneezes (a weak one more often: 1 in
- * 700 a slime ball, the adults about jump), a baby or a playful one rolls (more over an edge); look at players and
- * about, follow its parents, stroll. Hurt by one, it bites once (an aggressive one until the end, and aggressive
- * pandas near join it). While on its back, sneezing, eating, rolling, sitting or scared (worried in a thunderstorm:
- * sitting, its face hidden) it does nothing else, its move control still. It picks up bamboo and cake into its hand
- * (always dropped), eats sitting (crumbs, its munching every 5 ticks) and has eaten what it picked up after 100; fed
- * bamboo it sits and eats it (what it held dropped), feeds a baby to grow or falls in love; on its back, a click turns
- * it over. It cannot be leashed. Drops: one bamboo. Sounds: its pant (an aggressive one's huff, a worried one's
- * whimper), hurt, death, steps at 0.15, its bite, its sneeze and the build-up.
- * <p>
- * 1.7.10's ways: the sneeze's particle and the crumbs are the client's (26.3's); a held item's crumbs are 1.7.10's
- * iconcrack; the dispenser cannot put an item into its hand (26.3's canDispenserEquipIntoSlot asks the item's
- * equipment slot, which bamboo and cake have none of).
- */
+/** Panda: genes and personalities, eats bamboo and cake, sneezes, rolls and lies on its back. */
 public class EntityPanda extends EntityModAnimal {
 
     private static final int UNHAPPY_COUNTER = 16;
@@ -470,10 +446,7 @@ public class EntityPanda extends EntityModAnimal {
 
     // ------------------------------------------------------------------ ticking
 
-    /**
-     * tick: a worried one sits in a thunderstorm out of water (and stops eating); unhappy, it looks at its target and
-     * bleats; the sneeze, the roll, sitting level; the eating and the poses' amounts.
-     */
+    /** Per-tick panda behaviors: thunder scare, unhappy bleat, sneeze, roll, sit and eat. */
     @Override
     public void onUpdate() {
         super.onUpdate();
@@ -544,10 +517,7 @@ public class EntityPanda extends EntityModAnimal {
         }
     }
 
-    /**
-     * addEatingParticles: every 5 eating ticks its munching (0.5 or 1, the server's) and 6 crumbs of what it holds
-     * (the client's) before its mouth.
-     */
+    /** Eating sound and crumbs every 5 ticks. */
     private void addEatingParticles() {
         if (getEatCounter() % 5 != 0) {
             return;
@@ -604,10 +574,7 @@ public class EntityPanda extends EntityModAnimal {
             : Math.max(0.0F, this.rollAmount - 0.19F);
     }
 
-    /**
-     * handleRoll: 32 steps; on the server the first pushes it the way it faces (0.2, a baby's 0.1) and up 0.27, the
-     * 7th, 15th and 23rd hop it up in place, the rest keep the push.
-     */
+    /** Rolls forward and hops for 32 steps. */
     private void handleRoll() {
         this.rollCounter++;
         if (this.rollCounter > TOTAL_ROLL_STEPS) {
@@ -635,11 +602,7 @@ public class EntityPanda extends EntityModAnimal {
         }
     }
 
-    /**
-     * afterSneeze: its sneeze particle before its nose (the client's); its sneeze, the grown pandas within 10 on the
-     * ground and out of water that may act jumping, and the gift (gameplay/panda_sneeze: a slime ball, 1 in 700, with
-     * mob drops on).
-     */
+    /** Sneeze particle, sound, nearby pandas jump, and maybe a slime ball. */
     private void afterSneeze() {
         if (this.worldObj.isRemote) {
             FutureOld.proxy.pandaSneeze(
@@ -726,11 +689,7 @@ public class EntityPanda extends EntityModAnimal {
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * mobInteract: scared, nothing; on its back, it turns over; its food feeds a baby to grow, makes one of age 0
-     * fall in love, else (not sitting, out of water) it sits and eats one (what it held dropped but in creative). The
-     * rest, 1.7.10's (the golden dandelion's lock - AgeLock -, leads, name tags) but no other breeding.
-     */
+    /** Turns over when on its back, feeds on bamboo or sits to eat it. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();
@@ -922,10 +881,7 @@ public class EntityPanda extends EntityModAnimal {
         }
     }
 
-    /**
-     * PandaBreedGoal: in love, and not unhappy, with bamboo within 8 (3 up); without, unhappy (its cooldown 600 ticks)
-     * looking at the nearest player within 8.
-     */
+    /** Breeds only with bamboo nearby, else gets unhappy and looks at the nearest player. */
     private final class PandaBreedGoal extends Goals.Breed {
 
         private int unhappyCooldown;
@@ -1001,11 +957,7 @@ public class EntityPanda extends EntityModAnimal {
         }
     }
 
-    /**
-     * PandaSitGoal: grown, out of water, able to act, not unhappy, past its cooldown, with something in its hand or
-     * bamboo or cake within 6: it sits with it, or goes for the item (within 8, at 1.2). Now and then it gets up (a
-     * lazy one later), its item dropped, and waits 10 to 59 s (a lazy one) or 10 to 159.
-     */
+    /** Sits to eat what it holds, or goes for bamboo or cake nearby. */
     private final class PandaSitGoal extends Goal {
 
         private int cooldown;
@@ -1128,10 +1080,7 @@ public class EntityPanda extends EntityModAnimal {
         }
     }
 
-    /**
-     * PandaLookAtPlayerGoal (6): its own target kept (the breed goal's player), else the nearest player; only while
-     * it may act.
-     */
+    /** Looks at its own target or the nearest player while it may act. */
     private final class PandaLookAtPlayerGoal extends Goals.LookAtPlayer {
 
         PandaLookAtPlayerGoal(float lookDistance) {
@@ -1172,10 +1121,7 @@ public class EntityPanda extends EntityModAnimal {
         }
     }
 
-    /**
-     * PandaRollGoal: a baby or a playful one on the ground that may act: over air ahead it rolls; else a playful one
-     * 1 in 60 a check, any 1 in 500. It cannot be stopped.
-     */
+    /** Babies and playful pandas roll now and then, or over an edge. */
     private final class PandaRollGoal extends Goal {
 
         PandaRollGoal() {
@@ -1219,10 +1165,7 @@ public class EntityPanda extends EntityModAnimal {
         }
     }
 
-    /**
-     * PandaHurtByTargetGoal (alerting others: only aggressive pandas take its attacker): once it got bamboo or bit, it
-     * drops its target.
-     */
+    /** Only aggressive pandas join in; drops the target after one bite. */
     private final class PandaHurtByTargetGoal extends Goals.HurtByTarget {
 
         PandaHurtByTargetGoal() {

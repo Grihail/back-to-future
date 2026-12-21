@@ -23,11 +23,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The beds of every color: vanilla's bed (sleeping, the spawn point, exploding out of the overworld; meta as vanilla's:
- * facing, occupied, head) drawn from 26.3's model, bouncing what falls on it back up as 26.3's BedBlock (0.66 of its
- * speed, half the fall). The red bed's item is vanilla's, which places the mod's (MixinItemBed).
- */
+/** Beds of every color: vanilla's bed with the 26.3 model, bouncing falls back up. */
 public class BlockModBed extends BlockBed implements BakedModels.Holder {
 
     /** The items of the beds, by color (red: vanilla's). */

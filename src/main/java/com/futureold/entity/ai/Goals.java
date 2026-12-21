@@ -51,10 +51,7 @@ public final class Goals {
         return !target.isEntityInvulnerable() && target.isEntityAlive();
     }
 
-    /**
-     * Heightmap.Types.MOTION_BLOCKING_NO_LEAVES: one above the highest block that blocks motion or holds a fluid,
-     * leaves left out (the world's bottom where there is none, or the column is not loaded).
-     */
+    /** Height above the highest motion-blocking block, ignoring leaves. */
     public static int motionBlockingNoLeavesHeight(World level, int x, int z) {
         int minY = com.futureold.compat.Height.minY(level);
         if (com.futureold.compat.Height.isCubic(level)) {
@@ -109,11 +106,7 @@ public final class Goals {
             .canSee(target);
     }
 
-    /**
-     * LivingEntity.getVisibilityPercent: less when sneaking, much less invisible with little armor, half to a piglin or
-     * a piglin brute with a piglin head on (its MobVisibility; the skulls' of 1.7.10's skeletons, zombies and creepers
-     * are for 1.7.10's mobs, which do not see by this).
-     */
+    /** How visible the target is: less when sneaking or invisible, half with a piglin head for piglins. */
     private static double visibilityPercent(EntityLivingBase target, net.minecraft.entity.Entity targeting) {
         double v = 1.0D;
         if (target.isSneaking()) {
@@ -153,10 +146,7 @@ public final class Goals {
         return best;
     }
 
-    /**
-     * Mob.isWithinMeleeAttackRange: its box grown by about 0.83 sideways meets the target's; riding, its box takes in
-     * its mount's sideways (getAttackBoundingBox).
-     */
+    /** True if the target is within melee reach, counting the mount's box when riding. */
     public static boolean isWithinMeleeAttackRange(EntityCreature mob, EntityLivingBase target) {
         double reach = Math.sqrt(2.04F) - 0.6F;
         if (mob instanceof AiMob) {
@@ -345,10 +335,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's TemptGoal: follows a player holding its food, from the tempt range (10), stopping 2.5 away; a mob that
-     * can be scared stops when such a player within 6 moves or turns.
-     */
+    /** Follows a player holding its food, stopping 2.5 blocks away. */
     public static class Tempt extends Goal {
 
         protected final MobAi ai;
@@ -465,10 +452,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's TemptGoal.ForNonPathfinders (the happy ghast): no path; it is sent a random part of the way to the
-     * player's eyes, and stopped by waiting.
-     */
+    /** Tempt for mobs without pathfinding, like the happy ghast. */
     public static class TemptForNonPathfinders extends Tempt {
 
         private final double speed;
@@ -496,11 +480,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's Ghast.RandomFloatAroundGoal: with nowhere to go, or the wanted place under 1 or over 60 away, a random
-     * place within 16 each way (in its home; 64 tries, one near a block within the distance if one is given, else any
-     * last one), kept no higher above the ground's top than it is below itself.
-     */
+    /** Floats to a random place within 16 blocks, as the ghast does. */
     public static class RandomFloatAround extends Goal {
 
         private final MobAi ai;
@@ -560,10 +540,7 @@ public final class Goals {
             return result;
         }
 
-        /**
-         * Heightmap.Types.MOTION_BLOCKING: one above the highest block that blocks motion or holds a fluid (the
-         * world's bottom where there is none, or the column is not loaded).
-         */
+        /** Height above the highest motion-blocking block. */
         public static int motionBlockingHeight(World level, int x, int z) {
             int minY = com.futureold.compat.Height.minY(level);
             if (com.futureold.compat.Height.isCubic(level)) {
@@ -884,10 +861,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's HurtByTargetGoal: targets what hurt it last (universal anger, which 26.3 has off and 1.7.10 lacks, is
-     * left out), and with alertOthers the others of its kind near (follow range about, 10 up and down) without one.
-     */
+    /** Targets what hurt it last and may alert others of its kind nearby. */
     public static class HurtByTarget extends TargetGoal {
 
         private boolean alertSameType;
@@ -957,10 +931,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's NearestAttackableTargetGoal: one time in (interval / 2), the nearest of its kind it may attack within
-     * follow range (in sight, as TargetingConditions.forCombat always asks; mustSee keeps it in sight after).
-     */
+    /** Now and then targets the nearest visible attackable entity of a kind. */
     public static class NearestAttackableTarget extends TargetGoal {
 
         protected final Class<? extends EntityLivingBase> targetType;
@@ -1035,10 +1006,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's ClimbOnTopOfPowderSnowGoal: a mob that walks on powder snow, in it the last tick, jumps while the cell
-     * above its feet is powder snow or has no collision.
-     */
+    /** Jumps out of powder snow it can walk on. */
     public static class ClimbOnTopOfPowderSnow extends Goal {
 
         private final MobAi ai;
@@ -1100,10 +1068,7 @@ public final class Goals {
         return PANIC_CAUSES.contains(source.getDamageType());
     }
 
-    /**
-     * The damage types of 26.3's panic_environmental_causes that 1.7.10 (and the mod) has: cactus, freeze, a hot floor,
-     * fire, lava, burning (1.7.10's lightning burns: inFire).
-     */
+    /** The panic damage types that 1.7.10 has: cactus, freezing, hot floor, fire, lava. */
     private static final java.util.Set<String> PANIC_ENVIRONMENTAL_CAUSES = new java.util.HashSet<>(
         java.util.Arrays
             .asList("cactus", "freeze", "hotFloor", com.futureold.entity.SulfurCubes.HOT, "inFire", "lava", "onFire"));
@@ -1112,10 +1077,7 @@ public final class Goals {
         return PANIC_ENVIRONMENTAL_CAUSES.contains(source.getDamageType());
     }
 
-    /**
-     * 26.3's PanicGoal: hurt by something that panics it (panic_causes) within 2 s, it runs to a random place within
-     * 5 (4 up and down), or to water within 5 if it burns.
-     */
+    /** Runs to a random place when hurt, or to water when burning. */
     public static class Panic extends Goal {
 
         protected final MobAi ai;
@@ -1215,10 +1177,7 @@ public final class Goals {
         return mob.riddenByEntity instanceof net.minecraft.entity.EntityLiving;
     }
 
-    /**
-     * 26.3's RandomStrollGoal: one time in (interval / 2), unless idle for 5 s (far from players), it walks to a
-     * random place within 10 (7 up and down).
-     */
+    /** Now and then walks to a random place within 10 blocks. */
     public static class RandomStroll extends Goal {
 
         protected final MobAi ai;
@@ -1295,10 +1254,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's MoveTowardsRestrictionGoal: out of its home, to a place up to 16 away (7 up or down) toward the home's
-     * centre (within a quarter turn of straight at it).
-     */
+    /** Walks back toward its home when outside it. */
     public static class MoveTowardsRestriction extends Goal {
 
         private final MobAi ai;
@@ -1367,11 +1323,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's WaterAvoidingRandomFlyingGoal (WaterAvoidingRandomStrollGoal's probability 0.001): a place up to 8 the way
-     * it looks (within a quarter turn), 1 to 3 over the ground (HoverRandomPos), else one in the air or water up to 8
-     * away and 4 up or down, at least 2 under the ground's top (AirAndWaterRandomPos).
-     */
+    /** Picks a random flying spot nearby, avoiding water. */
     public static class WaterAvoidingRandomFlying extends WaterAvoidingRandomStroll {
 
         public WaterAvoidingRandomFlying(MobAi ai, double speedModifier) {
@@ -1392,12 +1344,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's FollowMobGoal: a mob of another class within the area (the first visible one found) followed until it is
-     * as near as the stop distance; there it stops, and steps back through itself from one that is very near or looks
-     * at it. Water is no cost to it meanwhile. Not while leashed. (A mob of 1.7.10's own, with no look control of the
-     * port, is only stepped back from when very near.)
-     */
+    /** Follows a mob of another kind nearby, stopping close to it. */
     public static class FollowMob extends Goal {
 
         private final MobAi ai;
@@ -1497,10 +1444,7 @@ public final class Goals {
         return true;
     }
 
-    /**
-     * 26.3's LookAtPlayerGoal: now and then (2% a check) it looks 2 to 4 s at the nearest player in the distance (only
-     * horizontally: at the height of its own eyes).
-     */
+    /** Now and then looks at the nearest player for 2 to 4 seconds. */
     public static class LookAtPlayer extends Goal {
 
         protected final MobAi ai;
@@ -1658,10 +1602,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's AvoidEntityGoal: the nearest of a kind within the distance (3 up and down) that it could attack makes it
-     * walk off to a place within 16 away from it, running when nearer than 7.
-     */
+    /** Runs away from the nearest entity of a kind. */
     public static class AvoidEntity extends Goal {
 
         protected final MobAi ai;
@@ -1753,11 +1694,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's MoveToBlockGoal: every 10 to 20 s it looks for the nearest fitting block (outward from its feet' level,
-     * within the range about and the vertical range up and down) and goes on it, staying a while; it gives up after a
-     * minute of trying.
-     */
+    /** Goes to the nearest fitting block and stays on it a while. */
     public abstract static class MoveToBlock extends Goal {
 
         protected final MobAi ai;
@@ -1885,13 +1822,7 @@ public final class Goals {
         protected abstract boolean isValidTarget(World world, int x, int y, int z);
     }
 
-    /**
-     * 26.3's RemoveBlockGoal: with mob griefing, to the block of its kind within 24 (its vertical range up and down)
-     * with air over it twice (in a loaded chunk); 20 ticks after finding one it looks again, else in 100 to 200. There,
-     * on the block or by it (under it, on a side, two under), it stamps: down at 0.3 every other tick (its progress
-     * sound every 6), up at 0.3 between, with 3 bits of an egg item a tick; after 60 ticks the block is gone, with 20
-     * puffs and its break sound. Stopping leaves it a fall of 1.
-     */
+    /** Goes to a block of its kind and stamps on it until it breaks. */
     public abstract static class RemoveBlock extends MoveToBlock {
 
         private final net.minecraft.block.Block blockToRemove;
@@ -2021,12 +1952,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's StrollThroughVillageGoal: at night, one time in (interval / 2), within 6 sections of a village (its POIs,
-     * entity/Pois), the best of 10 land places within 15 (7 up and down) by nearness to the village; it walks there
-     * 10 at a time (four tenths of the way toward it, on the ground's top), at random about it if that fails. As 26.3's,
-     * it goes on only while the navigation's target is that place, so it hands each step to the navigation and stops.
-     */
+    /** At night, wanders toward the village. */
     public static class StrollThroughVillage extends Goal {
 
         private static final int DISTANCE_THRESHOLD = 10;
@@ -2183,10 +2109,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's OcelotAttackGoal: goes after its target, sneaking, then running when within 4, and hits it once a second
-     * when within twice its width.
-     */
+    /** Ocelot attack: sneaks up, sprints the last 4 blocks, hits once a second. */
     public static class OcelotAttack extends Goal {
 
         private final MobAi ai;
@@ -2249,10 +2172,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's FollowOwnerGoal: farther than the start distance from its owner, it walks to them (water no worse than
-     * land meanwhile) until within the stop distance; 12 or more away it teleports near them.
-     */
+    /** Follows its owner and teleports near when 12 or more blocks away. */
     public static class FollowOwner extends Goal {
 
         private final EntityModTamable tamable;
@@ -2325,10 +2245,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's SitWhenOrderedToGoal: sits while ordered to, on the ground and out of water; not while its owner (near)
-     * is being fought.
-     */
+    /** Sits when ordered, on the ground and out of water. */
     public static class SitWhenOrderedTo extends Goal {
 
         private final EntityModTamable mob;
@@ -2399,12 +2316,7 @@ public final class Goals {
         return height;
     }
 
-    /**
-     * Entity.updateFluidHeightAndDoFluidPushing's touching of water: water (a waterlogged block too) in its box (less
-     * 0.001 each way) whose surface is at its feet or over. 1.7.10's handleWaterMovement takes 0.4 off the box's
-     * height,
-     * which leaves nothing of a mob as small as a tadpole or a frog.
-     */
+    /** True if water in its box reaches its feet; 1.7.10's test misses small mobs. */
     public static boolean touchesWater(Entity mob) {
         AxisAlignedBB bb = mob.boundingBox.contract(0.001D, 0.001D, 0.001D);
         int x0 = net.minecraft.util.MathHelper.floor_double(bb.minX);
@@ -2454,10 +2366,7 @@ public final class Goals {
         void performRangedAttack(EntityLivingBase target, float power);
     }
 
-    /**
-     * 26.3's RangedAttackGoal: at its target, coming within the attack radius and, seeing it 5 ticks there, stopping;
-     * it shoots when its wait is over and it sees the target (the wait from the distance, between the two intervals).
-     */
+    /** Ranged attack: approaches to range and shoots when it sees the target. */
     public static class RangedAttack extends Goal {
 
         private final MobAi ai;
@@ -2579,11 +2488,7 @@ public final class Goals {
         void makeMad();
     }
 
-    /**
-     * 26.3's RunAroundLikeCrazyGoal: an untamed mount with a rider runs about (within 5, 4 up and down); now and then
-     * (1 time in 50) a player on it tames it if a roll under its maximum temper is under its temper, or else it gets
-     * 5 more temper and throws the rider (with its angry sound and the smoke of event 6).
-     */
+    /** An untamed mount runs around with its rider until it is tamed or throws them off. */
     public static class RunAroundLikeCrazy extends Goal {
 
         private final MobAi ai;
@@ -2679,10 +2584,7 @@ public final class Goals {
         mob.moveEntity(mob.motionX, mob.motionY, mob.motionZ);
     }
 
-    /**
-     * 26.3's BreathAirGoal: under 140 air it swims up to the first place within 8 above that gives air (no fluid,
-     * passable; a bubble column too), else 8 up, pushing itself (0.02) besides.
-     */
+    /** Swims up for air when its air is low. */
     public static class BreathAir extends Goal {
 
         private final MobAi ai;
@@ -2803,11 +2705,7 @@ public final class Goals {
         }
     }
 
-    /**
-     * 26.3's FollowPlayerRiddenEntityGoal: a vehicle of the kind within 5 steered by a player that moved lately is
-     * followed: first to just behind the player, then (within 4) to 10 ahead of its way, back to behind beyond 12; a
-     * path every 10 ticks, its own push (0.015, then 0.01) besides.
-     */
+    /** Follows a nearby boat or vehicle steered by a player. */
     public static class FollowPlayerRiddenEntity extends Goal {
 
         private int timeToRecalcPath;

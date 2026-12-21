@@ -4,13 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.util.ResourceLocation;
 
-/**
- * 26.4's Button in place of a vanilla button of the title screen and the world list (same id, place and text, so the
- * screen's actionPerformed and other mods' events see it as before): the sprites widget/button, button_highlighted
- * and button_disabled (nine_slice 200 by 20), the label white, light grey when inactive, scrolling when too wide; it
- * is highlighted by the mouse over it, or by the keyboard's focus when the keyboard came last
- * (AbstractWidget.isHighlighted); its alpha is the title screen's fade.
- */
+/** 26.4-style button replacing a vanilla menu button, keeping its id, place and text. */
 public class Button26 extends GuiButton {
 
     public float alpha = 1.0F;
@@ -101,10 +95,7 @@ public class Button26 extends GuiButton {
             this.alpha);
     }
 
-    /**
-     * SpriteIconButton of CommonButtons.language: icon only, icon/language (15 by 15) centered; its tooltip
-     * (options.language.tooltip) is the screen's to draw.
-     */
+    /** Language icon button. */
     public static class Icon extends Button26 {
 
         private final ResourceLocation icon;

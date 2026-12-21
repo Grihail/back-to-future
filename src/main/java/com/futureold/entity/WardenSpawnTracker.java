@@ -16,12 +16,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's WardenSpawnTracker, a player's ("warden_spawn_tracker"): its warning level (0 to 4) goes up by one each time
- * a shrieker that can summon shrieks at it (not oftener than every 10 s: its cooldown), down by one every 10 min
- * without a warning; the players within 16 of the shrieker share the highest level. No warning while a warden is
- * within 24. It stays with the player through death (ServerPlayer.restoreFrom).
- */
+/** Per-player warden warning level: shriekers raise it, it decays every 10 min, a warden spawns at 4. */
 public final class WardenSpawnTracker implements IExtendedEntityProperties {
 
     private static final String KEY = "warden_spawn_tracker";

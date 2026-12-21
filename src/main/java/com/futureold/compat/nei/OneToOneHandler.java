@@ -13,10 +13,7 @@ import codechicken.nei.NEIServerUtils;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
-/**
- * A workstation that turns one item into another, without fuel (the stonecutter, the campfire): the input, an arrow
- * and the result, drawn with pieces of the furnace's screen. Named after its block.
- */
+/** NEI handler for a one-item-to-one-item workstation without fuel, drawn like the furnace. */
 public abstract class OneToOneHandler extends TemplateRecipeHandler {
 
     /** The height of a recipe (NEIFutureOldConfig's handler info). */

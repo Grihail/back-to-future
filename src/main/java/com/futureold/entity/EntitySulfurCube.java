@@ -54,36 +54,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's sulfur cube (SulfurCube over AbstractCubeMob, an AgeableMob of category MONSTER that is no Enemy): a cube of
- * size 2 (a small one, a baby, of size 1: 0.49 a side and an eye at 0.175 times its size, 4 health a size, speed 0.2 +
- * 0.1 a size) that jumps about (the cube mob's float, random direction and keep-jumping goals and move control: a jump
- * in 10 to 29 ticks, its jump, squish and landing goo), tempted by what it swallows (a small one by slime balls, its
- * food: fed it grows a tenth of what is left) and going for such blocks on the ground (within 8, unless just sheared).
- * An adult swallows one block of sulfur_cube_swallowable (picked up when mobGriefing is on, given by hand or by a
- * dispenser; another given swaps it): then it has no goals and does not move by itself, cannot drown, freeze or step
- * up, falls with its air drag on every axis (omnidirectionalAirMover), can be leashed, stays, and is a ball of the
- * block's archetype (entity/SulfurCubes: bounciness, friction and air drag modifiers, knockback resistance, explosion
- * knockback resistance; buoyancy; knockback and its sounds); what sulfur_cube_with_block_immune_to holds (melee,
- * projectiles, falls, explosions...) hurts it no more but knocks it off by where it was hit from (knockback 26.3: the
- * hit's angle to its center and its height, the attacker's height, the square root of the damage), and players push it
- * by their speed. TNT makes it explosive: fire, a burning arrow, a redstone signal at it, flint and steel or a fire
- * charge light it (120 ticks), an explosion lights it short (15 to 44); lit it cannot be hurt and blows up with power 3
- * (blocks only with mobGriefing), leaving nothing. A magma block makes it hot: what it pushes and the players that push
- * it take sulfur_cube_hot. Blue ice makes it cold (26.4): moving on the ground, not riding, it freezes the water under
- * it into frosted ice, as Frost Walker (its archetype's location based effects, SulfurCube.onChangedBlock). Shears take
- * the block out (and it picks nothing up for 100 ticks); lit, it takes and gives up no block (26.4). An empty bucket
- * takes up an adult (item/ItemSulfurCubeBucket, with its block). An adult dying (not of its own explosion) splits into
- * two small ones (from a bucket, as it is: 26.4); it drops its block and 1 or 2 experience.
- * <p>
- * Its moves are 26.3's travel on the server only (the client sees where it is): Entity.move's restitution after
- * collisions (its bounciness, the block's - a slime block, a bed, a shelf mushroom; none on honey - with gravity and
- * air drag made up for) and LivingEntity.travelInAir with the friction and air drag modifiers; in water and lava
- * travelInWater/travelInLava, the buoyant ones floating up by how deep they are. 1.7.10 has no tntExplodes rule (it
- * always explodes), no Invulnerable flag (lit, it takes damage only of what harms in creative, the void's), no head
- * blocks to swallow (26.3 lets commands put a skull in; the mod draws none); pushing sounds and hot damage need the
- * player's speed of its last tick (entity/Spears.movement).
- */
+/** Sulfur cube: swallows a block and becomes a ball of its archetype; splits in two on death. */
 public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob {
 
     private static final int DATA_SIZE = 16;
@@ -200,10 +171,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return getSize() <= 1;
     }
 
-    /**
-     * setSize: its size (1 to 127), dimensions (keeping its place), health 4 a size, speed 0.2 + 0.1 a size; full health
-     * if told; a small one is made a baby.
-     */
+    /** Sets its size, box, health and speed; a size-1 cube is a baby. */
     public void setCubeSize(int size, boolean updateHealth) {
         int actualSize = MathHelper.clamp_int(size, 1, 127);
         this.dataWatcher.updateObject(DATA_SIZE, actualSize);
@@ -287,21 +255,14 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         if (!this.worldObj.isRemote && !ItemStack.areItemStacksEqual(previous, stack)) {
             bodyChanged(previous, stack);
             if (stack != null) {
-                // SulfurCubeLookControl's turn at once, not on its next tick: 1.7.10's tracker keeps a turn of an
-                // entity's first tick as sent without sending it, so one let out of a bucket would stay turned as it
-                // came out on clients
+                // turn at once, or a cube let out of a bucket would keep its old turn on clients
                 snapToGrid();
             }
         }
         this.appliedBody = stack == null ? null : stack.copy();
     }
 
-    /**
-     * collectEquipmentChanges of the body: holding a block it has no goals and no speed, else its goals again; the old
-     * block's archetype modifiers off, the new one's on (buoyant, explosion, contact damage, knockback, sounds); the
-     * active location based effects off (replace_disk has nothing to undo), those of the archetypes the old block had
-     * not run at once if their requirements hold (26.4).
-     */
+    /** Swaps goals and archetype modifiers when the held block changes. */
     private void bodyChanged(ItemStack previous, ItemStack current) {
         if (current != null) {
             this.ai.goalSelector.removeAllGoals(g -> true);
@@ -362,10 +323,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
     }
 
-    /**
-     * SulfurCube.onChangedBlock (26.4): each location based effect of the held block's archetypes runs when its
-     * requirements hold (each time, not only when it becomes active), and is no longer active when they do not.
-     */
+    /** Runs the held block's location effects while their requirements hold. */
     private void onChangedBlock() {
         for (SulfurCubes.Archetype a : SulfurCubes.archetypes(getBodyItem())) {
             for (SulfurCubes.LocationEffect e : a.location_effects) {
@@ -414,10 +372,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return SulfurCubes.isFood(stack);
     }
 
-    /**
-     * equipItem: an adult (not lit, 26.4) takes one of the stack (what it held, unless it is the same, comes out over it); its absorb
-     * sound. True if it took it.
-     */
+    /** An adult takes one of the stack, dropping what it held; true if it took it. */
     public boolean equipItem(ItemStack held) {
         if (isChild() || isPrimed()) {
             return false;
@@ -465,11 +420,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
     }
 
-    /**
-     * Mob.aiStep's looting (mobGriefing on, nothing held) and pickUpItem: one of an item it can hold with no pickup
-     * delay within 1 sideways, unless just sheared; its absorb sound. 1.7.10's client takes the item away on the
-     * pickup packet, so it is sent only for the last of a stack.
-     */
+    /** Picks up one swallowable item nearby when mob griefing is on and it holds nothing. */
     @SuppressWarnings("unchecked")
     private void pickUpLoot() {
         if (this.worldObj.isRemote || hasBodyItem() || !isEntityAlive()
@@ -545,10 +496,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return explosion() != null && isEntityAlive() && !isPrimed();
     }
 
-    /**
-     * primeTime: lit (once, alive, with an explosion), its fuse the archetype's (imminent: PrimedTnt's short one); it
-     * is invulnerable from then; TNT's primed sound.
-     */
+    /** Lights the fuse once; it is invulnerable from then on. */
     public boolean primeTime(boolean imminent) {
         if (this.explosionData == null || !isEntityAlive() || this.worldObj.isRemote || isPrimed()) {
             return false;
@@ -562,11 +510,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return true;
     }
 
-    /**
-     * tickFuse: counted down; at 0 (an explosion's) its leash drops, it explodes at a sixteenth of its height (power and
-     * fire of the archetype; blocks broken with mobGriefing), its effects' death runs, and it is gone (no split, no
-     * drops).
-     */
+    /** Counts the fuse down and explodes at zero, leaving nothing. */
     private void tickFuse() {
         if (this.fuse > 0) {
             this.fuse--;
@@ -684,10 +628,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         this.wasOnGround = ground;
         this.targetSquish *= 0.6F;
         if (this.worldObj.isRemote && hasBodyItem()) {
-            // the server keeps it facing one of the four ways (SulfurCubeLookControl), but 1.7.10's clients take a
-            // move without a turn (S15PacketEntityRelMove, sent every tick it flies) for their current turn as the one
-            // to go to, so the turn to the grid of one given a block in a jump stopped half way and was not sent again;
-            // the nearest way of where it is between the old turn and the new one is the server's
+            // snap the turn to the grid every tick, since clients can drop a turn sent mid-jump
             snapToGrid();
         }
         // the cube mob's move control turns its body with it
@@ -992,12 +933,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
     }
 
-    /**
-     * Entity.move's restituteMovementAfterCollisions (on the server): against a wall its motion that way is turned
-     * back by its bounciness; on the ground or a ceiling the vertical one, by the most of its own and (falling faster
-     * than gravity, onto other than honey) the block's, made up for the gravity and air drag of the part of the tick
-     * it did not move; else stopped. A bounce is a vibration (BOUNCE).
-     */
+    /** Bounces off walls, floors and ceilings by its bounciness on the server. */
     @Override
     public void moveEntity(double dx, double dy, double dz) {
         if (this.worldObj.isRemote || this.noClip || this.isInWeb || ((Stuck) this).futureold$isStuck()) {
@@ -1066,10 +1002,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return b instanceof BlockSticky && ((BlockSticky) b).isHoney();
     }
 
-    /**
-     * Block.getBounceRestitution: the slime block's 1, beds' (not the straw bed's) and the shelf mushroom's 0.75;
-     * others none.
-     */
+    /** How bouncy a block is: slime 1, beds and shelf mushrooms 0.75. */
     private static double bounceRestitution(Block b) {
         if (b instanceof BlockSticky) {
             return ((BlockSticky) b).isHoney() ? 0.0D : 1.0D;
@@ -1098,11 +1031,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
     }
 
-    /**
-     * playerPush: a player (or what it rides) within 1.3 sideways and overlapping it in height pushes it away by its
-     * speed (0.3 of twice it, a vehicle's 0.16; up to 0.5), up a little on the ground; the archetype's push sound past
-     * its threshold (with its cooldown); its contact damage to the player.
-     */
+    /** A player nearby pushes it by their speed, with a push sound and contact damage. */
     private void playerPush(EntityPlayer player) {
         if (!hasBodyItem()) {
             return;
@@ -1145,10 +1074,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
     }
 
-    /**
-     * applyContactDamage: the archetype's damage (sulfur_cube_hot) to what it touches, from it if it is a player (or
-     * the archetype says so); not to the fire immune (is_fire).
-     */
+    /** Applies the archetype's contact damage to what it touches, except the fire-immune. */
     private void applyContactDamage(Entity entity) {
         if (this.worldObj.isRemote || this.contactDamages.isEmpty() || entity.isImmuneToFire()) {
             return;
@@ -1161,11 +1087,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
 
     // ------------------------------------------------------------------ hurt and knockback
 
-    /**
-     * hurtServer: holding a block, fire (or a burning arrow) lights it, an explosion lights it short; what it is immune
-     * to then knocks it off (unless of no_knockback) and does nothing else. Lit, nothing hurts it but what harms in
-     * creative (setPermanentlyInvulnerable).
-     */
+    /** Holding a block, fire lights it and what it's immune to only knocks it back; lit, almost nothing hurts it. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (this.worldObj.isRemote) {
@@ -1198,10 +1120,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return hurt;
     }
 
-    /**
-     * dealDefaultKnockback: away from a projectile's way, or from where the direct source is (the knockback's
-     * direction 26.3 gives as toward it).
-     */
+    /** Knockback away from the projectile or the direct source. */
     private void dealDefaultKnockback(DamageSource source, float damage) {
         double xd = 0.0D;
         double zd = 0.0D;
@@ -1217,10 +1136,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         knockback(0.4D, xd, zd, source.getEntity(), damage, false);
     }
 
-    /**
-     * Player.attack's causeExtraKnockback of a melee hit (its Knockback level, and 0.5 sprinting), as an effect's;
-     * 1.7.10's push for it (addVelocity) right after is left out.
-     */
+    /** Extra knockback from a player's melee hit (Knockback and sprinting). */
     private void extraPlayerKnockback(DamageSource source, float damage) {
         if (!(source.getEntity() instanceof EntityPlayer) || source.getSourceOfDamage() != source.getEntity()
             || !"player".equals(source.getDamageType())) {
@@ -1257,13 +1173,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
     }
 
-    /**
-     * knockback: with a block, launched by the archetype's horizontal and vertical power turned by the hit's angle to
-     * its center (1.6), moved between them by how high it was hit (0.5) and turned by the attacker's height (0.8, its
-     * powers kept), times the square root of the damage (an effect's: a quarter of its power more), less its knockback
-     * resistance, the horizontal 0.4 of it (both up to 128); the archetype's hit sound. Without a block, or no attacker,
-     * a living thing's knockback.
-     */
+    /** Knockback by the archetype, the hit angle and height, scaled by damage; without a block, the usual one. */
     private void knockback(double power, double xd, double zd, Entity attacker, float damage, boolean comesFromEffect) {
         if (attacker == null || !hasBodyItem()) {
             Armor.knockback(this, power, xd, zd);
@@ -1363,11 +1273,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * mobInteract: a small one eats slime balls to grow; an adult (not lit) is lit by flint and steel or a fire charge
-     * (with TNT in it), has its block taken by shears, swallows a block given (one of the stack), or is taken up by an
-     * empty bucket.
-     */
+    /** Slime balls grow a small one; an adult can be lit, sheared, given a block or bucketed. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack held = player.inventory.getCurrentItem();
@@ -1475,10 +1381,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
 
     // ------------------------------------------------------------------ death, splitting, despawning
 
-    /**
-     * AbstractCubeMob.remove of one that died: an adult (not lit) splits into two small ones (convertTo of
-     * SPLIT_ON_DEATH: name, effects, age, persistence, team; babies of size 1), set apart by a quarter of its width.
-     */
+    /** An adult that died splits into two small ones. */
     @Override
     public void setDead() {
         int size = getSize();
@@ -1569,10 +1472,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return type == EnumCreatureType.monster;
     }
 
-    /**
-     * AgeableMob.finalizeSpawn: after a group's first, a baby one time in 20; then setSpawnSize: a baby of size 1, an
-     * adult of 2.
-     */
+    /** After a group's first, a baby 1 time in 20. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         super.onSpawnWithEgg(null);
@@ -1712,11 +1612,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return this.ai.moveControl instanceof CubeMoveControl ? (CubeMoveControl) this.ai.moveControl : null;
     }
 
-    /**
-     * CubeMobMoveControl (SulfurCubeMobMoveControl: nothing while it holds a block): turns to its direction (90 a tick)
-     * with its body; asked to move, on the ground it jumps when its delay is up (a third of it aggressive), with its
-     * jump sound, and stands still between; in the air it keeps its speed.
-     */
+    /** Turns to its direction and hops when the delay is up; nothing while it holds a block. */
     private final class CubeMoveControl extends MoveControl {
 
         private float yRot;
@@ -1913,10 +1809,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
     }
 
-    /**
-     * SulfurCubeSearchForItemsGoal: an adult not just sheared turns to the nearest swallowable item without pickup delay
-     * within 8 and hops to it.
-     */
+    /** An adult turns to the nearest swallowable item within 8 and hops to it. */
     private final class SearchForItems extends Goal {
 
         private EntityItem targetItem;

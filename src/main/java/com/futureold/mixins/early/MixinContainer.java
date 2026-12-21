@@ -13,11 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.item.Bundles;
 
-/**
- * 26.3's AbstractContainerMenu.tryItemClickBehaviourOverride: a bundle in the cursor or in the clicked slot takes a
- * plain click before vanilla's (item/Bundles). The click then returns what vanilla's pickup does, the slot's stack
- * before the click: the client sends it, the server checks its own against it.
- */
+/** A bundle takes a plain click before vanilla's slot handling. */
 @Mixin(Container.class)
 public abstract class MixinContainer {
 

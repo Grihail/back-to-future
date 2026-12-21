@@ -16,11 +16,7 @@ import net.minecraft.util.IChatComponent;
 
 import com.google.gson.JsonObject;
 
-/**
- * 26.3's Advancement and its AdvancementNode: its display, criteria (a trigger and its conditions, in the generator's
- * form: advancement/Predicates), requirements (all of the lists, any criterion of each), rewards (experience) and its
- * place in the tree (TreeNodePosition's, in rows of 28 by 27).
- */
+/** An advancement of 26.3: display, criteria, requirements, rewards and its place in the tree. */
 public final class Advancement {
 
     /** AdvancementType: the frame, the color of its chat name and its description. */
@@ -150,9 +146,7 @@ public final class Advancement {
         return this.y;
     }
 
-    /**
-     * Advancement.name: its title in brackets, in its frame's color, its title and description shown on hover.
-     */
+    /** The advancement's title in brackets and its frame's color, with the description on hover. */
     public IChatComponent chatName() {
         IChatComponent title = new ChatComponentTranslation(this.display.title);
         IChatComponent hover = new ChatComponentTranslation(this.display.title)

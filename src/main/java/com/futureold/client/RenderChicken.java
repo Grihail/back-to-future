@@ -12,11 +12,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.Chickens;
 import com.futureold.entity.TemperatureVariants;
 
-/**
- * 26.3's ChickenRenderer for 1.7.10's chicken: the model of its variant's model type (the cold one's ColdChickenModel,
- * else the normal one; a baby's BabyChickenModel), its variant's texture (entity/chicken/chicken_{variant}[_baby]),
- * shadow 0.3 (MobRenderer: times the baby's age scale, 0.5).
- */
+/** Chicken renderer with 26.3's per-variant models and textures. */
 public class RenderChicken extends RenderLiving {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[Chickens.VARIANTS.length * 2];

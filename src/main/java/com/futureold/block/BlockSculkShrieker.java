@@ -21,15 +21,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The sculk shrieker, as 26.3's: it shrieks for 90 ticks (its sound, rings of particles rising, a shriek wardens
- * hear) when a sculk sensor within 8 blocks clicks at a vibration a player made (or one the player shot, threw or
- * rode), or a player steps on it. One that can summon (meta 1: can_summon, the world's own; not in peaceful, nor
- * without the game rule doWardenSpawning) first warns the player (entity/WardenSpawnTracker) and shrieks only if it
- * did; at its shriek's end (or broken while shrieking) it answers: at the 4th warning a warden comes up within 5
- * across and 6 up or down, else a sound of one coming nearer; and 13 s of darkness to the players within 40. Meta 2
- * shrieking.
- */
+/** Sculk shrieker: shrieks at player vibrations or steps; meta 1 can summon a warden, meta 2 shrieking. */
 public class BlockSculkShrieker extends Block implements BakedModels.Holder, ITileEntityProvider {
 
     static final int SHRIEKING = 2;
@@ -172,10 +164,7 @@ public class BlockSculkShrieker extends Block implements BakedModels.Holder, ITi
         com.futureold.entity.Darkness.applyAround(world, x + 0.5D, y + 0.5D, z + 0.5D, null, 40.0D);
     }
 
-    /**
-     * SpawnUtil.trySpawnMob (20 tries, within 5 across, down from 6 above to 6 below, ON_TOP_OF_COLLIDER): a warden
-     * on the first full top with nothing that collides above it and room for it, coming up out of the ground.
-     */
+    /** Tries 20 spots within 5 across and 6 up or down to summon a warden coming out of the ground. */
     private static boolean trySummonWarden(World world, int x, int y, int z) {
         Random random = world.rand;
         for (int i = 0; i < 20; i++) {

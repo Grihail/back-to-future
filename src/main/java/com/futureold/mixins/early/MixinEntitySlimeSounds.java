@@ -10,10 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.FutureOld;
 
-/**
- * Slime.getJumpSound and MagmaCube's: the jump has its own sound (a tiny slime's small one); 1.7.10 plays the landing's
- * squish for both (its landing keeps it: getSquishSound). Their hurt and death — entity/VanillaSounds.
- */
+/** Slimes and magma cubes play their jump sound when jumping. */
 @Mixin(EntitySlime.class)
 public abstract class MixinEntitySlimeSounds {
 

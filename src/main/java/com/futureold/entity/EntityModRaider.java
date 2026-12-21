@@ -31,23 +31,7 @@ import com.futureold.entity.ai.RandomPos;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
-/**
- * 26.3's PatrollingMonster and Raider (one class here: only raiders patrol) over the mod's Monster: a patrol leader
- * leads its patrol ("PatrolLeader", "Patrolling", "patrol_target") far across the land
- * ({@link LongDistancePatrol}), wears the ominous banner (6% of spawns but a patrol's, an event's or a structure's;
- * always dropped) and with it is a captain; patrolling, it despawns only beyond 128 blocks (removeWhenFarAway); it
- * spawns at a block light of 8 or less, at any sky light (checkPatrollingMonsterSpawnRules); as a Raider its
- * noActionTime goes 2 a tick (updateNoActionTime), and it may join raids ("CanJoinRaid", "Wave", "RaidId").
- * <p>
- * In a raid (entity/Raid): one that may join, standing in a raid's reach, joins it every second while not idle too
- * long; in one it does not despawn, its health shows on the raid's bar, its death leaves it (a player who killed it is
- * a hero of the raid; a leader's wave has none then); a target player or iron golem keeps it from idling. Raider's
- * goals: it picks up the ominous banner of its wave's fallen leader (ObtainRaidLeaderBannerGoal, then leading), walks
- * toward the raid's village recruiting the raiders within 16 (PathfindToRaidGoal), through it from home to home
- * (RaiderMoveThroughVillageGoal: beds, or 1.7.10's village's doors where there are none) and celebrates a lost raid
- * (RaiderCelebration: jumps, its sound). Patrols come from 26.3's PatrolSpawner
- * (entity/spawn/CustomSpawners26): {@link #spawnPatrolMember} is its spawning of one member.
- */
+/** Patrolling and raiding monster: patrols, captains, joining and fighting raids. */
 public abstract class EntityModRaider extends EntityModMonster implements Raider {
 
     private static final int DATA_CELEBRATING = 20;
@@ -225,10 +209,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         this.patrolling = value;
     }
 
-    /**
-     * PatrolSpawner.spawnPatrolMember at a place (the caller's: the column's top): where its spawn rules allow, a new
-     * member of the patrol - a leader leads it to a target of its own - spawned for the patrol. False if none could.
-     */
+    /** Spawns one patrol member here if spawn rules allow; false if not. */
     public static boolean spawnPatrolMember(EntityModRaider mob, World world, int x, int y, int z, boolean isLeader) {
         if (!Monsters.isValidEmptySpawnBlock(world, x, y, z)) {
             return false;
@@ -249,11 +230,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * finalizeSpawn of PatrollingMonster and Raider: 6% of spawns but a patrol's, an event's or a structure's make a
-     * patrol leader, which wears the ominous banner (dropped whole); a patrol's member patrols; it may join raids (all
-     * but a natural witch); then Mob's follow range bonus.
-     */
+    /** Sometimes makes a patrol leader with the ominous banner; patrol members patrol. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         SpawnReason reason = this.spawnReason;
@@ -276,10 +253,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         return groupData;
     }
 
-    /**
-     * checkPatrollingMonsterSpawnRules: not at a block light above 8, else checkAnyLightMonsterSpawnRules (not in
-     * peaceful, a block below to spawn on, nothing in the way).
-     */
+    /** Spawns only at block light 8 or less. */
     @Override
     public boolean getCanSpawnHere() {
         return patrollingSpawnRules();
@@ -303,10 +277,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
 
     // ------------------------------------------------------------------ ticks
 
-    /**
-     * Monster.aiStep's updateNoActionTime is Raider's: 2 more a tick whatever the light (1.7.10's EntityMob adds its 2
-     * only in the light).
-     */
+    /** Idle time grows by 2 a tick regardless of light. */
     @Override
     public void onLivingUpdate() {
         if (!this.worldObj.isRemote && isEntityAlive()) {
@@ -319,10 +290,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         }
     }
 
-    /**
-     * Raider.aiStep (server, alive): one that may join a raid, in none, joins the raid where it stands each second
-     * (if not idle too long); in one, a player or iron golem as its target keeps it from idling.
-     */
+    /** Joins the raid where it stands each second; a player or golem target keeps it busy. */
     static void raiderAiStep(Raider raider) {
         EntityLiving mob = raider.raiderMob();
         if (!raider.canJoinRaid()) {
@@ -351,10 +319,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         }
     }
 
-    /**
-     * Raider.die: in a raid, a leader's wave loses its leader, a player who killed it is a hero of the raid, and it
-     * leaves the raid (its health still counted).
-     */
+    /** On death in a raid: the wave loses its leader, the killer becomes a hero, it leaves the raid. */
     static void raiderDie(Raider raider, DamageSource source) {
         EntityLiving mob = raider.raiderMob();
         if (mob.worldObj.isRemote) {
@@ -395,10 +360,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         return this.raid == null && super.canDespawn();
     }
 
-    /**
-     * Raider.pickUpItem: in an active raid whose wave has no leader, the ominous banner goes on its head (what it wore
-     * dropped by its chance) and it leads the wave; anything else by Mob's (false).
-     */
+    /** In a leaderless raid wave, picking up the ominous banner makes it the leader. */
     @Override
     public boolean pickUpItem(EntityItem entity) {
         ItemStack stack = entity.getEntityItem();
@@ -419,10 +381,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         return false;
     }
 
-    /**
-     * Mob.checkDespawn with PatrollingMonster.removeWhenFarAway: patrolling, it is removed only beyond 128 blocks of
-     * every player (not now and then beyond 32); else 1.7.10's despawning.
-     */
+    /** A patroller despawns only beyond 128 blocks of every player. */
     @Override
     protected void despawnEntity() {
         if (!this.patrolling || this.raid != null) {
@@ -507,13 +466,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
 
     // ------------------------------------------------------------------ goals
 
-    /**
-     * PatrollingMonster.LongDistancePatrolGoal: patrolling with a target, no target to fight and no rider steering
-     * it, when its path is done: alone, it stops patrolling; a leader near its target (10 blocks) picks a new one;
-     * else it walks 10 blocks on toward a point beside the target (the way to it turned by yRot(90) - radians, as
-     * 26.3 has it - and 0.4 of it), on the column's top without leaves, a leader setting it for its companions (the
-     * raiders within 16 that may join a patrol); with no path there, it walks somewhere within 8 and waits 10 s.
-     */
+    /** Long distance patrol: walks a leader and its companions toward a far target. */
     public static class LongDistancePatrol extends Goal {
 
         private static final int NAVIGATION_FAILED_COOLDOWN = 200;
@@ -611,11 +564,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         }
     }
 
-    /**
-     * Raider.HoldGroundAttackGoal: out of a raid, patrolling, with a target, not yet aggressive and not hurt by a
-     * player, it stops and tells the raiders within 8 of the target; it watches the target (a sound one time in 50)
-     * until it comes within the radius, then turns aggressive; ending, it sets them all on it, aggressive.
-     */
+    /** Out of a raid: halts, warns nearby raiders, then attacks once the target comes close. */
     public static class HoldGroundAttack extends Goal {
 
         private final EntityModRaider mob;
@@ -705,11 +654,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         return e.delayBeforeCanPickup <= 0 && e.isEntityAlive() && OminousBanner.matches(e.getEntityItem());
     }
 
-    /**
-     * Raider.ObtainRaidLeaderBannerGoal: in an active raid not over, able to lead, not wearing the banner, its wave
-     * with no living leader, it goes (1.15) to an ominous banner within its follow range (8 up and down) it can reach
-     * - those it could not, not again for 600 ticks - and picks it up within 1.414.
-     */
+    /** Goes for a fallen leader's ominous banner to lead the wave. */
     public static class ObtainRaidLeaderBanner extends Goal {
 
         private final EntityModRaider mob;
@@ -798,11 +743,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         }
     }
 
-    /**
-     * PathfindToRaidGoal: with no target and no rider steering it, in an active raid not over, outside the village,
-     * it walks toward the raid's center (15 sideways, 4 up and down, within 90 degrees of it) and each second
-     * recruits the raiders within 16 that are in no active raid and may join one.
-     */
+    /** Walks toward the raid's center, recruiting idle raiders on the way. */
     public static class PathfindToRaid extends Goal {
 
         private final EntityModRaider mob;
@@ -871,12 +812,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         }
     }
 
-    /**
-     * Raider.RaiderMoveThroughVillageGoal: in an active raid not over, with no target, it walks (1.05) to a home within
-     * 48 it has not been to lately (the last 2 or 3), a random one, by steps toward it (16 by 7 within 18 degrees, or 8
-     * by 7 within 90), until within its width and 1 of it, or stuck. Homes are beds (entity/Pois); where there are none
-     * (1.7.10's generated villages), the doors of 1.7.10's village.
-     */
+    /** Walks through the raided village from home to home (beds, else 1.7.10 village doors). */
     public static class RaiderMoveThroughVillage extends Goal {
 
         private final EntityModRaider raider;
@@ -993,10 +929,7 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
         }
     }
 
-    /**
-     * Raider.RaiderCelebration: alive with no target in a lost raid, it celebrates (its arms: the illagers' pose), its
-     * sound one time in 100, a jump one time in 50 unless it rides.
-     */
+    /** Celebrates a lost raid: its sound and jumps. */
     public static class RaiderCelebration extends Goal {
 
         private final EntityModRaider mob;

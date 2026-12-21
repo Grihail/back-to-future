@@ -40,24 +40,7 @@ import com.futureold.worldgen.nbt.NumericTag;
 import com.futureold.worldgen.nbt.Tag;
 import com.futureold.worldgen.world.entity.Mob;
 
-/**
- * The mobs of a chunk of the world "Default (26.3)" that generation placed (a village's villagers, cats, animals, its
- * iron golem, an abandoned camp's cushions, a mineshaft's chest minecarts, a swamp hut's witch and cat, an igloo's
- * villager and zombie villager, a woodland mansion's evokers, vindicators and allays (a structure's raider is never a
- * patrol leader); ChunkAccess.addEntity, as 26.3's ProtoChunk
- * keeps them as saved tags).
- * 26.3 makes them when the chunk becomes full; here when it is in the world (ChunkEvent.Load,
- * {@link ChunkProvider26.Wake}): their finalizeSpawn reads the world around them, which before would make the chunk
- * again.
- * <p>
- * A mob is made by its 26.3 id as a trial spawner's (block/TrialSpawners.create: the mod's egg, else 1.7.10's name;
- * an armor stand and a cushion the mod's: {@link #MOD_ENTITIES}), its tag over its own; the one placed with
- * finalizeSpawn (StructureTemplate's finalizeEntities: Mob.FINALIZE_TAG) gets 1.7.10's onSpawnWithEgg, a villager only
- * 26.3's finalizeVillagerType (the mod's egg spawning makes it unemployed: a template's nitwit stays one).
- * <p>
- * A chest minecart is 1.7.10's; it keeps its loot table (26.3's {@code LootTable}, {@code LootTableSeed}) until it is
- * first opened or its slots used, as a chest (block/LootContainers, which makes its exploration maps then).
- */
+/** Mobs placed by generation in a "Default (26.3)" chunk, spawned once the chunk is in the world. */
 final class Entities26 {
 
     private static final org.apache.logging.log4j.Logger LOG = org.apache.logging.log4j.LogManager.getLogger("futureold-worldgen");
@@ -72,10 +55,7 @@ final class Entities26 {
         }
     }
 
-    /**
-     * The mobs' tags as 1.7.10's (kept with the chunk until they are in the world: ChunkProvider26), their positions
-     * moved up from 26.3's y to the world's by {@code shift} (Height.shift).
-     */
+    /** The mobs' tags as 1.7.10's, positions shifted up by {@code shift}. */
     static List<NBTTagCompound> toNbt(List<CompoundTag> tags, int shift) {
         List<NBTTagCompound> out = new ArrayList<>(tags.size());
         for (CompoundTag tag : tags) {
@@ -84,10 +64,7 @@ final class Entities26 {
         return out;
     }
 
-    /**
-     * A tag's positions moved up by {@code shift}: its Pos and an item frame's block_pos (what make and itemFrame read;
-     * a mob's home or sleeping place is set by the mob itself in the world).
-     */
+    /** A tag's Pos and item frame block_pos shifted up by {@code shift}. */
     static NBTTagCompound shifted(NBTTagCompound tag, int shift) {
         if (shift == 0) {
             return tag;
@@ -160,8 +137,7 @@ final class Entities26 {
                 rot.func_150308_e(1));
         }
         if (e instanceof net.minecraft.entity.item.EntityEnderCrystal) {
-            // 1.7.10's crystal is placed at the block that holds it (its posY a block up: entity/EndCrystal.at), 26.3's
-            // at its feet, on top of it
+            // 1.7.10's crystal stands at the block holding it, 26.3's at its feet on top of it
             e.setLocationAndAngles(e.posX, pos.func_150309_d(1) - 1.0D, e.posZ, e.rotationYaw, e.rotationPitch);
         }
         if (nbt.hasKey(Mob.FINALIZE_TAG)) {
@@ -210,11 +186,7 @@ final class Entities26 {
         return e;
     }
 
-    /**
-     * A merchant's trades of 26.3 (a template's villager's {@code Offers}: the igloo's cleric) with their stacks
-     * ({@code buy}, {@code buyB}, {@code sell}: {id, count}) as 1.7.10's saved stacks, which the mod's villager reads;
-     * a trade of an item the game has not goes. The tag itself without trades.
-     */
+    /** A merchant's 26.3 trades as 1.7.10 saved stacks; trades of missing items are dropped. */
     private static NBTTagCompound offers(NBTTagCompound tag) {
         if (!tag.hasKey("Offers", 10)) {
             return tag;
@@ -245,20 +217,14 @@ final class Entities26 {
         return out;
     }
 
-    /**
-     * 1.7.10's chest minecart of 26.3's (MineshaftPieces' createChest), keeping its loot table and seed until it is
-     * first opened or used (ContainerEntity.unpackChestVehicleLootTable: block/LootContainers).
-     */
+    /** A chest minecart that keeps its loot table and seed until first opened. */
     private static Entity chestMinecart(World world, NBTTagCompound tag) {
         EntityMinecartChest cart = new EntityMinecartChest(world);
         com.futureold.block.LootContainers.read((com.futureold.block.LootContainers.Holder) cart, tag);
         return cart;
     }
 
-    /**
-     * 1.7.10's end crystal of 26.3's (an End spike's: EndSpikeFeature), with what the mod's crystal adds read from the
-     * same keys (its beam target, base, invulnerability: mixins/early/MixinEntityEnderCrystal).
-     */
+    /** An end crystal from 26.3's tag, with the mod's beam target, base and invulnerability. */
     private static Entity endCrystal(World world, NBTTagCompound tag) {
         net.minecraft.entity.item.EntityEnderCrystal crystal = new net.minecraft.entity.item.EntityEnderCrystal(world);
         NBTTagCompound own = new NBTTagCompound();
@@ -274,11 +240,7 @@ final class Entities26 {
         return crystal;
     }
 
-    /**
-     * 1.7.10's item frame of 26.3's (an End city ship's elytra: EndCityPieces): 26.3's "block_pos" is the frame's own
-     * block and "Facing" the side it faces (3D value), 1.7.10's frame is made on the block behind it with its side
-     * (0 south, 1 west, 2 north, 3 east); a frame on a floor or ceiling, which 1.7.10's has not, is not made.
-     */
+    /** An item frame from 26.3's tag, made on the block behind it; floor and ceiling frames are skipped. */
     private static Entity itemFrame(World world, NBTTagCompound tag) {
         int[] pos = tag.getIntArray("block_pos");
         int facing = tag.getByte("Facing");

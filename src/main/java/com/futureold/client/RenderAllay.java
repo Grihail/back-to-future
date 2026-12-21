@@ -11,12 +11,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's AllayRenderer: ModelAllay translucent (entityTranslucent), a shadow of 0.4; block light 15 (the allay's own
- * getBrightnessForRender). ItemInHandLayer: what it holds from its right arm (AllayModel.translateToHand: the root, the
- * body, 1/16 down and 3/16 forward, turned by the arm's pitch, 0.7 the size, 1/16 to the side), turned to the item's
- * space and drawn as {@link RenderCopperGolem#drawHeld} does.
- */
+/** Allay renderer: translucent, fully lit, with the held item in its right hand. */
 public class RenderAllay extends RenderLiving {
 
     private static final ResourceLocation ALLAY_TEXTURE = new ResourceLocation(

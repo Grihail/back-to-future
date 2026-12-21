@@ -8,11 +8,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.block.BlockScaffolding;
 import com.futureold.block.ModBlocks;
 
-/**
- * 26.3's FallLocation.blockToFallLocation for the climbable blocks 1.7.10's CombatTracker has no word for (it names the
- * ladder and the vine): a trapdoor is a ladder, then the weeping and twisting vines, scaffolding, any other
- * other_climbable (death.fell.accident.*; MixinCombatTracker).
- */
+/** Death message fall locations for climbables 1.7.10 does not name: trapdoors, vines, scaffolding. */
 public final class FallLocations {
 
     private FallLocations() {}

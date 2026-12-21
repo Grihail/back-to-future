@@ -9,11 +9,7 @@ import net.minecraft.entity.Entity;
 
 import com.futureold.entity.Elytra;
 
-/**
- * 26.3's elytra on the back (ElytraModel, WingsLayer): two wings of 10 x 20 x 2 inflated by 1, hung at the shoulders
- * 2 px behind the body (WingsLayer's translate of 0.125), spread by the flight (ElytraAnimationState). Drawn as the
- * elytra's armor model, so it turns with the body and takes the enchantment glint.
- */
+/** Elytra wings on the back, spread by the flight, drawn as the armor model so they get the glint. */
 public class ModelElytra extends ModelBiped {
 
     private static final float PI = (float) Math.PI;

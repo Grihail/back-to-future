@@ -27,11 +27,7 @@ import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
 
-/**
- * The own player as a spectator: its flight and the speed of it (the mouse wheel), no target, no hand and no bars, and
- * the keys of game modes (F3 + F4 — {@link GameModeSwitcher}, F3 + N). What its keys would do to the world is stopped
- * in mixins/early/client/MixinMinecraft.
- */
+/** Spectator on the client: flight, speed on the mouse wheel, no hand or bars, game mode keys. */
 public final class SpectatorClient {
 
     private static final float BASE_FLY_SPEED = 0.05F;
@@ -59,8 +55,7 @@ public final class SpectatorClient {
         Spectators.clientPlayer = player;
         trackGameMode(player);
 
-        // The controller knows 1.7.10's modes only: a spectator is in Adventure (no hearts of its own, no instant
-        // breaking), and the real mode is set back after. Before the flags below: it sets the abilities anew.
+        // the controller only knows 1.7.10's modes, so use Adventure and restore the real mode after
         if (Spectators.clientApplyGameType && mc.playerController != null) {
             Spectators.clientApplyGameType = false;
             mc.playerController.setGameType(
@@ -69,8 +64,7 @@ public final class SpectatorClient {
         }
 
         if (Spectators.clientSpectator) {
-            // At both ends of the tick: a landing or a double jump would end the flight within it, and onGround, which
-            // a move through blocks never renews, would end it every tick.
+            // set at both ends of the tick, or landing and onGround would end the flight
             player.capabilities.allowFlying = true;
             player.capabilities.isFlying = true;
             player.noClip = true;
@@ -120,10 +114,7 @@ public final class SpectatorClient {
 
     // ------------------------------------------------------------------ no target
 
-    /**
-     * The game aims anew at every tick and every frame, and other mods add their targets right after it: the target is
-     * dropped at both ends of the tick and at the start of every frame ({@link #onFrameStart}).
-     */
+    /** Clears the spectator's target at both ends of the tick and at each frame start. */
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
@@ -236,10 +227,7 @@ public final class SpectatorClient {
 
     // ------------------------------------------------------------------ F3 + F4, F3 + N
 
-    /**
-     * With 26.3's keys F3 toggles the debug screen when it is let go, if nothing was pressed with it; 1.7.10 toggles it
-     * when it goes down. While it is held the toggle is not drawn.
-     */
+    /** F3 toggles the debug screen on release if nothing else was pressed, like 26.3. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onOverlayStart(RenderGameOverlayEvent.Pre event) {
         Minecraft mc = Minecraft.getMinecraft();
@@ -266,10 +254,7 @@ public final class SpectatorClient {
         }
     }
 
-    /**
-     * KeyboardHandler.handleDebugKeys: F3 + F4 opens the switcher; F3 + N makes a spectator, and of a spectator what it
-     * was before (in Creative if that is not known). Never in a hardcore world; the server asks for the rights.
-     */
+    /** F3+F4 opens the game mode switcher; F3+N toggles spectator. Never in hardcore. */
     @SubscribeEvent
     public void onKey(InputEvent.KeyInputEvent event) {
         Minecraft mc = Minecraft.getMinecraft();

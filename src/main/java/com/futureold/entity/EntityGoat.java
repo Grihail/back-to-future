@@ -44,24 +44,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Goat, run by its brain (GoatAi): 0.9 by 1.3 (a baby 0.45 by 0.65, eyes at 0.59375; 0.7 of either mid long
- * jump), health 10, speed 0.2, a ram of 2 (a baby's 1). It strolls, follows a player with wheat (goat_food) and is
- * bred and grown with it, a baby follows an adult 5 to 16 away; hurt, it panics. Every 30 to 60 s it long jumps (up and
- * down 5, sideways 5) to a place it can't walk to; every 30 s to 5 min (a screaming goat's 5 to 15 s) it picks the
- * nearest one it sees that it may ram (anyone but a goat, an armor stand only with mobGriefing), walks to a place 4 to
- * 7 off in a line with it, lowers its head for a second and runs at it at three times its speed: what it hits is hurt
- * (angering no one) and thrown 2.5 (a baby 1) times its run's power; missing, a block that snaps horns ahead
- * (snaps_goat_horn: stone, natural logs, packed ice, iron, coal, copper, emerald ore) breaks off one of an adult's
- * horns, which drops as a goat horn ({@link ItemGoatHorn}: one of four instruments by its UUID, a screaming goat's
- * other four). A bucket milks an adult. Falls hurt it 10 less; it walks around powder snow. 2% are screaming goats
- * (sounds of their own; a baby is one if the parent it takes after is, else 2%), and 10% of adults spawn with one horn.
- * <p>
- * 1.7.10's ways: no world border to keep the ram within; the ram is 1.7.10's mob damage with the anger put back
- * ({@link NoAnger}); the sensor of items (NEAREST_ITEMS) is left out, as a goat never wants one (Mob.wantsToPickUp), so it
- * never sets anything; the eating sound plays twice as in 26.3 (Animal.mobInteract's and Goat.mobInteract's). Natural
- * spawns are not made.
- */
+/** Goat: rams, long-jumps, drops horns when ramming hard blocks, can be milked; 2% are screaming goats. */
 public class EntityGoat extends EntityModAnimal
     implements BrainMob, Behaviors.LongJumper, Behaviors.Rammer, FallDamage {
 
@@ -460,10 +443,7 @@ public class EntityGoat extends EntityModAnimal
         this.dataWatcher.updateObject(data, (byte) (has ? 1 : 0));
     }
 
-    /**
-     * createHorn: a goat horn of one of its tag's instruments (a screaming goat's own), picked by a random of its
-     * UUID's hash (RandomSource.createThreadLocalInstance is java.util.Random's), so both its horns are the same.
-     */
+    /** Goat horn picked from the UUID, so both horns are the same. */
     public ItemStack createHorn() {
         Random random = new Random(getUniqueID().hashCode());
         List<Integer> horns = isScreamingGoat() ? data().screaming_horns : data().regular_horns;
@@ -516,10 +496,7 @@ public class EntityGoat extends EntityModAnimal
 
     // ------------------------------------------------------------------ interaction and breeding
 
-    /**
-     * mobInteract: a bucket milks an adult (its milking sound, the milk bucket given); then Animal's, food eaten
-     * playing its sound once more.
-     */
+    /** A bucket milks an adult. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack held = player.inventory.getCurrentItem();
@@ -574,10 +551,7 @@ public class EntityGoat extends EntityModAnimal
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * finalizeSpawn: its first waits, 2% screaming, its damage by its age, 10% of adults lose a horn; then AgeableMob's
-     * (after a group's first, one time in 20 a baby).
-     */
+    /** 2% screaming, 10% of adults lose a horn, sometimes a baby. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         Random random = this.worldObj.rand;
@@ -599,10 +573,7 @@ public class EntityGoat extends EntityModAnimal
         return groupData;
     }
 
-    /**
-     * checkGoatSpawnRules (on goats_spawnable_on, its light over 8), with Mob's: nothing in its place, not in a
-     * liquid.
-     */
+    /** Spawns on goat blocks with enough light. */
     @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(this.posX);
@@ -618,10 +589,7 @@ public class EntityGoat extends EntityModAnimal
 
     // ------------------------------------------------------------------ moving and falling
 
-    /**
-     * travel: only the server moves it (the client follows its positions); in the air mid long jump without friction
-     * (travelInAir's discarded friction), else 1.7.10's; then updateWalkAnimation.
-     */
+    /** Only the server moves it; no friction mid long jump. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {

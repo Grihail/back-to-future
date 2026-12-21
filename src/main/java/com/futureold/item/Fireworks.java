@@ -28,19 +28,7 @@ import com.futureold.content.Refs;
 import com.futureold.entity.EntityModFirework;
 import com.google.gson.Gson;
 
-/**
- * 26.3's fireworks around the rocket (entity/EntityModFirework):
- * <ul>
- * <li>the recipes (FireworkRocketRecipe, FireworkStarRecipe, FireworkStarFadeRecipe) in place of 1.7.10's
- * RecipeFireworks: their dyes are 26.3's #dyes (the mod's white, blue, black and brown dyes; not bone meal, lapis, ink
- * or cocoa beans, which 26.3 does not count), the creeper shape any of #skulls (the dragon's head too);</li>
- * <li>a dispenser shoots a rocket at an angle (FireworkRocketItem's dispense config: just out of its face, speed 0.5,
- * uncertainty 1, the shooting sound);</li>
- * <li>the creative tabs' rockets of flight 1, 2 and 3 (CreativeModeTabs.generateFireworksAllDurations).</li>
- * </ul>
- * The items keep 1.7.10's tags (Fireworks: Flight, Explosions; Explosion: Type, Colors, FadeColors, Trail, Flicker):
- * 26.3's FireworkExplosion is the same.
- */
+/** Firework recipes, dispenser rockets and creative tab rockets. */
 public final class Fireworks {
 
     /** fireworks.json: 26.3's dyes (reference -> its color) and skulls. */
@@ -209,10 +197,7 @@ public final class Fireworks {
         return out;
     }
 
-    /**
-     * FireworkStarRecipe: one gunpowder and dyes (their colors), with at most one each of a shape, a diamond (the
-     * trail) and glowstone dust (the twinkle): a firework star.
-     */
+    /** Firework star recipe: gunpowder, dyes, and an optional shape, diamond and glowstone. */
     public static final class Star implements IRecipe {
 
         @Override

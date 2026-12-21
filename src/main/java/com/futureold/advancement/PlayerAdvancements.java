@@ -33,16 +33,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-/**
- * 26.3's PlayerAdvancements: a player's progress (saved as 26.3 saves it, in the world's advancements/<uuid>.json),
- * the criteria listening for their triggers (those not done, of advancements not done), the advancements the player
- * sees (AdvancementVisibilityEvaluator) and what changed, sent to the client once a tick (flushDirty). Done, an
- * advancement gives its experience and is told in the chat (the announceAdvancements game rule).
- *
- * <p>
- * It also keeps what 26.3's ServerPlayer keeps for the triggers of falling, levitating, riding in lava and exploding
- * (advancement/AdvancementEvents).
- */
+/** A player's advancement progress: saved as 26.3 JSON, listens to triggers, syncs visibility to the client. */
 public final class PlayerAdvancements {
 
     /** The game rule of 26.3's SHOW_ADVANCEMENT_MESSAGES (its older name). */
@@ -84,8 +75,7 @@ public final class PlayerAdvancements {
     private final Map<String, Map<Key, Advancement.Criterion>> listeners = new HashMap<>();
     private boolean firstPacket = true;
 
-    // 26.3's ServerPlayer's: where levitation began and when, where the fall began, where an explosion last hit and
-    // what caused it, where it entered lava riding
+    // where levitation, the fall, the last explosion and riding in lava began, for their triggers
     double[] levitationStart;
     int levitationStartTick;
     double[] fallStart;
@@ -389,10 +379,7 @@ public final class PlayerAdvancements {
         NO_CHANGE
     }
 
-    /**
-     * AdvancementVisibilityEvaluator: seen if it or one under it is done, or (not done) if a done one is at most two
-     * above it with no hidden one between; a hidden one not done hides those under it.
-     */
+    /** Visible if it or a child is done, or a done one is at most two above with no hidden one between. */
     private boolean evaluateVisibility(Advancement node, Deque<Rule> ascendants, Map<Advancement, Boolean> out) {
         boolean selfDone = getOrStartProgress(node).isDone();
         Rule rule = selfDone ? Rule.SHOW : node.display.hidden ? Rule.HIDE : Rule.NO_CHANGE;

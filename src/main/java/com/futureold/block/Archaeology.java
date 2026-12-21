@@ -13,11 +13,7 @@ import com.futureold.FutureOld;
 import com.futureold.content.Refs;
 import com.google.gson.Gson;
 
-/**
- * Archaeology's data (archaeology.json, from 26.3's): the loot tables of suspicious blocks
- * ({@code minecraft:archaeology/<name>}, as 26.3's LootTable key), the sherds' pottery patterns, what a decorated pot
- * is made of and what shatters it.
- */
+/** Archaeology data: suspicious block loot tables, sherd patterns, pot ingredients and what shatters a pot. */
 public final class Archaeology {
 
     public static final class Data {
@@ -56,10 +52,7 @@ public final class Archaeology {
         return data;
     }
 
-    /**
-     * LootTable.getRandomItems of an archaeology table (one roll of one weighted entry, as all of 26.3's are): the item,
-     * or null (an unknown table, or an entry the mod lacks).
-     */
+    /** Rolls one item from an archaeology table, or null for an unknown table or a missing item. */
     public static ItemStack roll(String table, Random random) {
         List<Entry> entries = data().loot.get(table);
         if (entries == null || entries.isEmpty()) {

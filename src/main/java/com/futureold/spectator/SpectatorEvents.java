@@ -25,10 +25,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * A spectator touches nothing and nothing touches it, on both sides. What it does is cancelled first of all
- * (HIGHEST, and registered before the mod's other handlers), or the mod's own handlers of a click would act before.
- */
+/** A spectator touches nothing and nothing touches it; its actions are cancelled first (HIGHEST). */
 public final class SpectatorEvents {
 
     // ------------------------------------------------------------------ its state
@@ -170,10 +167,7 @@ public final class SpectatorEvents {
     /** Within this many chunks of a player 1.7.10 spawns mobs. */
     private static final int SPAWN_CHUNK_RADIUS = 8;
 
-    /**
-     * 1.7.10's natural spawning, left in other mods' dimensions, goes around every player: a place that has only
-     * spectators near gets no mobs (26.3's spawning leaves spectators out itself, NaturalSpawner26).
-     */
+    /** No natural spawns near players who are all spectators (1.7.10 spawning in other mods' dimensions). */
     @SubscribeEvent
     public void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
         World world = event.world;

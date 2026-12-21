@@ -23,11 +23,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Lanterns, as 26.3's LanternBlock, 8 per id (meta: variant << 1 | hanging): on the middle of a block's top, or
- * hanging under its bottom, as the placer looks up or down; a chain, fence, wall or pane holds one too. Copper ones age
- * and are waxed and scraped as copper (Copper).
- */
+/** Lanterns, 8 per id (meta: variant << 1 | hanging), standing or hanging; copper ones age like copper. */
 public class BlockLantern extends Block implements ModBlocks.HasVariants, BakedModels.Holder {
 
     static final int HANGING = 1;
@@ -114,10 +110,7 @@ public class BlockLantern extends Block implements ModBlocks.HasVariants, BakedM
 
     // ------------------------------------------------------------------ standing and hanging
 
-    /**
-     * 26.3's canSupportCenter: the face of a block holds something at its middle (full faces, and the posts of chains,
-     * fences, walls and panes).
-     */
+    /** Whether this face can hold something at its center (full faces, posts of chains, fences, walls, panes). */
     static boolean holdsCenter(World world, int x, int y, int z, ForgeDirection face) {
         Block b = world.getBlock(x, y, z);
         if (Support.center(world, x, y, z, face)) {

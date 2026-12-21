@@ -9,11 +9,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.Cows;
 
-/**
- * 26.3's CowRenderer for 1.7.10's cow: its variant's model (CowVariant.ModelType: CowModel, WarmCowModel, ColdCowModel;
- * a calf's BabyCowModel, the same layer for every variant) and texture (the calf's its own), shadow 0.7 (1.7.10's
- * renderShadow halves a calf's itself).
- */
+/** Cow renderer for vanilla cows: per-variant model and texture, calves with their own. */
 public class RenderCow26 extends RenderLiving {
 
     /** By variant, then the calves'. */

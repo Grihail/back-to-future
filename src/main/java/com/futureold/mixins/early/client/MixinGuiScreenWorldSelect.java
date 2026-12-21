@@ -13,11 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.client.menu.WorldSelect26;
 import com.futureold.client.menu.WorldSelectHost;
 
-/**
- * Input of 26.4's world list (client/menu/WorldSelect26) in GuiScreen's own methods, which 1.7.10's GuiSelectWorld
- * does not override: keys, clicks (the buttons stay GuiScreen's), drags and the wheel, the search box's cursor tick
- * and the icons' release when the screen closes.
- */
+/** Input for 26.4's world list in GuiScreen's own methods. */
 @Mixin(GuiScreen.class)
 public abstract class MixinGuiScreenWorldSelect {
 

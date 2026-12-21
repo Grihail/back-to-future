@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.client.BundleClient;
 import com.futureold.item.Bundles;
 
-/**
- * Bundles in screens (client/BundleClient): the wheel over a bundle in a container screen picks its item (before NEI's
- * and the creative list's wheel, which come after this method); a bundle's tooltip shows its items.
- */
+/** Bundle wheel selection and tooltip in screens. */
 @Mixin(GuiScreen.class)
 public abstract class MixinGuiScreen {
 

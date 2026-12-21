@@ -23,14 +23,7 @@ import net.minecraft.util.MathHelper;
 import com.futureold.FutureOld;
 import com.futureold.item.ModItems;
 
-/**
- * 26.3's vault's tile (VaultBlockEntity with its VaultConfig, VaultServerData, VaultSharedData, VaultClientData and
- * VaultState): it wakes when a player who has not opened it yet (creative ones too) comes within 4 blocks (and sleeps
- * when none is within 4.5), shows one of its loot table's items spinning (a new one each second), and takes its key
- * from a player's hand ({@link BlockVault}) once a player: then it unlocks and ejects the loot, one item a second. Its
- * state is the block's meta ({@link BlockVault}); ominous is its own (26.3's block state, which the meta has no room
- * for); its NBT is 26.3's, but for the items' own form (1.7.10's) and "ominous".
- */
+/** Vault tile: wakes for nearby players, takes a key once per player and ejects the reward. */
 public class Vault extends TileEntity {
 
     private static final int UNLOCKING_DELAY_TICKS = 14;
@@ -110,10 +103,7 @@ public class Vault extends TileEntity {
         return this.displayItem;
     }
 
-    /**
-     * Sets it as the trial chambers' (their structures' configs): ominous - its key the ominous trial key and its loot
-     * table reward_ominous - or plain.
-     */
+    /** Makes it an ominous or plain vault with the matching key and loot table. */
     public void setOminous(boolean ominous) {
         this.ominous = ominous;
         this.keyItem = ominous ? "minecraft:ominous_trial_key" : "minecraft:trial_key";
@@ -189,10 +179,7 @@ public class Vault extends TileEntity {
         return this.connectedPlayers.isEmpty() ? State.INACTIVE : State.ACTIVE;
     }
 
-    /**
-     * VaultSharedData.updateConnectedPlayersWithinRange: the players (creative too, PlayerDetector.
-     * INCLUDING_CREATIVE_PLAYERS) whose block is closer than the range to its own, but those it rewarded.
-     */
+    /** Updates the players in range that it has not rewarded yet. */
     private void updateConnectedPlayersWithinRange(double range) {
         Set<UUID> now = new LinkedHashSet<>();
         for (Object o : this.worldObj.playerEntities) {
@@ -301,10 +288,7 @@ public class Vault extends TileEntity {
         return s;
     }
 
-    /**
-     * VaultBlockEntity.Server.tryInsertKey: awake, its key (the same item, enough of it) from a player it has not
-     * rewarded: the key used up, the loot rolled and ejected; else its fail sound (once in 15 ticks).
-     */
+    /** Takes the key from a player it has not rewarded and ejects the loot, else plays the fail sound. */
     public void tryInsertKey(EntityPlayer player, ItemStack stack) {
         State state = getState();
         if (!canEjectReward(state)) {
@@ -440,10 +424,7 @@ public class Vault extends TileEntity {
             this.yCoord + 0.25D + random.nextDouble() * 0.5D, this.zCoord + 0.1D + random.nextDouble() * 0.8D };
     }
 
-    /**
-     * emitConnectionParticlesForNearbyPlayers: from its keyhole (its front's middle, 1.75 up) 2 to 5 particles toward
-     * each connected player within its particles' range.
-     */
+    /** Sends particles from the keyhole toward each connected player. */
     public void emitConnectionParticles() {
         if (this.connectedPlayers.isEmpty()) {
             return;

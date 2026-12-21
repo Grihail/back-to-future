@@ -5,10 +5,7 @@ import net.minecraft.world.World;
 
 import com.gtnewhorizons.angelica.api.IBlockAccessExtended;
 
-/**
- * The world behind Angelica's copy of blocks its chunk builders draw from (its WorldSlice, an IBlockAccessExtended of
- * its API), or null.
- */
+/** The world behind Angelica's WorldSlice, or null. */
 public final class Slices {
 
     private Slices() {}

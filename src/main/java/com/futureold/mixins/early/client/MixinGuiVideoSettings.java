@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import com.futureold.client.ChunkFade;
 import com.futureold.client.SnowyLeaves;
 
-/**
- * 26.3's Chunk Fade Time last in the video settings (VideoSettingsScreen: its preferences end with it), then the switch
- * of Bedrock's snowy leaves (client/SnowyLeaves).
- */
+/** Adds Chunk Fade Time and Snowy Leaves to the video settings. */
 @Mixin(GuiVideoSettings.class)
 public abstract class MixinGuiVideoSettings {
 

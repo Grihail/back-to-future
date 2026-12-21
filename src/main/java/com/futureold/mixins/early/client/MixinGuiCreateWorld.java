@@ -26,16 +26,7 @@ import com.futureold.client.menu.CreateWorldHost;
 import com.futureold.client.menu.Screen26Host;
 import com.futureold.worldgen.platform.WorldTypes26;
 
-/**
- * The world type with 26.3's generator ({@link WorldTypes26}) chosen when the screen opens, and the world type button
- * opens a drop-down list of the types ({@link WorldTypeMenu}) in place of cycling them; while the list is open it
- * takes the clicks and is drawn after the screen. The new world's own difficulty (com.futureold.WorldDifficulty: by
- * default normal, as 26.4's WorldCreationUiState, a recreated world's its own) goes with its WorldSettings. And 26.4's screen over it
- * (client/menu/CreateWorld26, from the end of initGui, before Forge's InitGuiEvent.Post): the buttons stay 1.7.10's
- * (and the fields point at their 26.4 copies), "more world options" is the World tab; input through
- * MixinGuiScreenMenu26 (clicks from here, through GuiScreen's), keys from 1.7.10's keyTyped first. With 1.7.10's
- * interface (ModConfig.modernInterface false) none of 26.4's.
- */
+/** Create world screen: 26.3 type preselected, type drop-down, world difficulty, and the 26.4 screen on top. */
 @Mixin(GuiCreateWorld.class)
 public abstract class MixinGuiCreateWorld extends GuiScreen implements CreateWorldHost {
 

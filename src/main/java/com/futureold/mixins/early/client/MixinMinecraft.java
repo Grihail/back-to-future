@@ -15,11 +15,7 @@ import com.futureold.item.ItemSpear;
 import com.futureold.network.SignNet;
 import com.futureold.spectator.Spectators;
 
-/**
- * A spear in the main hand jabs with the attack key, whatever is aimed at, once its stab is over (26.3's
- * Minecraft.startAttack with a PiercingWeapon and its minimum attack charge); it neither hits by vanilla's rules nor
- * digs (continueAttack skips it).
- */
+/** A spear in the main hand jabs with the attack key instead of hitting or digging. */
 @Mixin(Minecraft.class)
 public abstract class MixinMinecraft {
 

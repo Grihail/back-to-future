@@ -16,14 +16,7 @@ import net.minecraft.world.World;
 
 import com.futureold.entity.Armor;
 
-/**
- * 26.3's ChargeAttack: with an attack target and no charge cooldown, it rushes at it straight (its motion the way to
- * the target at the speed, its look on it, the charge's sound); the first living one in its box it may attack is hit
- * (its attack damage) and knocked back (its speed times its movement speed, 0.2 to 2, a quarter more a level of its
- * speed effect and less of slowness, times the force), and the charge ends: the cooldown set, the target forgotten.
- * It ends too when tamed, beyond the charge distance from its start, the target beyond the detection distance or out
- * of sight.
- */
+/** Charges at its target, hits and knocks back the first living thing it meets, then cools down. */
 public class ChargeAttack<E extends EntityCreature> extends Behavior<E> {
 
     private final int timeBetweenAttacks;

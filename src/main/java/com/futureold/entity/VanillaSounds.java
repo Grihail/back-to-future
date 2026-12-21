@@ -31,14 +31,7 @@ import com.futureold.block.BlockSweetBerryBush;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The sounds 26.3 gives 1.7.10's own mobs where 1.7.10 plays another one, a shared one or none: the ambient, hurt and
- * death sounds of a mob by its class (exact: other mods' subclasses keep theirs), asked where 1.7.10 plays them
- * (MixinEntityLivingSounds, MixinEntityLivingBaseSounds), a player's hurt by the damage's effects (DamageEffects), the
- * horses' (MixinEntityHorseSounds), and named sounds of a mob swapped as they play (PlaySoundAtEntityEvent): the
- * mooshroom's shears, the pig's saddle, the skeletons' bow and the wither skeleton's steps, an item burning in lava.
- * The iron golem's crack and repair (IronGolem.hurtServer, mobInteract) are here too.
- */
+/** 26.3 sounds for vanilla mobs where 1.7.10 plays a different or no sound. */
 public final class VanillaSounds {
 
     /** 26.3's level events the mod plays itself (1.7.10 takes 1004 and 1022 for others): client/EffectParticles. */
@@ -136,10 +129,7 @@ public final class VanillaSounds {
         return null;
     }
 
-    /**
-     * Player.getHurtSound: the damage's effects (DamageTypes: burning, drowning, poking; freezing —
-     * block/BlockPowderSnow). The client plays its player's hurt without the damage: there by what it sees.
-     */
+    /** Player hurt sound by damage type: burning, drowning, poking, freezing. */
     private static String playerHurt(EntityPlayer p, DamageSource source) {
         if (source != null) {
             switch (source.getDamageType()) {

@@ -8,10 +8,7 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 
-/**
- * 26.3's HoglinBase of the hoglin and the zoglin: the attack animation's ticks (10), the hit (an adult's of half its
- * attack damage plus up to all of it less one, a baby's its attack damage) and the adult's throw of the target.
- */
+/** Hoglin and zoglin attack: hit, then an adult throws the target. */
 public interface HoglinBase {
 
     int ATTACK_ANIMATION_DURATION = 10;
@@ -24,10 +21,7 @@ public interface HoglinBase {
     /** Mob.blockedByItem: its hit was stopped by the defender's shield. */
     void blockedByItem(EntityLivingBase defender);
 
-    /**
-     * hurtAndThrowTarget: the hit as a mob's (1.7.10's mob damage, scaled by the difficulty for players), then the
-     * post attack enchantments (thorns and the like) and an adult's throw.
-     */
+    /** Hits the target as a mob, then throws it if adult. */
     static boolean hurtAndThrowTarget(EntityLivingBase body, EntityLivingBase target) {
         float attackDamage = (float) body.getEntityAttribute(SharedMonsterAttributes.attackDamage)
             .getAttributeValue();
@@ -50,10 +44,7 @@ public interface HoglinBase {
         return wasHurt;
     }
 
-    /**
-     * throwTarget: by the knockback power less the target's resistance (worn too), away across (by 0.2 to 0.7 of it,
-     * turned by -10 to 10 — radians, as 26.3's Vec3.yRot takes them) and up (by up to half of it), its motion sent.
-     */
+    /** Knocks the target away and up, minus its knockback resistance. */
     static void throwTarget(EntityLivingBase body, EntityLivingBase target) {
         double effectiveKnockbackPower = ATTACK_KNOCKBACK - Armor.knockbackResistance(target);
         if (effectiveKnockbackPower <= 0.0D) {

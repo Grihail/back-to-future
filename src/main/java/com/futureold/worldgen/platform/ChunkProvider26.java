@@ -17,29 +17,7 @@ import com.futureold.worldgen.world.level.block.Blocks;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 
-/**
- * The chunk generator of the worlds of 26.4 ({@link WorldTypes26}): 26.4's chunk ({@link Terrain26}) written into
- * 1.7.10's sections as the mod's blocks ({@link LegacyStates}). This class needs no other mod: it makes the chunks in its
- * own worker threads ({@link ChunkWorkers}) and lights them itself ({@link FirstLight}): a world of 0…255
- * ({@link NormalType26}), its Nether and End. A world of 26.4's height and its dimensions are ExtendedHeight's to make
- * and light ({@link ParallelChunkProvider26}).
- * <p>
- * 26.4 makes a chunk whole (its noise is sampled for the column); the sections are asked for one by one, in one thread:
- * the column's chunk is kept from {@link #column} until its last section is written (made again if a section comes
- * alone, the same chunk: it is a function of the seed and position).
- * <p>
- * A 26.3 block holding water (seagrass, kelp, a block with waterlogged=true: its fluid state is water) holds it in
- * 1.7.10 beside the block ({@link Waterlog}): the positions are kept while the sections are written and the water is
- * put into the chunk when it is assembled ({@link #assembled}). A block that is not in the mod
- * (air in 1.7.10) leaves its water; one that cannot hold water stays dry.
- * <p>
- * The fluids 26.3 marks for post processing (an aquifer's or a carver's water with room to flow, a fluid a feature
- * asked a tick for) are ticked when the chunk is loaded, as LevelChunk.postProcessGeneration does ({@link Wake}). They
- * are written still; on the chunk's load a fluid that can flow (or touches the other fluid) becomes 1.7.10's flowing one
- * with its tick, as BlockStaticLiquid.setNotStationary does. A source 26.3 ticks with nowhere to go stays as it is; in
- * 1.7.10 a flowing one turns still on its tick, a block change every one of them sent to the clients, whose light it
- * then rechecks (hundreds a chunk: a flight over new land froze the client).
- */
+/** Chunk generator of 26.4 worlds: builds 26.4 chunks on worker threads into 1.7.10 sections. */
 public class ChunkProvider26 implements IChunkProvider {
 
     static {
@@ -49,34 +27,18 @@ public class ChunkProvider26 implements IChunkProvider {
 
     protected final World world;
     protected final Terrain26 terrain;
-    /**
-     * How far above 26.3's y the world keeps the blocks (com.futureold.compat.Height.shift: 64 in the overworld of a
-     * world kept at 0…383, else 0), a multiple of 16. 26.3's chunk, its structures and their positions are 26.3's; what
-     * goes into the world is moved up by it: the sections, and the positions kept for the chunk (keyed by the world's
-     * section y once written), its mobs and tile entities.
-     */
+    /** Blocks are stored this far above 26.3 y (64 or 0). */
     protected final int shift;
     private final Decorations26 decorations;
     private final Map<Long, ChunkAccess> columns = new ConcurrentHashMap<>();
     /** Per column, per section y: the waterlogged positions written (x | z << 4 | y << 8, local), until assembled. */
     private final Map<Long, Map<Integer, int[]>> waterlogged = new ConcurrentHashMap<>();
     private static final LegacyStates.Legacy WATER = LegacyStates.of(Blocks.WATER.defaultBlockState());
-    /*
-     * What generation leaves to do when a chunk is in the world: the fluids to tick (toWake), the blocks to light
-     * (toLight), the mobs to put in (entities). The worker threads write it per column (made*), and it becomes the
-     * chunk's only when the column is assembled into the chunk (assembled): a column is made again for
-     * a chunk already saved too (aheadOf hands the worker threads the chunks not loaded, saved ones among them), whose
-     * mobs then went into the world again on its load. What is left of it when a chunk is saved goes with the chunk
-     * (Wake: its tags futureold:ToWake, ToLight, Entities26) and is done after it is loaded.
-     */
+    // Work left for when the chunk is in the world: fluids to tick, blocks to light, mobs to spawn
     /** Per column, per section y: the fluids to tick on load (x | z << 4 | y << 8, local), until loaded. */
     private final Map<Long, Map<Integer, int[]>> toWake = new ConcurrentHashMap<>();
     private final Map<Long, Map<Integer, int[]>> madeWake = new ConcurrentHashMap<>();
-    /**
-     * Per column, per section y: the blocks whose light is by their meta (x | z << 4 | y << 8, local), until lit. The
-     * library's first light of a column takes a block's light without its meta (Block.getLightValue(): a lit copper
-     * bulb, a trial spawner, a vault give none there), so they are lit again when the chunks around are in the world.
-     */
+    /** Per column and section y: blocks lit by meta, to relight once neighbors load. */
     private final Map<Long, Map<Integer, int[]>> toLight = new ConcurrentHashMap<>();
     private final Map<Long, Map<Integer, int[]>> madeLight = new ConcurrentHashMap<>();
     /** Per column, per section y: the blocks with a tile entity (BlockEntities26.key), until assembled. */
@@ -87,10 +49,7 @@ public class ChunkProvider26 implements IChunkProvider {
     private final Map<Long, java.util.List<com.futureold.worldgen.nbt.CompoundTag>> madeEntities = new ConcurrentHashMap<>();
     /** Per chunk assembled: the mobs to put into the world (1.7.10's tags), until it is in the world. */
     private final Map<Long, java.util.List<net.minecraft.nbt.NBTTagCompound>> entities = new ConcurrentHashMap<>();
-    /**
-     * The chunks made whose natural mobs of generation (NaturalSpawner.spawnMobsForChunkGeneration: 26.3's status
-     * SPAWN) are not spawned yet: spawned once the chunks next to them are in the world (Wake, entity/spawn).
-     */
+    /** Chunks whose generation mobs are not spawned yet. */
     private final java.util.Set<Long> toSpawn = ConcurrentHashMap.newKeySet();
 
     /** Per column: 26.4's biomes by quarts (Biomes3D), until assembled. */
@@ -98,10 +57,7 @@ public class ChunkProvider26 implements IChunkProvider {
     /** The chunks made in other threads ahead of being asked for; null where ExtendedHeight does it. */
     private final ChunkWorkers workers;
 
-    /**
-     * The generator of a dimension of 26.4 (low: the overworld in 0…255, {@link LowWorld}). The Nether's and the End's
-     * heights are 1.7.10's, 0…255 as 26.4's.
-     */
+    /** Generator of a 26.4 dimension; low means the overworld squeezed into 0-255. */
     public ChunkProvider26(World world, Terrain26.Dimension dimension, boolean low) {
         this.world = world;
         this.shift = com.futureold.compat.Height.shift(world);
@@ -114,10 +70,7 @@ public class ChunkProvider26 implements IChunkProvider {
     /** The terrain step of 1.7.10 for other mods ({@link ModdedMapGens}); null on a client. */
     private final ModdedMapGens mapGens;
 
-    /**
-     * The generator of the Nether or the End of a world of 26.4 (mixins/early/MixinWorldProviderGenerator26), or null in
-     * another world (its own 1.7.10's).
-     */
+    /** 26.4 Nether or End generator of a 26.4 world, or null elsewhere. */
     public static IChunkProvider forDimension(World world) {
         if (!WorldTypes26.is26(world)) {
             return null;
@@ -130,10 +83,7 @@ public class ChunkProvider26 implements IChunkProvider {
         return WorldTypes26.isLow(world) ? new ChunkProvider26(world, dimension, false) : WorldType26.generator(world, dimension);
     }
 
-    /**
-     * The generator of 26.4 of a server's world, or null. Chunks are asked for through the world's own provider, which
-     * holds it.
-     */
+    /** The server world's 26.4 generator, or null. */
     public static ChunkProvider26 of(World world) {
         return world != null && !world.isRemote && world instanceof net.minecraft.world.WorldServer server
             && server.theChunkProviderServer != null
@@ -185,8 +135,7 @@ public class ChunkProvider26 implements IChunkProvider {
         if (chunk.getHighestFilledSectionIndex() >= 0) {
             columns.put(k, chunk);
         }
-        // 26.3's biomes by quarts (Biomes3D: the mod's); the column's in the chunk's array is its vanilla pair, the same
-        // function as the world's chunk manager (WorldChunkManager26, docs/world-compat.md)
+// 26.3 biomes by quarts; the chunk array gets the matching vanilla biome
         madeBiomes.put(k, terrain.dimension() == Terrain26.Dimension.OVERWORLD
             ? Biomes3D.quarts(cx, cz, chunk::getNoiseBiome)
             // the Nether's and the End's biomes are the same at every height (their sources read no depth)
@@ -306,14 +255,7 @@ public class ChunkProvider26 implements IChunkProvider {
         return out;
     }
 
-    /**
-     * The post processing's fluid ticks of a chunk of a world "Default (26.3)", once it and the chunks next to it are
-     * in the world (26.3 ticks a chunk's fluids when it is full, with its neighbours loaded): a 1.7.10 fluid flowing
-     * into a chunk not loaded makes it, whose own fluids then woke at once would make the next (a flight over new
-     * chunks made a chain of them). The ticks of a chunk waiting are kept until they are scheduled. The mobs generation
-     * placed in the chunk go into the world then too ({@link Entities26}), and its containers' exploration maps are
-     * made ({@link BlockEntities26#explore}).
-     */
+    /** Ticks a chunk's fluids, spawns its mobs and makes its maps once its neighbors are loaded. */
     public static final class Wake {
 
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
@@ -357,16 +299,6 @@ public class ChunkProvider26 implements IChunkProvider {
             }
         }
 
-        /**
-         * The blocks of a chunk whose light is by their meta ({@link #toLight}), lit once the chunks next to it are in
-         * the world: their light (15 blocks at most) stays in them. A chunk goes to the clients after its first light,
-         * which waits for the chunks within 2 (MixinWorld): so every chunk this light reaches gets it before it is sent.
-         * Lit before by World.func_147451_t once the chunks within 2 of this one were in the world (its light needs the
-         * chunks 17 blocks around), a chunk next to it whose own were in the world first had gone to the clients without
-         * it; a client never relights such a block (Chunk.enqueueRelightChecks looks at the light without meta), and
-         * the block change sent after it does not relight (the block is the same): dark patches at chunk edges, a hopper
-         * dark by a lit bulb.
-         */
         /** The chunk's natural mobs of generation, once the chunks next to it are in the world (their blocks read, none made). */
         private static void trySpawn(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {
             long k = key(cx, cz);
@@ -413,10 +345,7 @@ public class ChunkProvider26 implements IChunkProvider {
             light.spread();
         }
 
-        /**
-         * What is left to do of a chunk saved (as it unloads, or with the world): the fluids to tick and the blocks to
-         * light (section y << 12 | local y << 8 | z << 4 | x), the mobs to put in (their tags).
-         */
+        /** NBT keys for work left on a saved chunk. */
         private static final String TO_WAKE = "futureold:ToWake", TO_LIGHT = "futureold:ToLight", ENTITIES = "futureold:Entities26",
             TO_SPAWN = "futureold:ToSpawn";
 
@@ -532,8 +461,7 @@ public class ChunkProvider26 implements IChunkProvider {
             if (provider.workers != null) {
                 provider.workers.close();
             }
-            // saved already (1.7.10 saves a world before its Unload); other mods that keep the world in their
-            // statics (HBM's RTTYSystem, Hodgepodge's closed containers) would keep these gigabytes with it
+// Drop the caches: mods that keep the world in statics would hold gigabytes
             provider.decorations.clear();
             provider.terrain.clearCaches();
             for (Map<Long, ?> m : java.util.List.<Map<Long, ?>>of(provider.columns, provider.waterlogged,
@@ -571,11 +499,7 @@ public class ChunkProvider26 implements IChunkProvider {
         }
     }
 
-    /**
-     * The terrain step of other mods ({@link ModdedMapGens}), the tile entities of the blocks that have one ({@link BlockEntities26}) and the water of the 26.3 blocks that
-     * hold it (server thread, the chunk not in the world yet); the column's chunk is done for the decorations
-     * ({@link Decorations26#placed}).
-     */
+    /** Adds modded terrain, block entities and water to the assembled chunk. */
     void assembled(Chunk chunk) {
         if (mapGens != null && mapGens.apply(chunk)) {
             // what the mods changed (an oil spill's pit) in the height map and the first sky light
@@ -658,8 +582,7 @@ public class ChunkProvider26 implements IChunkProvider {
     public Chunk provideChunk(int cx, int cz) {
         Chunk chunk = new Chunk(world, cx, cz);
         chunk.setStorageArrays(workers.take(cx, cz));
-        // the array's biomes as any reader gets them of a chunk without them: the chunk manager's (WorldChunkManager26,
-        // the Nether's and the End's own), and no id written by hand (mods widen the array)
+// Biome array from the world's chunk manager, as any reader would get it
         net.minecraft.world.biome.WorldChunkManager biomes = world.getWorldChunkManager();
         for (int z = 0; z < 16; z++) {
             for (int x = 0; x < 16; x++) {
@@ -675,10 +598,7 @@ public class ChunkProvider26 implements IChunkProvider {
         return workers;
     }
 
-    /**
-     * A new chunk a player waits for (ChunkProviderServer.loadChunk with a callback, mixins/early/
-     * MixinChunkProviderServerAsync26): true when it comes later, made in the worker threads.
-     */
+    /** Defers a new chunk a player waits for to the worker threads; true if deferred. */
     public static boolean defer(World world, int cx, int cz, Runnable callback) {
         ChunkProvider26 provider = of(world);
         return provider != null && provider.workers != null && provider.workers.defer(cx, cz, callback);
@@ -742,9 +662,7 @@ public class ChunkProvider26 implements IChunkProvider {
     /** The features of 26.3 are the decoration stage's. */
     @Override
     public void populate(IChunkProvider provider, int cx, int cz) {
-        // 26.3's chunk is whole already (decorated in generateColumn): vanilla's populate as other mods see it, its
-        // events without its content, as ChunkProviderGenerate, ChunkProviderHell and ChunkProviderEnd post them
-        // (docs/world-compat.md); GameRegistry.generateWorld follows (ChunkProviderServer.populate)
+// Chunk is already decorated: post vanilla populate events without content for other mods
         java.util.Random rand = new java.util.Random(world.getSeed());
         long a = rand.nextLong() / 2L * 2L + 1L;
         long b = rand.nextLong() / 2L * 2L + 1L;
@@ -808,10 +726,7 @@ public class ChunkProvider26 implements IChunkProvider {
             : terrain.dimension() == Terrain26.Dimension.NETHER ? "Nether (26.3)" : "End (26.3)";
     }
 
-    /**
-     * The biome's mobs at the point, or a structure's own (26.3's ChunkGenerator.getMobsAt: a spawn override of the
-     * structure whose piece or box holds the point; a trial chamber's are none).
-     */
+    /** Mobs at a point: a structure's spawn override, else the biome's. */
     @Override
     @SuppressWarnings("rawtypes")
     public List getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
@@ -819,10 +734,7 @@ public class ChunkProvider26 implements IChunkProvider {
         return override != null ? override : com.futureold.compat.Height.biome(world, x, y, z).getSpawnableList(type);
     }
 
-    /**
-     * ChunkGenerator.getMobsAt's structure (entity/spawn/NaturalSpawner26): the spawn override of the category at the
-     * point (26.3's), or null.
-     */
+    /** Structure spawn override of a category at a point, or null. */
     public com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride spawnOverride26(
         com.futureold.worldgen.world.entity.MobCategory category, int x, int y, int z) {
         return terrain.structures().spawnOverrideAt(category, x, y - shift, z);
@@ -859,10 +771,7 @@ public class ChunkProvider26 implements IChunkProvider {
         return new java.util.ArrayList<>(SPAWN_ENTRIES.computeIfAbsent(override, ChunkProvider26::spawnEntries));
     }
 
-    /**
-     * A structure's spawn override as 1.7.10's entries, made once: WorldServer.canCreatureTypeSpawnHere asks the list
-     * again and finds the picked entry in it by identity (a new entry each time and nothing spawns).
-     */
+    /** Cached 1.7.10 spawn entries per override; WorldServer finds the picked entry by identity. */
     private static final Map<com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride, List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry>> SPAWN_ENTRIES = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> spawnEntries(
@@ -880,11 +789,7 @@ public class ChunkProvider26 implements IChunkProvider {
         return java.util.Collections.unmodifiableList(out);
     }
 
-    /**
-     * The mob of a structure's spawns (26.3's id): 1.7.10's, else the mod's by its spawn egg (an outpost's pillager:
-     * its own spawn rules and finalizeSpawn, a patrol leader at times, as 26.3's natural spawn). (1.7.10's lists of
-     * getPossibleCreatures; 26.3's natural spawning reads 26.3's: entity/spawn/NaturalSpawner26.)
-     */
+    /** Creates a structure's mob by its 26.3 id: vanilla, or the mod's by spawn egg. */
     @SuppressWarnings("unchecked")
     private static Class<? extends net.minecraft.entity.EntityLiving> structureMob(String id) {
         Class<? extends net.minecraft.entity.EntityLiving> mob = LegacyBiome.vanillaMob(id);

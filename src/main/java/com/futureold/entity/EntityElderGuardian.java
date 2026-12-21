@@ -12,20 +12,7 @@ import com.futureold.network.SignNet;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's ElderGuardian: a guardian 2.35 times as big (1.9975 by 1.9975, eyes at the middle), health 80, speed 0.3,
- * attack 8, its beam 3 s (60 ticks) and 2 more by magic; it never despawns, strolls 5 times as seldom (one in 400),
- * keeps after its target close by too, and makes its home where it first thinks (16 about). Once a minute (by its
- * age and id) the players in survival or adventure within 50 that are not of its team and have no mining fatigue
- * III with more than a minute left get it for 5 minutes and see its ghost (with its curse's sound; the game event
- * GUARDIAN_ELDER_EFFECT, here a packet of the mod's). It cannot be pushed onto boats (cannot_be_pushed_onto_boats).
- * <p>
- * Drops (loot_table/entities/elder_guardian): a guardian's, with the cod weighing 3; killed by a player a wet sponge;
- * one in 5 a tide armor trim smithing template.
- * <p>
- * 1.7.10's ways: there are no ocean monuments (26.3 puts three in each), so it comes from its egg only. Mining
- * fatigue's strength is 26.3's ({@link MiningFatigue}), its slower attacks are not (1.7.10 has no attack speed).
- */
+/** Elder guardian: bigger, never despawns, curses nearby players with mining fatigue every minute. */
 public class EntityElderGuardian extends EntityGuardian {
 
     public static final float ELDER_SIZE_SCALE = 1.9975F / 0.85F;

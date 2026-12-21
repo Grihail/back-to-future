@@ -10,18 +10,7 @@ import net.minecraftforge.fluids.Fluid;
 import com.futureold.FutureOld;
 
 
-/**
- * What happens to the state when a block is set ({@code World.setBlock}):
- * <ul>
- * <li>a waterlogged block replaced by air leaves a source of its fluid (it is broken, blown up, removed);</li>
- * <li>a waterlogged block replaced by another block that can hold the fluid stays waterlogged;</li>
- * <li>replaced by anything else, the fluid is gone (a full block placed);</li>
- * <li>a piston on its way back keeps its fluid; what it moves carries its own ({@code block/Pistons});</li>
- * <li>a block that can hold the fluid, placed into a source of an allowed fluid, becomes waterlogged.</li>
- * </ul>
- * The same rules run on the client for its own block changes (placing, breaking): the state is predicted there, so
- * the fluid does not vanish until the server's packet arrives. The server's packets stay authoritative.
- */
+/** Keeps or drops a cell's fluid when its block is set, on the server and predicted on the client. */
 public final class BlockHooks {
 
     private BlockHooks() {}
@@ -99,10 +88,7 @@ public final class BlockHooks {
         }
     }
 
-    /**
-     * Changes the cell: on the server with the flags, on the client only locally (a prediction, the server's packet
-     * follows).
-     */
+    /** Changes the cell: with flags on the server, only locally on the client. */
     public static boolean change(World world, int x, int y, int z, int key, int serverFlags) {
         if (!world.isRemote) {
             return WaterlogState.setKey(world, x, y, z, key, serverFlags);

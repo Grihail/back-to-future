@@ -10,13 +10,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
-/**
- * How fences join, as 26.3's FenceBlock.connectsTo, for every fence of the game (vanilla's too, through a mixin on
- * BlockFence.canConnectFenceTo): to fences of the same kind (wooden ones to wooden ones, others to others), to fence
- * gates that run along the same line, and to the faces of other blocks that are full (not leaves, pumpkins or
- * melons). 1.7.10 asks with the neighbor's place only, so the fence's own place is set by the mixins on the methods
- * that ask ({@link #at}); without it the side is guessed from the neighbor's fences.
- */
+/** How fences join, as 26.3: same kind of fences, gates along the line, and full faces of other blocks. */
 public final class Fences {
 
     /** x, y, z of the fence asking, and 1 while it asks; one per thread (Angelica draws on several). */

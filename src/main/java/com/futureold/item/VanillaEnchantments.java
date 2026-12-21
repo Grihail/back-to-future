@@ -15,25 +15,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 
-/**
- * 26.3's data of the enchantments 1.7.10 already has (data/minecraft/enchantment), where 1.7.10's code differs:
- * <ul>
- * <li>max_cost ({@link #maxCost}): 1.7.10 takes 50 over Enchantment's own 1 + 10 a level instead of over the
- * enchantment's min_cost (Efficiency, Silk Touch, Unbreaking, Fortune, Looting, Knockback, Fire Aspect, Thorns, Luck of
- * the Sea, Lure), and the protections' ranges are narrower in 26.3; min_cost and weights are the same;</li>
- * <li>Fire Protection's burning_time ({@link #burningTicks}) and Blast Protection's explosion_knockback_resistance
- * ({@link #explosionKnockback}): 0.15 a level of each piece worn, added (1.7.10: of the best piece, and the knockback
- * floored to nothing);</li>
- * <li>Thorns ({@link #thorns}): each piece by itself, 15% a level, 1 to 5 damage and 2 durability to that piece
- * (1.7.10: 1 to 4 to a random piece with it, 3 durability, and 1 when it misses);</li>
- * <li>supported_items ({@link #canApply}) and primary_items, those the enchanting table offers ({@link #atTable}):
- * Efficiency, Fortune and Silk Touch go on hoes (enchantable/mining, mining_loot: item/Hoes), Silk Touch not on shears,
- * Sweeping Edge (Modern Poses') only on swords, not on spears; at the table Sharpness, Smite and Bane of Arthropods
- * not on axes (melee_weapon) and Thorns on chestplates only (chest_armor).</li>
- * </ul>
- * Protection's points, Sharpness, Bane of Arthropods' slowness are Modern Poses' (its combat.armor,
- * combat.enchantments); Punch is 26.3's in entity/Arrows.
- */
+/** 26.3 data for vanilla enchantments where 1.7.10 differs: costs, protections, thorns, applicable items. */
 public final class VanillaEnchantments {
 
     /** 26.3's max_cost: base and per level above the first. */
@@ -96,11 +78,7 @@ public final class VanillaEnchantments {
             : knockback;
     }
 
-    /**
-     * Thorns' post_attack, its victim enchanted (EnchantmentHelper.doPostAttackEffects): each piece it has on (slots
-     * any: a mob's equipment, a player's armor, as 1.7.10's getLastActiveItems) by itself, 0.15 a level of chance to hurt the attacker by 1 to 5 (damage_entity of thorns) and take 2 of
-     * the piece's durability (change_item_damage).
-     */
+    /** Thorns: each enchanted piece may hurt the attacker for 1-5 and lose 2 durability. */
     public static void thorns(EntityLivingBase victim, Entity attacker) {
         if (attacker == null || victim.worldObj.isRemote) {
             return;

@@ -9,13 +9,7 @@ import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's sounds of doors, trapdoors and fence gates (BlockSetType, WoodType): each set its own open and close. 1.7.10
- * plays event 1003 for all of them, and its client picks random.door_open or door_close at random. The world tells,
- * when 1003 is played with no data, whether the block is now open (1) or shut (2) ({@code MixinWorldOpenSounds}: every
- * caller toggles the block first), and the client plays the sound of the block's set by that
- * ({@code client/EffectParticles}).
- */
+/** Door, trapdoor and fence gate sounds by their material set. */
 public final class OpenSounds {
 
     public static final int EVENT = 1003;
@@ -41,10 +35,7 @@ public final class OpenSounds {
         return open ? OPEN : CLOSED;
     }
 
-    /**
-     * The event of the block there for opening or closing, or null when it is none of these (broken meanwhile): then
-     * 1.7.10's.
-     */
+    /** The open or close sound of the block there, or null if it is not one of these. */
     public static String sound(World world, int x, int y, int z, boolean open) {
         Block b = world.getBlock(x, y, z);
         String set;

@@ -16,12 +16,7 @@ import com.futureold.client.ChunkFade;
 import com.futureold.client.ElytraControls;
 import com.futureold.client.SnowyLeaves;
 
-/**
- * 26.3's Chunk Fade Time as an option of the video settings (client/ChunkFade.Option): its value, its caption and its
- * saving (in config/futureold.cfg, with the game's options) — vanilla's switches never see it; so is the switch of
- * Bedrock's snowy leaves (client/SnowyLeaves.Option; its caption is vanilla's "name: ON/OFF"). And the elytra
- * controls' line of options.txt (client/ElytraControls), read after 1.7.10 reads the file, written after it saves it.
- */
+/** Chunk Fade Time and Snowy Leaves video options, and the elytra controls line in options.txt. */
 @Mixin(GameSettings.class)
 public abstract class MixinGameSettingsChunkFade {
 

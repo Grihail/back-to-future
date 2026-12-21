@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.client.ChunkFade;
 import com.futureold.client.RenderModBoat;
 
-/**
- * A boat's passengers are drawn by their boat, before its water patch (client/RenderModBoat), not in the world's run
- * of entities. The world's entities are drawn once their section is 0.3 faded in, as 26.3's (client/ChunkFade).
- */
+/** Boat passengers drawn by their boat; entities drawn once their section is 0.3 faded in. */
 @Mixin(RenderManager.class)
 public abstract class MixinRenderManager {
 

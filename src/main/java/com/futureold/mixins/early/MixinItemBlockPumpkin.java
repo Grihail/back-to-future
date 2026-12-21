@@ -15,10 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.FutureOld;
 
-/**
- * 1.7.10's pumpkin item is two of 26.3's: of damage 4 the uncarved pumpkin (put down as the faceless meta 4, so that
- * onBlockAdded already sees it), of any other the carved pumpkin, named so (MixinBlockPumpkin).
- */
+/** Pumpkin item damage 4 is the uncarved pumpkin, placed as meta 4; any other is the carved one. */
 @Mixin(ItemBlock.class)
 public abstract class MixinItemBlockPumpkin {
 

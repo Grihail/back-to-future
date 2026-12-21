@@ -10,11 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import com.futureold.client.BiomeFog;
 import com.gtnewhorizons.angelica.rendering.celeritas.SmoothBiomeColorCache;
 
-/**
- * Angelica's blended biome colors (grass, foliage, water) take each column's biome once, past ExtendedHeight's biome
- * at a point: in a world "Default (26.3)" the color is the point's biome's (caves: worldgen/platform/Biomes3D), at
- * the y the cache asks (its slice; water: the section's bottom).
- */
+/** Angelica's blended biome colors use the 26.3 biome at the point. */
 @Pseudo
 @Mixin(value = SmoothBiomeColorCache.class, remap = false)
 public abstract class MixinCeleritasBiomeColors {

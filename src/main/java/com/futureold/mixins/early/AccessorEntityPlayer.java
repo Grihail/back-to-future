@@ -6,10 +6,7 @@ import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-/**
- * EntityPlayer.itemInUse on both sides: getItemInUse() is client-only (@SideOnly), and a dedicated server has no such
- * method (NoSuchMethodError on the first hit of a player).
- */
+/** Accessor for itemInUse, since getItemInUse() is client-only and missing on a dedicated server. */
 @Mixin(EntityPlayer.class)
 public interface AccessorEntityPlayer {
 

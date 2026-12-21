@@ -15,11 +15,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityWarden;
 
-/**
- * 26.3's WardenRenderer: its texture, shadow 0.9, and over it its glowing layers (LivingEntityEmissiveLayer: drawn
- * translucent at full light, not writing depth): the bioluminescent one (head, arms, legs), the two pulsating spots
- * taking turns (a quarter at most), the tendrils as they shake and the heart as it beats.
- */
+/** Warden renderer with its glowing layers: skin, pulsing spots, tendrils and heart. */
 final class RenderWarden extends RenderLiving {
 
     private static ResourceLocation texture(String name) {

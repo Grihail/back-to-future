@@ -18,14 +18,7 @@ import com.futureold.block.Vibrations;
 import com.futureold.item.ItemChorusFruit;
 import com.futureold.item.ModItems;
 
-/**
- * 26.3's ItemStack.finishUsingItem of food by a mob (a fox eating what it holds): Consumable.onConsume with
- * FoodProperties.onConsume. Its sounds (the consumable's at 0.5 or 1, then the food's at 1; a drink's at 0.5), its
- * consume effects of 26.3's Consumables (raw chicken, rotten flesh, poisonous potato, spider eye, pufferfish, golden
- * apples, chorus fruit, honey bottle) and the suspicious stew's effects, the eating vibration, one used, and what is
- * left of it (UseRemainder: a bowl of a soup or stew, a glass bottle of honey). The particles 26.3 spawns there are
- * the server's, so none are seen. Other mods' foods give nothing but their sound (26.3 knows only its own).
- */
+/** A mob eating food: sounds, consume effects, vibration and leftovers like bowls. */
 public final class MobFood {
 
     private MobFood() {}

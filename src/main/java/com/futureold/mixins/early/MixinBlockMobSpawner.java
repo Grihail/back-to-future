@@ -8,10 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 
 import com.futureold.block.TrialSpawners;
 
-/**
- * Vanilla's spawner drawn as 26.3's (cube_all_inner_faces): its cage's far side seen through the near one
- * (client/BlockRenderers.Cage; vanilla's cube where it is not set, as on a server).
- */
+/** Vanilla's spawner drawn with inner faces, so the cage's far side shows through. */
 @Mixin(BlockMobSpawner.class)
 public abstract class MixinBlockMobSpawner extends BlockContainer {
 

@@ -11,12 +11,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 
 import com.futureold.compat.Height;
 
-/**
- * Xaero's World Map shows 26.3's y, as its minimap (MixinXaeroMinimapCoords): the coordinates under the cursor at the
- * top of the screen ("X: … Y: … Z: …", the append after the second read of mouseBlockPosY in drawScreen) and in the
- * right-click menu (its first String.format, "X: %1$d, Y: %2$d, Z: %3$d"). Only the text: waypoints and the teleport
- * take the stored y (MixinXaeroWaypointTeleport turns it into 26.3's for /tp).
- */
+/** Xaero's World Map shows 26.3's y in its coordinate texts. */
 @Pseudo
 @Mixin(targets = "xaero.map.gui.GuiMap", remap = false)
 public abstract class MixinXaeroWorldMapCoords {

@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.EntityBoatSeat;
 
-/**
- * NetherPortalBlock.entityInside: canUsePortal(false) - what is not a passenger goes in, a vehicle with its
- * passengers too (1.7.10's lets in only what has none; entity/PortalPassengers carries them).
- */
+/** Nether portal lets vehicles in with their passengers. */
 @Mixin(BlockPortal.class)
 public abstract class MixinBlockPortal {
 

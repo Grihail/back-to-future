@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.worldgen.platform.ChunkProvider26;
 
-/**
- * The Nether and the End of a world "Default (26.3)" are 26.3's (worldgen/platform/ChunkProvider26 of the dimension);
- * in another world they stay 1.7.10's.
- */
+/** The Nether and End of a 26.3 world use 26.3 generation. */
 @Mixin({ WorldProviderHell.class, WorldProviderEnd.class })
 public abstract class MixinWorldProviderGenerator26 {
 

@@ -36,14 +36,7 @@ import com.google.gson.reflect.TypeToken;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's container lock (LockCode on BaseContainerBlockEntity): a block entity's "lock" is an item predicate the item
- * in the player's hand must match to open it. Without it the opening is refused with "container.isLocked" above the
- * hotbar and block.chest.locked at the block (sendChestLockedNotifications); a double chest checks both halves. The
- * lock comes in the tag (MixinTileEntityLock) or from the placed item's BlockEntityTag.lock, as 26.3's lock component.
- * The predicate's "items" (26.3's ids, through the generator's item_refs.json; tags match nothing), "count" and
- * "components" custom_name are checked.
- */
+/** Container locks: the item in hand must match the block entity's lock predicate to open it. */
 public final class ContainerLocks {
 
     /** The lock of a block entity (MixinTileEntityLock). */

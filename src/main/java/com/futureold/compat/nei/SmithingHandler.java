@@ -22,10 +22,7 @@ import codechicken.nei.NEIServerUtils;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
-/**
- * The smithing table's recipes: smithing_transform (recipe/Smithing) and smithing_trim (item/ArmorTrims). The trims
- * of a pattern are one group, each armor and material a member of it, so a template is one card, not hundreds.
- */
+/** NEI smithing recipes; each trim pattern is one group, not hundreds of cards. */
 public class SmithingHandler extends TemplateRecipeHandler {
 
     static final String ID = "futureold.smithing";

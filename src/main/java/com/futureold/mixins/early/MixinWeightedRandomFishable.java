@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.item.ModEnchantments;
 
-/**
- * gameplay/fishing/treasure: the bow, the fishing rod and the book are enchanted with 30 levels of on_random_loot (its
- * treasures too: Mending, Frost Walker, the curses), not as at the enchanting table (item/ModEnchantments).
- */
+/** Fishing treasure enchants with on_random_loot, treasure enchantments included. */
 @Mixin(WeightedRandomFishable.class)
 public abstract class MixinWeightedRandomFishable {
 

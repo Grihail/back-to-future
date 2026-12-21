@@ -9,12 +9,7 @@ import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.world.level.ServerLevelAccessor;
 import com.futureold.worldgen.world.level.storage.TagValueInput;
 
-/**
- * Shim of 26.3's {@code EntityType}: a mob's id (26.3's), what generation names a spawner's mob by, the entities of
- * a structure template ({@link #create(TagValueInput, ServerLevelAccessor, EntitySpawnRequest)}: their saved tags, which
- * the game makes into its mobs), and the few entities generation makes itself ({@link #create(ServerLevelAccessor.Level,
- * EntitySpawnReason)}: a mineshaft's chest minecart).
- */
+/** Shim of 26.3's EntityType: mob ids and entities made by generation. */
 public final class EntityType<T> {
 
     /** 26.3's entities of a template that are not mobs (no finalizeSpawn). */

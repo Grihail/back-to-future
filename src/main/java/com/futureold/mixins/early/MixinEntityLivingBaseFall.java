@@ -7,10 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/**
- * Landing with fall damage plays the block's fall sound (26.3's LivingEntity.playBlockFallSound,
- * SoundType.getFallSound; 1.7.10 played the step: block/ModSounds).
- */
+/** Landing with fall damage plays the block's fall sound, not its step sound. */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBaseFall {
 

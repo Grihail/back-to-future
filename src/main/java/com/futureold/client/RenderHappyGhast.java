@@ -11,11 +11,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.EntityHappyGhast;
 import com.futureold.item.ItemHarness;
 
-/**
- * 26.3's HappyGhastRenderer (an AgeableMobRenderer: the adult or the ghastling model, shadow 2 by its age scale), with
- * the SimpleEquipmentLayer of its harness (entity/equipment/happy_ghast_body/&lt;color&gt;_harness) and the
- * RopesLayer (happy_ghast_ropes, while it holds a quad lead and wears a harness).
- */
+/** Happy ghast renderer with its harness and ropes. */
 public class RenderHappyGhast extends RenderLiving {
 
     private static final ResourceLocation GHAST = texture("happy_ghast");

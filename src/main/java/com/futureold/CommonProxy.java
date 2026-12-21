@@ -32,10 +32,7 @@ public class CommonProxy {
     /** A chunk's biomes by quarts arrived (the network thread; worldgen/platform/Biomes3D). */
     public void biomes3D(int cx, int cz, byte[] quarts) {}
 
-    /**
-     * A use of an item on a block that the mod handles on the server: the client cancels its own event, which in
-     * 1.7.10 also keeps the click from the server, so it sends the click itself (the server's event does the work).
-     */
+    /** Sends a block click the client cancelled to the server itself, since 1.7.10 would drop it. */
     public void sendClick(PlayerInteractEvent event) {}
 
     /** The spore blossom's particles (client). */
@@ -156,11 +153,7 @@ public class CommonProxy {
     public void soulParticle(World world, double x, double y, double z, double xa, double ya, double za) {}
 
     /** A campfire's smoke (client): a signal fire's lasting longer; douse: the puff of putting it out. */
-                                                                                                          /**
-                                                                                                           * 26.3's
-                                                                                                           * DragonBreathParticle
-                                                                                                           * (client).
-                                                                                                           */
+    /** 26.3's dragon breath particle (client only). */
     public void dragonBreath(World world, double x, double y, double z, double vx, double vy, double vz, float power) {}
 
     /** 26.3's end rod particle (the shulker's bullet's trail). */

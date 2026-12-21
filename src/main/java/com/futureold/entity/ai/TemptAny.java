@@ -7,11 +7,7 @@ import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-/**
- * 1.7.10's EntityAITempt for the items a test accepts (26.3's tempting tag on a vanilla mob that keeps its 1.7.10
- * goals, as the chicken's chicken_food): the nearest player within 10 holding one, followed to 2.5 blocks, then 100
- * ticks' rest; the same mutex bits, speed, look and water avoidance.
- */
+/** Tempt goal for any item matching a test. */
 public class TemptAny extends EntityAIBase {
 
     private final EntityCreature mob;

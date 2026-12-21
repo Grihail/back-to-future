@@ -52,24 +52,7 @@ import com.futureold.entity.ai.brain.Sensor;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Creaking: a monster (gone in peaceful) of 0.9 by 2.7, eyes at 2.3, health 1, speed 0.4, a hit of 3 every 2 s,
- * follow range 32, steps of 1.0625, no experience nor loot. It does not move while a player it may attack looks at it
- * (isLookingAtMe: within 60 degrees of the look, at its eyes, its middle or half a block up, not hidden by blocks that
- * stop the eye); seen within 12 blocks, it wakes (its eyes glow) and hunts that player, a carved pumpkin on the head
- * hiding one from an awake creaking. Frozen, it is not pushed nor knocked back and does not swim, turn or jump.
- * <p>
- * One of a creaking heart ({@link BlockCreakingHeart}, its home) is bound to it: hurt only by the void and /kill, a hit
- * from something living or a projectile or a player sways it and, from a player, calls its heart; fire-proof, keeps out
- * of portals, paths within 32 of home, dies when it is no more its heart's, twitches and crumbles to wood and resin
- * when the heart is broken. One from an egg is not bound.
- * <p>
- * 1.7.10: frozen it keeps 26.3's sounds and walk; the tear-down counts with its own ticks rather than deathTime, so
- * 1.7.10's renderer neither tips it over nor reddens it (26.3's renderer zeroes both). A heart in a chunk not loaded is
- * not asked (26.3 loads the chunk). The blocks that do not hide it are 1.7.10's glass and panes (26.3's empty visual
- * shapes of TransparentBlock and IronBarsBlock); others hide it by their outline, as 26.3's visual shape. Its hurt sound
- * unbound is 1.7.10's game.hostile.hurt (Monster's). The wiki's illagers fleeing it: 1.7.10 has none.
- */
+/** The creaking: freezes while a player looks at it, bound to its creaking heart. */
 public class EntityCreaking extends EntityMob implements AiMob, BrainMob, Behaviors.MeleeMob {
 
     private static final int DATA_CAN_MOVE = 16;
@@ -315,10 +298,7 @@ public class EntityCreaking extends EntityMob implements AiMob, BrainMob, Behavi
         }
     }
 
-    /**
-     * HomeNodeEvaluator: bound, a cell further than 32 from home (squared 1024) and no nearer home than the mob is
-     * blocked.
-     */
+    /** Keeps a bound creaking's path within 32 blocks of its heart. */
     private static final class HomeNodeEvaluator extends WalkNodeEvaluator {
 
         @Override
@@ -508,12 +488,7 @@ public class EntityCreaking extends EntityMob implements AiMob, BrainMob, Behavi
         return te instanceof BlockCreakingHeart.Tile && ((BlockCreakingHeart.Tile) te).isProtector(this);
     }
 
-    /**
-     * tickDeath: a bound one tearing down twitches 45 ticks, then crumbles; others die as any. The client's death
-     * event comes before the tearing-down flag (entity data waits for the tracker's update), so a few ticks of the
-     * common death have counted 1.7.10's deathTime: put back to 0, as 26.3's renderer does (deathTime 0, no red
-     * overlay), or it stays tipped over and red.
-     */
+    /** A bound creaking twitches and crumbles; others die normally. */
     @Override
     protected void onDeathUpdate() {
         if (isHeartBound() && isTearingDown()) {
@@ -624,10 +599,7 @@ public class EntityCreaking extends EntityMob implements AiMob, BrainMob, Behavi
         return helmet == null || helmet.getItem() != Item.getItemFromBlock(Blocks.pumpkin);
     }
 
-    /**
-     * LivingEntity.isLookingAtMe (adjustForDistance false, seeing through transparent blocks): within the cone of the
-     * player's look to one of the heights, which the player sees.
-     */
+    /** True if the player looks at one of these heights within the cone and can see it. */
     private boolean isLookingAtMe(EntityPlayer target, double coneSize, double... gazeHeights) {
         Vec3 look = target.getLook(1.0F)
             .normalize();
@@ -764,10 +736,7 @@ public class EntityCreaking extends EntityMob implements AiMob, BrainMob, Behavi
         return this.ai.doHurtTarget(target);
     }
 
-    /**
-     * hurtServer: unbound, or by the void or /kill, as any; bound, nothing hurts it, but a hit from something living,
-     * a projectile or a player sways it (8 ticks between) and a player's calls its heart.
-     */
+    /** A bound creaking takes no damage but sways when hit and calls its heart. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         int[] home = getHomePos();
@@ -814,10 +783,7 @@ public class EntityCreaking extends EntityMob implements AiMob, BrainMob, Behavi
             || e instanceof EntityShulkerBullet;
     }
 
-    /**
-     * blameSourceForDamage: what hurt it is its last attacker; the player that did it (a tame wolf's owner) is the
-     * one that hurt it lately, for 100 ticks; that player, if any.
-     */
+    /** The player to blame for this damage, remembered for 100 ticks, or null. */
     public EntityPlayer blameSourceForDamage(DamageSource source) {
         Entity sourceEntity = source.getEntity();
         if (sourceEntity instanceof EntityLivingBase) {

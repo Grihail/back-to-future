@@ -15,12 +15,7 @@ import com.futureold.entity.EntityGuardian;
 import com.grihail.modernposes.api.ModernPoses;
 import com.grihail.modernposes.api.PoseSize;
 
-/**
- * 26.3's GuardianModel (64 by 64; the elder's layer is it scaled 2.35 about the feet, MeshTransformer.scaling): the
- * head takes the guardian's head turn and pitch, its 12 spikes come out and go in (with a shiver), the eye turns to
- * what it looks at (its target, else the viewer: up or down by which is higher, sideways by how far off its look),
- * and the tail's three parts beat by the tail's animation.
- */
+/** Guardian model: spikes move, eye follows its target, tail beats. */
 public class ModelGuardian extends ModelBase {
 
     private static final float[] SPIKE_X_ROT = { 1.75F, 0.25F, 0.0F, 0.0F, 0.5F, 0.5F, 0.5F, 0.5F, 1.25F, 0.75F, 0.0F,

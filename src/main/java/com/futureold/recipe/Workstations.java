@@ -12,10 +12,7 @@ import net.minecraft.item.ItemStack;
 import com.futureold.content.Refs;
 import com.futureold.content.Spec;
 
-/**
- * The workstations' recipes from 26.3 (recipes.json): what the stonecutter makes of an item (its results in order),
- * and what the blast furnace and the smoker cook (with their experience).
- */
+/** Stonecutter, blast furnace and smoker recipes from recipes.json. */
 public final class Workstations {
 
     private static Map<String, List<ItemStack>> stonecutting;

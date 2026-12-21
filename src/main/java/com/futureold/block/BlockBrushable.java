@@ -29,13 +29,7 @@ import com.futureold.entity.EntityFallingSpike;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Suspicious sand and gravel, as 26.3's BrushableBlock (meta: dusted 0..3). A brush (item/ItemBrush) uncovers what it
- * hides: its loot table ({@code LootTable}, set by the world's generator, as in 26.3) is rolled at the first stroke,
- * the item shows more and more out of the brushed face, and at the tenth stroke it drops out of that face and the block
- * turns into sand or gravel. Left alone, the brushing goes back (two strokes every 4 ticks, 40 ticks after the last).
- * It falls as sand does, breaking where it lands; broken, it drops nothing (silk touch too); a piston destroys it.
- */
+/** Suspicious sand and gravel: a brush uncovers its loot over ten strokes. */
 public class BlockBrushable extends Block implements ITileEntityProvider {
 
     /** BrushableBlock.TICK_DELAY. */
@@ -134,10 +128,7 @@ public class BlockBrushable extends Block implements ITileEntityProvider {
         return 1;
     }
 
-    /**
-     * The item's block_entity_data (here its tag BlockEntityTag) goes to the placed block, as in 26.3: e.g.
-     * {@code {BlockEntityTag:{LootTable:"minecraft:archaeology/desert_pyramid"}}}.
-     */
+    /** The item's BlockEntityTag goes to the placed block. */
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
         TileEntity te = world.getTileEntity(x, y, z);
@@ -226,10 +217,7 @@ public class BlockBrushable extends Block implements ITileEntityProvider {
             return false;
         }
 
-        /**
-         * unpackLootTable: one roll (by its seed, or the world's random when it has none); the player brushing gets
-         * player_generates_container_loot.
-         */
+        /** Rolls the loot table once; the brushing player gets the loot trigger. */
         private void unpackLootTable(EntityLivingBase user) {
             if (this.lootTable == null) {
                 return;

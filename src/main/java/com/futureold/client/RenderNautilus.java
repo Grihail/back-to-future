@@ -12,11 +12,7 @@ import com.futureold.entity.EntityModNautilus;
 import com.futureold.entity.EntityZombieNautilus;
 import com.futureold.item.ItemNautilusArmor;
 
-/**
- * 26.3's NautilusRenderer (the adult or the baby model, shadow 0.7, halved for a baby) and ZombieNautilusRenderer (its
- * variant's model and texture: zombie_nautilus, or the coral model and zombie_nautilus_coral), each with the
- * SimpleEquipmentLayers of its body armor (entity/equipment/nautilus_body) and its saddle (nautilus_saddle).
- */
+/** Nautilus and zombie nautilus renderer with body armor and saddle layers. */
 public class RenderNautilus extends RenderLiving {
 
     private static final ResourceLocation NAUTILUS = texture("nautilus");

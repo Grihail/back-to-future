@@ -12,12 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.entity.EntityArmadillo;
 import com.futureold.entity.Leashes;
 
-/**
- * Leashable.tickLeash of a mob with 26.3's elastic lead (entity/Leashes.Elastic, the happy ghast): after 1.7.10's own
- * (which keeps or drops a lead whose holder is gone), the spring of 26.3 instead of 1.7.10's pull (past 6, broken past
- * 10, its home at the holder and its path to it). The old AI of spiders (and cave spiders) gives way to 26.3's flight
- * from armadillos (entity/EntityArmadillo.SpiderAvoid) while it runs.
- */
+/** Elastic lead for happy ghasts, and spiders flee armadillos instead of running their old AI. */
 @Mixin(EntityCreature.class)
 public abstract class MixinEntityCreature {
 

@@ -9,10 +9,7 @@ import java.util.Map;
 import com.futureold.FutureOld;
 import com.google.gson.Gson;
 
-/**
- * 26.3's names /locate takes (locate.json of tools/blocks/locate.py): the structures (and their structure sets' locate
- * offsets), biomes and their tags, the tags of points of interest. Ids without the namespace.
- */
+/** Names /locate accepts: structures, biomes and tags, POI tags. */
 public final class LocateData {
 
     public Map<String, int[]> structures = Collections.emptyMap();

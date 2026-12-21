@@ -9,29 +9,16 @@ import net.minecraftforge.common.config.Property;
 /** The mod's settings (config/futureold.cfg). */
 public final class ModConfig {
 
-    /**
-     * Which pillars a dragon respawn rebuilds (entity/DragonFight): false — the pillars 1.7.10 made in the End (found
-     * by their obsidian under a bedrock top), true — 26.3's ring of ten (EndSpikeFeature, laid out by the world's
-     * seed).
-     */
+    /** Rebuild 26.3's ring of ten pillars on dragon respawn instead of the old 1.7.10 ones. */
     public static boolean respawnRingPillars;
 
-    /**
-     * 26.3's Chunk Fade Time (Options.chunkSectionFadeInTime) in steps of 1/20 s, 0..40, 0.75 s by default
-     * (client/ChunkFade); set in the video settings, kept here.
-     */
+    /** Chunk fade-in time in 1/20 s steps (0..40); set in the video settings. */
     public static int chunkFadeSteps = 15;
 
-    /**
-     * Bedrock's snowy leaves (client/SnowyLeaves): the leaves of cold biomes whiten while it snows; set in the video
-     * settings, kept here.
-     */
+    /** Bedrock's snowy leaves: cold-biome leaves whiten while it snows. */
     public static boolean snowyLeaves = true;
 
-    /**
-     * Free flight on elytra (client/FreeFlight): loops, rolls, the camera rolled — the controls' Elytra Controls:
-     * Realistic, kept in options.txt (client/ElytraControls), not here.
-     */
+    /** Free elytra flight (loops, rolls); the actual setting lives in options.txt. */
     public static boolean elytraFreeFlight;
     /** Free flight: the mouse's left and right rolls (the strafing keys turn); false — it turns (the keys roll). */
     public static boolean elytraMouseRoll;
@@ -42,18 +29,10 @@ public final class ModConfig {
     /** Free flight: the rush of air past blocks (client/FlightWind), times the players' volume (0: none). */
     public static double elytraWindVolume = 1.0D;
 
-    /**
-     * Minecraft 26.4's interface over 1.7.10's: the title screen and the world list with the worlds' icons
-     * (client/menu), 26.4's font (client/Fonts26), the effect cards beside the inventory (client/EffectCards). False:
-     * 1.7.10's, all of it. What shows 26.3's mechanics (the air bar, the windows of the mod's blocks and mobs, the
-     * advancements) stays.
-     */
+    /** Use 26.4's menus, font and effect cards; false keeps 1.7.10's interface. */
     public static boolean modernInterface = true;
 
-    /**
-     * The title screen's Minecraft Realms button (1.7.10's Realms no longer work); hidden, Forge's Mods takes its row.
-     * It wins over Hodgepodge's disableRealmsButton (MixinGuiMainMenu).
-     */
+    /** Show the Realms button on the title screen; off by default. */
     public static boolean realmsButton = false;
 
     /** Not 26.3: the mouse wheel zooms a spyglass in and out while looking through it (client/SpyglassClient). */
@@ -61,10 +40,7 @@ public final class ModConfig {
     /** A new world of the type "Default" is 26.4's, with ExtendedHeight too (worldgen/platform/WorldTypes26). */
     public static boolean newDefaultWorld = true;
 
-    /**
-     * 26.3's Music Frequency (Options.musicFrequency, client/Music26): at most so many minutes between songs — 20
-     * default, 10 frequent, 0 constant (5 seconds).
-     */
+    /** Max minutes between songs: 20 default, 10 frequent, 0 constant. */
     public static int musicFrequency = 20;
 
     private static Configuration config;
@@ -174,10 +150,7 @@ public final class ModConfig {
         }
     }
 
-    /**
-     * The 1.7.10 id of a biome of 26.3's overworld, Nether or End (worldgen/platform/LegacyBiome), section biomes26: kept in the
-     * world's chunks, so not to be changed for a world made.
-     */
+    /** 1.7.10 id of a 26.3 biome; saved in chunks, so never change it for an existing world. */
     public static int biomeId(String name, int fallback) {
         return config.get(
             "biomes26",

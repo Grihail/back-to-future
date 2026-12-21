@@ -21,10 +21,7 @@ import com.futureold.content.Spec;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
-/**
- * The recipes of recipes.json (26.3's crafting and smelting recipes of the mod's content). Ingredients are items or
- * ore dictionary names, whose members the file lists too (26.3's tags, and Forge's names such as plankWood).
- */
+/** Recipes from recipes.json; ingredients are items or ore dictionary names. */
 public final class ModRecipes {
 
     private ModRecipes() {}
@@ -140,10 +137,7 @@ public final class ModRecipes {
         }
     }
 
-    /**
-     * Removes 1.7.10's own crafting recipes of a result that a recipe of recipes.json makes instead (the cake and the
-     * pumpkin pie of any egg, 26.3's #eggs); other mods' recipes of it stay.
-     */
+    /** Removes vanilla recipes replaced by recipes.json ones (cake and pumpkin pie from any egg). */
     @SuppressWarnings("unchecked")
     private static void removeVanilla(ItemStack result) {
         if (result == null) {

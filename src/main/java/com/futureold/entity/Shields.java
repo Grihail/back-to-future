@@ -30,15 +30,7 @@ import com.grihail.modernposes.api.ModernHands;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * What a raised shield does, 26.3's LivingEntity.applyItemBlocking with the shield's BlocksAttacks: from a quarter of
- * a second after it is raised it stops all the damage coming from the front half (the source's position against the
- * look, flat), except 26.3's bypasses_shield. Damage of 3 or more wears it by 1 + the damage. An axe in the attacker's
- * hand knocks it down for 5 seconds. While 26.3's invulnerable time runs after a hit a second hit is stopped without a
- * sound. The stopped hit does not push the player, and an arrow bounces off (1.7.10's for an attack that did nothing).
- * A hit of no damage is stopped only from a weapon of knocks_back_players_even_with_zero_damage (a snowball), without
- * the stat and the wear (26.4's applyItemBlocking).
- */
+/** What a raised shield blocks: frontal damage after a quarter second, worn by the damage; axes disable it. */
 public final class Shields {
 
     /** BlocksAttacks.blockDelaySeconds 0.25. */
@@ -74,11 +66,7 @@ public final class Shields {
     /** The explosion going on: where its damage comes from (1.7.10's source does not say). */
     private static Explosion explosion;
 
-    /**
-     * DamageSource.getWeaponItem in the item tag knocks_back_players_even_with_zero_damage (a snowball): a thrown
-     * projectile's weapon is its item, and 1.7.10's snowball, a vanilla one's or a snow golem's, is the snowball's.
-     * Such a hit of no damage still hurts a player (Player.hurtServer, MixinEntityPlayer), so it knocks them back.
-     */
+    /** Whether the weapon knocks back players even with zero damage (a snowball). */
     public static boolean knocksBackPlayers(DamageSource source) {
         return source.getSourceOfDamage() instanceof net.minecraft.entity.projectile.EntitySnowball;
     }
@@ -129,10 +117,7 @@ public final class Shields {
         return Math.acos(Math.max(-1.0D, Math.min(1.0D, (dx * lookX + dz * lookZ) / len)));
     }
 
-    /**
-     * LivingEntity.applyItemBlocking, asked by code of its own (a goat's ram, for its knockback): the damage a player's
-     * raised shield takes from the source (all of it, facing it), the shield worn by it.
-     */
+    /** Damage a player's raised shield takes from the source, wearing the shield. */
     public static float applyItemBlocking(EntityLivingBase target, DamageSource source, float damage) {
         if (damage <= 0.0F || !(target instanceof EntityPlayer) || target.worldObj.isRemote) {
             return 0.0F;

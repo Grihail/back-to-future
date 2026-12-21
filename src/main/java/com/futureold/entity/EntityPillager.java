@@ -24,24 +24,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's pillager: an illager with a crossbow, 0.6 by 1.95 (eyes at 0.85 of it), health 24, speed 0.35, attack 5,
- * follow range 32. Its goals as 26.3's: floats, flees creakings within 8, holds its ground as a patrol (10 blocks),
- * shoots its crossbow within 8 (RangedCrossbowAttackGoal), patrols (EntityModRaider), strolls at 0.6, looks at players
- * and mobs within 15; it answers what hurt it but raiders (1.7.10's witch is 26.3's raider too), calling the
- * pillagers near on it, and targets players, villagers (not babies: EntityModIllager) and iron golems. Its arms hold
- * the crossbow up at what it looks at, or pull it while charging (watched for the clients); it shoots it with power
- * 1.6.
- * <p>
- * It spawns with a crossbow (Mob's armor not), enchanted as Mob's spawn equipment, and one time in 300 with Piercing
- * I (pillager_spawn_crossbow); a captain drops an ominous bottle of a level 1 to 5 (its loot table: amplifier 0 to 4,
- * the bottle's damage), and its banner (EntityModRaider). It picks items up only after being loaded (26.3 sets that
- * only when it reads its save), and then only banners, by Raider's and Mob's rules (the white ones a raid wants
- * would go to its five slots, "Inventory", but as in 26.3 a banner goes to Raider's first). Mob's left hand is never its main one, its off hand not there (1.7.10's
- * mobs have neither: the 26.3 off hand's arrows or rockets are not shot).
- * <p>
- * A raid's buffs (applyRaidBuffs): by the raid's odds, a new crossbow with Quick Charge I after wave 3, II after wave 5.
- */
+/** Pillager: crossbow illager that patrols, joins raids and can be a captain. */
 public class EntityPillager extends EntityModIllager implements MonsterGoals.CrossbowAttackMob {
 
     private static final int DATA_CHARGING_CROSSBOW = 21;
@@ -150,10 +133,7 @@ public class EntityPillager extends EntityModIllager implements MonsterGoals.Cro
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * finalizeSpawn: a crossbow, its enchanting (Mob's, and Piercing I one time in 300), then Raider's and
-     * PatrollingMonster's.
-     */
+    /** Spawns with a crossbow, sometimes with Piercing. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         populateDefaultEquipmentSlots();
@@ -204,10 +184,7 @@ public class EntityPillager extends EntityModIllager implements MonsterGoals.Cro
         return true;
     }
 
-    /**
-     * pickUpItem: a banner by Raider's (out of a raid, Mob's); the rest only if wanted (wantsItem: a white banner in
-     * an active raid, to its slots), else left lying.
-     */
+    /** Picks up banners, and white banners during a raid. */
     @Override
     public boolean pickUpItem(EntityItem item) {
         ItemStack stack = item.getEntityItem();
@@ -254,10 +231,7 @@ public class EntityPillager extends EntityModIllager implements MonsterGoals.Cro
         return stack.stackSize > 0 ? stack : null;
     }
 
-    /**
-     * applyRaidBuffs: by the raid's odds, after wave 3 a new crossbow with Quick Charge I, after wave 5 II
-     * (raid/pillager_post_wave_*).
-     */
+    /** Raid buff: a Quick Charge crossbow after wave 3 or 5. */
     @Override
     public void applyRaidBuffs(int wave, boolean isCaptain) {
         if (this.raid == null || !(this.rand.nextFloat() <= this.raid.getEnchantOdds())) {
@@ -274,10 +248,7 @@ public class EntityPillager extends EntityModIllager implements MonsterGoals.Cro
         }
     }
 
-    /**
-     * The captain's loot table: an ominous bottle of a level 0 to 4 (the bottle's damage). Its crossbow and banner
-     * fall as equipment.
-     */
+    /** Captain loot: an ominous bottle of level 0 to 4. */
     @Override
     protected void dropFewItems(boolean recentlyHit, int looting) {
         if (isCaptain()) {

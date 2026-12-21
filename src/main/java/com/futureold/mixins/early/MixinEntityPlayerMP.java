@@ -9,11 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Elytra;
 
-/**
- * A glide that does not fall fast keeps the fall distance at 1 (Entity.checkFallDistanceAccumulation). A move up
- * ends the fall (26.3's handleMovePlayer: movedUpwards, resetFallDistance), which 1.7.10 kept: a player a wind charge
- * throws up out of a fall counts its fall (the mace's smash, fall damage, fall_after_explosion) from the top only.
- */
+/** Gliding keeps fall distance at 1, and moving up resets the fall. */
 @Mixin(EntityPlayerMP.class)
 public abstract class MixinEntityPlayerMP {
 

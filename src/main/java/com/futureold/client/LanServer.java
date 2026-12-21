@@ -26,15 +26,7 @@ import com.futureold.spectator.Spectators;
 
 import io.netty.channel.ChannelFuture;
 
-/**
- * 26.4's IntegratedServer for the world options (client/menu/WorldOptions26) over 1.7.10's: publishServer with the
- * port asked for (1.7.10's shareToLAN picks one), unpublishServer (the LAN listener closed, the guests sent away),
- * forceGameMode (on by default, while this server runs; forced on joining players through 1.7.10's gameType of the
- * player list only while published and not hardcore, as getForcedGameType), the guests' command access (1.7.10's
- * commandsAllowedForAll), the world's default and the owner's own game mode, Allow Commands, and
- * updateGameModeBasedOnPermission (players without commands get the default while forced). The setters run on the
- * server's thread (SignNet.onServer); the getters are read by the screen.
- */
+/** LAN and game mode controls for the world options screen; setters run on the server thread. */
 public final class LanServer {
 
     /** 26.4's game modes in their order (GameType.values()): the spectator is the mod's (spectator/Spectators). */

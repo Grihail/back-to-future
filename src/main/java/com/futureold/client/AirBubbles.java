@@ -21,12 +21,7 @@ import com.futureold.entity.EntityModBoat;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * Hud.extractAirBubbles instead of GuiIngameForge.renderAir: the bar stays out of the water until the air is full again
- * (it comes back by 4 a tick: MixinEntityLivingBase), the bubbles gone are empty ones (all ten gone, they tremble), and
- * under water each one that bursts pops (ui.hud.bubble_pop), louder past the third empty one and higher past the
- * fifth. Under milk as under water.
- */
+/** Air bar as in 26.3: stays until the air is full, with empty bubbles that pop. */
 public final class AirBubbles {
 
     private static final ResourceLocation EMPTY = new ResourceLocation(

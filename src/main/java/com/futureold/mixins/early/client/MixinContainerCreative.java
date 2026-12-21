@@ -6,10 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/**
- * The creative list scrolls over its rows rounded up ((size + 8) / 9, as later versions): 1.7.10's size / 9 + 1 left
- * an empty row at the end when the size is a multiple of 9.
- */
+/** Creative list rounds rows up, so no empty row at the end for multiples of 9. */
 @Mixin(targets = "net.minecraft.client.gui.inventory.GuiContainerCreative$ContainerCreative")
 public abstract class MixinContainerCreative {
 

@@ -27,18 +27,7 @@ import com.futureold.item.ModItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's copper golem statue (CopperGolemStatueBlock, WeatheringCopperGolemStatueBlock, CopperGolemStatueBlockEntity): a
- * block of each age, waxed or not (meta: facing south, west, north, east | pose << 2 - standing, sitting, running,
- * star), 10 wide and 14 high, drawn by its tile (client/CopperGolemStatueRender) as the golem's model in its pose. Used,
- * it takes the next pose (the become-statue sound, a vibration); the comparator reads the pose (1 to 4). An unwaxed
- * one ages as copper (Copper: honeycomb waxes it, an axe scrapes it a stage or takes the wax off); an axe on an unwaxed
- * unaffected one wakes it into a copper golem with its name (the axe takes a use). It drops itself with its pose and
- * name (kept in the item: {@link #POSE_KEY}, the display name), a piston pops it, it holds water.
- * <p>
- * 1.7.10's ways: the pose of the item is its tag's BlockStateTag (26.3's block_state component), its name the item's
- * display name (custom_name); the tile keeps the name as CustomName.
- */
+/** Copper golem statue: four poses in meta, ages like copper, an axe wakes it into a golem. */
 public class BlockCopperGolemStatue extends Block implements ITileEntityProvider {
 
     public static final String[] POSES = { "standing", "sitting", "running", "star" };
@@ -134,10 +123,7 @@ public class BlockCopperGolemStatue extends Block implements ITileEntityProvider
 
     // ------------------------------------------------------------------ use
 
-    /**
-     * useItemOn: an axe (unless, unwaxed and unaffected, it wakes the golem) and, on an unwaxed one, honeycomb are
-     * copper's (Copper scraped or waxed it before this); anything else, or an empty hand, changes the pose.
-     */
+    /** An axe or honeycomb acts as on copper; anything else switches the pose. */
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hx, float hy,
         float hz) {
@@ -298,10 +284,7 @@ public class BlockCopperGolemStatue extends Block implements ITileEntityProvider
             markDirty();
         }
 
-        /**
-         * removeStatue: a golem with its name in the middle of the block, at its foot, facing the statue's way, its
-         * spawn sound played.
-         */
+        /** Turns the statue back into a named copper golem standing in its place. */
         public EntityCopperGolem removeStatue(int meta) {
             EntityCopperGolem golem = new EntityCopperGolem(this.worldObj);
             if (this.name != null) {

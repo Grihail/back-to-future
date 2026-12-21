@@ -15,11 +15,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's DolphinRenderer: the adult or the baby model (shadow 0.7, halved for a baby), its texture;
- * DolphinCarryingItemLayer: the item in its mouth, a block ahead in the model's space (lower or higher by its
- * pitch), drawn as 1.7.10's dropped item (26.3 draws its ground display).
- */
+/** Dolphin renderer: adult or baby model and the item it carries in its mouth. */
 public class RenderDolphin extends RenderLiving {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

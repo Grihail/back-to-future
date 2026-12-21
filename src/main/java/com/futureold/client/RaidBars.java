@@ -21,12 +21,7 @@ import com.futureold.network.SignNet;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's BossHealthOverlay for the raids' bars (entity/Raid: red, ten notches; SignNet.RaidBar): each bar 182 by 5
- * from y 12 down by 19, its name in white above it, while within a third of the screen's height; the progress eases
- * to its new value over 100 ms (LerpingBossEvent). Below 1.7.10's own boss bar when one is shown. Forgotten with the
- * world.
- */
+/** Raid boss bars drawn as 26.3's boss overlay, below vanilla's boss bar. */
 public final class RaidBars {
 
     private static final ResourceLocation BACKGROUND = sprite("red_background");

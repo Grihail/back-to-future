@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.waterlog.FluidKeys;
 import com.futureold.waterlog.WaterlogEvents;
 
-/**
- * A bucket emptied into a cell (by a dispenser, or beside the block clicked) fills the block there that holds its
- * fluid, instead of washing it away or failing (BucketItem.emptyContents).
- */
+/** A bucket emptied into a cell fills a block there that can hold the fluid. */
 @Mixin(ItemBucket.class)
 public abstract class MixinItemBucket {
 

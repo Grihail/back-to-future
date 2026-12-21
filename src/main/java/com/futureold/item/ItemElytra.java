@@ -19,18 +19,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's elytra (Items.ELYTRA): worn on the chest, 432 durability, epic, a glider (entity/Elytra). No armor, and
- * hits do not wear them (Equippable.damageOnHurt false: {@link ISpecialArmor} with nothing to absorb or damage);
- * only gliding does. Not enchantable at the table (26.3's elytra are not enchantable; the anvil still takes books, as
- * 1.7.10 lets armor of the chest slot take protection, which 26.3's elytra refuse). Its sprite is elytra_broken
- * when one more damage would break it (26.3's broken model). Right-click swaps it with what is on the chest (26.3's
- * equippable swap), its equip sound comes from Elytra.Ticks. The anvil mends it with phantom membranes (26.3's
- * repairable), and other elytra mend it in the grid or the anvil, as any tool.
- * <p>
- * On the back: the wings model (client/ModelElytra) as the armor's model, with 26.3's elytra texture or the player's
- * cape (WingsLayer).
- */
+/** Elytra: chest item for gliding, worn only by gliding, mended with phantom membranes. */
 public class ItemElytra extends ItemArmor implements ISpecialArmor {
 
     /** 432 = 27 times 1.7.10's chest slot factor 16; no protection, no enchanting. */

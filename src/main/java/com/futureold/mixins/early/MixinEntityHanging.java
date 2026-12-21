@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/**
- * HangingEntity.survives: only blocks in its place pop a frame or a painting (hasLevelCollision). 1.7.10 counted
- * entities' boxes too, so a boat beside it broke it.
- */
+/** Only blocks pop a frame or painting, not entities like a boat beside it. */
 @Mixin(EntityHanging.class)
 public abstract class MixinEntityHanging {
 

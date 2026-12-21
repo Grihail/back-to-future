@@ -13,12 +13,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityCushion;
 
-/**
- * A cushion of a color (26.3's CushionItem): set on the top clicked, at its very height (a slab's, a carpet's, a
- * stair's lower step...), in the middle of its column, turned the way the player looks in steps of 90 degrees. In
- * cauldrons, hoppers and composters it goes down to the collision inside them. Not where another cushion is, nor
- * where it would not rest.
- */
+/** Cushion item: placed at the top's exact height, turned in 90 degree steps. */
 public class ItemCushion extends Item {
 
     private final int color;

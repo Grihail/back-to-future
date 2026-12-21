@@ -14,11 +14,7 @@ import net.minecraft.world.World;
 import com.futureold.compat.Height;
 import com.futureold.waterlog.Waterlog;
 
-/**
- * 26.3's RandomPos and its users (HoverRandomPos, AirAndWaterRandomPos, AirRandomPos, DefaultRandomPos,
- * LandRandomPos) with GoalUtils: 10 tries at a random cell in a direction, the one the mob values most (at the bottom
- * middle of its cell).
- */
+/** Random position picking for mob goals: 10 tries, best-valued cell wins. */
 public final class RandomPos {
 
     private static final float SQRT_OF_TWO = (float) Math.sqrt(2.0D);
@@ -241,10 +237,7 @@ public final class RandomPos {
         return bestPos == null ? null : Vec3.createVectorHelper(bestPos[0] + 0.5D, bestPos[1], bestPos[2] + 0.5D);
     }
 
-    /**
-     * LandRandomPos.getPosAway: such a cell away from a place (within 90 degrees of straight away; a random way when
-     * it stands right there).
-     */
+    /** A random land position away from a place. */
     public static Vec3 landPosAway(AiMob owner, int horizontalDist, int verticalDist, Vec3 avoidPos) {
         return landPosAway(owner, 0.0D, horizontalDist, verticalDist, avoidPos);
     }

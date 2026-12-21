@@ -8,16 +8,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-/**
- * 26.3's support of a face (BlockState.isFaceSturdy with its SupportType): what a block offers on one of its faces to
- * what is put against it, read from its collision boxes as 26.3 reads its shapes, not from 1.7.10's notion of a solid
- * side (only whole cubes and a few vanilla blocks: no glass, leaves, mod blocks of their own material...).
- * <ul>
- * <li>full: the whole face (buttons, amethyst, coral fans, leaf litter, seagrass, wall signs' brackets)</li>
- * <li>center: the middle 2 by 2 pixels (lanterns, candles, spore blossoms: also fences, walls, chains, panes)</li>
- * <li>any: something of the face (sea pickles)</li>
- * </ul>
- */
+/** Face support as in 26.3, read from collision boxes: full face, center, or any part. */
 public final class Support {
 
     private static final double EPS = 1.0E-5D;

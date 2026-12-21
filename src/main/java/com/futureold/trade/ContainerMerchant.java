@@ -9,11 +9,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-/**
- * 26.3's MerchantMenu: the two payment slots and the result at 26.3's places (136, 162 and 220 by 37), the player's
- * inventory at 108 by 84; selecting an offer moves its payment from the inventory into the slots
- * ({@link #tryMoveItems}). The merchant's level, progress bar and restocking come with its offers from the server.
- */
+/** Merchant menu with 26.3 slot positions; picking an offer moves its payment into the slots. */
 public final class ContainerMerchant extends Container {
 
     private final Merchant trader;

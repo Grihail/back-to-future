@@ -25,13 +25,7 @@ import com.futureold.entity.Potions;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's tipped arrow (TippedArrowItem): an arrow of a potion (its damage is the lingering potion's it is made of, a
- * splash potion's damage; recipe/TippedArrowRecipe), whose effects last an eighth of their time (POTION_DURATION_SCALE
- * 0.125), which its tooltip shows. Its head is tinted the potion's color (PotionContents.getColor, entity/Arrows), its
- * name is 26.3's by its potion (item.minecraft.tipped_arrow.effect.<potion>). The bow, the dispenser and the arrow
- * entity are entity/Arrows'.
- */
+/** Tipped arrow: arrow with potion effects at an eighth duration, tinted head. */
 public class ItemTippedArrow extends Item {
 
     @SideOnly(Side.CLIENT)

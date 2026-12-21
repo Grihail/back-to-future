@@ -10,10 +10,7 @@ import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
 
-/**
- * 26.3's FlyNodeEvaluator: the 26 neighbors of a cell, the diagonal ones only past open sides, each cell's type
- * for the mob's size (WalkNodeEvaluator's) and its malus.
- */
+/** Pathfinding through the air: 26 neighbors, diagonals only through open sides. */
 public class FlyNodeEvaluator extends WalkNodeEvaluator {
 
     private int mobX;

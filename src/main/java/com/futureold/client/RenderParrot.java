@@ -17,11 +17,7 @@ import com.futureold.entity.ShoulderParrots;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's ParrotRenderer (shadow 0.3): its variant's texture, the flap angle ((sin of the flap + 1) times the flap
- * speed, both between ticks) and its pose. {@link Shoulders}: ParrotOnShoulderLayer, the parrots on a player's
- * shoulders.
- */
+/** Parrot renderer with its variant texture, flapping and pose. */
 public class RenderParrot extends RenderLiving {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[EntityParrot.Variant.values().length];
@@ -56,11 +52,7 @@ public class RenderParrot extends RenderLiving {
             .ordinal()];
     }
 
-    /**
-     * ParrotOnShoulderLayer: on each shoulder with a parrot, its model in the ON_SHOULDER pose 0.4 to that side, its
-     * feet at the shoulders (0.2 lower crouching), the head turned as the player's against its body, the tail by its
-     * walk. Drawn in the player model's space (RenderPlayerEvent.Specials.Post, after the model and what it wears).
-     */
+    /** Draws parrots sitting on a player's shoulders. */
     public static final class Shoulders {
 
         private final ModelParrot model = new ModelParrot();

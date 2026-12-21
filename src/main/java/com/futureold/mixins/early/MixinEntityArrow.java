@@ -18,11 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Arrows;
 
-/**
- * 26.3's arrows over 1.7.10's (entity/Arrows): the item it is picked up as (saved as "item"), the color of its
- * effects in the watcher, its effects given to what it hurts, their decay in the ground, its particles; a breeze turns
- * it back.
- */
+/** 26.3 arrows: pickup item, effect color and effects, particles; breezes deflect them. */
 @Mixin(EntityArrow.class)
 public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable {
 
@@ -125,10 +121,7 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
             && (this.futureold$pierced == null || !this.futureold$pierced.contains(e.getEntityId()));
     }
 
-    /**
-     * onHitEntity's piercing: one that pierces remembers what it hits, and is gone (unhurt) once it has hit its level
-     * plus one. The client, which hurts nothing, takes such a hit as done (it flies on as the server's does).
-     */
+    /** A piercing arrow remembers what it hit and stops after its level plus one hits. */
     @Redirect(
         method = "onUpdate",
         at = @At(
@@ -156,10 +149,7 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
         return hurt;
     }
 
-    /**
-     * AbstractArrow.onHitEntity's killed_by_arrow: to a player who shot it, those a piercing one killed so far, or the
-     * one a crossbow's killed (advancement/).
-     */
+    /** Fires killed_by_arrow for the player who shot it. */
     @Unique
     private void futureold$killedByArrow(Entity target, int pierce) {
         EntityArrow self = (EntityArrow) (Object) this;
@@ -203,10 +193,7 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
             pitch);
     }
 
-    /**
-     * AbstractArrow.doKnockback: Punch's push across scaled by 1 - the knockback resistance (netherite's too:
-     * entity/Armor), none at all when nothing is left of it.
-     */
+    /** Punch knockback scaled by the target's knockback resistance. */
     @Redirect(
         method = "onUpdate",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;addVelocity(DDD)V"))
@@ -241,10 +228,7 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
         Arrows.postHurt((EntityArrow) (Object) this, target);
     }
 
-    /**
-     * Projectile.hitTargetOrDeflectSelf: an entity that deflects it (a breeze) turns it back and is not hit
-     * (entity/WindCharges); the block hit before it is let go too, as the arrow flies back.
-     */
+    /** An entity that deflects arrows (a breeze) sends it back and isn't hit. */
     @Redirect(
         method = "onUpdate",
         at = @At(value = "NEW", target = "(Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/MovingObjectPosition;"))

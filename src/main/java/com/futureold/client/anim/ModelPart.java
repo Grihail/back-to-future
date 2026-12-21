@@ -10,11 +10,7 @@ import net.minecraft.client.renderer.Tessellator;
 
 import org.lwjgl.opengl.GL11;
 
-/**
- * 26.3's ModelPart: a pose (offset, rotation, scale) its keyframes add to and resetPose takes back to the layer's,
- * its cubes and its named children. The cubes are 1.7.10's (a ModelRenderer holds them and the texture's size); the
- * pose is applied as 26.3's translateAndRotate (rotations Z, Y, X, then the scale).
- */
+/** A model part: pose, cubes and named children, posed as 26.3's translateAndRotate. */
 public class ModelPart {
 
     public float x;
@@ -212,12 +208,7 @@ public class ModelPart {
         return box.posX1 == box.posX2 || box.posY1 == box.posY2 || box.posZ1 == box.posZ2;
     }
 
-    /**
-     * A flat cube with its back faces culled, so that each side shows its own face only. 1.7.10 draws mobs without
-     * culling (RendererLivingEntity), and the two faces, a hair apart (a CubeDeformation) or on one plane, then fight
-     * over the depth and show in stripes. ModelBox's faces wind counter-clockwise seen from outside (mirrored ones are
-     * flipped back), and the renderer's scale of -1, -1, 1 keeps that.
-     */
+    /** Draws a flat cube with back faces culled so its two sides don't z-fight. */
     private static void renderFlat(ModelBox box, Tessellator t, float scale) {
         boolean cull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
         if (!cull) {

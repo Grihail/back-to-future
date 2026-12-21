@@ -16,10 +16,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 
-/**
- * /setworldspawn [x y z]: the y typed, from the world's bottom to its top (1.7.10's 0…256), and the y told are
- * 26.3's (command/Coords, compat/Height.shift).
- */
+/** /setworldspawn reads and reports y in 26.3 heights. */
 @Mixin(CommandSetDefaultSpawnpoint.class)
 public abstract class MixinCommandSetDefaultSpawnpointY {
 

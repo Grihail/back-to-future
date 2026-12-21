@@ -14,15 +14,7 @@ import net.minecraft.world.World;
 import com.google.common.collect.Multimap;
 import com.grihail.modernposes.api.WeaponItem;
 
-/**
- * 26.3's MaceItem: epic, one to a stack, 500 uses, enchantability 15, repaired with breeze rods; attack damage 5 more
- * (6 with the player's 1) at an attack speed of 0.6 (-3.4: Modern Poses' attack charge); a hit costs a use (Weapon 1),
- * a block with any hardness 2 (Tool: damagePerBlock 2, mining speed 1), and in creative it breaks no blocks
- * (canDestroyBlocksInCreative false: the client by MixinPlayerControllerMP, the server by Riptide's BreakEvent).
- * Its smash and enchantments: item/Maces; players' attacks reach it through Modern Poses (WeaponItem), mobs' through
- * MixinEntityMob. Weapon enchantments of 26.3 it takes besides its own: Smite and Bane of Arthropods, Fire Aspect (at
- * the anvil only, primary_items melee_weapon) and Unbreaking (MixinEnchantment).
- */
+/** The mace: smash attacks, 500 uses, repaired with breeze rods, breaks no blocks in creative. */
 public class ItemMace extends Item implements WeaponItem {
 
     public ItemMace() {

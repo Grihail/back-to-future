@@ -57,24 +57,7 @@ import com.google.gson.reflect.TypeToken;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Llama, with what it takes of AbstractHorse and AbstractChestedHorse. Its coat is one of four (creamy, white,
- * brown, gray; the same for a group), its strength 1 to 3 (one in 25 up to 5), its health 15 to 30. Untamed, a rider
- * makes it run about until it is tamed (a roll under 30 against its temper, which grows by 5 each throw and by its
- * food) or throws them; tamed, a chest gives it three rows of strength columns, a carpet its decor (shears take it
- * off), and the hay bale makes it breed (the baby's strength up to the stronger parent's, one in 33 one more). It is
- * not steered: its rider sits while it goes where its goals take it. It spits (1 damage) at what hurt it, once, and at
- * untamed wolves within 4 (a quarter of its follow range), which flee it; leashed, the llamas near (9 about, 4 up and
- * down) follow it in a caravan of up to 8 behind. It takes fall damage from 6 blocks, at half; drops 0 to 2 leather
- * (and looting's), its chest, carpet and what the chest held.
- * <p>
- * 1.7.10's ways: it is opened with a sneak and use or, riding, the inventory key (MixinPlayerControllerMP, MixinNet-
- * HandlerPlayServer: 1.7.10 opens horses' only); its screen has no saddle slot (26.3's is hidden for llamas). It has
- * no jump strength (1.7.10 has that attribute for its own horses only, and a llama never jumps for a rider) nor eating,
- * rearing and mouth animations (a llama eats no grass, never rears, and its model has none). Leashed, it walks up to
- * its holder (26.3's PathfinderMob.closeRangeLeashBehaviour) within 1.7.10's lead, which pulls beyond 6 and breaks
- * beyond 10. A rider gets off as 1.7.10 lets it, not at 26.3's main hand side.
- */
+/** Llama: tameable pack animal with chest, carpet, spit attack and caravans. */
 public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.RangedAttacker {
 
     public static final String[] VARIANTS = { "creamy", "white", "brown", "gray" };
@@ -267,10 +250,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         return this.dataWatcher.getWatchableObjectItemStack(DATA_BODY);
     }
 
-    /**
-     * setItemSlot(BODY), with LivingEntity.onEquipItem: a carpet put on is heard (entity.llama.swag) and a change
-     * felt (EQUIP 5, UNEQUIP 4).
-     */
+    /** Sets the carpet slot with an equip sound. */
     public void setBodyItem(ItemStack stack) {
         ItemStack old = getBodyItem();
         this.dataWatcher.updateObject(DATA_BODY, stack == null ? null : stack.copy());
@@ -297,10 +277,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
 
     // ------------------------------------------------------------------ attributes and size
 
-    /**
-     * createAttributes: AbstractHorse's (health 53, speed 0.225, step height 1, safe fall 6, fall damage times 0.5)
-     * with AbstractChestedHorse's speed 0.175; Animal's follow range 16. Its health is drawn on spawn (15 to 30).
-     */
+    /** Llama attributes: horse base with chested horse speed. */
     @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
@@ -428,10 +405,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * Entity.interact's shears (a carpet sheared off, not ridden, not sneaking), then AbstractChestedHorse,
-     * AbstractHorse and Animal's mobInteract (Mob's name tag is the item's own, 1.7.10's after this: false here).
-     */
+    /** Shears take off the carpet; otherwise horse-style interaction. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();
@@ -515,10 +489,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         return ateFood || this.worldObj.isRemote;
     }
 
-    /**
-     * Llama.handleEating: wheat heals 2, grows a baby 10 s and gives 3 temper; the hay bale heals 10, grows 90 s,
-     * gives 6 and makes a tamed adult breed; the eating sound.
-     */
+    /** Feeding with wheat or hay: heals, grows babies, adds temper, starts breeding. */
     protected boolean handleEating(EntityPlayer player, ItemStack stack) {
         int ageUp = 0;
         int temperUp = 0;
@@ -594,10 +565,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
 
     // ------------------------------------------------------------------ riding
 
-    /**
-     * positionRider: at the passenger attachment (0, 1.37, -0.3 turned with it; a baby's at half its height less a
-     * quarter, -0.15), a player's feet 0.6 under it; the rider's body turned as its own.
-     */
+    /** Places the rider on the llama's back. */
     @Override
     public void updateRiderPosition() {
         Entity rider = this.riddenByEntity;
@@ -638,10 +606,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         }
     }
 
-    /**
-     * Llama.followMommy: not in a caravan; AbstractHorse's: a bred baby finds a path to a bred adult beyond 2 (and
-     * does not follow it: 26.3 only makes the path). Nothing in 26.3 sets "Bred" but its save, so this is for those.
-     */
+    /** A bred baby walks toward a bred adult when not in a caravan. */
     @Override
     protected void customServerAiStep() {
         if (!inCaravan() && isBred() && isChild() && !isEating()) {
@@ -662,10 +627,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         }
     }
 
-    /**
-     * 1.7.10's lead, and within its slack 26.3's closeRangeLeashBehaviour: it walks up to 2 from the holder unless it
-     * panics, at followLeashSpeed (2).
-     */
+    /** Walks up to the leash holder within the lead's slack. */
     @Override
     protected void updateLeashedState() {
         super.updateLeashedState();
@@ -758,10 +720,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
 
     // ------------------------------------------------------------------ hurt and falling
 
-    /**
-     * Llama.causeFallDamage: from 6 blocks (its safe fall), at half (floor), its rider falling as far (26.3's
-     * propagateFallToPassengers: the rider's own damage, from 3); the block's fall sound.
-     */
+    /** Fall damage from 6 blocks at half, passed to the rider. */
     @Override
     protected void fall(float distance) {
         distance = ForgeHooks.onLivingFall(this, distance);
@@ -816,10 +775,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         return new EntityLlama(this.worldObj);
     }
 
-    /**
-     * getBreedOffspring: the parents' health and speed crossed (setOffspringAttributes), strength up to the stronger
-     * one's (one time in 33 one more), either one's coat.
-     */
+    /** Baby llama with mixed stats and one parent's coat. */
     @Override
     public EntityAgeable createChild(EntityAgeable partner) {
         EntityLlama baby = makeNewLlama();
@@ -881,10 +837,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         }
     }
 
-    /**
-     * finalizeSpawn: its strength, the group's coat (a random one for the first), AbstractChestedHorse's health (15
-     * plus nextInt(8) plus nextInt(9)); AgeableMob's babies.
-     */
+    /** Spawn setup: strength, group coat and health. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         groupData = super.onSpawnWithEgg(groupData);
@@ -1118,11 +1071,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         }
     }
 
-    /**
-     * LlamaFollowCaravanGoal: one not leashed nor in a caravan joins the end of the nearest caravan within 9 (4 up and
-     * down), or a leashed llama's without one behind, beyond 2, when its head's caravan is led (up to 8 behind the
-     * leashed one); it keeps 2 behind the one ahead (not when tied to a fence), speeding up to 3 when 26 away.
-     */
+    /** Joins and follows a caravan behind a leashed llama. */
     private final class FollowCaravanGoal extends Goal {
 
         private double speedModifier;
@@ -1252,10 +1201,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         }
     }
 
-    /**
-     * 26.3's AvoidEntityGoal (llamas within 24, 3 up and down, it could attack and sees; walk and run 1.5) with
-     * WolfAvoidEntityGoal's terms: an untamed wolf, and the llama's strength at least nextInt(5).
-     */
+    /** Llamas scare untamed wolves. */
     static final class WolfAvoidLlama extends EntityAIBase {
 
         private final EntityWolf wolf;
@@ -1329,10 +1275,7 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         }
     }
 
-    /**
-     * The dispenser's carpet (EquipmentDispenseItemBehavior: on a tamed llama before it without one) and chest
-     * (onto a tamed one without a chest); else what it did before.
-     */
+    /** Dispenser puts carpets and chests on tamed llamas. */
     public static void registerDispensing() {
         Item carpet = Item.getItemFromBlock(Blocks.carpet);
         Item chest = Item.getItemFromBlock(Blocks.chest);

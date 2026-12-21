@@ -14,12 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * 26.3's EnderEyeItem.useOn: an eye put in a frame is heard and smokes for those near (level event 1503; 1.7.10 made
- * its smoke on the server only, where no one sees it), and a portal made is heard by everyone (global event 1038, a
- * sound from their way to it); what stood in the portal's place is broken first (destroyBlock, dropping). An eye
- * thrown (EnderEyeItem.use) is heard as its launch, not twice as a bow.
- */
+/** Eye of ender in a frame plays sound and smoke for those near; a completed portal is heard by all. */
 @Mixin(ItemEnderEye.class)
 public abstract class MixinItemEnderEye {
 

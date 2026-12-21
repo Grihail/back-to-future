@@ -16,10 +16,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 
-/**
- * /spawnpoint [player x y z]: the y typed, from the world's bottom to its top (1.7.10's 0…256), and the y told are
- * 26.3's (command/Coords, compat/Height.shift).
- */
+/** /spawnpoint reads and prints y in 26.3's coordinates. */
 @Mixin(CommandSetSpawnpoint.class)
 public abstract class MixinCommandSetSpawnpointY {
 

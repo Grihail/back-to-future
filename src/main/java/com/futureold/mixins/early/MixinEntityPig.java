@@ -15,11 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.Pigs;
 
-/**
- * 26.3's pig on 1.7.10's (entity/Pigs): its variant and sound variant in its watcher and its save, its sounds (the
- * eating one when fed into love), a bred piglet's variant. Its eyes and baby size: MixinEntityLivingBase and
- * MixinEntityAgeable; its variant on spawning: MixinEntityLiving.
- */
+/** 26.3 pig: variant and sound variant in its watcher and save, its sounds, a piglet's variant. */
 @Mixin(EntityPig.class)
 public abstract class MixinEntityPig {
 

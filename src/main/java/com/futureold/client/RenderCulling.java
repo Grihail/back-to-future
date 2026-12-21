@@ -10,13 +10,7 @@ import net.minecraft.util.AxisAlignedBB;
 
 import com.futureold.entity.EntityModBoat;
 
-/**
- * 26.3's EntityRenderer.shouldRender beyond 1.7.10's test of the entity's box: its box grown by half a block, and for
- * a leashed one (a mob, a boat) its lead's holder's box and the box over both, so a lead is drawn while any of it may
- * be in view. A boat draws its riders itself (RenderModBoat): their boxes count as its own. Used by vanilla's frustum
- * test (MixinRenderGlobal) and by Angelica's section culling (MixinCeleritasWorldRenderer), which also keeps what skips
- * the frustum test (ignoreFrustumCheck: a fence's rope, a sniffer).
- */
+/** Culls entities like 26.3: half a block of margin, plus lead holders and boat riders. */
 public final class RenderCulling {
 
     private RenderCulling() {}

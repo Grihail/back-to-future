@@ -7,13 +7,7 @@ import net.minecraft.world.World;
 
 import com.futureold.entity.ai.Goal;
 
-/**
- * 26.3's SpellcasterIllager: an illager casting spells - the spell watched for the clients (DATA_SPELL_CASTING_ID),
- * its casting ticks saved ("SpellTicks") and counted down in customServerAiStep; casting, its arms are up
- * (SPELLCASTING), and the clients put out two particles of the spell's colour a tick at its hands (ENTITY_EFFECT:
- * 1.7.10's mobSpell, of its colour). The goals of casting ({@link CastingSpell}) and of a spell ({@link UseSpell}) are
- * 26.3's.
- */
+/** An illager that casts spells: the spell synced to clients, arms up and particles while casting. */
 public abstract class EntitySpellcasterIllager extends EntityModIllager {
 
     private static final int DATA_SPELL_CASTING_ID = 21;
@@ -166,11 +160,7 @@ public abstract class EntitySpellcasterIllager extends EntityModIllager {
         }
     }
 
-    /**
-     * SpellcasterUseSpellGoal: with a living target, not casting and its interval past, it casts: the warmup (20
-     * ticks, halved as goals tick every other), the casting time, the next cast after its interval, the prepare sound;
-     * at the warmup's end the spell and the casting sound.
-     */
+    /** Cast goal: with a target and the interval past, warm up then cast the spell with its sounds. */
     public abstract static class UseSpell extends Goal {
 
         protected final EntitySpellcasterIllager mob;

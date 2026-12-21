@@ -8,10 +8,7 @@ import com.futureold.client.anim.KeyframeAnimation;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityFrog;
 
-/**
- * 26.3's FrogModel: its jump, croak, tongue and idle swim are 26.3's keyframes (client/anim), its walk or swim by its
- * limbs' swing; the croaking throat shows while it croaks.
- */
+/** Frog model with jump, croak, tongue and swim animations. */
 public class ModelFrog extends ModelBase {
 
     private static final float MAX_WALK_ANIMATION_SPEED = 1.5F;

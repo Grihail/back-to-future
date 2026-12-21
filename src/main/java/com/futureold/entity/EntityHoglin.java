@@ -44,21 +44,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Hoglin: a hostile animal (a monster's category, gone in peaceful), 1.3965 by 1.4 (a baby 0.75 by 0.85),
- * health 40, speed 0.3, knockback resistance 0.6, a hit of 3 to 8 (half its attack damage of 6 plus up to 5; a baby's
- * 0.5) that throws the target, 5 experience (a baby's 3, which it drops too), its brain {@link HoglinAi}'s. Bred and
- * grown with crimson fungus (feeding it keeps it from despawning, as do a lead and its offspring's birth); not in love
- * while pacified. Out of the Nether (26.3's piglins_zombify) it shakes and after 15 s turns into a zoglin
- * ({@link EntityZoglin}) with 10 s of nausea, unless immune ("IsImmuneToZombification"). It likes to walk on crimson
- * nylium and keeps 8 off its repellents (hoglin_repellents: warped fungus, potted too, the nether portal, the respawn
- * anchor). Its loot: 2 to 4 porkchops (cooked when it burns or its killer's weapon smelts loot), 0 to 1 leather, each
- * 0 to 1 more a level of looting; not from babies.
- * <p>
- * Piglins hunt adults that may be hunted (not "CannotBeHunted"); a baby piglin may ride a baby one (its riders sit at
- * 1.49375, a baby's at its top: EntityType.passengerAttachments). It spawns in the crimson forest (entity/spawn). The wiki's "does not attack the player
- * holding its lead" is not in 26.3's code (the lead only keeps it near).
- */
+/** The hoglin: hostile animal that throws its target, bred with crimson fungus, zombifies outside the Nether. */
 public class EntityHoglin extends EntityModAnimal implements IMob, HoglinBase, BrainMob, Behaviors.MeleeMob,
     Conversion.DropChances {
 
@@ -418,10 +404,7 @@ public class EntityHoglin extends EntityModAnimal implements IMob, HoglinBase, B
         int groupSize;
     }
 
-    /**
-     * checkHoglinSpawnRules (not on a nether wart block), with Mob's: nothing in its place, not in a liquid, a walk
-     * target value of 0 or more there.
-     */
+    /** Spawn rules: not on a nether wart block, plus Mob's own checks. */
     @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(this.posX);
@@ -515,11 +498,7 @@ public class EntityHoglin extends EntityModAnimal implements IMob, HoglinBase, B
         super.onDeath(source);
     }
 
-    /**
-     * The loot table: 2 to 4 porkchops (cooked when it burns or the killer's weapon has fire aspect), 0 to 1 leather,
-     * each 0 to 1 more a level of looting. Babies drop none (LivingEntity.shouldDropLoot; 1.7.10 asks for the
-     * experience above, which lets the loot through).
-     */
+    /** Loot: porkchops (cooked if burning) and leather, more with looting; babies drop none. */
     @Override
     protected void dropFewItems(boolean recentlyHit, int looting) {
         if (isChild()) {

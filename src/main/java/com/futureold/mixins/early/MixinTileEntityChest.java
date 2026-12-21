@@ -12,11 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.EntityCopperGolem;
 
-/**
- * 26.3's ContainerOpenersCounter counts the copper golems looking into a chest (ContainerUser.hasContainerOpen) with
- * its players: 1.7.10's chest recounts only the players with it open every 10 s, so the golems that have it open are
- * added back to that count.
- */
+/** Copper golems with a chest open count as openers too. */
 @Mixin(TileEntityChest.class)
 public abstract class MixinTileEntityChest extends TileEntity {
 

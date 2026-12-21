@@ -6,11 +6,7 @@ import net.minecraft.world.WorldType;
 import com.futureold.ModConfig;
 import com.futureold.compat.Height;
 
-/**
- * The world types 26.4 generates: "Default (26.3)" of 26.4's height ({@link WorldType26}, only with ExtendedHeight) and
- * the one of 1.7.10's 0…255 ({@link NormalType26}, always there). Every check of a world's type goes by here: no class of
- * ExtendedHeight is loaded by it.
- */
+/** The 26.4 world types; every world type check goes through here without loading ExtendedHeight. */
 public final class WorldTypes26 {
 
     /** The level-types (server.properties, level.dat). */
@@ -51,11 +47,7 @@ public final class WorldTypes26 {
         return low != null && world.getWorldInfo().getTerrainType() == low;
     }
 
-    /**
-     * A new world of 1.7.10's type "Default" is made of the low type in its place, with ExtendedHeight too (it adds its
-     * own types, 1.7.10's "Default" stays; a world made before keeps its own: the type is in its level.dat);
-     * ModConfig.newDefaultWorld turns it off.
-     */
+    /** Whether new "Default" worlds use the low 26.4 type (off with ModConfig.newDefaultWorld). */
     public static boolean replacesDefault() {
         return low != null && ModConfig.newDefaultWorld;
     }
@@ -70,10 +62,7 @@ public final class WorldTypes26 {
         return full != null ? full : replacesDefault() ? low : null;
     }
 
-    /**
-     * The world creation screen lists the type: the low one in "Default"'s place, or with it when that is turned off
-     * (with ExtendedHeight then not: "Default (26.3)" is 26.4's).
-     */
+    /** Whether the world creation screen lists this type. */
     public static boolean listed(WorldType type) {
         return type == WorldType.DEFAULT ? !replacesDefault() : type != low || full == null || replacesDefault();
     }

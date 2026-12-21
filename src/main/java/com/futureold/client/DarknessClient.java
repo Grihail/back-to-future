@@ -19,14 +19,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * The look of 26.3's darkness on the own player (LightmapRenderStateExtractor, DarknessFogEnvironment, FogRenderer):
- * its blend (MobEffectInstance.BlendState: toward 1 while it lasts more than 22 ticks, toward 0 after, a 22nd a
- * tick); the light lower by the blend (the gamma option less it) and pulsing darker (0.45 of it by a cosine of the
- * player's age, MixinEntityRenderer.updateLightmap); the fog from the view distance in to 15 blocks (starting at 3/4)
- * and darker by (1 - blend)², except in lava and powder snow; no sky at all while it (or blindness) is on
- * ({@link #skyBlocked}).
- */
+/** Darkness effect on the own player: dimmer pulsing light, close dark fog and no sky. */
 public final class DarknessClient {
 
     private static float factor;
@@ -69,11 +62,7 @@ public final class DarknessClient {
         setFog(event.farPlaneDistance, (float) event.renderPartialTicks);
     }
 
-    /**
-     * Where another fog cancels FogDensity (1.7.10 then sends no RenderFogEvent): under water (client/WaterView) the
-     * darkness's still, as in 26.3's list of fog environments darkness's comes before water's — lava's, powder snow's
-     * and blindness's before it (and milk's, the mod's, kept); the same over a fog of another mod (HBM's soot).
-     */
+    /** Keeps the darkness fog when another fog (water, another mod's) cancels FogDensity. */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public void onFogDensity(EntityViewRenderEvent.FogDensity event) {
         if (!event.isCanceled() || !(event.entity instanceof EntityLivingBase)
@@ -96,24 +85,13 @@ public final class DarknessClient {
         GL11.glFogf(GL11.GL_FOG_END, distance);
     }
 
-    /**
-     * Camera's doesMobEffectBlockSky: with blindness or darkness on the camera's entity 26.3 draws no sky at all
-     * (LevelRenderer.addSkyPass) — no sky plane, sunrise, sun, moon or stars — and the frame's background is the fog's
-     * color (the clear color, darkened by the blend: {@link #fogScale}); clouds and the world beyond the fog end in
-     * the same color. RenderGlobal.renderSky skipped whole (MixinRenderGlobalFade), with a dimension's own sky
-     * renderer (IRenderHandler) too: HBM's overworld sky sets its own fog for the sky (0 to the render distance), and
-     * ExtendedHeight's sky fog pulls the fog's end under the darkness's start.
-     */
+    /** With blindness or darkness there is no sky at all, only the fog's color. */
     public static boolean skyBlocked() {
         EntityLivingBase camera = Minecraft.getMinecraft().renderViewEntity;
         return camera != null && (camera.isPotionActive(Potion.blindness) || Darkness.of(camera) != null);
     }
 
-    /**
-     * What the fog color is multiplied by (1 for none): (1 - blend)², except in lava and powder snow
-     * (FogRenderer.computeFogColor; EntityRenderer.updateFogColor's end, MixinEntityRendererLightmap: after every other
-     * change of the color).
-     */
+    /** What the fog color is multiplied by: (1 - blend)², except in lava and powder snow. */
     public static float fogScale(float partial) {
         Minecraft mc = Minecraft.getMinecraft();
         float darkness = blend(partial);

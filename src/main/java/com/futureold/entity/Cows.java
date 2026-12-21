@@ -9,16 +9,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's AbstractCow and Cow on 1.7.10's EntityCow (MixinEntityCow; drawn by client/RenderCow26): a cow's variant
- * (CowVariants: temperate, warm, cold; of its biome when it spawns, by the farm animals' tags as the pig's, a parent's
- * when bred) and sound variant (CowSoundVariants: classic or moody, at random when it spawns; a calf has its parent's
- * set, there is no calf's), the sizes (EntityTypes.COW: 0.9 by 1.4, eyes at 1.3, where 1.7.10's was 1.3 tall with
- * eyes at 0.85 of it; a calf's BABY_DIMENSIONS: 0.45 by 0.7, eyes at 0.69) and milking (only an adult, with the milking
- * sound). 1.7.10's mooshroom is a cow (26.3's MushroomCow is an AbstractCow, not a Cow): it carries the cow's watcher
- * slots but has no variant, the classic sounds, no variant in its save (entity/Mooshrooms); its sizes and milking are
- * AbstractCow's and MushroomCow's, the same as these. Its goals and food stay 1.7.10's.
- */
+/** Cow variants (warm, temperate, cold), sound variants, 26.3 sizes and adult-only milking on vanilla's cow. */
 public final class Cows {
 
     /** CowVariants in the order of the mod (the temperate first: the default; TemperatureVariants' indices). */
@@ -74,10 +65,7 @@ public final class Cows {
             .updateObject(DATA_SOUND_VARIANT, (byte) variant);
     }
 
-    /**
-     * finalizeSpawn (a cow's, not a mooshroom's): the variant of its biome (VariantUtils.selectVariantToSpawn: warm or
-     * cold in the farm animals' tags, else temperate), the sounds at random (pickRandomSoundVariant).
-     */
+    /** Picks a spawning cow's variant from its biome and its sounds at random (not for mooshrooms). */
     public static void finalizeSpawn(EntityCow c) {
         if (c instanceof EntityMooshroom) {
             return;
@@ -136,11 +124,7 @@ public final class Cows {
         c.playSound(sound(c, "step"), 0.15F, 1.0F);
     }
 
-    /**
-     * AbstractCow.mobInteract's bucket: an adult's milk (COW_MILK played by the player: its own client plays it, the
-     * server to the others), ItemUtils.createFilledResult (in creative mode the bucket stays and the milk is given if
-     * the player has none). A calf gives none (1.7.10 milked calves too). Whether it took the bucket.
-     */
+    /** Milks an adult cow with its sound; a calf gives none. Returns whether it took the bucket. */
     public static boolean milk(EntityCow c, EntityPlayer player, ItemStack held) {
         if (c.isChild()) {
             return false;

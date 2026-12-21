@@ -2,12 +2,7 @@ package com.futureold.entity;
 
 import net.minecraft.entity.EntityLiving;
 
-/**
- * 26.3's Raider as a raid sees it (entity/Raid): the mod's raiders (entity/EntityModRaider) and 1.7.10's witch
- * (MixinEntityWitch, entity/RaidWitch) - 26.3's witch is a raider too. Its raid, its wave, whether it may join one,
- * the ticks it spent outside the raid's village, whether it leads its wave, its noActionTime (1.7.10's entityAge) and
- * the raid's buffs.
- */
+/** A raider as the raid sees it: the mod's raiders and vanilla's witch. */
 public interface Raider {
 
     /** The mob itself. */

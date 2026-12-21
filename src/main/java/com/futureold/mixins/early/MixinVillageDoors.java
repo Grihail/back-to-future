@@ -25,10 +25,7 @@ public abstract class MixinVillageDoors {
         }
     }
 
-    /**
-     * 26.3's villages call no iron golems themselves: villagers do, by panic or gossip (entity/Villagers
-     * spawnGolemIfNeeded); 1.7.10's village's own golem (a tenth of its villagers, over 20 doors) is not spawned.
-     */
+    /** Villages don't spawn iron golems on their own; villagers do that. */
     @org.spongepowered.asm.mixin.injection.Redirect(
         method = "tick",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z"))

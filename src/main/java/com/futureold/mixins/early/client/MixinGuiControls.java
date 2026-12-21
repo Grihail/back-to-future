@@ -21,13 +21,7 @@ import com.futureold.client.ElytraControls;
 import com.futureold.client.menu.KeyBinds26;
 import com.futureold.client.menu.Screen26Host;
 
-/**
- * 1.7.10's controls screen as 26.4's Key Binds (client/menu/KeyBinds26, from the end of initGui): its mouse options
- * go (they are 26.4's Mouse Settings, client/menu/Controls26), its list is 26.4's, Done and Reset Keys stay its own
- * (the field of Reset Keys points at the copy); binding stays its own (buttonId, keyTyped, mouseClicked while a key
- * is selected). With 1.7.10's interface (ModConfig.modernInterface false) none of that, but the elytra controls
- * (client/ElytraControls) get a button by its mouse options, as 1.7.10 would place a fourth.
- */
+/** Turns the controls screen into 26.4's Key Binds; with the old interface just adds the elytra controls button. */
 @Mixin(GuiControls.class)
 public abstract class MixinGuiControls extends GuiScreen {
 

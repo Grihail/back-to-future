@@ -11,12 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * Fence gates need nothing under them, as in 26.3 (1.7.10's want a solid block below): they go on any face, also on a
- * side, and stay. They keep whether they are powered (meta bit 8, which 1.7.10 leaves free) and, as 26.3's, open or
- * close only when that changes: 1.7.10's closed an open gate whenever anything that gives power changed beside it.
- * Vanilla's gates and the mod's (BlockModFenceGate is one).
- */
+/** Fence gates need no block below and open or close only when their power changes. */
 @Mixin(BlockFenceGate.class)
 public abstract class MixinBlockFenceGate {
 

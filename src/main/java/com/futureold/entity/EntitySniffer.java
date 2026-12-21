@@ -47,25 +47,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Sniffer, run by its brain (SnifferAi): 1.9 by 1.75, eyes at 1.05 (a baby, the snifflet, half of it), health
- * 14, speed 0.1; a baby takes 48000 ticks to grow up (getBabyStartAge). It strolls, looks at players within 6, follows
- * one holding torchflower seeds (sniffer_food, 2.5 away as a baby, 3.5 grown) and is bred and grown with them; bred,
- * the pair lays a sniffer egg (block/BlockSnifferEgg) instead of a baby, with the plop sound. Now and then it scents
- * the air (40 to 80 ticks), or, grown, sniffs the ground (40 to 80 ticks, out of its 8 minute cooldown): done, it looks
- * 10 to 18 blocks away (five tries of LandRandomPos) for a block it can dig in (sniffer_diggable_block) it has not dug
- * in (the last 20, kept in its brain), reachable, and searches its way there (up to 30 s); there, if the block under
- * its head (2.25 ahead) is one, it digs (160 to 180 ticks: its particles from 1.7 s to 6 s, the seed dropped at its
- * head 6 s in, one of gameplay/sniffer_digging), the cooldown starts, it stands up (40 ticks), remembers the place and
- * is happy (40 to 100 ticks). Being tempted, panicking, in water or love, off the ground, riding or leashed stops it;
- * digging, it is 0.4 lower (eyes at 0.81). Hurt, it panics at twice its speed, forgetting where it went. It is leashed
- * by four ropes to a happy ghast (supportQuadLeash).
- * <p>
- * 1.7.10's ways: the state goes as a byte of the DataWatcher (its change starts the client's animations and resizes
- * it, as onSyncedDataUpdated); no world border; the digging sound's entity event 63 starts it on the client
- * (client/SnifferSound). Natural spawns: none in 26.3 either (its eggs come from warm ocean ruins' suspicious sand:
- * the world "Default (26.3)").
- */
+/** Sniffer: sniffs, digs up seeds from diggable blocks, and lays an egg when bred. */
 public class EntitySniffer extends EntityModAnimal implements BrainMob {
 
     public static final int BABY_START_AGE = -48000;
@@ -321,10 +303,7 @@ public class EntitySniffer extends EntityModAnimal implements BrainMob {
         return this;
     }
 
-    /**
-     * calculateDigPosition: of five random places on land 10, 12 ... 18 away (3 up and down), the first whose block
-     * below it can dig in.
-     */
+    /** The first of five random spots 10 to 18 away whose block below can be dug. */
     Optional<int[]> calculateDigPosition() {
         for (int idx = 0; idx < 5; idx++) {
             Vec3 v = RandomPos.landPos(this, 10 + 2 * idx, 3);
@@ -382,10 +361,7 @@ public class EntitySniffer extends EntityModAnimal implements BrainMob {
         playSound(sound("drop_seed"), 1.0F, 1.0F);
     }
 
-    /**
-     * emitDiggingParticles: from 1.7 s into the digging to 6, 30 pieces of the block under the head a tick (unless it
-     * is unseen), with its hit sound each 10 ticks (the client's); a vibration each 10 ticks.
-     */
+    /** Digging particles and sounds under its head, with a vibration every 10 ticks. */
     private void emitDiggingParticles() {
         int[] head = headBlock();
         if (this.worldObj.isRemote) {
@@ -689,10 +665,7 @@ public class EntitySniffer extends EntityModAnimal implements BrainMob {
         }
     }
 
-    /**
-     * SnifferAi$Searching: on its way to where it sniffed (up to 600 ticks), while it may sniff and walks there; done,
-     * it digs if it can.
-     */
+    /** Walks to the sniffed spot, then digs if it can. */
     private static final class Searching extends Behavior<EntitySniffer> {
 
         Searching() {
@@ -741,10 +714,7 @@ public class EntitySniffer extends EntityModAnimal implements BrainMob {
         }
     }
 
-    /**
-     * SnifferAi$Sniffing: grown and able to sniff, with nowhere to go, out of the cooldown (40 to 80 ticks); done, it
-     * walks to a place to dig, if it finds one.
-     */
+    /** Sniffs when grown and idle, then walks to a dig spot if found. */
     private static final class Sniffing extends Behavior<EntitySniffer> {
 
         Sniffing(int min, int max) {
@@ -816,10 +786,7 @@ public class EntitySniffer extends EntityModAnimal implements BrainMob {
 
     // ------------------------------------------------------------------ tick
 
-    /**
-     * tick: searching, the client's searching sound each second; digging, its particles and seed. The client's
-     * animations by the state (onSyncedDataUpdated).
-     */
+    /** Searching sound and digging effects, and client animations by state. */
     @Override
     public void onUpdate() {
         State state = getState();
@@ -938,10 +905,7 @@ public class EntitySniffer extends EntityModAnimal implements BrainMob {
         return s == State.IDLING || s == State.SCENTING || s == State.FEELING_HAPPY;
     }
 
-    /**
-     * spawnChildFromBreeding: a sniffer egg laid at it (its pickup delay), the plop sound;
-     * finalizeSpawnChildFromBreeding as a baby's (the ages, love and experience).
-     */
+    /** Lays a sniffer egg instead of a baby. */
     @Override
     public void spawnChildFromBreeding(EntityAnimal partner) {
         ItemStack egg = new ItemStack(ModBlocks.get("sniffer_egg"), 1, ModBlocks.metaOf("sniffer_egg"));

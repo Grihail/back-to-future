@@ -10,10 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.item.VanillaEnchantments;
 
-/**
- * 26.3's Fire Protection burning_time and Blast Protection explosion_knockback_resistance, each piece's levels added
- * (item/VanillaEnchantments); 1.7.10's takes the best piece's, and floors the knockback it takes away to nothing.
- */
+/** Fire and Blast Protection add up across all pieces instead of using only the best one. */
 @Mixin(EnchantmentProtection.class)
 public abstract class MixinEnchantmentProtection {
 

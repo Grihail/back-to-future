@@ -16,13 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.ModConfig;
 import com.futureold.client.menu.Menu26;
 
-/**
- * 26.4's list (AbstractSelectionList) over 1.7.10's GuiSlot, for the lists of 1.7.10's and other mods' screens: the
- * list's background (menu_list_background, inworld_ in a world) scrolled with it in place of the dark dirt, the rows
- * clipped to the list instead of the dirt over the header and the footer, the separators over its top and bottom,
- * without 1.7.10's shadows at its edges, and 26.4's scroll bar (scroller_background and scroller) in place of
- * 1.7.10's. With 1.7.10's interface (ModConfig.modernInterface false) all as 1.7.10.
- */
+/** 26.4 list look for GuiSlot: list background, separators and scroll bar instead of dirt. */
 @Mixin(GuiSlot.class)
 public abstract class MixinGuiSlot {
 

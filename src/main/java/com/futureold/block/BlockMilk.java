@@ -43,16 +43,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Milk poured out (not in 26.3; asked for): a milk bucket used on a block pours a source, an empty bucket takes it
- * back.
- * It flows like water, is opaque and white, and keeps apart from water and lava: neither flows into it, it flows into
- * neither, and lava does not harden by it. One swims in it as in water (MixinEntity); under it to the eyes, the effects
- * are gone
- * as by drinking it; one
- * cannot breathe in it (MixinEntityLivingBase). Inside it the view is white and
- * thick, as in lava (FrostRender).
- */
+/** Poured milk (not in 26.3): flows like water but apart from it, clears effects and cannot be breathed in. */
 public class BlockMilk extends BlockFluidClassic {
 
     /** A liquid that blocks the vanilla fluids' flow (they only enter what does not block movement). */

@@ -12,11 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * 26.3's BaseSpawner: a new spawner (a placed one, a spawner minecart) spawns nothing until its entity is set (a spawn
- * egg on it: block/TrialSpawners.Eggs), not 1.7.10's pig; one with no entity it knows shows none, and so no flames,
- * smoke or spin (clientTick: displayEntity null). What the world's generation sets is its own.
- */
+/** A new spawner spawns nothing until its mob is set, and without a mob shows no flames or spin. */
 @Mixin(MobSpawnerBaseLogic.class)
 public abstract class MixinMobSpawnerBaseLogic {
 

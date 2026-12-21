@@ -13,12 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.LootContainers;
 
-/**
- * A player opening a container unpacks its loot first (26.3's createMenu: unpackLootTable with the player, who gets
- * player_generates_container_loot; block/LootContainers): chests, trapped chests, chest minecarts, the mod's barrels
- * and copper chests (displayGUIChest, a double chest's both halves), hoppers, hopper minecarts, dispensers and
- * droppers. Before the window reads the slots.
- */
+/** Unpacks a container's loot table before a player's window opens on it. */
 @Mixin(EntityPlayerMP.class)
 public abstract class MixinEntityPlayerMPLoot {
 

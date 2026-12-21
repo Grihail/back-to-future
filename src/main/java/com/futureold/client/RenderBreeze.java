@@ -10,12 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's BreezeRenderer: its body (RenderTypes.entityTranslucent: blended, both sides), shadow 0.5, then its layers,
- * drawn also when it is invisible (the wind and the eyes stay seen): the wind (BreezeWindLayer, RenderTypes.breezeWind:
- * blended, both sides, not shaded by the light's direction, its texture sliding 0.02 a tick across) and the eyes
- * (BreezeEyesLayer, entityTranslucentEmissive: blended at full light, not writing depth).
- */
+/** Breeze renderer: translucent body with the wind and eye layers, visible even when invisible. */
 final class RenderBreeze extends RenderLiving {
 
     private static final ResourceLocation TEXTURE = texture("breeze");

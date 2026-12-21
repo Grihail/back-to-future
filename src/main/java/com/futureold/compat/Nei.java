@@ -8,11 +8,7 @@ import com.futureold.Tags;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInterModComms;
 
-/**
- * NotEnoughItems (a soft dependency): the workstations' recipe tabs. Their handlers are in compat/nei, loaded by NEI
- * itself (NEIFutureOldConfig); here only the tabs' looks, sent as NEI's registerHandlerInfo messages, which need no
- * NEI classes.
- */
+/** NEI recipe tab looks, sent as IMC messages without NEI classes. */
 public final class Nei {
 
     private static final String MOD = "NotEnoughItems";

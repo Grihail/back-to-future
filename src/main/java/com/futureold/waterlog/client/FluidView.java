@@ -8,11 +8,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.waterlog.FluidKeys;
 
-/**
- * The world as fluid rendering should see it: a waterlogged cell looks like a source of its fluid (block of the
- * fluid, metadata 0). Used only while a fluid is rendered, so the fluid inside and next to waterlogged blocks has the
- * right height and no faces between the cells. Not shared between threads: one per {@code RenderBlocks}.
- */
+/** Block access for fluid rendering where a waterlogged cell looks like a fluid source; one per RenderBlocks. */
 public final class FluidView implements IBlockAccess {
 
     private IBlockAccess delegate;

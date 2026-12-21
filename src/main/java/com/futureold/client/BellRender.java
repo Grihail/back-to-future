@@ -12,11 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockBell;
 
-/**
- * 26.3's BellRenderer and BellModel: the bell's body (6 by 7 by 6 about its pivot at 8, 12, 8, its rim 8 by 2 by 8 at
- * 4 to 6 up; 32 by 32 texture entity/bell/bell_body) in the block's own pixels, swinging while it rings toward the
- * side it was hit from (sin(ticks / pi) / (4 + ticks / 3): north and south about x, east and west about z).
- */
+/** Bell body renderer, swinging toward the side it was hit from while ringing. */
 public class BellRender extends TileEntitySpecialRenderer {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

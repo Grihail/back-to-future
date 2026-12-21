@@ -23,20 +23,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's barrier (BarrierBlock, Blocks.BARRIER): an invisible full block (RenderShape.INVISIBLE) that lets the light
- * through (propagatesSkylightDown), unbreakable (strength -1, resistance 3600000.8), dropping nothing (noLootTable),
- * immovable (PushReaction.IMMOVEABLE), no mob spawns on it (isValidSpawn never), no terrain particles of it, not
- * broken by the dragon or the wither (dragon_immune, wither_immune), nor letting a wind charge's burst through
- * (blocks_wind_charge_explosions: entity/WindCharges). As 26.3's full collision block it holds torches and the like
- * on its faces, takes redstone power and suffocates (isSuffocating, isRedstoneConductor), but no fence, wall or pane
- * joins it (isExceptionForConnection: {@link Fences}), snow lies not on it (cannot_support_snow_layer: 1.7.10's snow
- * wants an opaque block) and water drips not through it (impermeable: MixinBlockLiquid); seen from inside, it does not
- * cover the view (getViewBlockingState skips the invisible). A creative player holding it sees a marker where each
- * barrier is (ClientLevel.getMarkerParticleTarget: client/BlockMarkers). Its item is epic and in no tab (26.3's
- * operators' tab, which 1.7.10 has not). Only a creative player's bucket fills and empties it
- * (waterlog/WaterlogEvents).
- */
+/** Barrier: invisible, unbreakable full block that holds torches, conducts power and blocks wind bursts. */
 public class BlockBarrier extends BlockCube {
 
     BlockBarrier(Spec.BlockSpec spec, Material material) {

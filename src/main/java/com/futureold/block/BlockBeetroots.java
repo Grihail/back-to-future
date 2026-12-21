@@ -20,12 +20,7 @@ import com.futureold.item.ModItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Beetroots, as 26.3's BeetrootBlock (meta: age 0 to 3) on farmland: a random tick grows it 2 times in 3 as a crop does
- * (CropBlock.randomTick with its getGrowthSpeed, light 9 above), bone meal by a third of a crop's (2 to 5, so 0 or 1);
- * it is 2, 4, 6 or 8 pixels high. Grown, it gives a beetroot and seeds by fortune (binomial of 3 + fortune at 4/7),
- * else a seed (its loot table).
- */
+/** Beetroots on farmland: four ages, grow like a crop, drop beetroot and seeds when grown. */
 public class BlockBeetroots extends BlockCrops implements ModBlocks.HasVariants {
 
     private static final int MAX_AGE = 3;
@@ -84,10 +79,7 @@ public class BlockBeetroots extends BlockCrops implements ModBlocks.HasVariants 
         }
     }
 
-    /**
-     * CropBlock.getGrowthSpeed of a crop block: the farmland around below (moist counts 3), halved among rows of its
-     * kind.
-     */
+    /** Crop growth speed from the farmland around, halved among rows of the same crop. */
     static float growthSpeed(Block self, World world, int x, int y, int z) {
         float speed = 1.0F;
         for (int dx = -1; dx <= 1; dx++) {
@@ -113,10 +105,7 @@ public class BlockBeetroots extends BlockCrops implements ModBlocks.HasVariants 
         return speed;
     }
 
-    /**
-     * Level.getRawBrightness(pos, 0): the light at a place, of the sky as it is by day (not darkened by the time of
-     * day, as 1.7.10's getBlockLightValue is) or of blocks.
-     */
+    /** Light at a place, with the sky counted as at day. */
     static int rawBrightness(World world, int x, int y, int z) {
         return Math.max(
             world.getSavedLightValue(net.minecraft.world.EnumSkyBlock.Sky, x, y, z),

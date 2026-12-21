@@ -7,11 +7,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import paulscode.sound.libraries.ChannelJavaSound;
 
-/**
- * A streamed sound stopped under Java Sound (a jukebox's disc taken out) stops at once: paulscode only stops the
- * line, which keeps what it has buffered (about a second of the song) and plays it out; flushed, it is dropped, as
- * OpenAL's alSourceStop drops it. 26.3's sound engine stops a song at once.
- */
+/** Flushes the Java Sound line on stop so a stopped stream doesn't play out its buffer. */
 @Mixin(value = ChannelJavaSound.class, remap = false)
 public abstract class MixinChannelJavaSound {
 

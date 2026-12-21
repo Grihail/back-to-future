@@ -9,10 +9,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityArmadillo;
 
-/**
- * 26.3's ArmadilloRenderer: the adult or the baby model (AgeableMobRenderer), armadillo.png or armadillo_baby.png;
- * shadow 0.4, times the baby's age scale of 0.6 (MobRenderer.getShadowRadius).
- */
+/** Armadillo renderer: adult or baby model and texture, shadow scaled for babies. */
 public class RenderArmadillo extends RenderLiving {
 
     private static final ResourceLocation ARMADILLO_LOCATION = new ResourceLocation(

@@ -27,16 +27,7 @@ import com.futureold.FutureOld;
 import com.futureold.item.Bundles;
 import com.futureold.item.ItemBundle;
 
-/**
- * The bundle in screens, as 26.3's client: its tooltip (ClientBundleTooltip: the items in a grid of up to 12, the
- * selected one highlighted and named above, a fullness bar), shown also while an item is carried
- * (showTooltipWithItemInHand); the wheel over it picks the item to give (BundleMouseActions, ScrollWheelHandler), which
- * is forgotten when the slot is no longer hovered; the open bundle with that item in it (the item model's
- * bundle/selected_item, in screens only); its fullness bar (BundleItem.getBarWidth/getBarColor).
- * <p>
- * The tooltip is drawn by NEI when it is there (compat/nei/BundleTooltipHandler: a line of its own in NEI's tooltip),
- * else by GuiScreen.renderToolTip (mixin), 1.7.10's tooltip with the grid after its first line.
- */
+/** Bundle client side: tooltip grid, wheel selection, open-bundle model and fullness bar. */
 public final class BundleClient {
 
     public static final int WIDTH = 96;
@@ -96,10 +87,7 @@ public final class BundleClient {
         }
     }
 
-    /**
-     * A mouse event in a container screen: the wheel over a bundle with items picks one (onMouseScrolled; the server
-     * learns it with the next click, item/Bundles). Sets {@link #wheelUsed}.
-     */
+    /** Mouse wheel over a bundle in a container picks its selected item. */
     public static void mouseEvent(Slot hovered) {
         wheelUsed = false;
         int dwheel = Mouse.getEventDWheel();
@@ -173,10 +161,7 @@ public final class BundleClient {
         return font.listFormattedStringToWidth(StatCollector.translateToLocal("futureold.bundle.empty.description"), WIDTH);
     }
 
-    /**
-     * ClientBundleTooltip.extractImage at x, y, in a tooltip of the width (its texts' and the grid's). Called with the
-     * tooltip's state: depth test and lighting off.
-     */
+    /** Draws the bundle's item grid and fullness bar inside a tooltip. */
     public static void draw(ItemStack bundle, FontRenderer font, int x, int y, int tooltipWidth) {
         Fraction weight = Bundles.weight(bundle);
         if (weight == null) {
@@ -310,10 +295,7 @@ public final class BundleClient {
 
     // ------------------------------------------------------------------ 1.7.10's tooltip with the grid
 
-    /**
-     * GuiScreen.renderToolTip of a bundle (no NEI): 1.7.10's drawHoveringText, the grid after the first line (where
-     * 26.3 puts a tooltip's image).
-     */
+    /** Bundle tooltip without NEI: vanilla hovering text with the grid after the first line. */
     @SuppressWarnings("unchecked")
     public static void drawTooltip(GuiScreen screen, ItemStack stack, int mouseX, int mouseY) {
         Minecraft mc = mc();

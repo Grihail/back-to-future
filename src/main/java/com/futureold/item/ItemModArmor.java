@@ -15,15 +15,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's copper and netherite armor (Items.COPPER_HELMET ... NETHERITE_BOOTS, ArmorMaterials): durability the
- * material's times the slot's (26.3's ArmorType factors are 1.7.10's), copper: 11, defense 2, 4, 3, 1, no toughness,
- * enchantability 8; netherite: 37, defense 3, 8, 6, 3, toughness 3, knockback resistance 0.1 a piece, enchantability
- * 15, not burning (item/FireResistant). Toughness and knockback resistance work through entity/Armor (26.3's
- * formulas). Mended with the material's ingot (tags repairs_copper_armor, repairs_netherite_armor). On the body:
- * 26.3's entity/equipment/humanoid[_leggings] texture of the material. Right-click swaps it with what is worn there (26.3's equippable swap; vanilla's armor only goes on
- * an empty slot), and it sounds item.armor.equip_copper whenever it comes into its slot (entity/EquipSounds).
- */
+/** Copper and netherite armor; right-click swaps with what's worn and plays the equip sound. */
 public class ItemModArmor extends ItemArmor {
 
     /** The kinds by 1.7.10's armor type (0 helmet ... 3 boots). */
@@ -111,10 +103,7 @@ public class ItemModArmor extends ItemArmor {
         return stack;
     }
 
-    /**
-     * LivingEntity.onEquipItem for players: the armor's equip sound when it comes into its slot (not on the player's
-     * first tick, as 26.3 does not sound what a player joins wearing).
-     */
+    /** Plays the armor's equip sound when it goes into its slot (not on the player's first tick). */
     public static final class Sounds {
 
         @SubscribeEvent
@@ -126,10 +115,7 @@ public class ItemModArmor extends ItemArmor {
             turtleHelmetTick(p);
         }
 
-        /**
-         * Player.turtleHelmetTick: a turtle helmet worn out of water (the eyes not in it) gives 10 seconds of water
-         * breathing (1.7.10's effects cannot hide their particles, as 26.3's do).
-         */
+        /** Turtle helmet worn out of water gives 10 seconds of water breathing. */
         private static void turtleHelmetTick(EntityPlayer p) {
             ItemStack head = p.getCurrentArmor(3);
             if (head != null && head.getItem() instanceof ItemModArmor

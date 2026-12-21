@@ -9,16 +9,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
-/**
- * The first light of the chunks {@link ChunkProvider26} makes itself (without ExtendedHeight), in place of
- * Chunk.func_150809_p: 26.4's light reaches every block, 1.7.10's first light of a column stops under y 63 at the first
- * opaque block (caves and ravine walls open to the side stayed dark) and looks at no block's meta (lit copper bulbs,
- * trial spawners).
- * <p>
- * A chunk is lit when the chunks within two of it are in the world (mixins/early/MixinWorld asks no sooner): its own
- * light and that of the eight next to it, which reaches into it. Then it goes to the clients, whole: other mods'
- * populate has been in all of them too.
- */
+/** First light for chunks we generate: lights every block, once the neighbors within two chunks are loaded. */
 final class FirstLight {
 
     private final ChunkProvider26 provider;
@@ -37,12 +28,7 @@ final class FirstLight {
         spread.remove(key(chunk));
     }
 
-    /**
-     * In place of Chunk.func_150809_p; true: done here, now or at a later tick. Its first call is
-     * ChunkProviderServer.populate's, before other mods' populate: as 1.7.10's it only marks the chunk populated (else
-     * it would be populated again with each neighbour, and never ticked, lit or sent). The chunk's ticks
-     * (func_150804_b) ask then, until the neighbours are there.
-     */
+    /** Replaces Chunk.func_150809_p; returns true when handled now or later. */
     boolean light(Chunk chunk) {
         if (!chunk.isTerrainPopulated) {
             chunk.isTerrainPopulated = true;
@@ -110,10 +96,7 @@ final class FirstLight {
         }
     }
 
-    /**
-     * The sky's light down every column is in the chunk (generateSkylightMap): it goes aside where a column next to it
-     * is covered higher, and from under what lets it through (leaves, water).
-     */
+    /** Seeds sky light down each column and sideways where a neighbor column is taller. */
     private static void seedSky(Chunk c, LightSpread light) {
         int x0 = c.xPosition << 4, z0 = c.zPosition << 4;
         for (int z = 0; z < 16; z++) {

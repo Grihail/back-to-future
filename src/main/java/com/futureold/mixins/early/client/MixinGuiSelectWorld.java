@@ -19,12 +19,7 @@ import com.futureold.ModConfig;
 import com.futureold.client.menu.WorldSelect26;
 import com.futureold.client.menu.WorldSelectHost;
 
-/**
- * 26.4's world list over 1.7.10's (client/menu/WorldSelect26): its saves, buttons and actions stay, the list, the
- * search box and the buttons' places are 26.4's (from the end of initGui, before Forge's InitGuiEvent.Post), and
- * drawScreen draws 26.4's in place of 1.7.10's GuiSlot (which, not drawn, takes no input). Input —
- * MixinGuiScreenWorldSelect. With 1.7.10's interface (ModConfig.modernInterface false) none of it.
- */
+/** Replaces the world list with 26.4's, keeping 1.7.10's saves and buttons. */
 @Mixin(GuiSelectWorld.class)
 public abstract class MixinGuiSelectWorld extends GuiScreen implements WorldSelectHost {
 

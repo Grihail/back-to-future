@@ -12,12 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.block.BlockModSign;
 import com.futureold.block.TileModSign;
 
-/**
- * The text of the signs, as 26.3's StandingSignRenderer, HangingSignRenderer and AbstractSignRenderer (the body is the
- * block's model): each side in its place and scale, lines of 10 (hanging: 9) centered. Dark text is the color at 0.4
- * in the light of the place; glowing text is the full color at full light, outlined with the dark color within 16
- * blocks.
- */
+/** Sign text renderer: both sides, dark or glowing text with outline. */
 final class SignRender extends TileEntitySpecialRenderer {
 
     private static final int[][] OUTLINE = { { -1, -1 }, { 0, -1 }, { 1, -1 }, { -1, 0 }, { 1, 0 }, { -1, 1 }, { 0, 1 },
@@ -71,9 +66,7 @@ final class SignRender extends TileEntitySpecialRenderer {
         int dark = side.darkColor();
         int color = side.glowing ? TileModSign.TEXT_COLORS[side.color] : dark;
         boolean outline = side.glowing && near;
-        // 26.4's text is not shaded by the sides of the world. Shading it here would be worse than wrong: the matrix
-        // makes a sign's text 96 times smaller and its normal 96 times longer, so any color came out at its brightest
-        // and the dark outline of glowing text merged with the letters
+        // no lighting here: the tiny sign scale stretches the normal and washes out any color
         boolean lit = GL11.glIsEnabled(GL11.GL_LIGHTING);
         if (lit) {
             GL11.glDisable(GL11.GL_LIGHTING);

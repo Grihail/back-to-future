@@ -2,10 +2,7 @@ package com.futureold.compat.angelica;
 
 import com.gtnewhorizons.angelica.rendering.celeritas.CeleritasWorldRenderer;
 
-/**
- * Angelica's terrain, for 26.4's world icon (client/menu/WorldIcons): more than 10 sections drawn and none left to
- * build (26.4's countRenderedSections and hasRenderedAllSections).
- */
+/** Angelica's terrain status for the world icon: more than 10 sections drawn and none left to build. */
 public final class TerrainStatus {
 
     private TerrainStatus() {}

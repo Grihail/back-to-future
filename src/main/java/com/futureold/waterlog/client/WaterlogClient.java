@@ -14,10 +14,7 @@ import com.futureold.waterlog.data.ChunkMask;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * Waterlogging on the client: the received cells go into {@link ClientIndex}, the one store the client reads (drawing,
- * entity physics, predictions), then they are drawn anew. Client thread.
- */
+/** Client waterlogging: stores received cells in ClientIndex and redraws them. */
 public final class WaterlogClient {
 
     private static Chunk loadedChunk(WorldClient world, int cx, int cz) {

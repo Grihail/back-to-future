@@ -8,11 +8,7 @@ import java.util.Set;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.world.World;
 
-/**
- * 26.3's OneShot, as BehaviorBuilder makes them: its memories are as it needs (BehaviorBuilder's present, absent,
- * registered), then its trigger runs; true leaves it running till the brain's next tick of running ones, which stops
- * it.
- */
+/** One-shot behavior: checks its memories, then runs its trigger. */
 public abstract class OneShot<E extends EntityCreature> implements BehaviorControl<E> {
 
     /** The trigger of a OneShot (BehaviorBuilder's). */
@@ -45,10 +41,7 @@ public abstract class OneShot<E extends EntityCreature> implements BehaviorContr
         return create(Collections.emptyMap(), (OneShot.Trigger<E>) (level, body, timestamp) -> test.test(body));
     }
 
-    /**
-     * BehaviorBuilder.triggerIf(predicate, behavior) (a sequence of the test and the behavior): the behavior's
-     * memories, the test, then the behavior's trigger.
-     */
+    /** Runs the behavior only when the test passes. */
     public static <E extends EntityCreature> OneShot<E> triggerIf(java.util.function.Predicate<E> test,
         OneShot<? super E> behavior) {
         return new OneShot<E>(behavior.memories) {

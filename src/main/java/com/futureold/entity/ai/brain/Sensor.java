@@ -23,10 +23,7 @@ import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.MobAi;
 
-/**
- * 26.3's Sensor: every 20 ticks (from a random start) it fills its memories of the brain; with the targeting tests of
- * the sensors (TargetingConditions of the mob's follow range), and the sensors the mod's brains use.
- */
+/** Brain sensor: every 20 ticks fills its memories; the sensors the mod's brains use. */
 public abstract class Sensor<E extends EntityCreature> {
 
     private static final int DEFAULT_SCAN_RATE = 20;
@@ -112,10 +109,7 @@ public abstract class Sensor<E extends EntityCreature> {
         }
     }
 
-    /**
-     * PlayerSensor: the players within the follow range, nearest first; of them the nearest it can target, and those
-     * (and the nearest) it can attack; no spectators.
-     */
+    /** Players within follow range, nearest first, and which of them it can target or attack. */
     public static class Players<E extends EntityCreature> extends Sensor<E> {
 
         @Override
@@ -182,10 +176,7 @@ public abstract class Sensor<E extends EntityCreature> {
         }
     }
 
-    /**
-     * AdultSensorAnyType: the nearest visible one of the followable friendly mobs (EntityTypeTags
-     * FOLLOWABLE_FRIENDLY_MOBS, the test given) that is not a baby.
-     */
+    /** The nearest visible followable friendly mob that is not a baby. */
     public static class AdultAnyType<E extends EntityCreature> extends Sensor<E> {
 
         private final Predicate<EntityLivingBase> followable;
@@ -260,10 +251,7 @@ public abstract class Sensor<E extends EntityCreature> {
         }
     }
 
-    /**
-     * TemptingSensor: the nearest player within the tempt range (seen or not; invisible ones less) holding what tempts
-     * it, not riding it (1.7.10 holds one item, 26.3's main hand).
-     */
+    /** The nearest player within tempt range holding what tempts it, not riding it. */
     public static class Tempting<E extends EntityCreature> extends Sensor<E> {
 
         private final Predicate<ItemStack> temptations;
@@ -306,10 +294,7 @@ public abstract class Sensor<E extends EntityCreature> {
         }
     }
 
-    /**
-     * NearestVisibleLivingEntitySensor: the nearest visible living one that matches, as its memory (of those the
-     * nearest living entities sensor found).
-     */
+    /** The nearest visible living entity that matches, as its memory. */
     public abstract static class NearestVisibleLivingEntity<E extends EntityCreature> extends Sensor<E> {
 
         protected abstract boolean isMatchingEntity(E body, EntityLivingBase mob);
@@ -332,10 +317,7 @@ public abstract class Sensor<E extends EntityCreature> {
         }
     }
 
-    /**
-     * FrogAttackablesSensor: the nearest visible one it may attack and eat (Frog.canEat), within 10, that is not one
-     * its tongue found unreachable.
-     */
+    /** The nearest visible entity within 10 that a frog can attack and eat, not marked unreachable. */
     public static class FrogAttackables<E extends EntityCreature> extends NearestVisibleLivingEntity<E> {
 
         public static final float TARGET_DETECTION_DISTANCE = 10.0F;
@@ -372,10 +354,7 @@ public abstract class Sensor<E extends EntityCreature> {
         }
     }
 
-    /**
-     * AxolotlAttackablesSensor: the nearest visible one within 8 in water that it may attack, of
-     * axolotl_always_hostiles, or of axolotl_hunt_targets while it has no hunting cooldown (the tests given).
-     */
+    /** The nearest visible prey in water within 8 that an axolotl may attack. */
     public static class AxolotlAttackables<E extends EntityCreature> extends NearestVisibleLivingEntity<E> {
 
         public static final float TARGET_DETECTION_DISTANCE = 8.0F;
@@ -417,19 +396,13 @@ public abstract class Sensor<E extends EntityCreature> {
 
         boolean wantsToPickUp(net.minecraft.item.ItemStack stack);
 
-        /**
-         * Mob.canPickUpLoot as GoToWantedItem asks it: 1.7.10's flag, unless the mob picks up by its own code with the
-         * flag left off (so 1.7.10's looting does not take armor and weapons into its equipment).
-         */
+        /** Whether the mob picks up loot, unless it picks up items by its own code. */
         default boolean picksUpLoot() {
             return ((net.minecraft.entity.EntityLiving) this).canPickUpLoot();
         }
     }
 
-    /**
-     * NearestItemSensor: the nearest item within 32 sideways and 16 up and down that it wants, within 32 and in its
-     * line of sight.
-     */
+    /** The nearest wanted item within 32 sideways and 16 up or down, in line of sight. */
     public static class NearestItems<E extends EntityCreature> extends Sensor<E> {
 
         @Override
@@ -459,10 +432,7 @@ public abstract class Sensor<E extends EntityCreature> {
                 .setMemory(Memory.NEAREST_VISIBLE_WANTED_ITEM, Optional.ofNullable(found));
         }
     }
-    /**
-     * MobSensor: every scan, while the mob is ready, a living one near it (nearest_living_entities) that passes the
-     * test sets the memory (true) for its time to live; not ready, the memory is forgotten.
-     */
+    /** Sets the memory while a nearby living entity passes the test; forgets it when the mob isn't ready. */
     public static class MobSensor<E extends EntityCreature> extends Sensor<E> {
 
         private final BiPredicate<E, EntityLivingBase> mobTest;

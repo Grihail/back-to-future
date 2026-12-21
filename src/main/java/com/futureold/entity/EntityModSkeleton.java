@@ -24,21 +24,7 @@ import com.futureold.item.ItemSpear;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's AbstractSkeleton for the mod's skeletons (the parched, EntityParched): its goals (keeping out of the sun by
- * day without a helmet, fleeing it when burning, fleeing wolves; with a bow the RangedBowAttackGoal, else a melee
- * attack at 1.2 - reassessed when its hand changes; avenging itself, hunting players and iron golems), its attributes
- * (Monster's, speed 0.25), 0.6 by 1.99 with the eyes at 1.74, a bow on spawning, its shot (ProjectileUtil.getMobArrow:
- * the arrow from 0.1 under its eyes at a third of the target's height, 1.6 fast, uncertainty 14 less 4 a difficulty
- * level; damage twice the pull plus a triangle around 0.11 a difficulty level; the bow's power, punch and flame), its
- * preferred weapon the bow (skeleton_preferred_weapons), no spears picked up.
- *
- * <p>
- * Its kind's hunters and prey: wolves (wild and tamed) attack it (Wolf's NearestAttackableTargetGoal of
- * AbstractSkeleton: MixinEntityWolf-free, through EntityJoinWorldEvent); a creeper it kills drops a music disc (the
- * skeletons tag, creeper_drop_music_discs: 1.7.10's twelve); it hunts baby turtles on land. 1.7.10 has no freezing
- * (it never shakes).
- */
+/** Base of the mod's skeletons: sun avoidance, bow or melee attack, arrows, loot. */
 public abstract class EntityModSkeleton extends EntityModMonster {
 
     private final MonsterGoals.RangedBowAttack bowGoal;
@@ -160,10 +146,7 @@ public abstract class EntityModSkeleton extends EntityModMonster {
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * finalizeSpawn: the follow range's bonus, a bow (with Mob's armor), their enchanting, the weapon goal, a chance
-     * to pick up items (0.55 times the special multiplier), a Halloween head.
-     */
+    /** On spawn: a bow, its enchantments, the weapon goal, item pickup chance, a Halloween head. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         Monsters.followRangeBonus(this);
@@ -203,10 +186,7 @@ public abstract class EntityModSkeleton extends EntityModMonster {
         reassessWeaponGoal();
     }
 
-    /**
-     * The skeletons' loot tables (parched, stray, bogged): 0 to 2 arrows and 0 to 2 bones (looting adding 0 to 1 a
-     * level), killed by a player 0 or 1 tipped arrow of a potion (looting adding, at most 1).
-     */
+    /** Skeleton loot: arrows, bones, and a tipped arrow when killed by a player. */
     protected void dropSkeletonLoot(boolean recentlyHit, int looting, int tippedPotionDamage) {
         java.util.Random r = this.rand;
         int arrows = r.nextInt(3) + Math.round(looting * r.nextFloat());

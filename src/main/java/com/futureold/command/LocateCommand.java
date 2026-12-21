@@ -36,20 +36,7 @@ import com.futureold.block.ModBlocks;
 import com.futureold.compat.Height;
 import com.futureold.entity.Pois;
 
-/**
- * 26.3's /locate: the nearest structure, biome or point of interest of a type or tag (#), its coordinates (a click puts
- * /tp to them in the chat) and distance; the messages are 26.3's.
- * <ul>
- * <li>structure: where the world's generators would start one, 100 placement cells out at most
- * ({@link StructureLocators}: 1.7.10's villages, mineshafts, temples, strongholds, fortresses, and another mod's).
- * The world type "Default (26.3)" has no structures yet: not found.
- * <li>biome: 6400 blocks out, sampled every 32 (and 64 high): in "Default (26.3)" 26.3's biome source
- * (worldgen/platform/Locate26), elsewhere 1.7.10's biomes (their biome layer, as 26.3 its noise biomes) by 26.3's
- * names (advancement/Biomes26), another mod's by its own name.
- * <li>poi: 256 blocks out, in the loaded chunks: the villagers' places (entity/Pois: job sites, beds, bells) and the
- * blocks of the others (beehive, bee nest, nether portal, lodestone, lightning rods). test_instance is not in the mod.
- * </ul>
- */
+/** /locate for the nearest structure, biome or point of interest, with a clickable /tp. */
 public final class LocateCommand extends CommandBase {
 
     /** 26.3's MAX_BIOME_SEARCH_RADIUS, BIOME_SAMPLE_RESOLUTION_HORIZONTAL and _VERTICAL, POI_SEARCH_RADIUS. */
@@ -154,12 +141,7 @@ public final class LocateCommand extends CommandBase {
         return out;
     }
 
-    /**
-     * BiomeSource.findClosestBiome3d over 1.7.10's biomes: columns in a spiral every 32 blocks, 6400 out; a biome of
-     * 1.7.10 is the column's, so the first height sampled (the place's, in the world) is the answer's. The biome of a
-     * column is its biome layer's (WorldChunkManager.getBiomesForGeneration: a biome every 4 blocks, as 26.3's noise
-     * biomes), the world's chunks not loaded.
-     */
+    /** Finds the nearest of the given 1.7.10 biomes, sampling a spiral every 32 blocks out to 6400. */
     private static Object[] findClosestBiome(World world, Set<String> names, int[] pos) {
         Map<BiomeGenBase, String> candidates = new IdentityHashMap<>();
         for (BiomeGenBase b : BiomeGenBase.getBiomeGenArray()) {

@@ -10,10 +10,7 @@ import net.minecraft.item.ItemStack;
 
 import com.futureold.item.ItemNautilusArmor;
 
-/**
- * 26.3's NautilusInventoryMenu: its saddle slot at 8, 18 and its armor slot at 8, 36 (both of a tamed adult: canUseSlot),
- * one item each, the player's inventory at 8, 84. Usable while the nautilus lives and the player is within 4 of reach.
- */
+/** Nautilus inventory: saddle and armor slots plus the player's inventory. */
 public class ContainerNautilus extends Container {
 
     private final EntityModNautilus nautilus;
@@ -51,10 +48,7 @@ public class ContainerNautilus extends Container {
         return dx * dx + dy * dy + dz * dz < 7.0D * 7.0D;
     }
 
-    /**
-     * AbstractMountInventoryMenu.quickMoveStack: the nautilus's to the player's (from the end); the player's to the
-     * armor slot, else the saddle's, if it takes it and is empty, else between inventory and hotbar.
-     */
+    /** Shift-click: nautilus slots to the player, player items to the armor or saddle slot or across inventory. */
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         ItemStack clicked = null;

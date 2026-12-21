@@ -20,20 +20,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.mixins.early.client.AccessorResourcePackListEntry;
 
-/**
- * 26.4's PackSelectionScreen over 1.7.10's resource packs screen (MixinGuiScreenResourcePacks), whose lists of rows
- * (available, selected: ResourcePackListEntry) stay the model and whose Open Pack Folder (2) and Done (1) stay its
- * own, made Button26 in the footer (150 each, 8 apart); Done applies 1.7.10's way, only when the selection changed,
- * and so does Escape (onClose commits). The header (4 + 9 + 4 + 9 + 4 + 15 + 4): the title, 1.7.10's folder line
- * where 26.4 asks to drop files (1.7.10 takes no dropped files), the search box (200 by 15: id, name or description;
- * focused when the screen opens). The lists (TransferableSelectionList: 200 wide, 15 either side of the middle,
- * rows 196 wide, 36 high, their title a row 13 high, bold and underlined): the pack's icon (32), its name (157 wide,
- * cut with ...) and two lines of its description in grey; over the hovered or the focused selected row the icon's
- * overlay with select, unselect, move up and move down (transferable_list sprites, highlighted under the mouse) does
- * what 1.7.10's arrows did; the selected row outlined (white while its list has the focus); Enter or Space moves it
- * to the other list, Shift with the arrows up or down moves it in its list. The pack folder is watched (Watcher: here
- * looked at once a second) and the lists reloaded a second after it changes.
- */
+/** Resource packs screen in 26.4 style over 1.7.10's pack lists, with search and folder watching. */
 public final class Packs26 extends Screen26 {
 
     private static final int HEADER = 4 + 9 + 4 + 9 + 4 + 15 + 4, FOOTER = 33, LIST_WIDTH = 200, ROW = 36,

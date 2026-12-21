@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.ContainerLocks;
 
-/**
- * 26.3's BaseContainerBlockEntity lock: the "lock" item predicate kept in the tag of any block entity (only containers
- * use it, block/ContainerLocks).
- */
+/** Keeps the 26.3 lock predicate in any tile's tag. */
 @Mixin(TileEntity.class)
 public abstract class MixinTileEntityLock implements ContainerLocks.Holder {
 

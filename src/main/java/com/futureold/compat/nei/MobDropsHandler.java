@@ -74,17 +74,7 @@ import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
-/**
- * What mobs drop, a mob a page: its name and experience, the mob drawn turning to the cursor, its spawn egg, its drops
- * with their counts and chances, and its special drops (cooked when it burns, what it wears, what a kill of its own
- * kind gives) with their conditions. The mod's mobs: exact, from 26.3's loot tables (mob_loot.json, worked out by the
- * generator, as their dropFewItems drop). Vanilla's: worked out from their own 1.7.10 code, as
- * EntityLivingBase.onDeath drops (dying {@link #DEATHS} times killed by a player, not, and burning, without Looting;
- * the rare drop's 5 in 200), so their chances are about; with what the mod adds to them (mob_loot.json's "added").
- * Drops of their deaths' own code or of events are {@link #specials}. Other mods' mobs are MobsInfo's (compat/MobsInfo):
- * their code may drop into the world, which here is the client's. R on an item: the mobs dropping it; U on a spawn
- * egg: its mob.
- */
+/** NEI page per mob: model, spawn egg, drops with counts and chances, special drops. */
 public class MobDropsHandler extends TemplateRecipeHandler {
 
     static final String ID = "futureold.mob_drops";
@@ -477,10 +467,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
         return d;
     }
 
-    /**
-     * getExperiencePoints for a player's kill, at least to at most; the ender dragon's is its death's (DragonFight:
-     * 12000 the first time, then 500).
-     */
+    /** Experience range for a player's kill. */
     private static String experience(EntityLiving e) {
         if (e instanceof EntityDragon) {
             return StatCollector.translateToLocalFormatted("futureold.nei.xp_dragon", 12000, 500);
@@ -523,14 +510,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
         return d.stacks.size() > 1 ? d.when("one_of", d.stacks.size()) : d;
     }
 
-    /**
-     * Drops of a death's own code and of the mod's events, each with its condition: the ender dragon's egg (DragonFight),
-     * a creeper's disc (EntityCreeper.onDeath and EntityModSkeleton.Drops), the discs of ItemModRecord.Drops, a slime and
-     * a magma cube eaten by a frog (EntityFrog.Food), and what mobs wear: a pig's saddle (EntityPig.dropFewItems),
-     * horses' saddle, armor and chest (EntityHorse.dropChestItems), a wolf's armor (WolfArmor), the mod's mounts'
-     * (their dropEquipment), a goat's horns, which its rams break off (EntityGoat.dropHorn), an armadillo's scutes, shed and
-     * brushed off, and a sniffer's seeds, dug up, and egg, laid when bred.
-     */
+    /** Special drops that come from death code, events or equipment, with their conditions. */
     private static void specials(Mob m) {
         EntityLiving e = m.entity;
         // a charged creeper's kill (entity/ChargedCreeperHeads): its head
@@ -620,8 +600,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(new Drop(new ItemStack(Blocks.chest)).when("chested"));
         }
         if (e instanceof com.futureold.entity.EntityDrowned) {
-            // populateDefaultEquipmentSlots' trident or fishing rod, at 1.7.10's equipment drop chance (8.5%, +1% a
-            // level of looting, killed by a player); the nautilus shell of its off hand always (a guaranteed drop)
+// Held trident or fishing rod at the equipment drop chance; the shell always drops
             Drop held = oneOf(mod("trident"), new ItemStack(Items.fishing_rod)).when("held");
             held.chance = 0.085D;
             held.player = true;
@@ -630,8 +609,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(new Drop(mod("nautilus_shell")).when("held_offhand"));
         }
         if (e instanceof com.futureold.entity.EntityFrostbite) {
-            // populateDefaultEquipmentSlots' ice ball, at 1.7.10's equipment drop chance (8.5%, +1% a level of
-            // looting, killed by a player)
+// Held ice ball at the equipment drop chance
             Drop held = new Drop(mod("ice_ball")).when("held");
             held.chance = 0.085D;
             held.player = true;
@@ -639,9 +617,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(held);
         }
         if (e instanceof com.futureold.entity.EntityPiglin) {
-            // finalizeSpawn's weapon (a crossbow, a golden sword or spear) and golden armor, at 1.7.10's equipment drop
-            // chance; what it admires in its off hand always (a guaranteed drop); its inventory (gold nuggets, loved
-            // items it kept) always
+// Weapon and gold armor at the equipment drop chance; off hand and inventory always drop
             Drop held = oneOf(mod("crossbow"), new ItemStack(Items.golden_sword), mod("golden_spear")).when("held");
             equipmentChance(held);
             m.special(held);
@@ -682,8 +658,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(new Drop(com.futureold.block.OminousBanner.create()).when("captain"));
         }
         if (e instanceof com.futureold.entity.EntityCopperGolem) {
-            // The poppy an iron golem put on its antenna, always (a guaranteed drop); what it carries from a chest
-            // (anything) drops too, which no page can list
+// The antenna poppy always drops; carried chest items cannot be listed
             m.special(new Drop(new ItemStack(Blocks.red_flower, 1, 0)).when("antenna"));
         }
         if (e instanceof com.futureold.entity.EntityVindicator) {
@@ -753,8 +728,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                 .when("sniffer_egg"));
         }
         if (e instanceof com.futureold.entity.EntityFox) {
-            // what is in its mouth, always dropped: populateDefaultEquipmentSlots' (one time in 5 at its spawn), or
-            // what it picked up
+// Whatever is in its mouth always drops
             m.special(
                 oneOf(
                     new ItemStack(Items.emerald),
@@ -766,8 +740,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                     new ItemStack(Items.feather)).when("fox_mouth"));
         }
         if (e instanceof com.futureold.entity.EntityPanda) {
-            // what it holds, always dropped (bamboo or cake it picked up or was fed); not of its death: a baby's
-            // sneeze (gameplay/panda_sneeze: a slime ball, 1 in 700)
+// Held bamboo or cake always drops
             List<ItemStack> held = new ArrayList<>();
             for (String ref : com.futureold.entity.EntityPanda.data().eats_from_ground) {
                 ItemStack s = Refs.stack(ref, 1);
@@ -1007,12 +980,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
         }
     }
 
-    /**
-     * The mob's idle animations, which no tick drives here: its age from the clock (the models moving by ageInTicks:
-     * the breeze's whirl, blazes, ghasts, bats, phantoms, bees, fish), the ender dragon's wings (onLivingUpdate's
-     * animTime, 0.2 a tick standing still), a squid's tentacles (its onLivingUpdate in water, at its slowest speed) and
-     * the mod's mobs' own ({@link Preview}). Returns the frame's part of a tick.
-     */
+    /** Drives idle animations for the preview; returns the partial tick. */
     private static float animate(EntityLiving e) {
         float ticks = Minecraft.getSystemTime() / 50.0F;
         e.ticksExisted = (int) ticks;
@@ -1034,10 +1002,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
         return ticks - (int) ticks;
     }
 
-    /**
-     * GuiInventory.func_147046_a in the box, turned to the cursor: with the depth test on (else it shows inside out), at
-     * the frame's part of a tick (its idle animations smooth), its previous rotations as the current ones.
-     */
+    /** Draws the mob in the box turned toward the cursor. */
     private static void drawMob(EntityLiving e) {
         int scale = (int) Math.max(
             3,

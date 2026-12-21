@@ -9,10 +9,7 @@ import com.futureold.client.anim.ModelPart;
 import com.futureold.client.anim.RabbitAnimation;
 import com.futureold.entity.EntityRabbit;
 
-/**
- * 26.3's AdultRabbitModel and BabyRabbitModel (RabbitModel's animation): the head follows the look unless the idle
- * tilt plays, the hop and the tilt are 26.3's keyframes (client/anim).
- */
+/** Rabbit model, adult and baby, animated by 26.3 keyframes. */
 public class ModelRabbit extends ModelBase {
 
     private final ModelPart root;

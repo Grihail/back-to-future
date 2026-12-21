@@ -24,17 +24,7 @@ import net.minecraftforge.common.DimensionManager;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * The columns of a {@link ChunkProvider26} without ExtendedHeight made in other threads, ahead of being asked for:
- * when the server asks for a chunk, the chunks around it that are neither loaded nor saved are given to the threads,
- * the nearest to a player first. One asked for before a thread has begun it is made on the server thread; one being
- * made is waited for. All but the threads' own work is the server thread's.
- * <p>
- * The new chunks a player is to see are not asked for so: Forge asks for them with a callback, and 1.7.10 makes every one
- * of them at once when a player joins (1681 at a view distance of 20), the server standing still until the last. They
- * wait here ({@link #defer}) and go into the world as the threads have them, with what is left of each tick
- * ({@link #serve}), as 26.4's (and ExtendedHeight's, whose way this is).
- */
+/** Generates columns on worker threads ahead of time; new chunks for players are served as they finish. */
 public final class ChunkWorkers {
 
     /** How far around a chunk asked for the chunks are made ahead. */
@@ -44,10 +34,7 @@ public final class ChunkWorkers {
 
     private static final AtomicInteger THREADS = new AtomicInteger();
     private static final AtomicLong ORDER = new AtomicLong();
-    /**
-     * Half of the processor's cores, six at most, for all dimensions; they end when idle. (Features go one chunk at a
-     * time, {@link Decorations26}: more threads would wait for each other.)
-     */
+    /** Half the CPU cores, at most six, shared by all dimensions; idle threads end. */
     private static final ThreadPoolExecutor POOL = pool(Math.max(1, Math.min(6, Runtime.getRuntime().availableProcessors() / 2)));
 
     private static ThreadPoolExecutor pool(int threads) {
@@ -218,10 +205,7 @@ public final class ChunkWorkers {
         }
     }
 
-    /**
-     * Puts the chunks waited for that are ready into the world until the time (System.nanoTime), the nearest first; one
-     * at least, if any is ready.
-     */
+    /** Puts ready chunks into the world, nearest first, until the deadline; at least one if any is ready. */
     void serve(long deadline) {
         if (waited.isEmpty() || closed) {
             return;

@@ -58,34 +58,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Camel with what it takes of AbstractHorse (always tamed, it needs no taming). 1.7 by 2.375 (eyes at 2.275),
- * sitting 0.945 high (eyes at 0.845); a baby 0.95 by 1.4 (eyes at 1.38), sitting 0.425 (its own model, not a scaled
- * adult); health 32, speed 0.09, jump strength 0.42, step height 1.5; safe falls to 6 blocks, half the damage beyond,
- * its riders falling as far. Its brain (CamelAi): it panics at 4 times its speed when hurt (standing up at once),
- * follows a player holding cactus (2.5 times its speed, to 2.5 away, a grown one to 3.5), a baby follows the nearest
- * adult (5 to 16 away), it looks at players within 6 now and then and about itself, strolls at twice its speed or
- * walks to what it looks at, and sits down or stands up when it has had its pose 20 s (sitting takes 2 s, standing up
- * 2.6 s; not in water, leashed, ridden by its controller, in the air, or where its new pose would not fit). It eats
- * cactus (2 health back, in love when grown, a baby grows 10 s); it breeds with another camel; now and then it heals 1
- * (1 in 900 a tick) and "eats grass" (AbstractHorse's: it stands still 50 ticks on a grass block).
- * <p>
- * Two may ride it (the second behind, 0.7 back); its saddle (a grown one's; by hand, its screen with a sneak and use or
- * the inventory key riding, a dispenser) lets the first steer it: forward and sideways at half (a quarter backward), at
- * its speed (0.1 more sprinting while its dash is ready), turning to the rider's look; it stands up when its rider goes
- * forward. The jump dashes it: along its turn 22.2222 times the charge and its speed, up 1.4285 times the charge and
- * its jump power, then 2.75 s until the next (a sound when it is ready). Ridden, it floats up in water; a rider gets off
- * under water. Sitting it neither moves nor turns, and is not pushed. A mob first on it steers it with its own goals
- * (Mob.getNavigation and getMoveControl: entity/ai/MobAi.updateControlledVehicle), as the camel husk's riders do.
- * Drops its saddle.
- * <p>
- * 1.7.10's ways: the rider is the server's (its input and look come with its packets), so it moves at the server's
- * pace; the dash charges on 1.7.10's horse jump bar (MixinEntityPlayerSP; the server told by action 6,
- * MixinNetHandlerPlayServer), which shows no cooldown, and the dash's start (handleStartJump) is heard on letting go.
- * The second rider sits on an unseen seat ({@link EntityBoatSeat}); getting off is beside it, the right side first
- * (1.7.10 has no main arm). LAST_POSE_CHANGE_TICK (a long) is synced as two ints. The honey block's jump and speed
- * factors and soul sand's speed factor on the dash are not taken (1.7.10 slows on soul sand by itself).
- */
+/** The camel: rideable by two, dashes on the jump bar, sits and stands, eats cactus; brain from CamelAi. */
 public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicle {
 
     public static final int GUI = 10;
@@ -473,10 +446,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         }
     }
 
-    /**
-     * CamelAi.RandomSitting: with its pose held the time, on the ground, not in water, leashed or steered, where the
-     * other pose fits: it stands up, or sits down unless it panics.
-     */
+    /** Random sitting: once the pose has been held long enough, sits down or stands up where it fits. */
     private static final class RandomSitting extends Behavior<EntityCamel> {
 
         private final int minimalPoseTicks;
@@ -623,10 +593,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         this.rotationYawHead = headYRot + delta - clamped;
     }
 
-    /**
-     * AbstractHorse.aiStep (server): one health back now and then; "eating grass" (not ridden, by 1 in 300 on a grass
-     * block, 50 ticks).
-     */
+    /** Heals now and then and sometimes "eats grass" on a grass block. */
     @Override
     public void onLivingUpdate() {
         super.onLivingUpdate();
@@ -668,10 +635,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
 
     // ------------------------------------------------------------------ movement
 
-    /**
-     * getControllingPassenger: the first player on it while it is saddled (AbstractHorse), else the first mob on it
-     * (Mob's: not a slime or magma cube, non_controlling_rider).
-     */
+    /** The first player on it while saddled, else the first mob on it. */
     @Override
     public EntityLivingBase getControllingPassenger() {
         Entity first = this.riddenByEntity;
@@ -690,11 +654,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return false;
     }
 
-    /**
-     * travel: only the server moves it. Steered by a player (travelRidden): tickRidden, then the rider's input at
-     * getRiddenSpeed; else its own. Sitting on the ground it does not move sideways; ridden, it floats up in water and
-     * lava (can_float_while_ridden).
-     */
+    /** Moves on the server only, by the rider's input when steered; floats up in liquids when ridden. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -753,10 +713,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return top - b.minY;
     }
 
-    /**
-     * getRiddenInput: none while it will not move; else sideways at half, forward, backward at a quarter
-     * (AbstractHorse's).
-     */
+    /** The rider's input: none while it can't move, sideways at half, backward at a quarter. */
     private float[] getRiddenInput(EntityPlayer controller) {
         if (refuseToMove()) {
             return new float[] { 0.0F, 0.0F };
@@ -775,10 +732,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return (float) movementSpeed() + movementBonus;
     }
 
-    /**
-     * tickRidden: turned to its rider's look (half its pitch) unless it will not move, its body and head with it; on
-     * the ground a pending dash is made; going forward, a sitting one stands up.
-     */
+    /** Turns to the rider's look, makes a pending dash and stands up when going forward. */
     private void tickRidden(EntityPlayer controller, float[] input) {
         float xRot = refuseToMove() ? this.rotationPitch : controller.rotationPitch * 0.5F;
         float yRot = refuseToMove() ? this.rotationYaw : controller.rotationYaw;
@@ -796,10 +750,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         }
     }
 
-    /**
-     * executeRidersJump: along its turn 22.2222 times the charge and its speed, up 1.4285 times the charge and its jump
-     * power; the cooldown starts.
-     */
+    /** The dash: forward and up by the charge, then the cooldown starts. */
     private void executeRidersJump(float amount) {
         double jumpMomentum = getJumpPower();
         float yaw = this.rotationYaw * (float) (Math.PI / 180.0D);
@@ -826,11 +777,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return !refuseToMove() && isSaddled();
     }
 
-    /**
-     * The rider let go of the jump bar (1.7.10's action 6, its charge times 100): onPlayerJump (saddled, its dash
-     * ready, on the ground: PlayerRideableJumping.getPlayerJumpPendingScale, 1 from 90, else 0.4 + 0.4 of it), and
-     * handleStartJump (the dash's sound, ENTITY_ACTION, dashing).
-     */
+    /** The rider released the jump bar: starts the dash if saddled, ready and on the ground. */
     public void onRiderJump(int jumpAmount) {
         if (!canJump() || jumpAmount <= 0) {
             return;
@@ -847,10 +794,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return this.dashCooldown;
     }
 
-    /**
-     * updateWalkAnimation: towards six times the distance moved (at most 1) while standing and not dashing, else 0,
-     * a fifth of the way a tick (1.7.10's limb swing; the baby's model plays it 3 times as fast).
-     */
+    /** Walk animation: towards six times the distance moved, 0 while sitting or dashing. */
     private void updateWalkAnimation() {
         double dx = this.posX - this.prevPosX;
         double dz = this.posZ - this.prevPosZ;
@@ -929,10 +873,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         }
     }
 
-    /**
-     * getBodyAnchorAnimationYOffset: its riders' height, sinking with it as it sits down (40 ticks, the front over its
-     * first 28) and rising as it gets up (52 ticks, the front over 24, the back over 32).
-     */
+    /** The riders' height offset as it sits down and gets up. */
     private double getBodyAnchorAnimationYOffset(boolean isFront, float partialTicks, float height, float scale) {
         double ageSitYOffset = isChild() ? 0.09375D : 0.375D;
         double baseSitOffset = height - ageSitYOffset;
@@ -973,10 +914,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return a + t * (b - a);
     }
 
-    /**
-     * getPassengerAttachmentPoint of a place: its anchor's height (the front's for the first), 0.5 ahead, the second
-     * 0.7 behind (an animal 0.2 further forward when two ride), times its age scale, turned with it, in the world.
-     */
+    /** Where a passenger sits: front or back place, turned with the camel. */
     private double[] attachment(int index, Entity passenger, int count) {
         boolean driver = index == 0;
         float scale = getAgeScale();
@@ -995,10 +933,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return new double[] { this.posX - Math.sin(yaw) * z, this.posY + height, this.posZ + Math.cos(yaw) * z };
     }
 
-    /**
-     * positionRider: the passenger at its place, a player's feet 0.6 under it (its vehicle attachment), a mob's at its
-     * riding offset; its body turned as the camel's (AbstractHorse).
-     */
+    /** Places the rider at its seat and turns its body with the camel. */
     private void placeRider(Entity rider, int index) {
         int count = this.worldObj.isRemote ? index > 0 ? 2 : 1 : passengerCount();
         double[] p = attachment(index, rider, count);
@@ -1065,11 +1000,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         }
     }
 
-    /**
-     * AbstractHorse.getDismountLocationForPassenger: beside it to the right of its turn (the main arm's side; 1.7.10
-     * has no other), else the left, on a floor there up to 0.75 over its top where the rider fits (a player standing,
-     * crouching or swimming); else where it is. The rider's feet (MixinEntityLivingBase.dismountEntity).
-     */
+    /** Dismount spot: to its right, else its left, where the rider fits; else where it is. */
     public double[] dismountLocation(EntityLivingBase passenger) {
         for (float side : new float[] { 90.0F, -90.0F }) {
             double[] at = dismountLocationInDirection(escapeVector(passenger.width, this.rotationYaw + side), passenger);
@@ -1179,10 +1110,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         super.damageEntity(source, amount);
     }
 
-    /**
-     * AbstractHorse.causeFallDamage: from over 1 block the horse's land sound (0.4); from 6 blocks (its safe fall) half
-     * the damage beyond (floored), its riders falling as far (propagateFallToPassengers), the block's fall sound.
-     */
+    /** Fall damage: safe to 6 blocks, half the rest, passed on to its riders. */
     @Override
     protected void fall(float distance) {
         distance = ForgeHooks.onLivingFall(this, distance);
@@ -1219,10 +1147,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * Mob.interact: shears (not ridden, not sneaking) take its saddle off; then mobInteract. 1.7.10's name tag is its
-     * item's own (after this: false here); its lead is EntityLiving's.
-     */
+    /** Shears take the saddle off; else mobInteract. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();
@@ -1244,10 +1169,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return mobInteract(player, stack);
     }
 
-    /**
-     * Camel.mobInteract: sneaking, a grown one's screen; a saddle on (Item.interactLivingEntity: Equippable); its food;
-     * else riding it while fewer than two do (not a baby).
-     */
+    /** Sneaking opens its screen; a saddle goes on; food feeds it; else ride it if there's room. */
     private boolean mobInteract(EntityPlayer player, ItemStack stack) {
         if (player.isSneaking() && !isChild()) {
             openCustomInventoryScreen(player);
@@ -1281,10 +1203,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         return ateFood || this.worldObj.isRemote;
     }
 
-    /**
-     * Camel.handleEating: 2 health back if hurt; a tamed grown one at age 0 falls in love; a baby grows 10 s (happy
-     * particles); its eating sound and EAT if any of these.
-     */
+    /** Eating: heals 2, breeds a grown one, grows a baby; true if any of these. */
     protected boolean handleEating(EntityPlayer player, ItemStack stack) {
         boolean couldHeal = getHealth() < getMaxHealth();
         if (couldHeal) {
@@ -1511,10 +1430,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
 
     // ------------------------------------------------------------------ leash
 
-    /**
-     * 1.7.10's lead; past 6 (onElasticLeashPull) a sitting one stands up and eating stops; within it the camel walks to
-     * 2 from its holder unless it panics (PathfinderMob.closeRangeLeashBehaviour, at 2).
-     */
+    /** Past 6 blocks on a lead it stands up and stops eating; closer, walks to 2 from its holder. */
     @Override
     protected void updateLeashedState() {
         super.updateLeashedState();

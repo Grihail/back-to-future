@@ -21,11 +21,7 @@ import com.futureold.entity.Stingers;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's BeeRenderer: the adult or the baby model (shadow 0.4, halved for a baby), its texture by anger and nectar.
- * With it, the client's other bee things: the flying sound of each bee that comes into the world, and the stingers
- * left in players (BeeStingerLayer).
- */
+/** Bee renderer, plus bee flying sounds and stingers stuck in players. */
 public class RenderBee extends RenderLiving {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[8];
@@ -71,10 +67,7 @@ public class RenderBee extends RenderLiving {
 
     // ------------------------------------------------------------------ stingers in players
 
-    /**
-     * StuckInBodyLayer: each stinger at a random place on the surface of a random box of a random part (the same for
-     * the player each frame), pointing out of it.
-     */
+    /** Draws stingers stuck in a player, each at a random spot pointing out. */
     @SubscribeEvent
     public void onRenderPlayer(RenderPlayerEvent.Specials.Post event) {
         EntityPlayer player = event.entityPlayer;

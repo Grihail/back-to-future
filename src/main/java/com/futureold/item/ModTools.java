@@ -15,15 +15,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 
-/**
- * 26.3's copper and netherite tools (Items.COPPER_SWORD ... NETHERITE_HOE): 1.7.10's sword, shovel, pickaxe, axe and
- * hoe of ToolMaterial.COPPER (ItemSpear.COPPER: mines what stone does, 190 uses, speed 5, bonus 1, enchantability 13)
- * or NETHERITE (ItemSpear.NETHERITE: mines everything, 2031 uses, speed 9, bonus 4, enchantability 15), mended with
- * the material's ingot (tags copper_tool_materials, netherite_tool_materials). Their attack damage is 26.3's: the
- * item's damage plus the material's bonus, on the player's 1 (copper: sword 3, shovel 1.5, pickaxe 1, axe 7, hoe -1;
- * netherite: 3, 1.5, 1, 5, -4), not 1.7.10's (4, 1, 2, 3 and none on the material's). 1.7.10 has no attack speed, so
- * 26.3's is not there. Netherite's do not burn (item/FireResistant).
- */
+/** Copper and netherite tools with 26.3 attack damage. */
 public final class ModTools {
 
     private ModTools() {}

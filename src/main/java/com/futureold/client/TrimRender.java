@@ -17,10 +17,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.item.ArmorTrims;
 
-/**
- * Armor trims on the client (item/ArmorTrims): over the armor worn (MixinRendererLivingEntity) and over the armor's
- * item (MixinItemArmor: one more render pass, the trim's sprite of the piece in its palette).
- */
+/** Draws armor trims on worn armor and on armor items. */
 public final class TrimRender {
 
     private static final String[] SLOTS = { "helmet", "chestplate", "leggings", "boots" };

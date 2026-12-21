@@ -15,11 +15,7 @@ import com.futureold.block.WaterEvents;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Bubble columns on the client: the player's own push (players move on their client), and 26.3's animateTick of the
- * columns around the player, taken at as many random places a tick as the game's random display ticks: bubbles going
- * up, a whirl going down, now and then their sound. Their splash over the top comes from the server (WaterEvents).
- */
+/** Client bubble columns: pushes the own player and spawns bubbles, whirls and sounds around them. */
 public final class BubbleEffects {
 
     private final Minecraft mc = Minecraft.getMinecraft();
@@ -122,10 +118,7 @@ public final class BubbleEffects {
             false);
     }
 
-    /**
-     * 26.3's BubbleColumnUpParticle (always visible, as addAlwaysVisibleParticle): the bubble sprite rising faster and
-     * longer than 1.7.10's bubble (gravity -0.125, friction 0.85, 40 ticks / (0.2..1)), gone out of water.
-     */
+    /** Bubble column up particle: rises faster and longer than the vanilla bubble, gone out of water. */
     private static final class ColumnUp extends EntityFX {
 
         ColumnUp(World world, double x, double y, double z, double xa, double ya, double za) {

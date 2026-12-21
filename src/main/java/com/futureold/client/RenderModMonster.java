@@ -19,18 +19,7 @@ import com.futureold.item.ItemModArmor;
 import com.futureold.item.ItemSpear;
 import com.futureold.item.ItemTrident;
 
-/**
- * 26.3's renderers of the mod's zombies and skeletons (HuskRenderer, ParchedRenderer over AbstractZombieRenderer,
- * AbstractSkeletonRenderer, HumanoidMobRenderer) on 1.7.10's RenderBiped: the adult model (scaled, the husk's 1.0625)
- * or the baby's with its texture, adult armor on 1.7.10's armor layers (trims too), a baby's armor on 26.3's baby
- * armor model and textures (humanoid_baby: its material's, leather dyed under its overlay; no trims), a zombie shaking
- * while it converts, the held item where 1.7.10 puts it (a spear as 26.3's ItemInHandLayer with SpearAnimations, a
- * trident as its model: client/TridentRender), a skeleton's hand a pixel outward (SkeletonModel.translateToHand); an
- * outer layer over the body (SkeletonClothingLayer: the stray's clothes, the bogged's; DrownedOuterLayer, the baby's
- * its own), drawn with the body's pose; a swimming drowned tilted along its look (DrownedRenderer.setupRotations).
- * The piglins' (PiglinRenderer): their armor 1.02 and 0.5 out, a baby's of AbstractPiglinModel's baby armor, shaking
- * while turning, a crossbow as 26.3's item model (client/CrossbowRender), the off hand's item in the left hand.
- */
+/** Renderer for the mod's zombies, skeletons and piglins: adult or baby models, armor, outer layers, held items. */
 public class RenderModMonster extends RenderBiped {
 
     private final ModelHumanoid26 adult;
@@ -128,10 +117,7 @@ public class RenderModMonster extends RenderBiped {
         }
     }
 
-    /**
-     * LivingEntityRenderer.setupRotations: a zombie converting (a zombie villager curing) shakes (isShaking); a swimming
-     * drowned tilts along its look (by swimAmount, -10 less its pitch, about its middle).
-     */
+    /** A converting zombie shakes and a swimming drowned tilts along its look. */
     @Override
     protected void rotateCorpse(EntityLivingBase e, float age, float yaw, float partial) {
         if (e instanceof EntityModZombie
@@ -301,10 +287,7 @@ public class RenderModMonster extends RenderBiped {
         }
     }
 
-    /**
-     * ItemInHandLayer.submitArmWithItem for a spear: from the hand (translateToHand), turned to the item's space,
-     * offset (a baby's less), the stab (thirdPersonAttackItem) and the charge (thirdPersonUseItem), the display.
-     */
+    /** Draws a held spear with its stab and charge animations. */
     private void renderSpear(EntityLiving e, ItemStack stack, float partial) {
         ItemSpear spear = (ItemSpear) stack.getItem();
         ModelHumanoid26 model = (ModelHumanoid26) this.modelBipedMain;
@@ -341,10 +324,7 @@ public class RenderModMonster extends RenderBiped {
         GL11.glPopMatrix();
     }
 
-    /**
-     * The off hand's item (a drowned's nautilus shell; 1.7.10's mobs have none): 1.7.10's drawing of a held item in
-     * the right hand, mirrored onto the left arm (26.3's left hand is the right one mirrored).
-     */
+    /** Draws the off-hand item by mirroring the right-hand drawing onto the left arm. */
     private void renderOffhand(EntityLiving e, ItemStack stack) {
         GL11.glPushMatrix();
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);

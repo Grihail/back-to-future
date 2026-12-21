@@ -15,10 +15,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-/**
- * How long a sound lasts, by its Ogg Vorbis file: on the client the one the game plays (resource packs, sounds mods
- * add themselves), on a dedicated server the one in its mod's jar.
- */
+/** Length of a sound from its Ogg Vorbis file, on the client or a dedicated server. */
 final class OggLength {
 
     private OggLength() {}

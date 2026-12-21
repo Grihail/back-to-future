@@ -16,10 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.EntityGlowItemFrame;
 
-/**
- * 26.3's sounds of item frames (1.7.10's have none): broken, an item put in, turned, taken out; a glow item frame's
- * own, and its own item dropped (entity/EntityGlowItemFrame).
- */
+/** Item frame sounds, plus the glow item frame's own sounds and drop. */
 @Mixin(EntityItemFrame.class)
 public abstract class MixinEntityItemFrame {
 

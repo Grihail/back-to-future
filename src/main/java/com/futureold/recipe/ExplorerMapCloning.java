@@ -8,11 +8,7 @@ import net.minecraft.world.World;
 
 import com.futureold.item.ItemExplorerMap;
 
-/**
- * 26.3's map_cloning for its explorer maps (a transmute recipe of #clonable_maps and 1 to 8 empty maps, the material's
- * count added to the result): an explorer map and empty maps make that many more of it, the same map. 1.7.10's
- * RecipesMapCloning clones filled maps only.
- */
+/** Explorer map cloning: an explorer map plus empty maps make that many copies. */
 public class ExplorerMapCloning implements IRecipe {
 
     @Override

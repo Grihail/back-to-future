@@ -8,11 +8,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.client.BundleClient;
 
-/**
- * The wheel a bundle took (its selection, client/BundleClient) does not scroll the creative list; the wheel's step
- * counts the list's rows rounded up, as MixinContainerCreative (1.7.10's size / 9 had a row too many when the size is a
- * multiple of 9).
- */
+/** A bundle's wheel doesn't scroll the creative list, and the list's row count rounds up. */
 @Mixin(GuiContainerCreative.class)
 public abstract class MixinGuiContainerCreative {
 

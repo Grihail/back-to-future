@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.EntityBoatSeat;
 
-/**
- * EndPortalBlock.entityInside: canUsePortal(false) - a vehicle with its passengers goes too (1.7.10's lets in only
- * what neither rides nor is ridden; entity/PortalPassengers carries them).
- */
+/** Lets vehicles with passengers through End portals. */
 @Mixin(BlockEndPortal.class)
 public abstract class MixinBlockEndPortal {
 

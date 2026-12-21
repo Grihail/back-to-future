@@ -8,12 +8,7 @@ import net.minecraft.client.gui.GuiOptionSlider;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.settings.GameSettings.Options;
 
-/**
- * 26.4's ChatOptionsScreen (an OptionsSubScreen) over 1.7.10's chat settings (ScreenChatOptions,
- * MixinScreenChatOptions): its options in 26.4's order, of those 1.7.10 has (no narrator, command suggestions, chat
- * delay, focus on chat, hidden messages...), and then Cape, which 26.4 has in its Skin Customization (1.7.10 has none).
- * 1.7.10's own buttons go; other mods' stay (OptionsSub26 takes them into the list).
- */
+/** Chat settings screen in 26.4's layout, plus Cape. */
 public final class ChatOptions26 extends OptionsSub26 {
 
     public ChatOptions26(GuiScreen screen, GuiScreen parent) {

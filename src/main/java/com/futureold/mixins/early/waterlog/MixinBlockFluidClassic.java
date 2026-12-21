@@ -19,10 +19,7 @@ import com.futureold.waterlog.Faces;
 import com.futureold.waterlog.LiquidHooks;
 import com.futureold.waterlog.WaterlogState;
 
-/**
- * Forge "classic" fluids next to blocks waterlogged with them: a neighbour whose face towards the fluid is open counts
- * as a source, and the fluid does not flow into blocks that hold one, or could.
- */
+/** Forge classic fluids treat open waterlogged neighbours as sources and do not flow into waterloggable blocks. */
 @Mixin(BlockFluidClassic.class)
 public abstract class MixinBlockFluidClassic {
 
@@ -50,10 +47,7 @@ public abstract class MixinBlockFluidClassic {
         return original.call(self, access, nx, ny, nz, compare);
     }
 
-    /**
-     * The cells in the row the fluid comes from ({@code y - densityDir}): a block waterlogged with this fluid and open
-     * in the flow direction feeds it as the fluid itself would.
-     */
+    /** A waterlogged block open toward the flow feeds the fluid like a source. */
     @WrapOperation(
         method = "updateTick",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getBlock(III)Lnet/minecraft/block/Block;"),

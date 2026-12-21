@@ -18,17 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.DarknessClient;
 
-/**
- * 26.3's darkness in the light (LightmapRenderStateExtractor and lightmap.fsh): while the own player's darkness
- * blends in, the lightmap is vanilla's with its colors made darker by the pulsing scale before the gamma, and the gamma
- * lowered by the blend. Conduit power with no night vision brightens it as night vision would by the eyes' getting
- * used to the water (getWaterVision: client/WaterView). The End's flash adds its sky light (client/EndFlashes). Without
- * any of them vanilla's lightmap is left alone.
- * <p>
- * And the fog color to Bedrock's weather gray in rain and snow (client/WorldFog), darker by the darkness's blend (FogRenderer.computeFogColor: (1 - blend)²), last, after every
- * change of it — ExtendedHeight's sky tint changes it at glClearColor, after Forge's FogColors: the frame's background
- * (where the sky dome is past the far plane) stayed the sky's blue — and the background cleared again with it.
- */
+/** Darkness, conduit vision and End flashes in the lightmap; fog color set last for rain and darkness. */
 @Mixin(EntityRenderer.class)
 public abstract class MixinEntityRendererLightmap {
 
@@ -58,21 +48,13 @@ public abstract class MixinEntityRendererLightmap {
     @Shadow
     private float fogColorBlue;
 
-    /**
-     * No fog brightness by the light at the camera, as 26.3's FogRenderer (its color is the environment's): 1.7.10's
-     * light * (1 - d) + d with d the render distance / 16, 1 at 16 chunks, went past 1 beyond (twice as light at 32).
-     */
+    /** No fog brightness from the camera's light, which went past 1 beyond 16 chunks. */
     @Inject(method = "updateRenderer", at = @At("RETURN"))
     private void futureold$fogBrightness(CallbackInfo ci) {
         this.fogColor1 = 1.0F;
     }
 
-    /**
-     * The sky's share in the fog's color as 26.3's AtmosphericFogEnvironment.getBaseColor: 1 - (0.25 + 0.75 *
-     * min(render distance, sky_fog_end 512 / 16) / 32)^0.25, not 1.7.10's render distance / 16 — past 16 chunks
-     * (Angelica's) its share went negative, the fog pushed away from the sky's color: the End's dark purple, from the
-     * blue, a brown the chunks faded in from.
-     */
+    /** Sky share in fog color as 26.3's, so it stays positive past 16 chunks. */
     @ModifyConstant(method = "updateFogColor", constant = @Constant(floatValue = 16.0F), require = 1, allow = 1)
     private float futureold$skyShare(float sixteen) {
         return Math.max(32.0F, this.mc.gameSettings.renderDistanceChunks);

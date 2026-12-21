@@ -10,10 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.mojang.authlib.GameProfile;
 
-/**
- * Vanilla's mob heads as items in 3D, as in 26.3 (1.7.10 draws them flat): the head's own model, drawn by vanilla's
- * skull renderer, in the inventory, in the hand and on the ground; a player head with its owner's skin.
- */
+/** Vanilla mob heads drawn as 3D items, a player head with its owner's skin. */
 final class SkullItemRender implements IItemRenderer {
 
     @Override
@@ -38,8 +35,7 @@ final class SkullItemRender implements IItemRenderer {
         }
         GL11.glPushMatrix();
         if (type == ItemRenderType.INVENTORY || type == ItemRenderType.ENTITY) {
-            // 26.3's template_skull shows the head at scale 1 where blocks are at 0.625 (1.6 times a block's);
-            // centered as a block, the head's base a quarter below the middle, its face to the right (east)
+            // Scale 1.6 to match 26.3's template_skull, centered like a block with the face east
             GL11.glScalef(1.6F, 1.6F, 1.6F);
             TileEntitySkullRenderer.field_147536_b
                 .func_152674_a(-0.5F, -0.25F, -0.5F, 1, 90.0F, item.getItemDamage(), owner);

@@ -13,10 +13,7 @@ import com.futureold.content.Refs;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * A coral fan: on a top face the fan itself, against a side its fan on a wall (26.3's StandingAndWallBlockItem). The
- * item is flat, as 26.3's: its sprite is in the items' atlas, so the game draws it as an item, not as the block.
- */
+/** Coral fan item: placed on top as a fan, on a side as a wall fan; drawn flat. */
 public class ItemCoralFan extends ItemBlockVariants {
 
     /** Clicked side (north, south, west, east) -> the wall fan's facing (south 0, west 1, north 2, east 3). */

@@ -12,12 +12,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.FutureOld;
 
-/**
- * The item of a sign of one wood (26.3's SignItem and HangingSignItem), drawn flat. A sign goes on top of a block
- * (turned to the placer) or on its side; a hanging sign under a block (by a chain if the face is not full, or when
- * sneaking: any turn; else facing the placer) or on a side, its bracket against the block. Placed, it opens the editor
- * of its front. Oak's sign is vanilla's item, which places the mod's (MixinItemSign).
- */
+/** Sign and hanging sign item of one wood: placed on top, side or under a block, opens the editor. */
 public class ItemModSign extends Item {
 
     private final String block;

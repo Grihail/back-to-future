@@ -20,13 +20,7 @@ import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * A spawn egg of vanilla 1.7.10's creatures that had none, with 26.3's sprite: the iron and snow golems, the ender
- * dragon, the wither, and the kinds of 1.7.10's horses and skeletons that are their own creatures in 26.3 (donkey,
- * mule, skeleton and zombie horses; the wither skeleton), and of the mod's mobs. Used on a block it puts the creature
- * on it, as vanilla's; aimed at a fluid, in it; on a mob of its kind, a baby of it ({@link OnMob}, for vanilla's eggs
- * too).
- */
+/** Spawn eggs for vanilla mobs that had none and for the mod's mobs. */
 public class ItemModSpawnEgg extends Item {
 
     /** 1.7.10's entity name, and the kind of horse (1 donkey, 2 mule, 3 zombie, 4 skeleton) or skeleton (1 wither). */
@@ -258,10 +252,7 @@ public class ItemModSpawnEgg extends Item {
         return e;
     }
 
-    /**
-     * After its onSpawnWithEgg (which makes a horse and skeleton vanilla's own): the egg's kind again, a wither
-     * skeleton with its stone sword (WitherSkeleton.populateDefaultEquipmentSlots).
-     */
+    /** Sets the egg's kind again after spawning, and gives a wither skeleton its stone sword. */
     public void finishSpawn(Entity e) {
         if (e instanceof EntityHorse && this.type > 0) {
             ((EntityHorse) e).setHorseType(this.type);
@@ -283,10 +274,7 @@ public class ItemModSpawnEgg extends Item {
         return !(e instanceof EntitySkeleton) || ((EntitySkeleton) e).getSkeletonType() == this.type;
     }
 
-    /**
-     * Mob.getPickResult (MixinEntity): the mod's egg of a mob's very kind (a part of the dragon: the dragon's), or null
-     * for vanilla's to give its own.
-     */
+    /** The mod's spawn egg for a mob's kind, or null for vanilla's. */
     public static ItemStack forEntity(Entity e) {
         if (e instanceof net.minecraft.entity.boss.EntityDragonPart
             && ((net.minecraft.entity.boss.EntityDragonPart) e).entityDragonObj instanceof Entity) {
@@ -315,12 +303,7 @@ public class ItemModSpawnEgg extends Item {
         return !(e instanceof EntitySkeleton) || ((EntitySkeleton) e).getSkeletonType() == 0;
     }
 
-    /**
-     * Mob.checkAndHandleImportantInteractions: a spawn egg used on a mob of its kind makes a baby of it there
-     * (SpawnEggItem.spawnOffspringFromSpawnEgg: an ageable mob's offspring of itself, else a new one made a baby;
-     * none if it can't be one), named as the egg; before the mob's own interaction. On the client any spawn egg on a
-     * mob is left to the server.
-     */
+    /** A spawn egg used on a mob of its kind makes a baby. */
     public static final class OnMob {
 
         @SubscribeEvent

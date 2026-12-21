@@ -11,11 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * The command block faces the placer, as 26.3's (its front, back and sides drawn by the client's mixin): the facing
- * is kept in meta bits 1 to 3 as 1.7.10's side xor 1 (so that the blocks of old worlds face up); bit 0 stays vanilla's
- * "triggered".
- */
+/** The command block faces its placer; facing in meta bits 1-3 as side xor 1, bit 0 is "triggered". */
 @Mixin(BlockCommandBlock.class)
 public abstract class MixinBlockCommandBlock {
 

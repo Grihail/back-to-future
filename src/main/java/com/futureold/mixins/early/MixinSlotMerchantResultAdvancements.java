@@ -15,11 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.advancement.Triggers;
 
-/**
- * villager_trade for a trade in 1.7.10's merchant window (a vanilla villager kept with another mod's profession:
- * entity/Villagers), as the mod's window fires it (trade/SlotMerchantResult): when the trade is made (useRecipe), with
- * the villager and the result.
- */
+/** Fires villager_trade for trades made in 1.7.10's merchant window. */
 @Mixin(SlotMerchantResult.class)
 public abstract class MixinSlotMerchantResultAdvancements {
 

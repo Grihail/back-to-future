@@ -9,10 +9,7 @@ import net.minecraft.world.World;
 
 import com.futureold.block.ModBlocks;
 
-/**
- * Glow berries and sweet berries: food (2, 0.1) that also sets its plant where it can be (cave vines, the sweet berry
- * bush), as 26.3's items of those blocks.
- */
+/** Glow berries and sweet berries: food that also plants its block. */
 public class ItemGlowBerries extends ItemFood {
 
     private final String plant;

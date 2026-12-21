@@ -22,10 +22,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The barrel, as 26.3's BarrelBlock: 27 slots in vanilla's chest GUI, facing the placer (meta: up, down, north, south,
- * west, east, the item drawn facing up), open (meta | 8) and sounding while someone looks inside.
- */
+/** Barrel: 27 slots in the chest GUI, meta is facing plus open bit. */
 public class BlockBarrel extends BlockContainer implements BakedModels.Holder {
 
     static final int OPEN = 8;

@@ -27,26 +27,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.4's Frostbite (a RangedZombie: entity/EntityModZombie): a zombie of the snowy biomes, 24 health and 0.21 fast,
- * that burns by day (burn_in_daylight), walks on powder snow (powder_snow_walkable_mobs) and through it, not stuck in
- * it (makeStuckInBlock; no path malus for it), does not crack brittle ice (does_not_break_brittle_ice) and does not
- * freeze (#undead: immune_to_freezing). It fights two ways:
- * <ul>
- * <li>with an ice ball in hand (a quarter spawn with one: populateDefaultEquipmentSlots, no armor nor the zombie's
- * weapons), at its target within 16, from 5 away (3 once it throws) or when its path cannot reach the target's
- * block, it throws ice balls (RangedZombieRangedAttackGoal, not stopping in range): from its eyes at a third of the
- * target's height, aimed 0.12 a block higher (getTrajectoryCorrectionFactor: the gravity 0.03 times 4), 1.6 fast,
- * uncertainty 14 less 4 a difficulty level, its throw's sound, a swing; the ice ball in hand is not used up; the
- * wait 1 to 2 s by the distance (easy 3 s, hard 0.75 to 1.5 s);</li>
- * <li>else the zombie's attack with raised arms, once in 30 ticks, whose hit freezes the target 3 s (the freezing
- * effect, entity/Freezing).</li>
- * </ul>
- * It avenges itself, hunts players, villagers, iron golems and baby turtles on land; it does not walk through
- * villages nor use spears. Under water it drowns into a zombie (1.7.10's; event 1057), and does not freeze into
- * anything (convertsWhenFreezing). It prefers ice balls when picking up items (frostbite_preferred_weapons). It drops
- * rotten flesh (0 to 2) and ice balls (0 to 3), looting adding to each.
- */
+/** Frostbite: a snow zombie that throws ice balls from range and freezes with its melee hit. */
 public class EntityFrostbite extends EntityModZombie implements Goals.RangedAttacker {
 
     /** RangedZombie.isRanged: its ranged goal is running. */
@@ -155,10 +136,7 @@ public class EntityFrostbite extends EntityModZombie implements Goals.RangedAtta
         }
     }
 
-    /**
-     * RangedZombie.performRangedAttack: its ice ball (or a new one) as an ice ball thrown at a third of the target's
-     * height (Projectile.spawnProjectileUsingShoot), its sound; then a swing (Frostbite's).
-     */
+    /** Throws an ice ball at the target and swings. */
     @Override
     public void performRangedAttack(EntityLivingBase target, float power) {
         EntityIceBall ball = new EntityIceBall(this.worldObj, this);
@@ -181,10 +159,7 @@ public class EntityFrostbite extends EntityModZombie implements Goals.RangedAtta
         swingItem();
     }
 
-    /**
-     * RangedZombie.shouldDoRangedAttack: an ice ball in hand and a live target within 16: from 5 away (3 while
-     * throwing), or nearer but out of reach when its path to the target's block cannot reach it.
-     */
+    /** Whether to throw: ice ball in hand, target within 16 and far enough or unreachable. */
     boolean shouldDoRangedAttack() {
         if (!isIceBall(getHeldItem())) {
             return false;
@@ -216,10 +191,7 @@ public class EntityFrostbite extends EntityModZombie implements Goals.RangedAtta
             && !path.canReach();
     }
 
-    /**
-     * RangedZombieRangedAttackGoal (not charging, not stopping in range): the ranged attack while it should throw,
-     * aggressive while it runs.
-     */
+    /** Ranged attack goal that throws while it should and stays aggressive. */
     static final class RangedAttack extends Goals.RangedAttack {
 
         private final EntityFrostbite zombie;

@@ -14,11 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.item.ItemModHorseArmor;
 import com.futureold.item.ModItems;
 
-/**
- * The nether fortress's chest table (its own, not a ChestGenHooks one) with 26.3's copper horse armor
- * (ItemModHorseArmor). Done here, when the class is first used (a fortress being made, the items long registered):
- * the class is package-private, so the mod's code cannot reach its table.
- */
+/** Adds copper horse armor to the nether fortress chest table. */
 @Mixin(targets = "net.minecraft.world.gen.structure.StructureNetherBridgePieces$Piece")
 public abstract class MixinNetherBridgePiece {
 

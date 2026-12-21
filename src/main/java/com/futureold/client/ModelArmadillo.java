@@ -11,13 +11,7 @@ import com.futureold.client.anim.KeyframeAnimation;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityArmadillo;
 
-/**
- * 26.3's ArmadilloModel: AdultArmadilloModel and BabyArmadilloModel (64 by 64 each, their own animations). Hiding in
- * its shell only the ball (cube) shows, of the body only its children (skipDraw), no legs behind nor tail; else the
- * head turns with the look (32.5 degrees aside, -22.5 to 25 up and down) and the walk animation plays (its speed at
- * most 16.5, scaled 2.5; a baby's walk 3 times as far, by 1.7.10's renderer); then the roll out, roll up and peek
- * animations by their states.
- */
+/** Armadillo models, adult and baby: head look, walk, and the roll up, roll out and peek animations. */
 public class ModelArmadillo extends ModelBase {
 
     private static final float MAX_DOWN_HEAD_ROTATION_EXTENT = 25.0F;

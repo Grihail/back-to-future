@@ -22,12 +22,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.advancement.Advancement;
 
-/**
- * 26.3's ToastManager, ToastInstance and AdvancementToast: five slots down the top right corner, a toast slides in and
- * out in 600 ms (with ui.toast.in and ui.toast.out) and an advancement's stays 5 s (a challenge's plays
- * ui.toast.challenge_complete). Drawn over everything where 1.7.10 drew its achievement window
- * (GuiAchievement.updateAchievementWindow, MixinGuiAchievement).
- */
+/** Toasts in the top right corner, sliding in and out; drawn where 1.7.10 drew its achievement window. */
 public final class Toasts {
 
     private static final int SLOT_COUNT = 5;

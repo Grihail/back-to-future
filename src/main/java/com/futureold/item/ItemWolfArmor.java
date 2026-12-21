@@ -10,11 +10,7 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's wolf armor (Items.WOLF_ARMOR, ArmorMaterials.ARMADILLO_SCUTE): 64 uses, one to a stack, mended with an
- * armadillo scute (repairs_wolf_armor), dyed (item/ArmorTrims' dyeing: its overlay in the color, wolf_armor_dyed).
- * What it does on a wolf is entity/WolfArmor.
- */
+/** Wolf armor item: repaired with armadillo scutes, can be dyed. */
 public class ItemWolfArmor extends Item {
 
     @SideOnly(Side.CLIENT)

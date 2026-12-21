@@ -9,11 +9,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.block.TrialSpawner;
 
-/**
- * TrialSpawnerRenderer: the mob it shows (getOrCreateDisplayEntity, in a state with one) spinning inside it, as
- * SpawnerRenderer.submitEntityInSpawner draws it: 0.4 up, turned by its spin, 0.2 down, leant back 30 degrees, at
- * 0.53125 of its size (less for a mob longer than a block); in the block's light.
- */
+/** Draws the trial spawner's mob spinning inside it, like a spawner. */
 public class TrialSpawnerRender extends TileEntitySpecialRenderer {
 
     @Override

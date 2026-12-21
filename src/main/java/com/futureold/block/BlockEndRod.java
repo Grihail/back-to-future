@@ -16,11 +16,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's end rod (EndRodBlock, a RodBlock): a rod 4 pixels thick along its facing (meta: down, up, north, south,
- * west, east), giving light 14, broken at once. Put against an end rod of the same facing it faces the other way
- * (getStateForPlacement); it gives off end rod particles (animateTick).
- */
+/** End rod: a thin glowing rod along its facing, gives off particles. */
 public class BlockEndRod extends Block implements BakedModels.Holder {
 
     private final String name;

@@ -33,13 +33,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Banners of every color, as 26.3's: standing ({@code banner}, one id per color, meta the turn of 16) or on a wall
- * ({@code wall_banner}, 4 colors per id: variant << 2 | facing south, west, north, east). Drawn by the client
- * (ContainerRenders) from its tile, which holds its layers of patterns (BannerPatterns, made in the loom); the item
- * keeps them, and the ominous banner's mark (OminousBanner: its name, rarity and hidden layers, which 26.3's banner
- * keeps as components).
- */
+/** Banners of every color, standing or on a wall; the tile keeps the pattern layers. */
 public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants {
 
     /** The items of the banners, by color. */
@@ -361,8 +355,7 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
                 int f = side == 2 ? 2 : side == 3 ? 0 : side == 4 ? 1 : 3;
                 meta = ModBlocks.metaOf(this.color + "_wall_banner") | f;
             }
-            // Placed on both sides, as an ItemBlock: the client's banner has its layers from its first frame (the
-            // server's block then changes nothing there, and its tile's packet carries the same layers)
+            // Placed on both sides so the client's banner has its layers from the first frame
             world.setBlock(x, y, z, block, meta, 3);
             TileEntity te = world.getTileEntity(x, y, z);
             if (te instanceof Tile) {

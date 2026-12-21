@@ -23,20 +23,7 @@ import net.minecraft.world.storage.SaveFormatComparator;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
-/**
- * 26.4's world list (SelectWorldScreen, WorldSelectionList and its WorldListEntry, AbstractSelectionList,
- * AbstractScrollArea, EditBox) over 1.7.10's GuiSelectWorld (MixinGuiSelectWorld, input through
- * MixinGuiScreenWorldSelect): its saves, buttons and actions stay 1.7.10's (Rename is 26.4's Edit), at 26.4's places.
- * The header has the title and a search box (name or folder, as 26.4 filters; it has the focus when the screen opens);
- * the list (rows 270 wide, 36 high) shows each world's icon (icon.png 64 by 64, WorldIcons; else unknown_server), its
- * name, folder and last played time, game mode, commands and version; the hovered row's icon gets the play arrow, and a
- * click on it, a double click on the row, or Enter or Space on the focused list opens the world. Selection outlines
- * white while the list has the focus, else grey; Tab and the arrows move the focus between the search box, the list
- * (arrows walk its rows, past its ends leave it and clear the selection, as 26.4) and the buttons; the wheel and the
- * scrollbar scroll it 18 a notch. Without any world, it opens Create New World, as 26.4. The background is the
- * panorama, blurred (MenuBlur), under menu_background; the list has menu_list_background and the separators. Not
- * 26.4: no cursor shapes (1.7.10's LWJGL has none of GLFW's), the version shown is 1.7.10's (its level.dat keeps none).
- */
+/** World list screen with search, icons and keyboard focus over 1.7.10's GuiSelectWorld. */
 public final class WorldSelect26 {
 
     private static final int ROW_WIDTH = 270, ITEM_HEIGHT = 36, HEADER = 49, FOOTER = 60;
@@ -133,10 +120,7 @@ public final class WorldSelect26 {
         }
     }
 
-    /**
-     * initGui's end: the saves the screen read, its buttons (1.7.10's, made 26.4's at 26.4's places) and the search
-     * box; the filter and the selected world stay from before (back from another screen, or a resize).
-     */
+    /** Sets up the saves, buttons and search box, keeping the filter and selection from before. */
     @SuppressWarnings("unchecked")
     public void init(List<GuiButton> buttons, List<?> saves, int width, int height) {
         this.buttons = buttons;
@@ -448,10 +432,7 @@ public final class WorldSelect26 {
         Menu26.fill(x + 1, y + 1, x + ROW_WIDTH - 1, y + ITEM_HEIGHT - 1, 0xFF000000);
     }
 
-    /**
-     * StringWidget with its max width: clipped with "..." when too wide, and then its whole text is its tooltip while
-     * the mouse is on it (inside the list). Returns that tooltip, or null.
-     */
+    /** Draws text clipped with "..." and returns the full text as tooltip when hovered, or null. */
     private String line(FontRenderer font, String text, List<Object[]> parts, int x, int y, int rgb, int mouseX,
         int mouseY) {
         int w = font.getStringWidth(text);
@@ -488,10 +469,7 @@ public final class WorldSelect26 {
         this.search.setFocused(f == SEARCH);
     }
 
-    /**
-     * ContainerEventHandler.mouseClicked over the search box and the list (the buttons stay 1.7.10's; one clicked
-     * takes the focus). Returns true when the click was taken here.
-     */
+    /** Handles a click on the search box or the list; true when taken here. */
     public boolean mouseClicked(int x, int y, int button) {
         Menu26.keyboard = false;
         long now = Minecraft.getSystemTime();
@@ -571,10 +549,7 @@ public final class WorldSelect26 {
         }
     }
 
-    /**
-     * keyPressed and charTyped: Escape back to the screen before; the search box takes what it edits; Tab and the
-     * arrows move the focus; Enter and Space open the selected world from the list or press a focused button.
-     */
+    /** Escape goes back, Tab and arrows move focus, Enter and Space open the world or press the button. */
     public void key(char typed, int keyCode) {
         if (keyCode == Keyboard.KEY_ESCAPE) {
             this.mc.displayGuiScreen(this.host.futureold$parent());
@@ -624,8 +599,7 @@ public final class WorldSelect26 {
         }
         Menu26.keyboard = true;
         if (this.focus == LIST && !this.entries.isEmpty()) {
-            // ObjectSelectionList.nextFocusPath: without a row, the selected or the first (the last going up); else
-            // the next row up or down, and past the end, or across, out of the list without a selection
+            // no selection: take the first (or last going up); else the next row, leaving the list past its ends
             if (this.selected == null) {
                 this.setSelected(this.entries.get(dir == Navigation26.UP ? this.entries.size() - 1 : 0));
                 return;
@@ -686,9 +660,7 @@ public final class WorldSelect26 {
         return can;
     }
 
-    /**
-     * The focus moved to an element; into the list, its selected row (scrolled to) or the first (the last, going up).
-     */
+    /** Moves the focus; into the list it selects the selected row or the first (last going up). */
     private void focusTo(Object f, boolean down) {
         this.setFocus(f);
         if (f == LIST && !this.entries.isEmpty()) {

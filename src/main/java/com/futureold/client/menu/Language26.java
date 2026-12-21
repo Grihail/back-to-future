@@ -15,14 +15,7 @@ import net.minecraft.client.resources.LanguageManager;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
-/**
- * 26.4's language screen (LanguageSelectScreen) over 1.7.10's GuiLanguage (MixinGuiLanguage; its buttons removed):
- * a header of 36 with the title and a search box (200 by 15, focused when the screen opens), the languages
- * (LanguageSelectionList: rows 270 wide and 18 high, the list's background and separators, the names centered) that
- * contain the search, the current one selected and scrolled to the middle; a footer of 53 with the accuracy warning,
- * Font Settings... (client/menu/Font26) and Done. Done, a double click or Enter on a row applies the selected
- * language when it is another (as 1.7.10's list did on a click) and goes back; Escape goes back without it.
- */
+/** Language screen as in 26.4: search, list and Font Settings. */
 public final class Language26 extends Screen26 {
 
     /** The buttons' ids, which 1.7.10's screen has none of. */

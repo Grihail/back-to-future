@@ -7,11 +7,7 @@ import com.futureold.worldgen.resources.ResourceKey;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.storage.loot.LootTable;
 
-/**
- * Shim of 26.3's {@code BrushableBlockEntity} at generation (suspicious sand and gravel): its loot table and seed, set
- * by a template's {@code append_loot} (the desert well) or by {@link #setLootTable}; the game's tile is
- * block/BlockBrushable (platform/BlockEntities26).
- */
+/** Generation shim of a suspicious block's loot table and seed. */
 public class BrushableBlockEntity extends BlockEntity {
 
     private @Nullable ResourceKey<LootTable> lootTable;

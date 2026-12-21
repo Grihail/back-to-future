@@ -7,12 +7,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 
-/**
- * 27 slots of a container (barrel, copper chest, shulker box), saved as vanilla's chests are ("Items", by "Slot"), and
- * how many players have it open (the block's event 1 tells the clients, for lids and sounds). A loot table structure
- * generation gave it is kept until its slots are first used or a player opens it (26.3's
- * RandomizableContainerBlockEntity: {@link LootContainers}).
- */
+/** 27-slot container tile saved like vanilla chests, with open count and deferred loot table. */
 public abstract class TileInventory extends TileEntity implements IInventory, LootContainers.Holder {
 
     protected ItemStack[] items = new ItemStack[27];

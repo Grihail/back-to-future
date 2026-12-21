@@ -25,23 +25,7 @@ import com.futureold.entity.EntityModFirework;
 import com.futureold.entity.EntityModPiglin;
 import com.grihail.modernposes.api.ModernHands;
 
-/**
- * 26.3's crossbow without the item (item/ItemCrossbow): its enchantments (enchantment/*.json, for the crossbow only:
- * enchantable/crossbow) and the shooting of CrossbowItem and ProjectileWeaponItem, which players and mobs (the piglin,
- * CrossbowAttackMob) share:
- * <ul>
- * <li>Multishot (I, weight 2, cost 20 to 50; not with Piercing: exclusive_set/crossbow): projectile_count +2 (three
- * drawn, the two more free copies only creative players pick up) and projectile_spread 10 degrees;</li>
- * <li>Piercing (I to IV, weight 10, cost 1 + 10 a level to 50): projectile_piercing of its level, an arrow goes through
- * that many entities more (MixinEntityArrow);</li>
- * <li>Quick Charge (I to III, weight 5, cost 12 + 20 a level to 50): crossbow_charge_time 0.25 s less a level, and its
- * charging sounds (quick_charge_1 to 3 at the start, loading_end at the end, none in the middle).</li>
- * </ul>
- * Their ids (FixedIds) are the first free ones from 90 (1.7.10's enchantments are numbered), after the trident's.
- * <p>
- * The charged projectiles (DataComponents.CHARGED_PROJECTILES) are the item's "ChargedProjectiles": each a stack, a
- * free copy marked "Intangible" (DataComponents.INTANGIBLE_PROJECTILE).
- */
+/** Crossbow enchantments (Multishot, Piercing, Quick Charge) and shooting, shared by players and mobs. */
 public final class Crossbows {
 
     /** CrossbowItem's numbers. */
@@ -309,11 +293,7 @@ public final class Crossbows {
         return Arrows.isArrow(s) || s != null && s.getItem() == Items.fireworks;
     }
 
-    /**
-     * getProjectile: a player's (Player.getProjectile: the off hand's, then the main hand's arrow or rocket, else the
-     * first arrow in the inventory, else in creative a plain arrow) or a mob's (Monster.getProjectile: its hands', else
-     * a plain arrow). Null: none.
-     */
+    /** The projectile a player or mob would load, or null. */
     static Ammo projectile(EntityLivingBase holder, ItemStack weapon) {
         if (holder instanceof EntityPlayer) {
             EntityPlayer p = (EntityPlayer) holder;
@@ -349,10 +329,7 @@ public final class Crossbows {
         return holder instanceof EntityPlayer && ((EntityPlayer) holder).capabilities.isCreativeMode;
     }
 
-    /**
-     * ProjectileWeaponItem.draw: the projectiles to load (one, three with Multishot; those after the first free),
-     * each by useAmmo: one taken from the stack (a free copy if infinite), none if there is not enough.
-     */
+    /** Takes the projectiles to load: one, or three with Multishot (the extra two free). */
     static List<ItemStack> draw(ItemStack weapon, Ammo ammo, EntityLivingBase shooter) {
         List<ItemStack> drawn = new ArrayList<>();
         if (ammo == null || ammo.stack == null || ammo.stack.stackSize <= 0) {
@@ -411,11 +388,7 @@ public final class Crossbows {
 
     // ------------------------------------------------------------------ shooting
 
-    /**
-     * CrossbowItem.performShooting (server): the charged projectiles taken out and shot (ProjectileWeaponItem.shoot,
-     * a player's as crits), at the target given (a mob's) or along the look. Then the shooter's
-     * onCrossbowAttackPerformed is the caller's.
-     */
+    /** Shoots the charged projectiles at the target or along the look. */
     public static void performShooting(World world, EntityLivingBase shooter, ItemStack weapon, float power,
         float uncertainty, EntityLivingBase targetOverride) {
         if (world.isRemote) {
@@ -432,11 +405,7 @@ public final class Crossbows {
         }
     }
 
-    /**
-     * CrossbowAttackMob.performCrossbowAttack: the crossbow in its hand shoots at its target with the inaccuracy of
-     * RangedAttackMob (14 less 4 a level of difficulty). The mob's onCrossbowAttackPerformed (noActionTime 0: 1.7.10's
-     * entityAge) is the caller's.
-     */
+    /** A mob shoots its crossbow at its target with RangedAttackMob's inaccuracy. */
     public static void performMobAttack(net.minecraft.entity.EntityLiving mob, float power,
         EntityLivingBase target) {
         ItemStack held = mob.getHeldItem();
@@ -456,10 +425,7 @@ public final class Crossbows {
         return chargedWithRocket(crossbow) ? FIREWORK_POWER : ARROW_POWER;
     }
 
-    /**
-     * ProjectileWeaponItem.shoot: the projectiles fanned out over the spread (the first straight, then one to each
-     * side in turn), each costing the crossbow a use (a rocket three: getDurabilityUse), stopping when it breaks.
-     */
+    /** Fans the projectiles over the spread, one crossbow use each (a rocket three), until it breaks. */
     private static void shoot(World world, EntityLivingBase shooter, ItemStack weapon, List<ItemStack> projectiles,
         float power, float uncertainty, boolean isCrit, EntityLivingBase targetOverride) {
         float maxAngle = projectileSpread(weapon);
@@ -505,11 +471,7 @@ public final class Crossbows {
         }
     }
 
-    /**
-     * CrossbowItem.createProjectile: a rocket shot at an angle from the eyes 0.15 down, else the arrow of the item
-     * (ArrowItem.createArrow: from the eyes 0.1 down, the weapon's Piercing) with the crossbow's hit sound, a crit when
-     * a player shoots; a free one only creative players pick up.
-     */
+    /** Makes the projectile: a firework rocket, or the arrow with the crossbow's Piercing and hit sound. */
     private static Entity createProjectile(World world, EntityLivingBase shooter, ItemStack weapon,
         ItemStack projectile, boolean isCrit) {
         boolean intangible = isIntangible(projectile);
@@ -552,11 +514,7 @@ public final class Crossbows {
         return e.boundingBox.minY + e.getEyeHeight();
     }
 
-    /**
-     * CrossbowItem.shootProjectile: at the target (its third of the height up, 0.2 a block of distance higher) turned
-     * by the angle about the shot's up, or along the look turned about the shooter's up; then its sound (the first
-     * one's pitch 1, the others' high and low in turn).
-     */
+    /** Aims the projectile at the target or along the look, turned by its angle, and plays its sound. */
     private static void shootProjectile(EntityLivingBase shooter, Entity projectile, int index, float power,
         float uncertainty, float angle, EntityLivingBase targetOverride) {
         float[] shot;
@@ -586,10 +544,7 @@ public final class Crossbows {
             pitch);
     }
 
-    /**
-     * Projectile.shoot: the direction made one long, a triangle of 0.0172275 times the uncertainty added to each
-     * part, times the power; the projectile turned along it.
-     */
+    /** Shoots along a direction with power and a triangular spread by the uncertainty. */
     static void shoot(Entity projectile, double x, double y, double z, float pow, float uncertainty) {
         if (projectile instanceof EntityModFirework) {
             ((EntityModFirework) projectile).shoot(x, y, z, pow, uncertainty);
@@ -629,11 +584,7 @@ public final class Crossbows {
         return new float[] { ys * xc, -xs, yc * xc };
     }
 
-    /**
-     * getProjectileShotVector: the direction made one long, its right (it crossed with up; by the shooter's up if it
-     * points straight up or down), the direction turned 90 degrees about it (the shot's up), and the direction turned
-     * by the angle about that (JOML's rotateAxis, with the axes as they are, not made one long).
-     */
+    /** The shot direction turned by the angle about the shot's up axis. */
     private static float[] projectileShotVector(EntityLivingBase body, double xd, double yd, double zd, float angle) {
         float len = (float) Math.sqrt(xd * xd + yd * yd + zd * zd);
         float[] v = { (float) xd / len, (float) yd / len, (float) zd / len };

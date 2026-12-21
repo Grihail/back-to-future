@@ -12,10 +12,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The mutton of 26.3's sheep loot table, with vanilla's wool: 1 or 2, cooked when it burns or its killer's weapon
- * smelts loot (fire aspect), and 0 to 1 more a level of looting. Not from lambs (they drop no loot).
- */
+/** Sheep's mutton drop: 1 or 2, cooked when burning, more with looting; not from lambs. */
 public final class SheepMutton {
 
     @SubscribeEvent

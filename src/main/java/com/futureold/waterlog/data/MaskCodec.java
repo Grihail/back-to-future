@@ -34,10 +34,7 @@ public final class MaskCodec {
         return bits;
     }
 
-    /**
-     * Rewrites the per-cell keys from one palette to another: {@code map[stored]} is the new key, or -1 for a fluid
-     * that no longer exists (those cells are cleared in {@code bits}). Returns the new keys, null if all became 0.
-     */
+    /** Remaps cell keys to a new palette; returns null if all became 0. */
     public static byte[] remap(long[] bits, byte[] keys, int[] map) {
         if (keys == null) {
             if (map.length == 0 || map[0] < 0) {

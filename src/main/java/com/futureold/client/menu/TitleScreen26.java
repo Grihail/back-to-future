@@ -25,17 +25,7 @@ import com.google.common.collect.Lists;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 
-/**
- * 26.4's title screen (TitleScreen, LogoRenderer, SplashRenderer, SplashManager) over 1.7.10's GuiMainMenu
- * (MixinGuiMainMenu: its buttons and actions, Forge's and other mods' stay): the panorama (Panorama26), the logo and
- * Java Edition below it, the splash of 26.4's texts/splashes.txt, and the buttons where 26.4 puts them — Singleplayer,
- * Multiplayer, then Minecraft Realms with Forge's Mods beside it, a row of icon buttons with the language one
- * (26.4's friends and accessibility buttons are not 1.7.10's and are left out: the language one keeps its middle
- * place), Options and Quit Game. The first title screen after the start fades its logo and widgets in (2 s, from
- * the second); the copyright stays text (26.4's opens a credits screen 1.7.10 does not have); bottom left are
- * Forge's brandings in place of 26.4's version line. Tab and the arrows move a keyboard focus over the buttons,
- * Enter and Space press the focused one, as 26.4.
- */
+/** 26.4's title screen over GuiMainMenu: panorama, logo, splash and the buttons in 26.4's places. */
 public final class TitleScreen26 {
 
     private static final ResourceLocation LOGO = title("minecraft");
@@ -63,10 +53,7 @@ public final class TitleScreen26 {
         return new ResourceLocation(FutureOld.MOD_ID, "textures/gui/title/" + name + ".png");
     }
 
-    /**
-     * init: 1.7.10's buttons, made 26.4's at 26.4's places. Returns the new reset-demo button (the screen keeps it) or
-     * null.
-     */
+    /** Lays out 1.7.10's buttons in 26.4's places; returns the new reset-demo button or null. */
     @SuppressWarnings("unchecked")
     public GuiButton init(List<GuiButton> buttons, int width, int height, boolean demo) {
         if (!this.splashChosen) {
@@ -256,10 +243,7 @@ public final class TitleScreen26 {
         }
     }
 
-    /**
-     * keyPressed: Tab and Shift+Tab, the arrows (the keyboard is then the last input), Enter and Space on the focused
-     * button. Returns the button to press, or null.
-     */
+    /** Tab, arrows, Enter and Space over the buttons; returns the button to press, or null. */
     public GuiButton key(List<GuiButton> buttons, int keyCode, int width, int height) {
         List<Button26> order = new ArrayList<>();
         List<int[]> rects = new ArrayList<>();

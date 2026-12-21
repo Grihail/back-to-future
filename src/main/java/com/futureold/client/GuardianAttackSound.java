@@ -8,14 +8,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityGuardian;
 
-/**
- * 26.3's GuardianAttackSoundInstance: the beam's loop (entity.guardian.attack, heard at any distance), at the
- * guardian, louder by the square of the attack's scale and higher with it (0.7 to 1.2).
- * <p>
- * 26.3 stops it only when the guardian is gone (its getTarget() is never set on the client), so each beam leaves a
- * silent loop behind; here it stops when the guardian has had a beam's target and has it no more, or never gets one
- * within a second (the event may come before the watcher's id), as 1.7.10 has few sound channels.
- */
+/** Guardian beam loop sound; stops when the guardian loses its target. */
 public final class GuardianAttackSound extends MovingSound {
 
     private final EntityGuardian guardian;

@@ -10,11 +10,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.EntityCamel;
 import com.futureold.entity.EntityCamelHusk;
 
-/**
- * 26.3's CamelRenderer (the adult or the baby model, shadow 0.7, halved for a baby) and CamelHuskRenderer (the adult
- * model always, camel_husk.png), each with the SimpleEquipmentLayer of its saddle (entity/equipment/camel_saddle or
- * camel_husk_saddle on CamelSaddleModel).
- */
+/** Camel and camel husk renderer with their saddle layer. */
 public class RenderCamel extends RenderLiving {
 
     private static final ResourceLocation CAMEL = texture("camel");

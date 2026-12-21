@@ -11,14 +11,7 @@ import com.futureold.entity.EntityModMonster;
 import com.futureold.item.Crossbows;
 import com.futureold.item.ItemCrossbow;
 
-/**
- * 26.3's IllagerModel (createBodyLayer, 64 x 64) on 1.7.10's ModelBiped, whose head and arms the renderer's held and
- * worn items follow: the head with its nose (the hat hidden, as the pillager's), the body with its robe, the crossed
- * arms, the legs and the arms; setupAnim's walk (or the riding pose) and arm poses (IllagerArmPose: attacking -
- * AnimationUtils' zombie arms without an item, the weapon swung down with one -, spellcasting, bow and arrow, the
- * crossbow held up along the look or pulled while charging, celebrating), the crossed arms shown only in their pose.
- * The renderer sets the state of each draw ({@link #setState}).
- */
+/** Illager model on ModelBiped, with 26.3's arm poses; the renderer sets its state. */
 public class ModelIllager extends ModelBiped {
 
     private static final float PI = (float) Math.PI;

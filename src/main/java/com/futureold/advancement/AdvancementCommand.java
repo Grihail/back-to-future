@@ -15,10 +15,7 @@ import net.minecraft.command.WrongUsageException;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.ChatComponentTranslation;
 
-/**
- * 26.3's /advancement: grant or revoke advancements of players: everything, only one (or one criterion of it), one
- * and those under it (from), those above it and it (until), or all of them (through). The messages are 26.3's.
- */
+/** The /advancement command: grants or revokes advancements, one, a criterion, or a part of the tree. */
 public final class AdvancementCommand extends CommandBase {
 
     private static final List<String> MODES = Arrays.asList("everything", "only", "from", "through", "until");

@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.entity.EntityAreaEffectCloud;
 import com.futureold.item.ModItems;
 
-/**
- * BottleItem.use: a bottle near the dragon's breath (a cloud the dragon owns, within 2 blocks of the player) takes it
- * up into dragon's breath, the cloud shrinking by half a block, before water is looked for.
- */
+/** A bottle near a dragon breath cloud fills with dragon's breath. */
 @Mixin(ItemGlassBottle.class)
 public abstract class MixinItemGlassBottle {
 

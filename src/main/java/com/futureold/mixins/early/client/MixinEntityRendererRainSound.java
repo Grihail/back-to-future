@@ -8,10 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import com.futureold.FutureOld;
 
-/**
- * ClientLevel.tickRainParticles: rain falling above a roofed player is 26.3's weather.rain.above (1.7.10 plays its rain
- * lower: 0.1 at pitch 0.5, as 26.3's above), the rest stays 1.7.10's rain (26.3's weather.rain, vanilla_pack).
- */
+/** Rain above a roofed player plays 26.3's weather.rain.above. */
 @Mixin(EntityRenderer.class)
 public abstract class MixinEntityRendererRainSound {
 

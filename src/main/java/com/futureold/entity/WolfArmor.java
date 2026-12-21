@@ -21,14 +21,7 @@ import com.futureold.item.ModItems;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's wolf armor on a wolf (Wolf, WolfArmorLayer): its owner puts it on a tamed grown wolf, takes it off with shears
- * (not sneaking; the shears wear by one), mends it with an armadillo scute while the wolf sits (an eighth of its uses).
- * It takes the hurt the wolf would (all of it, a use a point; not what bypasses_wolf_armor names), cracking at 95, 69
- * and 32 percent of its uses left (a sound, scute pieces) and breaking at the end; the wolf then sounds its armor's
- * damage, not its hurt. It drops when the wolf dies. Kept in the wolf's save (body_armor_item) and its watcher (21) for
- * the clients, which draw it (client/WolfArmorRender).
- */
+/** Wolf armor: put on, sheared off, repaired with scutes, absorbs damage and cracks. */
 public final class WolfArmor {
 
     /** The wolf's watcher slot of its armor (vanilla's take 16 to 20). */

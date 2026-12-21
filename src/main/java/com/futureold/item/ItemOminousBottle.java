@@ -20,12 +20,7 @@ import com.futureold.entity.Omens;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's ominous bottle: uncommon, drunk in 1.6 s whether hungry or not (Consumables.OMINOUS_BOTTLE, defaultDrink),
- * it gives bad omen (entity/Omens) of its level for 100 minutes (OminousBottleAmplifier) and then the dispose sound;
- * no bottle is left. Its level (amplifier 0 to 4, the component's) is the damage; the tooltip shows the effect as a
- * potion's. Patrol captains drop it (entity/EntityPillager); the creative tab lists all five (generateOminousBottles).
- */
+/** Ominous bottle: gives bad omen of its level (the damage) for 100 minutes. */
 public class ItemOminousBottle extends Item {
 
     public static final int MAX_AMPLIFIER = 4;

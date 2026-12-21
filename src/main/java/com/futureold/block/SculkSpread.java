@@ -15,11 +15,7 @@ import com.futureold.FutureOld;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-/**
- * One step of a charge of the catalyst's spreader, as 26.3's ChargeCursor.update with the behaviours of air (veins
- * grow over the faces round it), sculk veins (the block a vein lies on turns into sculk, veins growing round it) and
- * sculk (growths, and the charge's decay). What sculk can take: 26.3's sculk_replaceable (sculk.json).
- */
+/** One step of a sculk catalyst charge: grows veins, turns blocks into sculk, decays. */
 final class SculkSpread {
 
     private static List<String> replaceable;

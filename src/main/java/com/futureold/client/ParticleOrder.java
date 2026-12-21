@@ -10,26 +10,7 @@ import net.minecraft.world.World;
 
 import com.futureold.waterlog.Waterlog;
 
-/**
- * Particles and water in the right order. 1.7.10 draws the particles before the translucent pass (water, ice, stained
- * glass), which writes no depth, so water farther away than a particle was drawn over it: a lake behind a campfire
- * covered its smoke (Forge's own note there: "They render behind water"). Each particle is now drawn either before the
- * water or after it (MixinEntityRenderer, MixinEffectRenderer), by where it is:
- * <ul>
- * <li>in the camera's medium (both in the air, or both in water): after the water, so water behind it no longer
- * covers it;</li>
- * <li>in the other one (smoke over the surface seen from under water, bubbles seen from above): before, so the
- * surface between them still covers it.</li>
- * </ul>
- * The particles themselves draw as before. Until the call after the water is known to run (another mod may have
- * changed EntityRenderer.renderWorld), or with {@code -Dfutureold.particleOrder=false}, every particle is drawn before
- * it, as vanilla's.
- * <p>
- * The rain and snow (EntityRenderer.renderRainSnow) too: 1.7.10 drew them before the water, so a lake or ice under the
- * falling snow was drawn over its flakes, which looked lying on it. As 26.3's weather pass after the translucent one,
- * they are drawn after the water and those particles, when the camera is in the air; from under the water, before it,
- * as vanilla's (the surface between still covers them).
- */
+/** Draws each particle before or after water depending on its medium, and rain and snow after water. */
 public final class ParticleOrder {
 
     /** {@code -Dfutureold.particleOrder=false}: vanilla's order (every particle before the water). */
@@ -59,10 +40,7 @@ public final class ParticleOrder {
         return after == same;
     }
 
-    /**
-     * Brackets the call after the water. False the first time (that frame's particles were all drawn before), true
-     * from then on.
-     */
+    /** Marks the pass after the water; false on the first frame, true after. */
     public static boolean startAfter() {
         if (!ON) {
             return false;

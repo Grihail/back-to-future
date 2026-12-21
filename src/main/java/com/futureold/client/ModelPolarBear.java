@@ -9,12 +9,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityPolarBear;
 
-/**
- * 26.3's PolarBearModel (128 by 64, the whole scaled 1.2 about its feet: MeshTransformer.scaling) and BabyPolarBearModel
- * (64 by 64), with QuadrupedModel's walk: the head follows the look, the legs swing; standing up, the body rises, the
- * front legs lift and the head goes up and forward (by the square of the stand, the body's and legs' with the age's
- * scale, a baby's half).
- */
+/** Polar bear models, adult and baby: quadruped walk, and standing up on its hind legs. */
 public class ModelPolarBear extends ModelBase {
 
     private static final float ADULT_SCALE = 1.2F;

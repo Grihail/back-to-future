@@ -36,14 +36,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The campfire and the soul campfire, as 26.3's CampfireBlock (meta: facing south, west, north, east | 4 lit | 8 a
- * signal fire, a hay bale under it): lit, it gives light 15 (10), burns what stands in it (1, the soul one 2) and cooks
- * up to four foods put on it (30 seconds each, what a furnace would make of them; food may be put on an unlit one,
- * which cooks nothing then), smoking (higher over hay) and crackling. A shovel or water (being waterlogged) puts it
- * out; flint and steel, a fire charge or a burning arrow light it. Broken it drops two charcoal (soul soil), itself to
- * silk touch, and what lay on it.
- */
+/** Campfire and soul campfire: lights, burns what stands in it, cooks up to four foods; shovel or water puts it out. */
 public class BlockCampfire extends Block implements BakedModels.Holder, ITileEntityProvider {
 
     static final int LIT = 4;
@@ -77,10 +70,7 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
         return world.getBlock(x, y, z) instanceof BlockCampfire && lit(world.getBlockMetadata(x, y, z));
     }
 
-    /**
-     * 26.3's isSmokeyPos: a lit campfire up to 5 below, its smoke rising through what does not fill the middle of the
-     * block (a post 4 pixels wide), or right under the first block that does.
-     */
+    /** Whether smoke from a lit campfire up to 5 blocks below reaches this spot. */
     public static boolean isSmokeyPos(World world, int x, int y, int z) {
         for (int i = 1; i <= 5; i++) {
             if (isLit(world, x, y - i, z)) {
@@ -292,10 +282,7 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
 
     // ------------------------------------------------------------------ burning
 
-    /**
-     * 26.3's campfire damage (damage_type/campfire: message inFire, fire, burn_from_stepping - Frost Walker keeps it
-     * off, item/FrostWalker), apart from 1.7.10's fire's.
-     */
+    /** Campfire damage, separate from fire so Frost Walker can block it. */
     public static final DamageSource CAMPFIRE = new DamageSource("inFire").setFireDamage();
 
     @Override

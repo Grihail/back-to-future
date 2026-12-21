@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.client.Fonts26;
 
-/**
- * No language turns the text of the game to Unifont, as in 26.4: its letters are in the sheets (client/Fonts26), and
- * the GUI scale stays as set (1.7.10 made it even for Unifont). The option "Force Unicode Font" still does.
- */
+/** No language forces Unifont; only the Force Unicode option does. */
 @Mixin(LanguageManager.class)
 public abstract class MixinLanguageManagerFont {
 

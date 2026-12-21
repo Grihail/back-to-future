@@ -11,11 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.compat.Hodgepodge;
 
-/**
- * The player's crafting grid and its output where 1.7.10 has them (compat/Hodgepodge): Hodgepodge's
- * moveInventoryCraftingGrid moves slots 0 to 4 at the end of the constructor; at priority 1100 this runs after it and
- * moves them back, if they were moved (the output at 1.7.10's 144, 36 shifted by Hodgepodge's).
- */
+/** Moves the crafting grid slots back where 1.7.10 has them after Hodgepodge shifts them. */
 @Mixin(value = ContainerPlayer.class, priority = 1100)
 public abstract class MixinContainerPlayerCraftingGrid extends Container {
 

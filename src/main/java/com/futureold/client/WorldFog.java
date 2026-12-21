@@ -20,25 +20,7 @@ import com.futureold.compat.Height;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's fog in the open (FogRenderer with AtmosphericFogEnvironment), in place of 1.7.10's (linear from 3/4 of the
- * render distance): two fogs, the larger of them —
- * <ul>
- * <li>the environment's, spherical: from the dimension's fog_start_distance to fog_end_distance (0 to 1024; the
- * Nether 10 to 96), the faint blue haze over the whole world, the dragon's fight to 10..96. Rain and snow pull it in
- * as Bedrock's do, not as 26.3's (-160 and -256, faint past 16 chunks): its weather fog (default_fog_setting.json
- * "weather") from 0.23 to 0.7 of the render distance, of gray #666666, which covers the sky too — by 26.3's
- * rainFogMultiplier (the rain eased, the camera's sky light, half where the biome has no precipitation);</li>
- * <li>the render distance's, cylindrical: over its last tenth (4 to 64 blocks).</li>
- * </ul>
- * Only where 1.7.10 gives its normal fog (RenderFogEvent: not in water, lava, powder snow or milk, not blind or in the
- * Darkness — those keep their own, as in 26.3's list). The terrain draws both by its program ({@link TerrainShader},
- * Angelica's patched one); under Angelica the rest of the world too — mobs, other mods' models, particles: its emulated
- * fixed pipeline, by the eye's (spherical) distance (compat/angelica/FfpFog). Without it the rest has GL's one linear
- * fog, set to the one of the two that closes first.
- * The sky keeps 1.7.10's fog; its color, and the fog's, go to the weather's gray ({@link #weatherFogColor},
- * {@link #weatherSkyColor}).
- */
+/** 26.3 open-air fog: larger of spherical environment fog and cylindrical render-distance fog, Bedrock rain fog. */
 public final class WorldFog {
 
     /** The world's fog this frame is this one (the terrain programs read it). */
@@ -51,10 +33,7 @@ public final class WorldFog {
     private static float glStart, glEnd;
     /** Goes up when the four distances change (Angelica's emulated pipeline then restages its fog: FfpFog). */
     public static int version;
-    /**
-     * For F3: the fog the terrain was last drawn under (Angelica's pass setup, MixinCeleritasShaderInterface): 26.3's
-     * or GL's, GL's mode, start, end and color.
-     */
+    /** Fog the terrain was last drawn under, for F3. */
     private static boolean drawnAtmospheric;
     private static int drawnMode;
     private static float drawnStart, drawnEnd;
@@ -126,10 +105,7 @@ public final class WorldFog {
         GL11.glFogf(GL11.GL_FOG_END, glEnd);
     }
 
-    /**
-     * GL's fog now (its linear start and end) is still the one this class set for 26.3's fog in the open: not another
-     * fog set up since, nor a renderer's own (a mod's TESR setting its fog).
-     */
+    /** True if the current GL fog is still the one set by this class. */
     public static boolean isGlFog(float start, float end) {
         return atmospheric && start == glStart && end == glEnd;
     }
@@ -153,11 +129,7 @@ public final class WorldFog {
         rainFogMultiplier += (target - rainFogMultiplier) * Math.min(1.0F, deltaTicks * 0.2F);
     }
 
-    /**
-     * The fog's color toward Bedrock's weather gray by the weather fog (EntityRenderer.updateFogColor's end,
-     * MixinEntityRendererLightmap), as dark as the day (1.7.10's fog color by the sun's angle). Only in the open air's
-     * fog (the frame before was it): water's and lava's keep theirs.
-     */
+    /** Pulls the fog color toward the weather gray, darkened by daylight. */
     public static void weatherFogColor(float[] rgb, World world, float partial) {
         float m = weather();
         if (m <= 0.0F || world == null) {

@@ -8,10 +8,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityRabbit;
 
-/**
- * 26.3's RabbitRenderer: the adult or the baby model (shadow 0.3, halved for a baby), the coat's texture (the evil
- * one's caerbannog), Toast's when it is named so.
- */
+/** Rabbit renderer: adult or baby model and its coat texture. */
 public class RenderRabbit extends RenderLiving {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[EntityRabbit.VARIANTS.length * 2];

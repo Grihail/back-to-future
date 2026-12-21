@@ -13,14 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.compat.XaeroPos;
 import com.futureold.worldgen.platform.Biomes3D;
 
-/**
- * Xaero's World Map (and the minimap, which shows its chunks) tints grass, leaves and water of a pixel as the game
- * does in a world "Default (26.3)": by 26.3's biome at the pixel (worldgen/platform/Biomes3D), 3×3 averaged as
- * BlockGrass.colorMultiplier, not by the vanilla pair other mods are given. getBiomeColor(type 0 grass, 1 foliage,
- * 2 water, the pixel's position at its height, its tile, the world) runs whenever a region's texture is built, so
- * pixels written before take the colors too; where the client has no 26.3 biomes (a chunk it has not got) Xaero's own
- * stays, by the biome it stored (MixinXaeroMapBiomes).
- */
+/** Xaero's World Map tints grass, leaves and water by the 26.3 biome at each pixel. */
 @Pseudo
 @Mixin(targets = "xaero.map.MapWriter", remap = false)
 public abstract class MixinXaeroWorldMapColors {

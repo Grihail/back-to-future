@@ -11,11 +11,7 @@ import com.futureold.client.anim.ModelPart;
 import com.futureold.client.anim.WardenAnimation;
 import com.futureold.entity.EntityWarden;
 
-/**
- * 26.3's WardenModel, 128x128: its head follows its look, it walks and sways idly, its tendrils shake when it hears,
- * and its attack, sonic boom, digging, emerging, roar and sniff are 26.3's keyframes (client/anim). The models of its
- * glowing layers are the whole one with only some parts' cubes (retainExactParts): {@code keep} names them, null all.
- */
+/** Warden model with its keyframe animations; {@code keep} names the parts of a glowing layer, null for all. */
 final class ModelWarden extends ModelBase {
 
     private final Set<String> keep;

@@ -16,12 +16,7 @@ import com.futureold.block.ModBlocks;
 import com.futureold.block.Support;
 import com.futureold.compat.Height;
 
-/**
- * 26.4's MushroomBlock: a brown or red mushroom stands on any block whose top holds something at its middle
- * (canSurvive: canSupportCenter, block/Support), whatever the light; spreading still wants an empty place under light
- * below 13 on such a block, or on one of overrides_mushroom_light_requirement (mycelium, podzol, crimson and warped
- * nylium) in any light (canSpreadTo, for both of 1.7.10's tries in updateTick).
- */
+/** Mushrooms stand on any block with a center support in any light; spreading keeps the light rule. */
 @Mixin(BlockMushroom.class)
 public abstract class MixinBlockMushroom {
 

@@ -8,10 +8,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityAxolotl;
 
-/**
- * 26.3's AxolotlRenderer: the adult or the baby model (shadow 0.5, halved for a baby), its variant's texture
- * (axolotl_&lt;variant&gt; and _baby).
- */
+/** Axolotl renderer: adult or baby model with the variant's texture. */
 public class RenderAxolotl extends RenderLiving {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[EntityAxolotl.VARIANTS.length * 2];

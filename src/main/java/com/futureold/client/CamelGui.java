@@ -12,11 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.entity.ContainerCamel;
 import com.futureold.entity.EntityCamel;
 
-/**
- * 26.3's HorseInventoryScreen of a camel: horse.png's background, the saddle slot of a grown one (canUseSlot and
- * can_equip_saddle) with the saddle icon while empty, no armor slot (not can_wear_horse_armor), the camel following the
- * mouse; its name and the player's inventory.
- */
+/** Camel inventory screen: saddle slot for grown camels, no armor slot. */
 final class CamelGui extends GuiContainer {
 
     private static final ResourceLocation BG = WorkstationGuis.texture("gui/container/horse");

@@ -4,14 +4,7 @@ import java.util.Random;
 
 import net.minecraft.entity.passive.EntitySheep;
 
-/**
- * 26.3's Sheep on 1.7.10's EntitySheep (MixinEntitySheep; drawn by client/RenderSheep26): its wool color when it
- * spawns (SheepColorSpawnRules: the warm, cold or temperate configuration by the farm animals' biome tags at its block,
- * as the pig's variant), its eyes (EntityTypes.SHEEP's 1.235, BABY_DIMENSIONS' 0.65625; a lamb's size, 0.45 by 0.65, is
- * 1.7.10's half). The color is 1.7.10's wool meta, which is DyeColor's id; its goals, shearing, eating grass and a lamb's
- * color mixed from its parents' (DyeColor.getMixedColor: the crafting recipe of the two dyes, else one of the two) stay
- * 1.7.10's, which does the same.
- */
+/** 26.3 sheep on EntitySheep: wool color by biome on spawn and 26.3 eye heights. */
 public final class Sheeps {
 
     /** DyeColor's ids (= wool metas) the rules name. */
@@ -28,10 +21,7 @@ public final class Sheeps {
 
     private Sheeps() {}
 
-    /**
-     * Sheep.finalizeSpawn → getRandomSheepColor: SheepColorSpawnRules' configuration of its biome (warm, cold, else
-     * temperate), drawn from the level's random.
-     */
+    /** Spawn wool color by the biome's warm, cold or temperate configuration. */
     public static int spawnColor(EntitySheep sheep) {
         Random random = sheep.worldObj.rand;
         switch (TemperatureVariants.farmAnimalAt(sheep)) {
@@ -44,10 +34,7 @@ public final class Sheeps {
         }
     }
 
-    /**
-     * A configuration's WeightedList: the first three of weight 5, the fourth of 3, the common one of 82
-     * (commonColors: itself 499, pink 1).
-     */
+    /** Weighted pick: the first three weigh 5, the fourth 3, the common one 82 (499 to 1 pink). */
     private static int weighted(Random random, int a, int b, int c, int d, int common) {
         int i = random.nextInt(100);
         if (i < 5) {

@@ -19,10 +19,7 @@ import net.minecraft.world.World;
 import com.futureold.content.Refs;
 import com.futureold.entity.EntityBee;
 
-/**
- * Bee nests on trees grown from saplings near flowers, as 26.3's TreeGrower picks its *_bees_005 trees (oak, fancy
- * oak, birch, cherry) and their BeehiveDecorator puts a nest on 1 tree in 20.
- */
+/** Bee nests on trees grown from saplings near flowers, like 26.3's *_bees_005 trees. */
 public final class BeeNests {
 
     /** BeehiveDecorator.SPAWN_DIRECTIONS: the horizontal ones (north, east, south, west) but north. */
@@ -53,10 +50,7 @@ public final class BeeNests {
         return false;
     }
 
-    /**
-     * BeehiveDecorator.place: one time in (1 / probability), a nest facing south beside the trunk under the lowest
-     * leaves (or low on a bare trunk), where it and the place south of it are air, with 2 or 3 bees.
-     */
+    /** Puts a nest with 2-3 bees south of the trunk under the lowest leaves, with the given chance. */
     static void decorate(World world, Random random, List<int[]> logs, List<int[]> leaves, float probability) {
         if (logs.isEmpty() || random.nextFloat() >= probability) {
             return;
@@ -92,10 +86,7 @@ public final class BeeNests {
         }
     }
 
-    /**
-     * A vanilla oak or birch grew from its sapling (MixinBlockSapling): its logs (and the dirt under its trunk, as
-     * 26.3's trunk placers count it) and its leaves are found from where the sapling stood.
-     */
+    /** Called when a vanilla oak or birch grows from a sapling; finds its logs and leaves and maybe adds a nest. */
     public static void grownVanilla(World world, int x, int y, int z, Random random) {
         Block at = world.getBlock(x, y, z);
         if (at != Blocks.log && at != Blocks.log2) {

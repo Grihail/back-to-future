@@ -9,11 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * 1.7.10's Thorns hook is left empty: 26.3's Thorns works piece by piece (item/VanillaEnchantments.thorns, run from
- * EnchantmentHelper.func_151384_a: MixinEnchantmentHelper), and 1.7.10's call, given only a level, cannot tell the
- * piece.
- */
+/** Empties 1.7.10's Thorns hook; Thorns runs per armor piece in item/VanillaEnchantments. */
 @Mixin(EnchantmentThorns.class)
 public abstract class MixinEnchantmentThorns {
 

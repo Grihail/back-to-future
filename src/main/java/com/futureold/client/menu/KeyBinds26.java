@@ -11,19 +11,7 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 
-/**
- * 26.4's KeyBindsScreen (an OptionsSubScreen) over 1.7.10's controls screen (GuiControls, MixinGuiControls), which
- * keeps binding: a press of a key's button selects it (GuiControls.buttonId), and the next key or mouse button binds
- * it (Escape unbinds), as 26.4. Its KeyBindsList (List26: rows 340 wide, 20 high): a category's name, bold and
- * underlined, centred above its keys, sorted as 26.4's KeyMapping.compareTo — the categories in 26.4's order
- * (KeyMapping.Category: movement, misc, multiplayer, gameplay, inventory, creative, spectator, debug; the others,
- * 1.7.10's stream and other mods', after them in the order of their first key), the keys of one by their names;
- * vanilla's keys in 26.4's categories (Sprint is movement's, Drop inventory's). A key's row: its name, its button
- * (75), Reset (50, inactive when the key is its default) 10 left of the scroll bar; a key bound like another (either
- * not its default) has "[ ]" around its key in yellow, a yellow stripe left of the button and a tooltip naming the
- * others; the selected key "> <". The footer: Reset Keys (1.7.10's, inactive when all keys are their defaults) and
- * Done (1.7.10's: the screen before).
- */
+/** Key binds screen over 1.7.10's controls screen, with keys grouped and conflicts marked. */
 public final class KeyBinds26 extends OptionsSub26 {
 
     private static final String[] ORDER = { "key.categories.movement", "key.categories.misc",

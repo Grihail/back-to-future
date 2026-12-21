@@ -15,10 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.spectator.Spectators;
 
-/**
- * The searches of 26.3's EntityGetter leave spectators out (NO_SPECTATORS by default): no mob or arrow finds one, it
- * presses no plate, is pushed by nothing, does not stand in a block's way and wakes no spawner.
- */
+/** Entity searches skip spectators. */
 @Mixin(World.class)
 public abstract class MixinWorld {
 

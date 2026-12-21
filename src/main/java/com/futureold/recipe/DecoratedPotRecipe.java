@@ -8,11 +8,7 @@ import net.minecraft.world.World;
 import com.futureold.block.Archaeology;
 import com.futureold.block.BlockDecoratedPot;
 
-/**
- * 26.3's DecoratedPotRecipe (crafting_decorated_pot): four of decorated_pot_ingredients (bricks, sherds) in a 3x3
- * grid's middle edges and nothing else make a pot whose sides they are: the top one its back, the left and right its
- * left and right, the bottom one its front.
- */
+/** Decorated pot recipe: four bricks or sherds on the grid's edges become its sides. */
 public class DecoratedPotRecipe implements IRecipe {
 
     /** back (1, 0), left (0, 1), right (2, 1), front (1, 2): PotDecorations' order. */

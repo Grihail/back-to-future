@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.ModBlocks;
 
-/**
- * CactusBlock.randomTick: a cactus of age 8 under air may grow a cactus flower on top (a chance of 0.1, 0.25 on a
- * cactus 3 high) instead of growing on; a 3-high cactus keeps aging to 15 and stops. Otherwise vanilla's growth.
- */
+/** A cactus of age 8 may grow a cactus flower on top instead of growing taller. */
 @Mixin(BlockCactus.class)
 public abstract class MixinBlockCactus {
 

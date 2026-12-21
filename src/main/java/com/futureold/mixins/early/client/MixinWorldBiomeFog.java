@@ -10,10 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.client.BiomeFog;
 
-/**
- * The fog's color by 26.3's biomes in a world "Default (26.3)" (client/BiomeFog); the sky's toward Bedrock's weather
- * fog in rain and snow (client/WorldFog: a dimension's own sky renderer asks the world too).
- */
+/** Fog color by 26.3 biomes, and sky color toward the weather fog in rain and snow. */
 @Mixin(World.class)
 public abstract class MixinWorldBiomeFog {
 

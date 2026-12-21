@@ -12,11 +12,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockBanner;
 import com.futureold.entity.EntityCat;
 
-/**
- * 26.3's CatRenderer: the adult or the baby model (shadow 0.4, halved for a baby), the coat's texture, a lying cat
- * rolled onto its side (a little further over a sleeping player), and CatCollarLayer: a tame cat's collar in its
- * dye's color.
- */
+/** Cat renderer: model, coat, lying pose and collar. */
 public class RenderCat extends RenderLiving {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[EntityCat.VARIANTS.length * 2];

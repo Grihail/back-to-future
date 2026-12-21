@@ -23,14 +23,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The pitcher plant, 26.3's DoublePlantBlock (meta: 8 the upper half), drawn from its models moved off the middle of
- * its place (OffsetType.XZ, as its shape): a tall flower put where vegetation stands (supports_vegetation) with room
- * above it in the world, its upper half put with it (setPlacedBy). A half without its other one goes, as does a lower
- * one that can't stay (updateShape: dropping what it drops); the lower half drops the plant, the upper none, so either
- * broken gives one; broken in creative, the upper half takes its lower one without drops
- * (preventDropFromBottomPart). Its item is flat. Bone meal does nothing (26.3's is no BonemealableBlock).
- */
+/** Pitcher plant: a two-block tall flower whose halves break together; bone meal does nothing. */
 public class BlockPitcherPlant extends BlockBush implements BakedModels.Holder, BakedModels.Offset {
 
     private static final int UPPER = 8;

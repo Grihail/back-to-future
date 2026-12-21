@@ -11,13 +11,7 @@ import net.minecraft.util.StatCollector;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's smithing templates (SmithingTemplateItem): uncommon, their tooltip (what they apply to and what they take),
- * the icons and descriptions their smithing table slots show when empty (client/SmithingGui). The netherite upgrade
- * (createNetheriteUpgradeTemplate) and the eighteen armor trims (createArmorTrimTemplate; what they do is
- * item/ArmorTrims). The mod does not put them in the world (26.3's structures' chests and suspicious blocks): the
- * world's generator does.
- */
+/** Smithing templates: tooltip and empty-slot icons; netherite upgrade and the eighteen armor trims. */
 public class ItemSmithingTemplate extends Item {
 
     /** The netherite upgrade's empty icons (createNetheriteUpgradeIconList; no nautilus armor in the mod). */

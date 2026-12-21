@@ -19,12 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.client.menu.Screen26;
 import com.futureold.client.menu.Screen26Host;
 
-/**
- * Every GuiScreen can carry a 26.4 screen (client/menu/Screen26) that its own mixin gives it (options, create
- * world, multiplayer): its input in GuiScreen's own methods — keys (in screens that do not override keyTyped;
- * the others call it from theirs), clicks (the buttons stay GuiScreen's), releases, drags and the wheel, the
- * tick and closing — and a button pressed from the keyboard as a click presses it.
- */
+/** Lets any GuiScreen carry a 26.4 screen and routes its input there. */
 @Mixin(GuiScreen.class)
 public abstract class MixinGuiScreenMenu26 implements Screen26Host {
 

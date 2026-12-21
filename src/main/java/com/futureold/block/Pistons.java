@@ -20,14 +20,7 @@ import com.futureold.waterlog.Spreader;
 import com.futureold.waterlog.Waterlog;
 import com.futureold.waterlog.WaterlogState;
 
-/**
- * 26.3's pistons on 1.7.10's (MixinBlockPistonBase): what they move is found as PistonStructureResolver finds it, up
- * to 12 blocks, slime and honey dragging the movable blocks stuck to them along (but not each other), and moved as
- * PistonBaseBlock.moveBlocks moves it, each block a vanilla moving piston block (BlockPistonMoving) on its way. A
- * sticky piston pulls back all that sticks to what it holds. A waterlogged piston keeps its water and waterlogged
- * blocks take theirs along (as with the MoreWaterlogging mod; 26.3 dries them); the arm and what is moved into water
- * stay dry. Directions are 1.7.10's sides (0 down ... 5 east).
- */
+/** 26.3 pistons on 1.7.10's: push up to 12 blocks, slime and honey drag blocks along, water is kept. */
 public final class Pistons {
 
     private static final int MAX_PUSH = 12;
@@ -95,10 +88,7 @@ public final class Pistons {
         return !b.hasTileEntity(meta) || b instanceof Movable;
     }
 
-    /**
-     * A block whose tile keeps nothing (a marker: the lightning rod's), moved as one without: 26.3's has none. The
-     * tile is made again where it lands.
-     */
+    /** Marker for a block whose tile keeps nothing; the tile is made again where it lands. */
     public interface Movable {}
 
     private static boolean isAir(World world, Pos p) {
@@ -288,10 +278,7 @@ public final class Pistons {
         return moveBlocks(world, x, y, z, dir, true, sticky);
     }
 
-    /**
-     * The retraction of onBlockEventReceived (event 1), as 26.3's triggerEvent: the piston itself on its way back, a
-     * sticky one pulling what it holds (and what sticks to that) unless that is still on its way out.
-     */
+    /** Piston retraction: a sticky one pulls back what it holds unless that is still moving out. */
     public static void retract(World world, int x, int y, int z, int dir, Block piston, boolean sticky) {
         Pos arm = new Pos(x, y, z).relative(dir, 1);
         TileEntity armTile = world.getTileEntity(arm.x, arm.y, arm.z);
@@ -323,10 +310,7 @@ public final class Pistons {
         }
     }
 
-    /**
-     * A moving block's tile. Made during the block events it ticks that same tick (1.7.10 adds it to the loaded tiles
-     * then, as 26.3 its ticker), so what a piston moves is down 2 ticks later, as flying machines count on.
-     */
+    /** Adds a moving block's tile that ticks in the same tick, so what a piston moves lands 2 ticks later. */
     private static void moving(World world, int x, int y, int z, TileEntity tile) {
         world.setTileEntity(x, y, z, tile);
     }
@@ -353,8 +337,7 @@ public final class Pistons {
             blocks[i] = block(world, p);
             metas[i] = world.getBlockMetadata(p.x, p.y, p.z);
             leftBehind.put(p, blocks[i]);
-            // Taken out first: nothing of it is left where the block was. Server only: it tells the clients of both
-            // cells before this block event
+            // Remove the water first, server only; it tells clients of both cells before this block event
             fluids[i] = world.isRemote ? -1 : WaterlogState.key(world, p.x, p.y, p.z);
             if (fluids[i] >= 0) {
                 BlockHooks.change(world, p.x, p.y, p.z, -1, Waterlog.FLAG_SYNC);

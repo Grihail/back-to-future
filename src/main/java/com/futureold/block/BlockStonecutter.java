@@ -26,11 +26,7 @@ import com.futureold.recipe.Workstations;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The stonecutter, as 26.3's: a stone put in shows what it can be cut into (26.3's stonecutting recipes); one chosen,
- * taking it uses one stone, and it may be taken again while stone is left. It hurts nothing here (26.3's does not
- * either) and stands 9 pixels high (meta: facing south, west, north, east).
- */
+/** Stonecutter: cuts a stone into one of its stonecutting results, one stone per take. */
 public class BlockStonecutter extends Block implements BakedModels.Holder {
 
     public static final int GUI = 3;

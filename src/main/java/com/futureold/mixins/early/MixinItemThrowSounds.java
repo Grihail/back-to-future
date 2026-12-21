@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's throwing sounds of EggItem, SnowballItem, ExperienceBottleItem and FishingRodItem's cast (1.7.10 plays the bow
- * for each), at the same volume and pitch. The ender pearl's — MixinItemEnderPearl, the eye's — MixinItemEnderEye.
- */
+/** 26.3 throw sounds for eggs, snowballs, experience bottles and fishing rods. */
 @Mixin({ ItemEgg.class, ItemSnowball.class, ItemExpBottle.class, ItemFishingRod.class })
 public abstract class MixinItemThrowSounds {
 

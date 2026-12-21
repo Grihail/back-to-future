@@ -24,17 +24,7 @@ import com.futureold.client.menu.Options26;
 import com.futureold.client.menu.Screen26Host;
 import com.futureold.network.SignNet;
 
-/**
- * 26.4's options screen over 1.7.10's (client/menu/Options26, from the end of initGui, before Forge's
- * InitGuiEvent.Post; drawScreen draws 26.4's background and title under the buttons). With 1.7.10's interface
- * (ModConfig.modernInterface false) none of that (with it, Controls... opens 26.4's controls, Controls26, and the
- * difficulty button is hidden: the world options, WorldOptions26, have it), but in both the difficulty button is the
- * world's (as 26.4, which has no difficulty but a world's, com.futureold.WorldDifficulty): in a singleplayer world its own, which the button
- * changes (SignNet.SetDifficulty to the integrated server; hardcore: inactive), on a server the server's (inactive,
- * options.difficulty.online, as 26.4's OnlineOptionsScreen), out of a world inactive (not 26.4, which has Online...
- * there: a tooltip says where a world's difficulty is set). 1.7.10's game setting is no longer changed: it is only
- * what a world saved before the mod takes the first time it opens.
- */
+/** 26.4 options screen over 1.7.10's; the difficulty button always edits the current world's difficulty. */
 @Mixin(GuiOptions.class)
 public abstract class MixinGuiOptions extends GuiScreen {
 
@@ -96,10 +86,7 @@ public abstract class MixinGuiOptions extends GuiScreen {
         }
     }
 
-    /**
-     * The difficulty button (1.7.10's, or 26.4's copy, which is no GuiOptionButton): the world's next. Controls...
-     * of 26.4's screen: 26.4's controls (Controls26), from which Key Binds... is 1.7.10's controls screen.
-     */
+    /** Difficulty button cycles the world's difficulty; Controls opens 26.4's controls screen. */
     @Inject(method = "actionPerformed", at = @At("HEAD"), cancellable = true)
     private void futureold$difficulty(GuiButton button, CallbackInfo ci) {
         if (button.id == 100 && this.futureold$options != null && button.enabled) {

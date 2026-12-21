@@ -11,10 +11,7 @@ import java.util.Map;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 
-/**
- * The mod's content as made by tools/blocks/generate.py from 26.3: blocks.json, items.json and recipes.json in the
- * mod's assets. Field names are those of the files.
- */
+/** The mod's content loaded from the generated blocks.json, items.json and recipes.json. */
 public final class Spec {
 
     private Spec() {}
@@ -93,10 +90,7 @@ public final class Spec {
         public List<String> hangs;
         /** Saplings and the propagule: the tags their tree's growth reads (replaceable, keep_below...). */
         public Map<String, List<String>> tree;
-        /**
-         * A state of the variant of this meta kept in a meta of its own (the lit deepslate redstone ore): no item, the
-         * variant's name, item and references; its own light. Null for a variant.
-         */
+        /** Meta of the variant this extra state belongs to (like lit deepslate redstone ore); null for a variant. */
         public Integer base;
     }
 

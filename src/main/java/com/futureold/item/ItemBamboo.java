@@ -9,10 +9,7 @@ import net.minecraft.world.World;
 
 import com.futureold.block.ModBlocks;
 
-/**
- * Bamboo, the item of 26.3's bamboo block: on bamboo or its sapling it adds a stalk (as thick as the one under it),
- * on the ground it plants a sapling.
- */
+/** Bamboo item: adds a stalk on bamboo or its sapling, plants a sapling on the ground. */
 public class ItemBamboo extends Item {
 
     @Override

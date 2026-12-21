@@ -14,11 +14,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockPotentSulfur;
 
-/**
- * 26.3's particles of potent sulfur: SulfurBubbleParticle (in the water above it), NoxiousGasCloudParticle and
- * NoxiousGasParticle (the gas over the water), GeyserEruptionParticle with its GeyserBaseParticle (base and poof) and
- * GeyserPlumeParticle. Each sprite is a texture of its own ({@code textures/particle}).
- */
+/** Potent sulfur particles: bubbles, noxious gas and the geyser. */
 public final class SulfurParticles {
 
     private SulfurParticles() {}
@@ -42,10 +38,7 @@ public final class SulfurParticles {
         return out;
     }
 
-    /**
-     * ClientLevel.doAddParticle: a type that overrides the limiter is always made; the rest within 32 of the camera,
-     * none at "minimal" (but 1 in 10 of those always visible), a third fewer at "decreased".
-     */
+    /** Adds a particle, thinned by the particle setting and distance to the camera. */
     private static void add(EntityFX fx, boolean alwaysVisible, boolean overrideLimiter) {
         Minecraft mc = Minecraft.getMinecraft();
         if (!overrideLimiter) {
@@ -81,11 +74,7 @@ public final class SulfurParticles {
 
     // ------------------------------------------------------------------ the particles' base
 
-    /**
-     * Particle and SingleQuadParticle of 26.3: its tick (gravity, friction, a speed-up while blocked below), its move
-     * (collision with blocks when it has physics, not past 10 a tick; stopped for good once its fall is blocked), its
-     * quad of {@code quadSize} with a sprite of its own texture.
-     */
+    /** Base particle with physics and a quad sprite of its own texture. */
     private abstract static class Quad extends EntityFX {
 
         float friction = 0.98F;
@@ -228,10 +217,7 @@ public final class SulfurParticles {
         public void renderParticle(Tessellator t, float partial, float rx, float rxz, float rz, float ryz, float rxy) {}
     }
 
-    /**
-     * BaseAshSmokeParticle: a motion by a direction and an addition, grey by a random, a lifetime by a scale, sprites by
-     * its age, growing over the first 32nd of its life.
-     */
+    /** Ash-like smoke: grey, grows early, sprite by age. */
     private static class AshSmoke extends Quad {
 
         private final ResourceLocation[] frames;
@@ -270,10 +256,7 @@ public final class SulfurParticles {
 
     // ------------------------------------------------------------------ the particles
 
-    /**
-     * SulfurBubbleParticle: rises in water sources from small to big, up to 3 above its start, wiggling; gone out of
-     * a water source or once it stops rising.
-     */
+    /** Sulfur bubble: rises in water and pops when it leaves the water or stops. */
     private static final class Bubble extends Quad {
 
         private final double yStart, yEnd;
@@ -384,10 +367,7 @@ public final class SulfurParticles {
         }
     }
 
-    /**
-     * GeyserEruptionParticle: for a second, base puffs every other tick, a plume of water blocks + 2 particles a tick
-     * and 20 poofs every 10 ticks.
-     */
+    /** Geyser eruption: base puffs, a water plume and poofs for a second. */
     private static final class Eruption extends Emitter {
 
         private final int waterBlocks;
@@ -453,10 +433,7 @@ public final class SulfurParticles {
         }
     }
 
-    /**
-     * GeyserPlumeParticle: shot up 5 blocks for each water block (half again over one), slowing as it nears the top,
-     * spraying out as it rises and growing; done 5 ticks after it stops rising.
-     */
+    /** Geyser plume: shoots up by the water depth, slows near the top and spreads. */
     private static final class Plume extends Quad {
 
         private final double startY, maxY;

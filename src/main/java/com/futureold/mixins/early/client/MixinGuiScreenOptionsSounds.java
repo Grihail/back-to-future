@@ -18,12 +18,7 @@ import com.futureold.ModConfig;
 import com.futureold.client.menu.Screen26Host;
 import com.futureold.client.menu.Sounds26;
 
-/**
- * 26.4's screen of the music and sounds over 1.7.10's (client/menu/Sounds26, from the end of initGui, before Forge's
- * InitGuiEvent.Post, so other mods still add their buttons to this screen, and the list takes them); its own buttons'
- * presses go to it, other mods' to 1.7.10's actionPerformed; drawScreen draws 26.4's background, list and title under
- * the buttons. With 1.7.10's interface (ModConfig.modernInterface false) none of that.
- */
+/** Replaces the music and sounds screen with 26.4's, keeping other mods' buttons. */
 @Mixin(GuiScreenOptionsSounds.class)
 public abstract class MixinGuiScreenOptionsSounds extends GuiScreen {
 

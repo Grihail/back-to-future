@@ -31,11 +31,7 @@ import com.google.gson.reflect.TypeToken;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The composter, as 26.3's ComposterBlock: a compostable thing put in (by hand or a hopper from above) may add a layer
- * (always into an empty one, else by its 26.3 chance: compost.json); at 7 it ripens in a second to 8, which gives bone
- * meal (by hand, or to a hopper below). Meta: the level 0-8; the comparator reads it.
- */
+/** Composter: compostables add layers by their 26.3 chance, a full one gives bone meal; meta is the level 0-8. */
 public class BlockComposter extends BlockContainer implements BakedModels.Holder {
 
     private static Map<String, Integer> chances;
@@ -241,10 +237,7 @@ public class BlockComposter extends BlockContainer implements BakedModels.Holder
         return new Tile();
     }
 
-    /**
-     * For hoppers only (26.3's InputContainer and OutputContainer): slot 0, from above, composts what is put in; slot
-     * 1, from below, holds the bone meal of a ripe composter.
-     */
+    /** Hopper side of the composter: slot 0 from above composts, slot 1 below holds the bone meal. */
     public static class Tile extends TileEntity implements ISidedInventory {
 
         @Override

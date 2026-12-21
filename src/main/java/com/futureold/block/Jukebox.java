@@ -16,19 +16,7 @@ import net.minecraftforge.common.util.FakePlayerFactory;
 import com.futureold.FutureOld;
 import com.futureold.item.ItemModRecord;
 
-/**
- * 26.3's jukebox (JukeboxBlockEntity, JukeboxSongPlayer), for every disc: a song lasts its length (discs.json, 26.4's
- * JukeboxSongs) and a second more; while it plays the jukebox gives a redstone signal of 15, puts out a note of a
- * random color over itself each second and is heard by sculk then (JUKEBOX_PLAY; allays within 10 dance); when it
- * ends the signal stops (JUKEBOX_STOP_PLAY), the disc stays. Hoppers put a disc into an empty jukebox and take it out. The state lives in
- * the tile (MixinTileEntityJukebox).
- * <p>
- * 26.4's playlist: under a single chest, trapped chest or copper chest (jukebox_containers) the jukebox takes the
- * chest's discs in the order of its slots, round and round (playlist_position): a song over, its disc is swapped with
- * the next one; with none in the chest the disc plays again; an empty jukebox takes the next; its notes rise a block
- * higher and its disc pops out over the chest. The chest's screen (JukeboxMenu, JukeboxScreen) tells the disc that plays
- * next in its tooltip: {@link Menu}, MixinContainerChest, client/JukeboxTooltip.
- */
+/** Jukebox as in 26.4: songs last their length with a signal of 15, a chest above makes a playlist. */
 public final class Jukebox {
 
     /** Level event: a note over a playing jukebox (its color 0 to 3). */
@@ -67,10 +55,7 @@ public final class Jukebox {
         int futureold$playingNextPos();
     }
 
-    /**
-     * ChestBlockEntity.createMenu (26.4): the jukebox right under the single chest whose inventory this is, or null
-     * (on the client always: its inventory is a plain copy).
-     */
+    /** The jukebox right under this single chest, or null. */
     public static State under(IInventory chest) {
         if (!(chest instanceof TileEntity)) {
             return null;
@@ -115,10 +100,7 @@ public final class Jukebox {
         com.futureold.entity.EntityAllay.jukebox(world, x, y, z, false);
     }
 
-    /**
-     * JukeboxSongPlayer.tick (server): the song's end, the note and the vibration each second; JukeboxBlockEntity's
-     * tickWithRecord and tickWithoutRecord (26.4): under a chest, the next disc when none plays.
-     */
+    /** Server tick: ends the song, plays notes and vibrations, and advances the playlist. */
     public static void tick(World world, int x, int y, int z, State state, ItemStack disc) {
         long t = state.futureold$ticks();
         if (world.isRemote) {
@@ -132,8 +114,7 @@ public final class Jukebox {
         }
         if (disc == null || t >= lengthInTicks(disc) + SONG_END_PADDING_TICKS) {
             end(world, x, y, z, state);
-            // onSongChanged (26.4): the song over, the chest's next disc, or this one again; the neighbors are told
-            // after it, so the signal stays 15 from disc to disc
+            // song over: the chest's next disc or this one again; neighbors are told after, so the signal stays 15
             if (shouldLoop(world, x, y, z, disc)) {
                 tryToAdvancePlaylist(world, x, y, z, state, disc, true);
             }
@@ -154,10 +135,7 @@ public final class Jukebox {
         return disc != null && disc.getItem() instanceof ItemRecord && isInPlaylistMode(world, x, y, z);
     }
 
-    /**
-     * JukeboxBlockEntity.isInPlaylistMode (26.4): right above, a block of jukebox_containers (chest, trapped chest,
-     * copper chests) with an inventory, a chest only single.
-     */
+    /** True if a single chest or another jukebox container is right above. */
     public static boolean isInPlaylistMode(World world, int x, int y, int z) {
         Block above = world.getBlock(x, y + 1, z);
         if (!(world.getTileEntity(x, y + 1, z) instanceof IInventory)) {
@@ -184,10 +162,7 @@ public final class Jukebox {
         return -1;
     }
 
-    /**
-     * JukeboxBlockEntity.tryToAdvancePlaylist (26.4): the chest's next disc swapped with the jukebox's (or none) and
-     * played; with none in the chest, the jukebox's disc again if replayOtherwise.
-     */
+    /** Swaps in the chest's next disc and plays it, or replays this one if asked. */
     private static void tryToAdvancePlaylist(World world, int x, int y, int z, State state, ItemStack disc,
         boolean replayOtherwise) {
         TileEntity te = world.getTileEntity(x, y + 1, z);
@@ -230,10 +205,7 @@ public final class Jukebox {
         world.playAuxSFXAtEntity(null, 1005, x, y, z, Item.getIdFromItem(disc.getItem()));
     }
 
-    /**
-     * Another mod's disc, put in as by a player's hand (Item.onItemUse on an empty jukebox): its own code may start
-     * its song otherwise than 1.7.10's records do. False if it did not go in.
-     */
+    /** Inserts another mod's disc as a player's click would; false if it did not go in. */
     private static boolean insertByItself(World world, int x, int y, int z, ItemStack disc) {
         TileEntity te = world.getTileEntity(x, y, z);
         if (!(world instanceof WorldServer) || !(te instanceof BlockJukebox.TileEntityJukebox)) {

@@ -12,10 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityModBoat;
 
-/**
- * Boats and rafts, with or without a chest: 26.3's BoatModel and RaftModel (their parts from createBoatModel,
- * createRaftModel and the chest), the rowing paddles, and the shake of a hit (26.3's AbstractBoatRenderer).
- */
+/** Boats and rafts, with or without a chest, with paddles and the hit shake. */
 public final class RenderModBoat extends Render {
 
     private static final class Model extends ModelBase {
@@ -190,11 +187,7 @@ public final class RenderModBoat extends Render {
 
     private static final java.util.List<Patch> PATCHES = new java.util.ArrayList<>();
 
-    /**
-     * 26.3's water_patch (the top of the hull, into the depth only: the water, drawn after the entities, is behind
-     * it), drawn after the boat's passengers: drawn before them, it hid them below the rim (the legs of mobs, a whole
-     * endermite).
-     */
+    /** Draws the water patches after the passengers, so they don't hide the passengers' lower parts. */
     private static void drawPatches() {
         if (PATCHES.isEmpty()) {
             return;
@@ -202,8 +195,7 @@ public final class RenderModBoat extends Render {
         // all its faces (the passengers' drawing leaves faces culled, and at some angles the patch was not drawn)
         boolean cull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
         GL11.glDisable(GL11.GL_CULL_FACE);
-        // no texture, no alpha test: the texture bound then is the last passenger's, and where it was clear (an
-        // endermite's) the patch was cut away and the water showed through
+        // no texture or alpha test, or a passenger's clear pixels would cut holes in the patch
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
         GL11.glDisable(GL11.GL_ALPHA_TEST);

@@ -26,14 +26,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Weeping vines (hanging, growing down) and twisting vines (standing, growing up), as 26.3's GrowingPlantHeadBlock
- * and its plant: the tip (its age kept by a {@link TileAge}) and the plant behind it, turning into each other as
- * they are cut or grow. On a random tick the tip grows one block 1 time in 10 until its age reaches 25; bone meal
- * grows it by one block and more (each further one at 0.826), each one older; shears stop it. They hang from, or
- * stand on, a whole face or more of themselves, are climbed, and drop themselves 1 time in 3 (more with fortune),
- * always to shears or silk touch.
- */
+/** Weeping and twisting vines: a growing tip with an age and the plant behind it. */
 public class BlockNetherVines extends Block implements IGrowable, IShearable {
 
     static final int MAX_AGE = 25;

@@ -2,11 +2,7 @@ package com.futureold.client;
 
 import net.minecraft.client.model.ModelRenderer;
 
-/**
- * 26.3's ZombieVillagerModel and BabyZombieVillagerModel as ModelHumanoid26 (a zombie's arms and poses): the villager's
- * head and nose, its hat and rim on the head, its jacket; each also "no hat" (createNoHatLayer: no head at all, for a
- * type layer under a profession's hat). Its armor (createArmorLayerSet): the helmet two higher on its taller head.
- */
+/** Zombie villager model on the humanoid base, with hat and no-hat layers. */
 final class ModelZombieVillager extends ModelHumanoid26 {
 
     private ModelZombieVillager() {

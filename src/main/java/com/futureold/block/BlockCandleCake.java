@@ -27,13 +27,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's cakes with a candle (CandleCakeBlock), 8 colors per id (meta: variant << 1 | lit): a candle put on a whole
- * (vanilla) cake ({@link Placer}); lit by flint and steel, a fire charge or a burning arrow, put out by an empty hand
- * on its candle (the upper half) or by water; eaten as a cake (2 food, 0.1 saturation), which leaves the cake with a
- * bite gone and drops the candle; it needs a solid block under it. Lit, it gives light 3, a small flame, now and then
- * smoke and a crackle. 1.7.10's cake gives comparators nothing, so neither does this.
- */
+/** Cake with a candle, 8 colors per id (meta: variant << 1 | lit): lit, put out, eaten like cake. */
 public class BlockCandleCake extends Block implements ModBlocks.HasVariants, BakedModels.Holder {
 
     static final int LIT = 1;

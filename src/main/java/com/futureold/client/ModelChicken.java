@@ -6,12 +6,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's chicken models: AdultChickenModel (the normal one), ColdChickenModel (its body's tuft and its head's fur)
- * and BabyChickenModel (no head of its own: it does not look about). ChickenModel.setupAnim: the legs swing, the
- * wings flap by the flap the renderer gives as ageInTicks ((sin(flap) + 1) × flapSpeed, 1.7.10's
- * handleRotationFloat).
- */
+/** Chicken models (adult, cold, baby): legs swing and wings flap. */
 public class ModelChicken extends ModelBase {
 
     public enum Kind {

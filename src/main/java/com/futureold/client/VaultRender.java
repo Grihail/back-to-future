@@ -11,10 +11,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.block.Vault;
 
-/**
- * VaultRenderer: the item it shows (its display item, while it has one), as a dropped one 0.4 up in its middle,
- * turned by its spin (10 degrees a tick), in its block's light.
- */
+/** Vault renderer: the item it shows, spinning in the middle. */
 public class VaultRender extends TileEntitySpecialRenderer {
 
     private EntityItem shown;

@@ -12,11 +12,7 @@ import com.futureold.worldgen.nbt.CompoundTag;
 import com.futureold.worldgen.nbt.NbtIo;
 import com.futureold.worldgen.resources.Identifier;
 
-/**
- * Shim of 26.4's {@code StructureTemplateManager}: the structure templates of 26.3's jar (its {@code data/<namespace>/
- * structure/*.nbt}, copied by tools/worldgen/data.py into the mod's resources). The same for every world; a template
- * is read once. Members are 26.4's (getOrEmpty, get, readStructure).
- */
+/** Shim of 26.4's StructureTemplateManager: reads the structure .nbt templates from the mod's resources once. */
 public final class StructureTemplateManager {
 
     /** The mod's templates (26.3 has one manager per server, over its resource packs and the world's folder). */

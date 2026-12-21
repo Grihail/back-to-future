@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import com.futureold.WorldHollow;
 
-/**
- * The chunk provider of an unloaded server world lets go of its chunks ({@link WorldHollow}): they are saved by then.
- * LongHashMap has no clear, so the map is replaced (Hodgepodge's fast unload keeps this field).
- */
+/** Clears an unloaded server world's chunk map after saving. */
 @Mixin(ChunkProviderServer.class)
 public abstract class MixinChunkProviderServerHollow implements WorldHollow.Part {
 

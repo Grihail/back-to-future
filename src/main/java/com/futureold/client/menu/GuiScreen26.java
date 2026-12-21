@@ -5,11 +5,7 @@ import java.util.function.Function;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 
-/**
- * A screen of 26.4's that 1.7.10 has no screen for (the controls, the mouse settings, the world options): a plain
- * GuiScreen carrying its Screen26 (Screen26Host: the keys, clicks, wheel and ticks go to it, MixinGuiScreenMenu26),
- * which makes the buttons in initGui, draws under them and takes their presses.
- */
+/** A 26.4 screen with no 1.7.10 counterpart, hosting a Screen26. */
 public class GuiScreen26 extends GuiScreen {
 
     /** A Screen26 that this screen carries: init makes the buttons, action takes a press. */

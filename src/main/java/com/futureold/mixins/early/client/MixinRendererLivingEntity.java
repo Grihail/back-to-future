@@ -13,14 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import com.futureold.client.TrimRender;
 import com.futureold.compat.Cpm;
 
-/**
- * A vanilla zombie or skeleton converting (into a drowned, a stray: entity/VanillaConversions) shakes, and so does
- * any living thing fully frozen (block/BlockPowderSnow) (LivingEntityRenderer.setupRotations: isShaking, isFullyFrozen
- * for all).
- * <p>
- * An armor's trim drawn over it (26.3's EquipmentLayerRenderer: the trim after the armor's layers): in the armor
- * passes of every body that wears armor (players, mobs, the armor stand), after the pass, or after leather's overlay.
- */
+/** Shaking for converting and frozen mobs, and armor trims over worn armor. */
 @Mixin(RendererLivingEntity.class)
 public abstract class MixinRendererLivingEntity {
 
@@ -63,10 +56,7 @@ public abstract class MixinRendererLivingEntity {
         this.futureold$entity = null;
     }
 
-    /*
-     * The armor pass and leather's overlay: vanilla's ModelBase.render, or, with Customizable Player Models, its
-     * CPMASMClientHooks.renderPass in their place (compat/Cpm); one of each group must be found.
-     */
+    // Armor pass hook: vanilla's model render, or CPM's in its place
     @org.spongepowered.asm.mixin.injection.Group(name = "futureold$armor", min = 1, max = 1)
     @Redirect(
         method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V",

@@ -15,13 +15,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's glowing effect (MobEffects.GLOWING: neutral, color 0x94A061), which 1.7.10 lacks: the spectral arrow gives
- * it. As 26.3's LivingEntity.updateGlowingStatus, the server keeps the entity's shared flag 6 (bit 64 of 1.7.10's
- * watched flags, unused there) set while it has the effect, so every client sees it; the client draws its outline
- * through walls in its team's color (client/GlowingOutline). Its id (FixedIds) is the first free one after the mod's other
- * effects; its icon is 26.3's sprite. 1.7.10 has no "Glowing" entity tag (no /data to set it).
- */
+/** Glowing effect: sets the entity's glowing flag so clients draw its outline through walls. */
 public final class Glowing extends Potion {
 
     private static final int COLOR = 0x94A061;

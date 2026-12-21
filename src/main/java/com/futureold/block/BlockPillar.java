@@ -20,10 +20,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Blocks with an axis (logs, stems, basalt, deepslate...): 4 per id like vanilla's logs, meta = variant | axis (Y 0,
- * X 4, Z 8). Sprites: end, side.
- */
+/** Blocks with an axis (logs, stems, basalt...): 4 variants per id, meta = variant | axis. */
 public class BlockPillar extends BlockRotatedPillar implements ModBlocks.HasVariants {
 
     private final Variants variants;

@@ -35,25 +35,7 @@ import com.futureold.block.OminousBanner;
 import com.futureold.compat.Height;
 import com.futureold.network.SignNet;
 
-/**
- * 26.3's Raid: a village's raid, kept with its dimension (entity/Raids). Started by a player's raid omen there (its
- * level 1 to 5 from the omens absorbed), it waits 300 ticks, then sends its waves (3, 5 or 7 by the difficulty it
- * began at, RaiderType's numbers and the difficulty's bonus ones; with an omen above I a bonus wave after the last) from
- * a place found around the village (findRandomSpawnPos: farther the longer the wait, outside the village until the
- * last 7 s, where a ravager could stand), the first raider of each that can lead wearing the ominous banner, ravagers
- * from the third wave with a rider (a pillager at wave 5, an evoker or a vindicator from wave 7), the horn heard by the
- * players within 64 blocks; it is won when every wave is beaten (its heroes - the players who killed its raiders - get
- * hero of the village of its level and the raid_win statistic, hero_of_the_village), lost when the village is gone
- * (no village within its sections after the first wave; before it, it stops), stopped in peaceful, after 48000 ticks,
- * or when no place could be found to spawn. Its boss bar (red, ten notches: "Raid", the raiders left at 2 or less,
- * "Raid - Victory" / "Defeat" for 600 ticks after) is shown to the living players in it, through the mod's packet
- * (SignNet.RaidBar, client/RaidBars). Its raiders may leave it (beyond 112 blocks, or 30 seconds outside the village
- * after 2400 ticks with nothing to do).
- * <p>
- * A village is 26.3's (occupied points of interest of entity/Pois within a section) or 1.7.10's with villagers
- * ({@link Raids#isVillage}). 26.3's witch is 1.7.10's (MixinEntityWitch). The hero's effect has its particles, faint
- * (1.7.10 has no effects without them: ambient). Its seed of the horn and the bar's uuid are its own random.
- */
+/** A village raid: omen level, waves of raiders, horn, boss bar, and win or loss. */
 public final class Raid {
 
     public static final int VALID_RAID_RADIUS_SQR = 9216;
@@ -310,10 +292,7 @@ public final class Raid {
         }
     }
 
-    /**
-     * absorbRaidOmen: the player's raid omen adds its level (amplifier + 1) to the raid's, up to 5; before the first
-     * wave the player gets raid_trigger and voluntary_exile.
-     */
+    /** Adds the player's raid omen level to the raid's, up to 5. */
     public boolean absorbRaidOmen(EntityPlayerMP player) {
         PotionEffect effect = Omens.RAID_OMEN == null ? null : player.getActivePotionEffect(Omens.RAID_OMEN);
         if (effect == null) {
@@ -530,10 +509,7 @@ public final class Raid {
         return isFinalWave() && getTotalRaidersAlive() == 0 && hasBonusWave();
     }
 
-    /**
-     * updateRaiders: those gone, in another world or beyond 112 blocks of the center leave the raid; after 600 ticks
-     * also those no longer in the world, and those 30 seconds out of the village with 2400 ticks of nothing to do.
-     */
+    /** Drops raiders that are gone, too far, or idle outside the village too long. */
     private void updateRaiders(World world) {
         Set<Raider> toRemove = new HashSet<>();
         for (Set<Raider> set : this.groupRaiderMap.values()) {
@@ -541,9 +517,7 @@ public final class Raid {
                 EntityLiving mob = raider.raiderMob();
                 int x = MathHelper.floor_double(mob.posX), y = MathHelper.floor_double(mob.posY),
                     z = MathHelper.floor_double(mob.posZ);
-                // isRemoved: 26.3's unloaded entity is removed; 1.7.10's only leaves the world's entities (unloaded
-                // with its chunk, or never added: its spawn cancelled), and does not tick, so its ticksExisted
-                // never passed 600 and it kept the raid from ending
+                // an unloaded raider only leaves the world's entity list, so check that too or the raid never ends
                 if (mob.isDead || mob.worldObj != world || world.getEntityByID(mob.getEntityId()) != mob
                     || distSqrToCenter(x, y, z) >= RAID_REMOVAL_THRESHOLD_SQR) {
                     toRemove.add(raider);
@@ -565,10 +539,7 @@ public final class Raid {
         }
     }
 
-    /**
-     * playSound: the raid's horn to each player within 64 blocks sideways of where the wave spawned (or in the raid),
-     * 13 blocks from them toward it, at their height, volume 64.
-     */
+    /** Plays the raid horn to each player within 64 blocks, from the wave's direction. */
     @SuppressWarnings("unchecked")
     private void playSound(World world, int[] origin) {
         Set<EntityPlayerMP> inRaid = this.raidEvent.players;
@@ -590,11 +561,7 @@ public final class Raid {
         }
     }
 
-    /**
-     * spawnGroup: the next wave at the place, each kind's raiders by RaiderType and the difficulty's bonus, the first
-     * that can lead its leader; a ravager of wave 5 (normal's last) gets a pillager on it, one from wave 7 (hard's
-     * last) an evoker (the first) or a vindicator.
-     */
+    /** Spawns the next wave with its leader and ravager riders. */
     private void spawnGroup(World world, int[] pos) {
         boolean leaderSet = false;
         int groupNumber = this.groupsSpawned + 1;
@@ -639,10 +606,7 @@ public final class Raid {
         setDirty(world);
     }
 
-    /**
-     * joinRaid: the raider in the wave, then - a new one at a place - put a block above it, spawned for the event
-     * (finalizeSpawn: EntitySpawnReason.EVENT), given the raid's buffs and added to the world.
-     */
+    /** Adds a raider to the wave; a new one is spawned with the raid's buffs. */
     public void joinRaid(World world, int groupNumber, Raider raider, int[] pos, boolean exists) {
         boolean added = addWaveMob(world, groupNumber, raider);
         if (added) {
@@ -718,11 +682,7 @@ public final class Raid {
 
     // ------------------------------------------------------------------ the waves' place
 
-    /**
-     * findRandomSpawnPos: around the center, the farther the longer the wait (32 times 0.22 a second left less 0.24,
-     * and a random step), on the column's top within 96 blocks of the center's height, out of the village (but in the
-     * last 7 seconds), its chunks loaded 10 about and its entities ticking, where a ravager may stand (or on snow).
-     */
+    /** A random spawn spot around the village, farther the longer the wait. */
     private int[] findRandomSpawnPos(World world, int maxTries) {
         int secondsRemaining = this.raidCooldownTicks / 20;
         float howFar = 0.22F * secondsRemaining - 0.24F;
@@ -785,10 +745,7 @@ public final class Raid {
         return hasChunksAt(world, x - 32, z - 32, x + 32, z + 32);
     }
 
-    /**
-     * SpawnPlacementTypes.ON_GROUND for a ravager: a block below with a solid top (not bedrock nor a barrier), and room
-     * at the place and above it (isValidEmptySpawnBlock).
-     */
+    /** Whether a ravager can spawn here: solid ground below and room above. */
     private static boolean ravagerCanSpawn(World world, int x, int y, int z) {
         Block below = world.getBlock(x, y - 1, z);
         if (below == Blocks.bedrock || below instanceof com.futureold.block.BlockBarrier
@@ -922,10 +879,7 @@ public final class Raid {
 
     // ------------------------------------------------------------------ the boss bar
 
-    /**
-     * ServerBossEvent of the raid (red, NOTCHED_10): its name and progress go to its players while it is visible, by
-     * the mod's packet (1.7.10 has one boss bar, of a boss entity).
-     */
+    /** The raid's boss bar, sent to its players through the mod's packet. */
     static final class Bar {
 
         final UUID id;

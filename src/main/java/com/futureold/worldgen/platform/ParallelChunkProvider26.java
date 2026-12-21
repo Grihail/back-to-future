@@ -10,11 +10,7 @@ import io.github.extendedheight.api.gen.SectionContext;
 
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 
-/**
- * {@link ChunkProvider26} through ExtendedHeight (its fast API, {@link IParallelTerrain}): a world "Default (26.3)" of
- * 26.4's height ({@link WorldType26}), its Nether and End, made in the library's worker threads and lit by it. Loaded
- * only with ExtendedHeight.
- */
+/** ChunkProvider26 through ExtendedHeight's parallel terrain API. */
 final class ParallelChunkProvider26 extends ChunkProvider26 implements IParallelTerrain {
 
     ParallelChunkProvider26(World world, Terrain26.Dimension dimension) {
@@ -50,11 +46,7 @@ final class ParallelChunkProvider26 extends ChunkProvider26 implements IParallel
         section(ctx.cx(), ctx.cz(), ctx.sy() - (shift >> 4), ctx.writer()::set);
     }
 
-    /**
-     * 26.3's light engine lights every block: a cave open to the side below y 63 gets sky light. 1.7.10's first light
-     * of a column stops below 63 at the first opaque block, which left such caves and ravine walls dark (and the client
-     * then relit them with a whole BFS per check: freezes).
-     */
+    /** Lights whole columns so side-open caves below y 63 get sky light. */
     @Override
     public boolean lightsWholeColumn() {
         return true;
@@ -63,8 +55,7 @@ final class ParallelChunkProvider26 extends ChunkProvider26 implements IParallel
     @Override
     public void onChunkAssembled(World world, Chunk chunk) {
         if (terrain.dimension() != Terrain26.Dimension.OVERWORLD) {
-            // 0…255 there: ExtendedHeight's light is 1.7.10's, whose Nether lights its lava and glowstone by the
-            // chunk's relight checks (ChunkProviderHell)
+// ExtendedHeight lights 0-255 like 1.7.10, so the Nether needs relight checks
             chunk.resetRelightChecks();
         }
         assembled(chunk);
@@ -73,12 +64,7 @@ final class ParallelChunkProvider26 extends ChunkProvider26 implements IParallel
     /** How far around a chunk asked for now the worker threads are given the chunks not loaded yet. */
     private static final int AHEAD = 6;
 
-    /**
-     * ExtendedHeight's server asks for a chunk past this provider (ParallelTerrain.provideChunk in its own mixin): a
-     * chunk not ready in its pool is computed on the server thread, one by one (a player joining asks for all in view
-     * at once). So when this column is made on the server thread, the chunks around it not loaded yet are handed to the
-     * worker threads first: while the server thread makes this one, they make the next.
-     */
+    /** Hands unloaded neighbors to worker threads before making this column on the server thread. */
     private void aheadOf(int cx, int cz) {
         if (!onServerThread()) {
             return;

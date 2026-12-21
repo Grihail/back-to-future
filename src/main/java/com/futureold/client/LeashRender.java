@@ -21,12 +21,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.entity.EntityBee;
 import com.futureold.entity.EntityRabbit;
 
-/**
- * 26.3's leash (EntityRenderer's LeashState, LeashFeatureRenderer): from the mob's leash offset (Leashable
- * getLeashOffset: its eyes' height and 0.4 of its width ahead, turned with its body; some mobs lower) to the holder's
- * rope hold position (a player's hand, a knot's top, else 0.7 of the eyes' height), 24 steps sagging with slack, a
- * band 0.05 wide lit by the light at its two ends. 1.7.10's own mobs take 26.3's sizes.
- */
+/** Leash drawing as in 26.3: a sagging band from the mob to its holder. */
 public final class LeashRender {
 
     private LeashRender() {}
@@ -117,10 +112,7 @@ public final class LeashRender {
         return new double[] { y * s[0], z * s[1] };
     }
 
-    /**
-     * Leashable.createQuadLeashOffsets of an entity of 26.3's width and height: its four corners {x, y, z} (left
-     * front, left back, right back, right front) before the body's turn.
-     */
+    /** The four corners of an entity's box for a four-rope leash. */
     private static double[][] quadOffsets(double width, double height, double frontOffset, double frontBack,
         double leftRight, double h) {
         double fo = frontOffset * width;
@@ -130,10 +122,7 @@ public final class LeashRender {
         return new double[][] { { -lr, y, fb + fo }, { -lr, y, -fb + fo }, { lr, y, -fb + fo }, { lr, y, fb + fo } };
     }
 
-    /**
-     * getQuadLeashOffsets of a horse (AbstractHorse; a donkey, a mule and a zombie horse as AbstractChestedHorse and
-     * ZombieHorse), of 26.3's sizes (halved for a foal).
-     */
+    /** Four-rope leash corners of a horse by its kind and size. */
     private static double[][] horseQuadOffsets(EntityHorse h) {
         int type = h.getHorseType();
         double k = h.isChild() ? 0.5D : 1.0D;
@@ -186,10 +175,7 @@ public final class LeashRender {
         return new double[] { x, y + holder.getEyeHeight() * 0.7D, z };
     }
 
-    /**
-     * The leash of a mob drawn at (x, y, z), its feet relative to the view; a horse's, camel's or sniffer's to a happy
-     * ghast four straight ropes, from its corners to the ghast's (EntityRenderer's quadConnection).
-     */
+    /** Draws a mob's leash, or four ropes when it is tied to a happy ghast. */
     public static void render(EntityLiving e, double x, double y, double z, float partial) {
         Entity holder = e.getLeashedToEntity();
         if (holder == null) {
@@ -234,11 +220,7 @@ public final class LeashRender {
             holder.getBrightnessForRender(partial), true);
     }
 
-    /**
-     * The lead of a boat drawn at (x, y, z), its bottom relative to the view: to a happy ghast four straight ropes from
-     * its corners (AbstractBoat.getQuadLeashOffsets), else one sagging from its bow (getLeashOffset: 0.88 of its height
-     * up, 0.64 of its width ahead), turned with the boat.
-     */
+    /** Draws a boat's leash: one rope from the bow, or four to a happy ghast. */
     public static void renderBoat(com.futureold.entity.EntityModBoat boat, double x, double y, double z,
         float partial) {
         Entity holder = boat.leashHolder();
@@ -327,8 +309,7 @@ public final class LeashRender {
         float dy = (float) (end[1] - sy);
         float dz = (float) (end[2] - sz);
         float h = dx * dx + dz * dz;
-        // The ribbon's width lies across the rope's horizontal run (26.3's invSqrt of it, NaN for none): a vertical
-        // rope, as between fences one over another, is laid along z instead of having no width
+        // Lay a vertical rope's width along z so it doesn't vanish
         float dxOff;
         float dzOff;
         if (h > 1.0E-6F) {

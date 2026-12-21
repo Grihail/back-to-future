@@ -56,43 +56,7 @@ import com.google.gson.Gson;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Strider: an animal of 20 health and 0.175 speed, 0.9 by 1.7 (a baby BABY_DIMENSIONS: 0.45 by 0.85, its eyes
- * at 0.4375), immune to fire. It stands on lava (canStandOnFluid: a still source's top half holds it while it is over
- * it and no lava is above, LiquidBlock.getCollisionShape - {@link #addCollision}; its paths start on the lava's top),
- * walks there by its travelInAir and floats up when under (floatStrider: half its motion and 0.05 up a tick; on the top
- * it is on the ground). Out of lava (not in or on strider_warm_blocks, nor riding a warm strider) it is cold
- * (DATA_SUFFOCATING: the cold texture, shivering, 0.34 less speed); water and rain hurt it (isSensitiveToWater:
- * drowning 1), and it takes no fall damage in lava.
- * <p>
- * Its goals: panic at 1.65, breeding, tempted at 1.4 by strider_tempt_items (warped fungus and the warped fungus on a
- * stick), to lava within 8 (StriderGoToLavaGoal: lava under air, over the lava itself), following its parent, strolling
- * every 60 ticks, looking at players and about, at striders. Its walk target: lava 10, else nothing while in lava
- * (StriderPathNavigation: lava is a place to stand; no water, lava and fire are free). Bred and grown with
- * strider_food (warped fungus), with its eating sound.
- * <p>
- * A grown one wears a saddle (by hand, dispensers; shears take it off; dropped always). Saddled and not ridden, a
- * player gets on with a use (not while its eyes are in lava, not sneaking, not with its food); the player holding a
- * warped fungus on a stick steers it (getControllingPassenger): it walks ahead always (getRiddenInput), turned to
- * the player's look, at its speed times 0.55 (0.35 cold) and the boost's (ItemBasedSteering: the stick's use boosts
- * it 140 to 700 ticks, up to 2.15 times at the half; saved with it), stepping up a block. Riders bob with its walk; they get off by
- * the side of their look, not into lava ({@link #dismountLocation}).
- * <p>
- * finalizeSpawn: a grown one, one in 30 (monsters spawning), saddled with a zombified piglin on it holding a warped
- * fungus on a stick; else one in 10 with a baby strider on it. Drops 2 to 5 string (each level of looting 0 to 1
- * more), its saddle. Sounds: ambient (not panicking or tempted), happy while tempted (1 in 140 a tick), retreat while
- * panicking (1 in 60), hurt, death, eat, saddle, its step (lava's in lava) every 0.6 walked.
- * <p>
- * Not 26.3's: it moves only where its rider fits (its box reaches the rider's top while it moves), so that it does not
- * take its rider's head into a ceiling (a player sits 1.1 over its feet, 2.9 to the top; 26.3 suffocates them).
- * <p>
- * 1.7.10's ways: the zombified piglin on it is 1.7.10's on its old AI, which cannot steer a mob of the port (26.3's
- * would with its own goals, the strider's own off); so the strider walks by its own goals, and chases what the
- * piglin is angry at (as the piglin's ZombieAttackGoal would), and the piglin is kept (enablePersistence: 26.3's
- * passengers are not despawned, requiresCustomPersistence). Jockeys get on a tick after it is in the world (so that
- * clients learn of the riding). Its jump is 26.3's (on lava from the ground, deeper up by 0.04): 1.7.10's only rises
- * in lava.
- */
+/** Strider: walks on lava, gets cold off it, can be saddled and steered with a warped fungus on a stick. */
 public class EntityStrider extends EntityModAnimal {
 
     private static final int DATA_BOOST_TIME = 16;
@@ -295,10 +259,7 @@ public class EntityStrider extends EntityModAnimal {
         return true;
     }
 
-    /**
-     * Entity.getFluidHeight(LAVA): how far over its feet the lava about it reaches (its box less 0.001; a column's
-     * top block full), 0 if none does.
-     */
+    /** How far over its feet the lava around it reaches, or 0. */
     public double lavaHeight() {
         AxisAlignedBB b = this.boundingBox;
         int x0 = MathHelper.floor_double(b.minX + 0.001D), x1 = MathHelper.ceiling_double_int(b.maxX - 0.001D);
@@ -334,10 +295,7 @@ public class EntityStrider extends EntityModAnimal {
         return this.ticksExisted > 0 && lavaHeight() > 0.0D;
     }
 
-    /**
-     * LiquidBlock.getCollisionShape for an entity standing on lava (a strider): a still source with no lava above holds
-     * it on its top half (getLiquidCollisionShape) while its feet are over that (CollisionContext.isAbove).
-     */
+    /** Lets a strider stand on the top half of a still lava source. */
     public static void addCollision(World world, Entity entity, AxisAlignedBB box, List<AxisAlignedBB> list) {
         if (!(entity instanceof com.futureold.entity.ai.AiMob) || !((com.futureold.entity.ai.AiMob) entity).standsOnLava()) {
             return;
@@ -376,10 +334,7 @@ public class EntityStrider extends EntityModAnimal {
 
     // ------------------------------------------------------------------ ticks
 
-    /**
-     * tick: its happy and retreat sounds; cold unless in or on strider_warm_blocks (lava) or in lava, or riding a warm
-     * strider; then 1.7.10's tick, and floatStrider.
-     */
+    /** Happy and retreat sounds, cold state, then the float. */
     @Override
     public void onUpdate() {
         if (!this.worldObj.isRemote) {
@@ -432,11 +387,7 @@ public class EntityStrider extends EntityModAnimal {
         }
     }
 
-    /**
-     * LivingEntity.aiStep: isSensitiveToWater - in water or rain (at its feet or its top), drowning 1. Its AI step,
-     * then 26.3's jump (1.7.10's would only rise 0.04 in lava, where it stands): deeper than 0.4 in water or lava (or
-     * off the ground there) up by 0.04, else from the ground every 10 ticks.
-     */
+    /** Hurt by water and rain, then the AI step and its jump. */
     @Override
     public void onLivingUpdate() {
         if (this.noJumpDelay > 0) {
@@ -526,11 +477,7 @@ public class EntityStrider extends EntityModAnimal {
 
     // ------------------------------------------------------------------ movement
 
-    /**
-     * travel: only the server moves it. Steered by a player (travelRidden): tickRidden, then straight ahead at
-     * getRiddenSpeed (a tenth of that in the air), stepping up a block (getStepHeight). Where its block is lava
-     * (canStandOnFluid) travelInAir, else 1.7.10's (water, or lava about it from above); then its steps.
-     */
+    /** Moves on the server: steered by a player, on lava, or 1.7.10's way. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         if (this.worldObj.isRemote) {
@@ -585,10 +532,7 @@ public class EntityStrider extends EntityModAnimal {
         return feet + rider.height;
     }
 
-    /**
-     * LivingEntity.travelInAir: on the ground by the friction of the block 0.5 under its feet (on lava the lava's own),
-     * gravity 0.08 (levitation's instead), the air's 0.98 up and down.
-     */
+    /** Ground and air movement with block friction and gravity. */
     private void travelInAir(float strafe, float forward) {
         float blockFriction = this.onGround ? this.worldObj.getBlock(
             MathHelper.floor_double(this.posX),
@@ -667,11 +611,7 @@ public class EntityStrider extends EntityModAnimal {
         return false;
     }
 
-    /**
-     * Entity.applyMovementEmissionAndPlaySound: 0.6 of the horizontal move walked; past the next step, over something,
-     * on the ground its step (lava's in lava), the next 0.6 on (nextStep); else in water the swim sound. 1.7.10's walked
-     * distance for Vibrations.
-     */
+    /** Step and swim sounds by distance walked. */
     private void movementEmission(double dx, double dy, double dz) {
         float horizontal = (float) Math.sqrt(dx * dx + dz * dz) * 0.6F;
         this.moveDist += horizontal;
@@ -698,11 +638,7 @@ public class EntityStrider extends EntityModAnimal {
 
     // ------------------------------------------------------------------ passengers
 
-    /**
-     * getControllingPassenger: the player on a saddled one holding a warped fungus on a stick; else Mob's (the first
-     * mob on it, not a slime or magma cube - non_controlling_rider), when that is a mob of the port (1.7.10's own
-     * cannot steer it).
-     */
+    /** The player holding a warped fungus on a stick steers it, or a mob of the port. */
     @Override
     public EntityLivingBase getControllingPassenger() {
         Entity first = this.riddenByEntity;
@@ -736,10 +672,7 @@ public class EntityStrider extends EntityModAnimal {
         return this.riddenByEntity == null && !isInsideOfMaterial(Material.lava);
     }
 
-    /**
-     * getPassengerAttachmentPoint: its height (a baby's 0.65625); on the client bobbing with its walk (0.24 of its
-     * swing's cosine, up to a quarter of its speed), times its age scale.
-     */
+    /** Rider height, bobbing with its walk on the client. */
     private double passengerY() {
         double y = isChild() ? BABY_PASSENGER : this.height;
         if (this.worldObj.isRemote) {
@@ -773,11 +706,7 @@ public class EntityStrider extends EntityModAnimal {
         return true;
     }
 
-    /**
-     * getDismountLocationForPassenger: about the rider's look (ahead, 22.5 and 45 degrees aside) out of both boxes,
-     * from its top down to half a block under its feet, a floor not of lava where the rider fits (a player standing,
-     * crouching or swimming); else over it. The rider's feet (MixinEntityLivingBase.dismountEntity).
-     */
+    /** Where a rider gets off: beside it toward its look, not into lava, else on top. */
     public double[] dismountLocation(EntityLivingBase passenger) {
         float[] angles = { 0.0F, -22.5F, 22.5F, -45.0F, 45.0F };
         Set<List<Integer>> targets = new LinkedHashSet<>();
@@ -842,11 +771,7 @@ public class EntityStrider extends EntityModAnimal {
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * Mob.interact: shears (not ridden, not sneaking) take its saddle off; then mobInteract: saddled and not ridden,
-     * without its food and not sneaking, the player gets on; else Animal's (food); else a saddle on; its food eaten
-     * sounds. 1.7.10's name tag is its item's own.
-     */
+    /** Shears take the saddle; else the player gets on, feeds it or saddles it. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();
@@ -899,12 +824,7 @@ public class EntityStrider extends EntityModAnimal {
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * finalizeSpawn: a baby as AgeableMob's; a grown one one in 30 (monsters spawn: not peaceful) saddled with a
-     * zombified piglin on it (ZombieGroupData: a baby by Zombie.getSpawnAsBabyOdds, no jockey of its own) holding a
-     * warped fungus on a stick, else one in 10 with a baby strider on it, else a group's babies at 0.5 (which, the group
-     * data new for each, none is).
-     */
+    /** Spawns a baby, a saddled strider ridden by a zombified piglin, or one carrying a baby strider. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         if (isChild()) {
@@ -932,10 +852,7 @@ public class EntityStrider extends EntityModAnimal {
         return super.onSpawnWithEgg(null);
     }
 
-    /**
-     * checkStriderSpawnRules: over the lava about it, air; Mob's
-     * checkSpawnObstruction - nothing in its place.
-     */
+    /** Spawns over lava with air above and nothing in its place. */
     @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(this.posX);
@@ -1063,10 +980,7 @@ public class EntityStrider extends EntityModAnimal {
         }
     }
 
-    /**
-     * Not 26.3's: what the zombified piglin on it (1.7.10's, on its old AI) is angry at, it walks to (26.3's piglin
-     * would steer it there by ZombieAttackGoal at 1, its path recomputed every 4 to 10 ticks).
-     */
+    /** Walks toward what the zombified piglin riding it is angry at. */
     private final class FollowRiderTargetGoal extends Goal {
 
         private int ticksUntilNextPathRecalculation;

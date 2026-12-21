@@ -11,11 +11,7 @@ import net.minecraft.world.WorldServer;
 import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.MobAi;
 
-/**
- * 26.3's Animal for a mob of the mod run by {@link MobAi} (the tamable ones have {@link EntityModTamable}): its AI
- * step, the damage its panic knows of, Animal.mobInteract (food makes it fall in love at age 0, or a baby grow a tenth
- * of what it has left, with AgeableMob's particles) and the forced age ("ForcedAge").
- */
+/** Base animal for the mod's mobs on {@link MobAi}: AI step, feeding, breeding and forced age. */
 public abstract class EntityModAnimal extends EntityAnimal implements AiMob {
 
     protected final MobAi ai;

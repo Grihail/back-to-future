@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.item.SoulSpeed;
 
-/**
- * Soul sand's slowing (its speed factor 0.4) does not hold one of movement efficiency 1: Soul Speed on
- * (LivingEntity.getBlockSpeedFactor lerps to 1 by it; item/SoulSpeed).
- */
+/** Soul Speed cancels soul sand's slowdown. */
 @Mixin(BlockSoulSand.class)
 public abstract class MixinBlockSoulSand {
 

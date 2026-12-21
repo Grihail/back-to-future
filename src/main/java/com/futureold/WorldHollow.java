@@ -6,15 +6,7 @@ import net.minecraft.world.WorldServer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * An unloaded world is emptied: its chunks, entities, tile entities and pending ticks go. 1.7.10 forgets a world by
- * dropping it, so any static or singleton anywhere (any mod's) that still holds the world, one of its entities or tiles
- * kept all of it: every exit to the menu left a whole server of chunks behind, until the heap filled and the game froze
- * on full collections. Mods fix such holders one by one (Hodgepodge has dozens); this makes whatever is left hold an
- * empty shell instead. Server worlds — after they are saved, flushed and out of DimensionManager
- * ({@code MixinDimensionManagerHollow}: dimension unload and server stop); client worlds — when Minecraft.loadWorld
- * has replaced them ({@code MixinMinecraftHollow}). Each part is emptied by a mixin on its class.
- */
+/** Empties an unloaded world so anything still holding it holds an empty shell. */
 public final class WorldHollow {
 
     private static final Logger LOG = LogManager.getLogger("futureold-memory");

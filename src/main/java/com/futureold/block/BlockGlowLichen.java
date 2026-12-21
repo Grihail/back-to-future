@@ -22,11 +22,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Glow lichen, as 26.3's multiface blocks: it lies on any of the six faces of its cell, one bit each (down 1, up 2,
- * north 4, south 8, west 16, east 32; a bit of face d means the block that holds it is on side d). Six bits do not fit
- * the meta, so the lichen is four block ids: id k holds the masks k * 16 + meta. Drawn by the client.
- */
+/** Glow lichen: a six-face mask split over four block ids, meta holds the low four bits. */
 public class BlockGlowLichen extends Block {
 
     /** Render type of the client's renderer (set by the client). */
@@ -309,10 +305,7 @@ public class BlockGlowLichen extends Block {
         return false;
     }
 
-    /**
-     * The item: set against a block, adds the face towards it to the lichen of that cell (or starts one); used on a
-     * lichen, adds another face it can hold to, the one behind the clicked side first.
-     */
+    /** Lichen item: adds a face to an existing lichen or starts a new one. */
     public static class ItemLichen extends ItemBlock {
 
         public ItemLichen(Block block) {

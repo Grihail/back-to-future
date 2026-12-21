@@ -10,22 +10,7 @@ import com.futureold.mixins.early.AccessorPotion;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's MobEffects where 1.7.10's effects differ (Strength, Weakness and the attack speed of Haste and Mining
- * Fatigue are Modern Poses' combat.potions):
- * <ul>
- * <li>their colors ({@link #colors}: particles, potions, tipped arrows), of most of them other in 26.3;</li>
- * <li>Hunger: 0.005 exhaustion a tick a level (MixinPotion);</li>
- * <li>Absorption (AbsorptionMobEffect, its max_absorption 4 a level): added, the absorption is raised to it, not added
- * to; removed, what is left over it goes; the effect ends once the absorption is gone ({@link Events})
- * (MixinPotionAbsorption);</li>
- * <li>a wither skeleton takes no Wither (WitherSkeleton.canBeAffected: MixinEntityLivingBase);</li>
- * <li>in lava with Fire Resistance the fog ends 5 blocks away (client/LavaFog).</li>
- * </ul>
- * The others are 1.7.10's as 26.3's: the speeds, Jump Boost, Nausea, Regeneration, Resistance, Fire Resistance, Water
- * Breathing, Invisibility, Blindness, Night Vision, Poison, Wither, Health Boost, Saturation, Instant Health and
- * Damage. The potions' durations: item/ModPotions.durations.
- */
+/** Vanilla effects changed to 26.3: colors, hunger, absorption, wither skeleton immunity, lava fog. */
 public final class VanillaEffects {
 
     private VanillaEffects() {}

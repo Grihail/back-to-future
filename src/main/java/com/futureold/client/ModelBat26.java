@@ -10,10 +10,7 @@ import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.AnimationState;
 import com.futureold.entity.BatAnimations;
 
-/**
- * 26.3's BatModel: head with ears, body with two-part wings and feet (texture 32x32); flying and resting (hanging head
- * down) are 26.3's keyframes (client/anim), the resting one's head turns with its look.
- */
+/** 26.3's bat model; flying and hanging use 26.3's keyframe animations. */
 public class ModelBat26 extends ModelBase {
 
     private final ModelPart root;

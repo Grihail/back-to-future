@@ -11,10 +11,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityPhantom;
 
-/**
- * 26.3's PhantomRenderer: shadow 0.75, scaled 15% a size and moved (0, 1.3125, 0.1875), pitched as it flies, and
- * PhantomEyesLayer (its eyes drawn bright, as 1.7.10's spider's: seen even when it is invisible).
- */
+/** Phantom renderer: scaled by size, pitched in flight, with glowing eyes. */
 public class RenderPhantom extends RenderLiving {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

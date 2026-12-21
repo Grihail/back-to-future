@@ -12,15 +12,7 @@ import com.futureold.compat.Height;
 import com.futureold.worldgen.platform.Biomes3D;
 import com.futureold.worldgen.platform.LegacyBiome;
 
-/**
- * The fog's color by biome in a world "Default (26.3)", as 26.3's attribute visual/fog_color: the biomes around the
- * camera blended as its EnvironmentAttributeProbe does (GaussianSampler: 6×6×6 quarts, kernel 1 4 6 4 1, by the
- * camera's place in its quart), each its own fog_color (26.3's biomes, LegacyBiome) or the overworld's. It is the
- * base 1.7.10's WorldProvider.getFogColor darkens by the time of day (World.getFogColor,
- * mixins/early/client/MixinWorldBiomeFog); the sky's color, sunrise and weather are mixed in after, as before. The
- * Nether of such a world (26.3's biomes, ChunkProvider26) blends its biomes' fog_color the same way, with no time of day
- * (26.3's Nether has none); its End's fog is 1.7.10's, which is 26.3's #181318.
- */
+/** Biome fog color blended around the camera, as in 26.3. */
 public final class BiomeFog {
 
     /** GaussianSampler.GAUSSIAN_SAMPLE_KERNEL. */
@@ -85,10 +77,7 @@ public final class BiomeFog {
             b / s * (day * 0.91F + 0.09F));
     }
 
-    /**
-     * The biome at a point of the client's world "Default (26.3)" in place of its column's (renderers that ask the
-     * column, as Angelica's color cache), or the column's.
-     */
+    /** The biome at this point in a 26.3 world, or the column's. */
     public static BiomeGenBase biomeAt(BiomeGenBase column, int x, int y, int z) {
         World world = Minecraft.getMinecraft().theWorld;
         if (world == null) {

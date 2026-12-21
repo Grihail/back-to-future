@@ -40,14 +40,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's decorated pot (DecoratedPotBlock, DecoratedPotBlockEntity; meta: facing south, west, north, east | 4
- * cracked): its four sides are what it was made of (a brick or a sherd each, the sherds' patterns drawn on them,
- * client/DecoratedPotRender), kept in its item. It holds one stack of one item: used with an item it takes one (a
- * wobble, a sound rising as it fills, a puff of dust), else it wobbles the other way; hoppers and comparators reach it.
- * Broken by a tool of breaks_decorated_pots without silk touch, or hit by a projectile, it shatters into what it was
- * made of; else it drops itself with its sides. Its contents spill out. A piston destroys it; it holds water.
- */
+/** Decorated pot: four sides of bricks or sherds, holds one stack, shatters into its parts. */
 public class BlockDecoratedPot extends Block implements ITileEntityProvider {
 
     public static final int CRACKED = 4;
@@ -128,10 +121,7 @@ public class BlockDecoratedPot extends Block implements ITileEntityProvider {
 
     // ------------------------------------------------------------------ use
 
-    /**
-     * useItemOn: an item goes in when the pot is empty or holds the same (with the same data) and has room; else, and
-     * with an empty hand (useWithoutItem), the pot wobbles back and makes the fail sound.
-     */
+    /** Puts the held item in if it fits, otherwise the pot wobbles and fails. */
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hx, float hy,
         float hz) {
@@ -199,10 +189,7 @@ public class BlockDecoratedPot extends Block implements ITileEntityProvider {
         return Archaeology.breaksPots(player.getHeldItem()) && !EnchantmentHelper.getSilkTouchModifier(player);
     }
 
-    /**
-     * playerWillDestroy: a pot about to be broken by such a tool cracks first, before 1.7.10 tells the others of the
-     * breaking (their shatter sound) and works out its drops.
-     */
+    /** Cracks the pot before a shattering tool breaks it. */
     public static final class Events {
 
         @SubscribeEvent
@@ -271,9 +258,7 @@ public class BlockDecoratedPot extends Block implements ITileEntityProvider {
         super.breakBlock(world, x, y, z, block, meta);
     }
 
-    /**
-     * onProjectileHit: an impact projectile (as its owner may: a player who may build, else mob griefing) shatters it.
-     */
+    /** An impact projectile shatters the pot if its owner may grief. */
     public static void projectileHit(World world, int x, int y, int z, Entity projectile) {
         if (world.isRemote || !(world.getBlock(x, y, z) instanceof BlockDecoratedPot)
             || !(projectile instanceof EntityArrow || projectile instanceof EntitySnowball
@@ -337,10 +322,7 @@ public class BlockDecoratedPot extends Block implements ITileEntityProvider {
         return out;
     }
 
-    /**
-     * The pot item with these sides (DecoratedPotBlockEntity.createDecoratedPotInstance); all bricks are the item's
-     * default, kept without a tag (so that it stacks with the others, as 26.3's default component).
-     */
+    /** The pot item with these sides; all bricks means no tag, so it stacks. */
     public static ItemStack item(ItemStack[] sides) {
         ItemStack out = com.futureold.content.Refs.stack(Archaeology.data().pot, 1);
         boolean bricks = true;

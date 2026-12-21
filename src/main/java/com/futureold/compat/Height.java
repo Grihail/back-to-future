@@ -6,18 +6,7 @@ import cpw.mods.fml.common.Loader;
 import io.github.extendedheight.api.ExtendedHeight;
 import io.github.extendedheight.api.gen.CubicWorlds;
 
-/**
- * The world's build limits, as 26.3's {@code level.getMinY()} / {@code getMaxY()}. The ExtendedHeight mod (modid
- * {@code extendedheight}, a soft dependency) can put a world's bottom below 0 and its top above 255; its API is
- * called here only, and only when the mod is loaded. A fixed extended world's top needs no API: the mod makes
- * {@link World#getHeight()} the world's {@code maxY + 1}.
- * <p>
- * A cubic ("infinite") world of ExtendedHeight is ±2^25 high, but shows other mods 0…255 ({@code getMinY}/{@code
- * getMaxY} and {@code getHeight()} are vanilla's there): its limits are taken here as the cubic ones, so the mod's AI
- * and blocks work at any y. Scans down to the bottom or up to the top (26.3's loops to {@code getMinY}) go no further
- * than {@link #SCAN} blocks from where they start in such a world ({@link #scanFloor}, {@link #scanCeiling}): its
- * {@code getBlock} loads an unloaded cube from disk, and there is no bottom near.
- */
+/** World build limits (min and max y), with ExtendedHeight support including cubic worlds. */
 public final class Height {
 
     public static final boolean LOADED = Loader.isModLoaded("extendedheight");
@@ -33,10 +22,7 @@ public final class Height {
     private static java.lang.reflect.Method skyFogUp, skyFogDown;
     private static boolean skyFogLooked;
 
-    /**
-     * For F3: ExtendedHeight's sky fog shares above and below the horizon (its client SkyFog, by which it darkens the
-     * fog's color looking down and tints it looking up), ", ExtendedHeight sky fog up U down D"; "" without it.
-     */
+    /** F3 line with ExtendedHeight's sky fog values, or "" without the mod. */
     public static String skyFogDebug() {
         if (!skyFogLooked) {
             skyFogLooked = true;
@@ -97,21 +83,12 @@ public final class Height {
         return isCubic(world) ? Math.min(max, y + SCAN) : max;
     }
 
-    /**
-     * In a cubic world, one above its column's highest opaque block, without loading (ExtendedHeight's index), or
-     * {@link Integer#MIN_VALUE} when unknown; elsewhere {@link Integer#MIN_VALUE} (a heightmap scan is cheap there).
-     */
+    /** In a cubic world, one above the highest opaque block of the column; otherwise Integer.MIN_VALUE. */
     public static int cubicSurfaceTop(World world, int x, int z) {
         return isCubic(world) ? Api.surfaceTop(world, x, z) : Integer.MIN_VALUE;
     }
 
-    /**
-     * How far above 26.3's y the world keeps its blocks: 64 in the overworld of a world "Default (26.3)" kept at 0…383
-     * (WorldType26.STORED_MIN_Y), 0 elsewhere — and in such a world made at −64…319 before (ExtendedHeight keeps a
-     * dimension's range in its level.dat). Other mods and vanilla see that world from 0, as a vanilla one (its bedrock
-     * at 0); the player and the mod's 26.3 code see 26.3's heights, −64…319: what 26.3 means by y is {@link #to26}, a
-     * y the player reads or types is 26.3's ({@link #from26}) — docs/world-compat.md, "Высота для других модов".
-     */
+    /** How far above 26.3's y the world stores blocks: 64 in the 26.3 overworld stored at 0..383, else 0. */
     public static int shift(World world) {
         if (!LOADED || world == null || world.provider == null || world.provider.dimensionId != 0
             || !com.futureold.worldgen.platform.WorldTypes26.isFull(world)) {
@@ -140,10 +117,7 @@ public final class Height {
         return y + shift(world);
     }
 
-    /**
-     * The overworld's {@link #shift} for code with no world (a 26.3 biome's temperature at a height): the overworld
-     * loaded last, on either side (an integrated server's and its client's are the same world).
-     */
+    /** Overworld shift for code without a world, from the last loaded overworld. */
     public static int overworldShift() {
         return overworldShift;
     }

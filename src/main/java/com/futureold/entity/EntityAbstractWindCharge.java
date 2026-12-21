@@ -27,19 +27,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 
-/**
- * 26.3's AbstractWindCharge (an AbstractHurtingProjectile, 1.7.10's fireball here, with Projectile's ways): 0.3125 by
- * 0.3125, its box from 0.15 under its place; it flies straight on, never slowing (inertia 1, in water too) and not
- * speeding up (acceleration power 0) until something turns it; no fire, no trail. It hits what can be hit on its way
- * (not other wind charges nor end crystals; its owner once it has left it), the nearest, with a margin growing to 0.3
- * over its first 8 ticks: an entity takes 1 damage (the owner's last hurt mob; thorns of the hurt one), then it bursts
- * there; a block (a target learns of it) makes it burst a quarter of a block out of the face. Gone when its owner is,
- * or over 30 blocks above the world's top (bursting). A player's swing (nothing else) turns it the way the player
- * looks (AIM_DEFLECT), the player its owner and its acceleration power 0.1; a burst makes it its owner's.
- * <p>
- * 1.7.10: the client follows the server's place (its own flight is the same straight line). Its light is the block's
- * where it is, as 26.3's renderer (a fireball's is full).
- */
+/** Wind charge projectile: flies straight, deals 1 damage on hit and bursts. */
 public abstract class EntityAbstractWindCharge extends EntityFireball implements IEntityAdditionalSpawnData {
 
     /** AbstractWindCharge.JUMP_SCALE: what the burst's push does for a jump (unused by the burst itself). */
@@ -65,10 +53,7 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
         setOwner(owner);
     }
 
-    /**
-     * AbstractHurtingProjectile(type, x, y, z, direction, level): there, moving the way at the first acceleration
-     * power (0.1: AbstractWindCharge zeroes it only after).
-     */
+    /** Spawns it at a place, moving the given way. */
     protected EntityAbstractWindCharge(World world, double x, double y, double z, double dx, double dy, double dz) {
         this(world);
         setLocationAndAngles(x, y, z, this.rotationYaw, this.rotationPitch);
@@ -210,10 +195,7 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
         }
     }
 
-    /**
-     * ProjectileUtil.getHitResultOnMoveVector: the block on its way (by collision boxes), else nothing; an entity it
-     * may hit nearer, by its box grown by the margin (computeMargin), takes the place.
-     */
+    /** The block or nearest entity on its path this tick. */
     private MovingObjectPosition hitOnMoveVector() {
         MovingObjectPosition hit = this.worldObj.func_147447_a(
             Vec3.createVectorHelper(this.posX, this.posY, this.posZ),
@@ -288,11 +270,7 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
         }
     }
 
-    /**
-     * AbstractWindCharge.onHitEntity (server): the owner's last hurt mob, 1 damage by the wind charge, the hurt one's
-     * thorns; the burst here. A fireball hit turns the way the owner looks (1.7.10's hurt fireball:
-     * onRedirectProjectile).
-     */
+    /** Hitting an entity: 1 damage, then the burst. */
     private void onHitEntity(Entity target) {
         if (this.worldObj.isRemote) {
             return;
@@ -329,12 +307,7 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
 
     // ------------------------------------------------------------------ hit by others
 
-    /**
-     * A player's own swing (Player.deflectProjectile, redirectable_projectile): AIM_DEFLECT, the way the player looks
-     * at full speed, the player its owner, its acceleration power 0.1 (onDeflection by attack); the player hears its
-     * no-damage hit. Nothing else turns it: AbstractHurtingProjectile takes no damage (a projectile's or a mob's hit
-     * does nothing).
-     */
+    /** Only a player's swing deflects it, along the player's look. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         Entity attacker = source.getEntity();

@@ -31,14 +31,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * Where 26.3's ServerPlayer and its other places fire the advancements' triggers, as far as 1.7.10 tells it by
- * events: joining and leaving (progress loaded, saved), the dimension changed (changed_dimension, nether_travel: where
- * the player entered the nether is kept with its data), a player's tick (location each second, levitation,
- * fall_from_height and fall_after_explosion, ride_entity_in_lava, enter_block, slept_in_bed when it lies down), deaths,
- * hurts, eating and drinking, using an item, placing a block, picking up what another threw. The rest is fired where
- * the mod does those things (Triggers' callers). Once a tick the changes go to each player's client.
- */
+/** Fires advancement triggers from Forge events and the player's tick, and syncs changes to clients. */
 public final class AdvancementEvents {
 
     /** Where the player entered the nether (26.3's entered_nether_pos), in its persisted data. */
@@ -100,10 +93,7 @@ public final class AdvancementEvents {
 
     // ------------------------------------------------------------------ dimensions
 
-    /**
-     * triggerDimensionChangeTriggers: changed_dimension; from the nether to the overworld, nether_travel from where
-     * the player entered the nether (kept when it goes there from the overworld, forgotten elsewhere).
-     */
+    /** changed_dimension, and nether_travel from where the player entered the nether. */
     @SubscribeEvent
     public void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         EntityPlayer p = event.player;
@@ -112,8 +102,7 @@ public final class AdvancementEvents {
         }
         NBTTagCompound data = persisted(p);
         if (event.fromDim == 0 && event.toDim == -1) {
-            // the player is in the nether now: its place by the portal is the overworld's (26.3 keeps the place
-            // before the teleport)
+            // in the nether now: remember the overworld spot it came from
             data.setTag(ENTERED_NETHER, doubles(lastOverworld(p)));
         }
         Triggers.changedDimension(p, dimensionName(event.fromDim), dimensionName(event.toDim));
@@ -203,11 +192,7 @@ public final class AdvancementEvents {
         }
     }
 
-    /**
-     * trackStartFallingPosition and resetFallDistance: falling, where it began is kept (an explosion that hit the
-     * player at or below there fires fall_after_explosion); the fall over (fall distance reset: landed, in water...)
-     * fires fall_from_height from there (a move up resets the fall too: MixinEntityPlayerMP).
-     */
+    /** Tracks where a fall began for fall_after_explosion and fires fall_from_height when it ends. */
     private static void trackFalling(EntityPlayerMP p, PlayerAdvancements a) {
         if (p.fallDistance > 0.0F && a.fallStart == null) {
             a.fallStart = new double[] { p.posX, p.boundingBox.minY, p.posZ };
@@ -259,10 +244,7 @@ public final class AdvancementEvents {
         }
     }
 
-    /**
-     * What gives the effect being added (26.3's addEffect(effect, source)): set around addPotionEffect by those with a
-     * source (the axolotl's regeneration), for effects_changed.
-     */
+    /** Source of the effect being added, set around addPotionEffect for effects_changed. */
     public static Entity effectSource;
 
     /** effects_changed and levitation: an effect of a player added, changed or ended (MixinEntityLivingBaseEffects). */
@@ -309,10 +291,7 @@ public final class AdvancementEvents {
 
     // ------------------------------------------------------------------ deaths and hurts
 
-    /**
-     * die: player_killed_entity for the one with the kill credit (26.3's getKillCredit: the source, else who last
-     * hurt it), entity_killed_player for a player killed.
-     */
+    /** player_killed_entity for whoever gets the kill credit, entity_killed_player for a killed player. */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = false)
     public void onDeath(LivingDeathEvent event) {
         EntityLivingBase victim = event.entityLiving;
@@ -382,10 +361,7 @@ public final class AdvancementEvents {
         Triggers.itemOnBlock(p, "placed_block", w, x, y, z, stack);
     }
 
-    /**
-     * ItemEntity.playerTouch: an item another entity threw (the mod's mobs tell who: {@link #setThrower}), picked up by
-     * the player.
-     */
+    /** Fires the trigger for picking up an item another entity threw. */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = false)
     public void onPickup(EntityItemPickupEvent event) {
         EntityItem item = event.item;
@@ -402,10 +378,7 @@ public final class AdvancementEvents {
         THROWERS.put(item, thrower);
     }
 
-    /**
-     * thrown_item_picked_up_by_entity: a mob picked up an item a player threw (1.7.10's item knows its thrower by
-     * name).
-     */
+    /** thrown_item_picked_up_by_entity: a mob picked up an item a player threw. */
     public static void pickedUpByMob(EntityItem item, Entity mob) {
         String name = item.func_145800_j();
         if (name == null || mob.worldObj.isRemote) {
@@ -439,10 +412,7 @@ public final class AdvancementEvents {
         }
     }
 
-    /**
-     * LightningBolt.tick's end: lightning_strike to the players within 256, with the living entities about it (15
-     * around, 21 up) it did not strike.
-     */
+    /** lightning_strike for players within 256, with the living entities it missed nearby. */
     @SuppressWarnings("unchecked")
     public static void lightningEnded(net.minecraft.entity.effect.EntityLightningBolt bolt) {
         World w = bolt.worldObj;
@@ -500,10 +470,7 @@ public final class AdvancementEvents {
         return out;
     }
 
-    /**
-     * CrafterBlock.dispenseItem, when it throws something out: crafter_recipe_crafted to the players in the 17 wide box
-     * about it (the recipe by its result's name), with the crafter's items.
-     */
+    /** crafter_recipe_crafted for players near a crafter that just crafted. */
     public static void crafterCrafted(World w, int x, int y, int z, net.minecraft.inventory.IInventory grid,
         ItemStack result) {
         if (w.isRemote) {

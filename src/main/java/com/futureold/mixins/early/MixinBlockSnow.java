@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * 26.4's SnowLayerBlock.canSurvive: a snow layer stands on packed ice (cannot_support_snow_layer is ice and the barrier
- * now); 1.7.10 refused ice and packed ice. Snowfall asks the same (World.func_147478_e).
- */
+/** Snow layers can stand on packed ice. */
 @Mixin(BlockSnow.class)
 public abstract class MixinBlockSnow {
 

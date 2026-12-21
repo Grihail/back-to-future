@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.compat.Height;
 
-/**
- * The clouds of a world "Default (26.3)" kept above 26.3's y (compat/Height.shift) are drawn as high above its land as
- * 26.3's: the world type's cloud height is 26.3's y.
- */
+/** Clouds in a "Default (26.3)" world sit as high above the land as in 26.3. */
 @Mixin(WorldProvider.class)
 public abstract class MixinWorldProviderClouds {
 

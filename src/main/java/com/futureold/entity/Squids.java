@@ -17,25 +17,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.ai.Goal;
 import com.futureold.item.ModItems;
 
-/**
- * 26.3's Squid on 1.7.10's EntitySquid (MixinEntitySquid; drawn by client/RenderSquid), and its GlowSquid
- * ({@link EntityGlowSquid}, a squid of its own). An AgeableWaterCreature: 0.8 by 0.8, eyes at 0.4 (a baby 0.5 by 0.5,
- * eyes at 0.37), health 10, 1 to 3 experience, its air running out on land (then 2 drowning damage a second), not
- * pushed by water. Its goals (SquidRandomMovementGoal, SquidFleeGoal): a random way to swim now and then (none once
- * idle over 5 s with no player near), and away from what hurt it within 10 (3 blocks a second, less the farther, not
- * up into the air). Each stroke of its tentacles (a turn of tentacleMovement, its speed now and then new; the end of a
- * stroke the server tells, event 19) pushes it that way; out of water it falls (levitation lifts it), its tentacles
- * flapping. Hurt by a mob or a player it squirts ink (30 particles behind it, its squirt sound). Its sounds at 0.4; its
- * movement makes vibrations, no step sounds (MovementEmission.EVENTS). Loot: 1 to 3 ink sacs (a glow squid's glow ink
- * sacs), looting up to 1 more a level; a baby drops nothing. It can be leashed. It never breeds: a baby (after the
- * first of a group, 1 in 20) grows up in 24000 ticks, which a golden dandelion stops (entity/AgeLock). It spawns from 13
- * under the sea's level to it with water below and above (a glow squid: 33 under it or lower, in water in total
- * darkness).
- * <p>
- * 1.7.10's ways: SquidFleeGoal's bubbles are added on the server, where 26.3 shows nothing, so there are none; the ink
- * is the server's level event with the squid's id, drawn from the client's turn of the squid (the client works it out
- * as the server). 1.7.10 has no underground water creatures: a glow squid counts among the water creatures.
- */
+/** 26.3 squid behavior on 1.7.10's squid: swimming strokes, fleeing, ink, babies and spawn rules. */
 public final class Squids {
 
     /** The squid's watcher slots: a baby (AgeableMob.DATA_BABY_ID), its age locked (AGE_LOCKED). */
@@ -202,10 +184,7 @@ public final class Squids {
 
     // ------------------------------------------------------------------ its tick
 
-    /**
-     * Squid.aiStep after LivingEntity's (and AgeableMob's growing up, on the server): the tentacles' stroke, in water its
-     * push and turn, out of it its fall (lift under levitation) and its body tipping over.
-     */
+    /** Tentacle strokes, swimming in water, falling and tipping over out of it. */
     public static void aiStep(EntitySquid s) {
         Squid sq = of(s);
         World world = s.worldObj;
@@ -340,10 +319,7 @@ public final class Squids {
         return FutureOld.MOD_ID + ":entity." + (isGlow(s) ? "glow_squid" : "squid") + "." + event;
     }
 
-    /**
-     * entities/squid (glow_squid): 1 to 3 ink sacs (glow ink sacs), looting adding round(level × 0..1). A baby's death
-     * drops nothing (1.7.10's onDeath asks !isChild, as shouldDropLoot).
-     */
+    /** Drops 1 to 3 ink sacs, more with looting; babies drop nothing. */
     public static void dropLoot(EntitySquid s, int looting) {
         int n = 1 + s.getRNG()
             .nextInt(3) + Math.round(looting * s.getRNG()
@@ -354,10 +330,7 @@ public final class Squids {
         }
     }
 
-    /**
-     * Squid.hurtServer: hurt, with a mob it last was hurt by, it squirts ink: its sound, then 30 ink particles from a
-     * block behind its body (the level event, {@link #inkParticles} on the client).
-     */
+    /** When hurt by a mob, squirts ink with its sound. */
     public static void spawnInk(EntitySquid s) {
         s.playSound(sound(s, "squirt"), 0.4F, voicePitch(s));
         s.worldObj.playAuxSFX(
@@ -380,11 +353,7 @@ public final class Squids {
         void ink(double x, double y, double z, double vx, double vy, double vz);
     }
 
-    /**
-     * Squid.spawnInk's particles (squid_ink, glow_squid_ink): 30, from 1 behind the body's turn (its previous pitch
-     * and yaw) half a block up, each going behind it a little aside, 0.3 (a baby's 0.1) to 2.3 far at a tenth of it a
-     * tick (sendParticles of count 0, speed 0.1).
-     */
+    /** Spawns 30 ink particles behind the squid. */
     public static void inkParticles(EntitySquid s, InkSink sink) {
         java.util.Random random = s.getRNG();
         double[] pos = rotate(s, 0.0D, -1.0D, 0.0D);
@@ -432,11 +401,7 @@ public final class Squids {
         return data;
     }
 
-    /**
-     * SpawnPlacements: a squid's checkSurfaceAgeableWaterCreatureSpawnRules (13 under the sea's level to it, water
-     * below, water above), a glow squid's checkGlowSquidSpawnRules (33 under the sea's level or lower, unlit by sky
-     * and blocks, in water); checkSpawnObstruction: no entity in its way.
-     */
+    /** Spawn rules for the squid and the glow squid. */
     public static boolean canSpawnHere(EntitySquid s) {
         World world = s.worldObj;
         int x = MathHelper.floor_double(s.posX);

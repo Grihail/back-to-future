@@ -17,16 +17,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.4's IceBall (a ThrowableBallProjectile; 0.25 by 0.25, tracked 4 chunks, every 10 ticks): thrown from a mob's eyes
- * (0.1 under them), it falls as a snowball (1.7.10's EntityThrowable: gravity 0.03). A hit entity takes thrown damage
- * of 1.3 a block a tick of its speed, rounded up, and is pushed the way it flew (Projectile
- * .calculateHorizontalHurtKnockbackDirection: MixinEntityLivingBase's knockBack, and with no thrower, which 1.7.10
- * pushes not at all, by itself); hitting anything it breaks, 8 crumbs of its item (entity event 3) and its break sound
- * at the hit (0.5, 0.4 / (0.8 to 1.2)). An impact projectile: it shatters decorated pots and breaks chorus flowers
- * (block/BlockTarget.projectileHit). A mob throws it with {@link #EntityIceBall(World, EntityLivingBase)} and
- * ItemWindCharge.shoot (RangedZombie: Projectile.spawnProjectileUsingShoot).
- */
+/** Ice ball: thrown by mobs, falls like a snowball, damage by speed, breaks on hit. */
 public class EntityIceBall extends EntityThrowable {
 
     /** IceBall.BASE_DAMAGE. */

@@ -10,14 +10,7 @@ import net.minecraft.client.gui.GuiScreen;
 
 import org.lwjgl.input.Keyboard;
 
-/**
- * What 26.4's screens share, over a 1.7.10 screen whose buttons (and their ids and actions) stay 1.7.10's, made
- * Button26 at 26.4's places by the screen's own Screen26: the keyboard's focus between the screen's elements (Tab and
- * the arrows through Navigation26, in the order of 26.4's children(); Enter and Space press a focused button; Escape
- * closes), a focused element's own keys first (a slider, a text box, a list), the focus taken by a clicked button, the
- * first element focused when the screen opens after keyboard input (Screen.setInitialFocus), and the buttons'
- * tooltips (WidgetTooltipHolder: over the mouse, or under the focused button from the keyboard) after the buttons.
- */
+/** Shared behavior of the 26.4-style screens: keyboard focus, key handling and button tooltips. */
 public abstract class Screen26 {
 
     protected final Minecraft mc = Minecraft.getMinecraft();
@@ -106,10 +99,7 @@ public abstract class Screen26 {
                     : keyCode == Keyboard.KEY_RIGHT ? Navigation26.RIGHT : -1;
     }
 
-    /**
-     * keyPressed: Escape closes; the focused element's keys; Enter and Space press a focused button; Tab and the
-     * arrows move the focus. Returns true when the key was taken (1.7.10's keyTyped then does nothing).
-     */
+    /** Handles a key: Escape, the focused element, Enter/Space and focus moves; true if taken. */
     public boolean key(char typed, int keyCode) {
         if (keyCode == Keyboard.KEY_ESCAPE) {
             this.onEscape();
@@ -168,10 +158,7 @@ public abstract class Screen26 {
         return can;
     }
 
-    /**
-     * A click: the mouse came last; a button under it takes the focus (1.7.10 presses it). Returns true when the
-     * screen's own element took the click (1.7.10's buttons then do not see it).
-     */
+    /** Handles a click: a button under the mouse takes the focus; true if the screen took the click. */
     public boolean mouseClicked(int x, int y, int button) {
         Menu26.keyboard = false;
         if (button == 0) {

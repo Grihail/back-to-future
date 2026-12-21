@@ -15,10 +15,7 @@ public final class LiquidHooks {
 
     private LiquidHooks() {}
 
-    /**
-     * Whether the waterlogged cell (px, py, pz) is a source of a vanilla liquid of this material for its neighbour
-     * (ox, oy, oz): it holds that liquid and its face towards the neighbour is open.
-     */
+    /** Whether a waterlogged cell is a source of this liquid for its neighbour. */
     public static boolean isSourceFor(World world, int px, int py, int pz, int ox, int oy, int oz, Material material) {
         Fluid fluid = WaterlogState.fluid(world, px, py, pz);
         if (fluid == null) {
@@ -42,11 +39,7 @@ public final class LiquidHooks {
         return side >= 0 && Faces.isOpen(world, px, py, pz, side);
     }
 
-    /**
-     * Lava next to a waterlogged block holding water hardens as next to water: a source into obsidian, flowing lava
-     * (level 1..4) into cobblestone. The neighbours checked are those of vanilla: the four sides and above. Returns
-     * whether the lava touched one (the caller plays the fizz, as vanilla does then).
-     */
+    /** Lava next to a waterlogged block holding water hardens as next to water. */
     public static boolean hardenLava(World world, int x, int y, int z) {
         if (!touchesWaterlogged(world, x, y, z)) {
             return false;
@@ -76,10 +69,7 @@ public final class LiquidHooks {
     /** The top of the fluid in a waterlogged cell: a source, as vanilla water with metadata 0. */
     private static final double SURFACE = 1.0 - BlockLiquid.getLiquidHeightPercent(0);
 
-    /**
-     * Whether the box (as {@code Entity.handleWaterMovement} passes it) reaches below the surface of a waterlogged cell
-     * holding water. Both sides: the client moves the player, the server counts air.
-     */
+    /** Whether the box reaches into water of a waterlogged cell. */
     public static boolean boxInWaterlogged(World world, AxisAlignedBB box) {
         int minX = MathHelper.floor_double(box.minX);
         int maxX = MathHelper.floor_double(box.maxX + 1.0);
@@ -99,10 +89,7 @@ public final class LiquidHooks {
         return false;
     }
 
-    /**
-     * Whether the block keeps every liquid that flows out of its cell, not washed away by it: one holding a fluid, or
-     * one that could (26.3's SimpleWaterloggedBlock takes a source only, nothing that flows).
-     */
+    /** Whether the block holds back flowing liquid instead of being washed away. */
     public static boolean blocksFlow(World world, int x, int y, int z) {
         return WaterlogState.isWaterlogged(world, x, y, z)
             || Waterlog.canHold(world.getBlock(x, y, z), world.getBlockMetadata(x, y, z));
@@ -134,10 +121,7 @@ public final class LiquidHooks {
         return false;
     }
 
-    /**
-     * Whether the eyes of the entity are in a waterlogged cell holding water. As for vanilla water, a source fills the
-     * whole cell for the eyes ({@code isInsideOfMaterial}: height percent of meta 0 minus 1/9 is 0).
-     */
+    /** Whether the entity's eyes are in a waterlogged cell holding water. */
     public static boolean eyesInWaterlogged(Entity entity) {
         double eyes = entity.posY + entity.getEyeHeight();
         int x = MathHelper.floor_double(entity.posX);

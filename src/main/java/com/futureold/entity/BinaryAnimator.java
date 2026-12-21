@@ -2,10 +2,7 @@ package com.futureold.entity;
 
 import net.minecraft.util.MathHelper;
 
-/**
- * 26.3's BinaryAnimator: a factor from 0 to 1 that goes up a tick at a time while active and down while not, over
- * its length, eased (EasingType.LINEAR or IN_OUT_SINE, the only ones the mod's mobs use).
- */
+/** A 0 to 1 factor that eases up while active and down while not. */
 public class BinaryAnimator {
 
     private final int animationLength;

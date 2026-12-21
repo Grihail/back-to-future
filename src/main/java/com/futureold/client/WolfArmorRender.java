@@ -11,11 +11,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.WolfArmor;
 import com.futureold.item.ArmorTrims;
 
-/**
- * 26.3's WolfArmorLayer: the wolf's armor on a grown wolf, on AdultWolfModel grown by 0.2 (ModelLayers.WOLF_ARMOR)
- * posed as the wolf: the armadillo scute layer, its overlay in the dye (only when dyed: 26.3 skips a dyeable layer
- * with no color), then its cracks (translucent).
- */
+/** Wolf armor on a grown wolf: the scute layer, its dye overlay if dyed, then its cracks. */
 public final class WolfArmorRender {
 
     private static final ResourceLocation ARMOR = tex("entity/equipment/wolf_body/armadillo_scute");

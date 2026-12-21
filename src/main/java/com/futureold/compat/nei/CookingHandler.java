@@ -12,9 +12,7 @@ import com.futureold.recipe.Workstations;
 import codechicken.nei.NEIServerUtils;
 import codechicken.nei.recipe.FurnaceRecipeHandler;
 
-/**
- * The blast furnace's and the smoker's recipes (recipe/Workstations): NEI's furnace with its fuels, twice as fast.
- */
+/** Blast furnace and smoker recipes in NEI: the furnace handler, twice as fast. */
 public abstract class CookingHandler extends FurnaceRecipeHandler {
 
     /** Blast furnace (true) or smoker. */

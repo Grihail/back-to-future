@@ -16,14 +16,7 @@ import net.minecraftforge.fluids.Fluid;
 import com.futureold.mixins.early.waterlog.BlockDynamicLiquidInvoker;
 import com.futureold.mixins.early.waterlog.BlockFluidBaseAccessor;
 
-/**
- * The fluid flowing out of waterlogged blocks. A waterlogged block is a source: when it is waterlogged or one of its
- * neighbours changes, it is scheduled, and after the tick rate of the fluid it places flowing fluid behind its open
- * faces, as a source block of that fluid would (down first; otherwise sideways, for water towards the nearest
- * drop, as {@link BlockDynamicLiquid} does). From there the fluid behaves as usual.
- * <p>
- * Pending updates are not saved: after a reload they come back with the next neighbour change.
- */
+/** Fluid flowing out of waterlogged blocks as if they were sources. */
 public final class Spreader {
 
     private static final class Cell {
@@ -126,8 +119,7 @@ public final class Spreader {
             liquid.futureold$wlFlowInto(world, x, y - 1, z, 8);
             return;
         }
-        // As func_149808_o for a source: the cost to the nearest drop (1000: no drop within reach). Every open
-        // direction with the lowest cost gets water; on flat ground (all 1000) that is every open direction.
+        // Cost to the nearest drop per direction; the cheapest open ones get water
         boolean[] open = new boolean[4];
         int[] cost = new int[4];
         int min = Integer.MAX_VALUE;

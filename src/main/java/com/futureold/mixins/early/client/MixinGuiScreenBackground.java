@@ -12,12 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.ModConfig;
 import com.futureold.client.menu.Menu26;
 
-/**
- * 26.4's menu background (Screen.extractBackground: the panorama blurred under menu_background, in a world the world
- * blurred under inworld_menu_background) in place of 1.7.10's dirt, for every screen that draws GuiScreen's
- * drawBackground (drawDefaultBackground out of a world), other mods' too. With 1.7.10's interface
- * (ModConfig.modernInterface false) the dirt.
- */
+/** 26.4 blurred menu background instead of dirt, unless modernInterface is off. */
 @Mixin(GuiScreen.class)
 public abstract class MixinGuiScreenBackground {
 

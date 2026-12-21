@@ -45,19 +45,7 @@ import net.minecraftforge.event.ForgeEventFactory;
 import com.futureold.FutureOld;
 import com.futureold.entity.ai.PathTypes;
 
-/**
- * The respawn anchor's mechanics outside its block, as 26.3's RespawnAnchorBlock, ServerPlayer and PlayerList:
- * charging (also by a dispenser's glowstone), setting the respawn point, the explosion where anchors do not work, and
- * respawning at it.
- * <p>
- * 1.7.10 keeps a bed spawn for each dimension and respawns in the Overworld from the Nether; 26.3 keeps one respawn
- * point. The anchor's point lives in the player's persisted data ({@link #KEY}: dimension and place, copied to the
- * respawned player by Forge); setting it forgets the Overworld's bed, and setting a bed spawn
- * (EntityPlayer.setSpawnChunk with a place: a bed, /spawnpoint) forgets the anchor (MixinEntityPlayer). Respawning,
- * MixinServerConfigurationManager asks {@link #respawn} first: the anchor's dimension, the place to stand up at
- * (facing the anchor), one charge used; when it is gone, empty or blocked, the point is forgotten with 26.3's message
- * and the player respawns as vanilla does.
- */
+/** Respawn anchor: charging, setting the single respawn point, exploding outside the Nether and respawning there. */
 public final class RespawnAnchors {
 
     /** The anchor's point in the player's persisted data: Dim, X, Y, Z. */
@@ -133,10 +121,7 @@ public final class RespawnAnchors {
         }
     }
 
-    /**
-     * useWithoutItem where anchors work: the player's respawn point here (ServerPlayer.setRespawnPosition with its
-     * message) and the set_spawn sound, unless it already was.
-     */
+    /** Sets the player's respawn point to this anchor with its message and sound. */
     static void setSpawn(EntityPlayerMP player, int x, int y, int z) {
         int dim = player.worldObj.provider.dimensionId;
         int[] old = point(player);
@@ -182,11 +167,7 @@ public final class RespawnAnchors {
         }
     }
 
-    /**
-     * ServerPlayer.findRespawnPositionAndUseSpawnBlock for an anchor point (server, before respawning): the spot, one
-     * charge used when consuming (not after the End's credits); null without an anchor point, or when it fails — then
-     * the point is forgotten and the player told (missingRespawnBlock).
-     */
+    /** Spot to respawn at the anchor, using a charge; null and forgets the point if it fails. */
     public static Spot respawn(EntityPlayerMP player, boolean consume) {
         int[] p = point(player);
         if (p == null) {
@@ -236,10 +217,7 @@ public final class RespawnAnchors {
         return MathHelper.wrapAngleTo180_float((float) (Math.atan2(dz / len, dx / len) * 180.0D / Math.PI - 90.0D));
     }
 
-    /**
-     * PlayerList.respawn: the deplete sound at the anchor, to the respawned player alone (not after the End's
-     * credits).
-     */
+    /** Plays the deplete sound at the anchor to the respawned player. */
     public static void depleteSound(EntityPlayerMP player, Spot spot) {
         player.playerNetServerHandler.sendPacket(
             new S29PacketSoundEffect(
@@ -301,10 +279,7 @@ public final class RespawnAnchors {
         return world.getBlock(x, y, z) == Blocks.end_portal || "end_gateway".equals(ModBlocks.idAt(world, x, y, z));
     }
 
-    /**
-     * EntityType.isBlockDangerous for a player: a burning block (fire, lava, magma, a lit campfire, a lava cauldron),
-     * a wither rose, a sweet berry bush, a cactus, powder snow.
-     */
+    /** Whether the block hurts a player standing in it: fire, lava, magma, berry bush, cactus and such. */
     private static boolean isBlockDangerous(World world, int x, int y, int z) {
         Block b = world.getBlock(x, y, z);
         String id = ModBlocks.idAt(world, x, y, z);
@@ -314,10 +289,7 @@ public final class RespawnAnchors {
             || "powder_snow".equals(id);
     }
 
-    /**
-     * BlockGetter.getBlockFloorHeight of DismountHelper.nonClimbableShape: the top of the collision there, or of the
-     * one under less 1 (negative infinity when that is lower than a whole block).
-     */
+    /** Top of the collision here, or of the block below minus 1. */
     private static double floorHeight(World world, int x, int y, int z) {
         double top = collisionTop(world, x, y, z);
         if (!Double.isNaN(top)) {
@@ -354,11 +326,7 @@ public final class RespawnAnchors {
 
     // ------------------------------------------------------------------ the explosion
 
-    /**
-     * RespawnAnchorBlock.explode: the anchor taken away, then an explosion of 5 with fire breaking blocks
-     * (ExplosionInteraction.BLOCK), the damage DamageSources.badRespawnPointExplosion. With flowing water beside it or
-     * water above, its own place resists as water does: every ray starts there and dies, so no block breaks.
-     */
+    /** Removes the anchor and explodes with fire; water beside or above keeps blocks from breaking. */
     static void explode(World world, int x, int y, int z) {
         world.setBlockToAir(x, y, z);
         boolean inWater = isWater(world, x, y + 1, z);
@@ -397,10 +365,7 @@ public final class RespawnAnchors {
             .getMaterial() == Material.water;
     }
 
-    /**
-     * RespawnAnchorBlock.isWaterThatWouldFlow: a source, or flowing water of amount 2 or more (1.7.10's meta 0-6
-     * falling, 8 up: amount 8 - meta) with no water under it.
-     */
+    /** Water that would flow: a source, or flowing water of amount 2+ with no water under it. */
     private static boolean isWaterThatWouldFlow(World world, int x, int y, int z) {
         if (!isWater(world, x, y, z)) {
             return false;
@@ -438,10 +403,7 @@ public final class RespawnAnchors {
         }
     }
 
-    /**
-     * 1.7.10's Explosion with the anchor's damage source, and none of the blocks when in water (the
-     * ExplosionDamageCalculator that gives its place water's resistance: 26.3's rays all start there).
-     */
+    /** Explosion with the anchor's damage source that breaks no blocks when in water. */
     static final class AnchorExplosion extends Explosion {
 
         private final World world;

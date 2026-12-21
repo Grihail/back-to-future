@@ -19,11 +19,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Trapdoors as in 26.3: set on any face and hold without support; set against a wall they face away from it (upper
- * half when the click was high), set on a floor or ceiling they face the player. Meta as vanilla's: facing (north,
- * south, west, east) | 4 open | 8 upper half. Drawn from the 26.3 model; copper ones are of metal yet open by hand.
- */
+/** Trapdoors as in 26.3: placed on any face without support, drawn from the 26.3 model. */
 public class BlockModTrapDoor extends BlockTrapDoor implements BakedModels.Holder {
 
     /** The way the player looks (south, west, north, east) -> the facing, which is the opposite. */
@@ -115,10 +111,7 @@ public class BlockModTrapDoor extends BlockTrapDoor implements BakedModels.Holde
         return true;
     }
 
-    /**
-     * neighborChanged: a copper trapdoor a signal opens or closes plays its own sound (TrapDoorBlock.playSound of its
-     * set type), not 1.7.10's wooden one (event 1003).
-     */
+    /** A copper trapdoor toggled by redstone plays its own sound, not the wooden one. */
     @Override
     public void func_150120_a(World world, int x, int y, int z, boolean open) {
         if (!this.hand || this.blockMaterial != Material.iron) {

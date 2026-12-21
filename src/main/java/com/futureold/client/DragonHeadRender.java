@@ -17,11 +17,7 @@ import com.futureold.block.BlockDragonHead;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The dragon's head and the piglin's: 26.3's DragonHeadModel (the dragon's texture of the game) and PiglinHeadModel (the
- * piglin's head with its ears, the piglin's texture), on a floor or a wall, in the hand and the inventory, and worn on a
- * player's head; while powered the dragon's mouth moves and the piglin's ears flap.
- */
+/** Dragon and piglin heads on blocks, in hand and worn, animated while powered. */
 public final class DragonHeadRender extends TileEntitySpecialRenderer implements IItemRenderer {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation("textures/entity/enderdragon/dragon.png");
@@ -29,10 +25,7 @@ public final class DragonHeadRender extends TileEntitySpecialRenderer implements
         com.futureold.FutureOld.MOD_ID,
         "textures/entity/piglin/piglin.png");
 
-    /**
-     * 26.3's PiglinHeadModel (AbstractPiglinModel.addHead, 64 x 64): the head, its snout and tusks, the ears 30 degrees
-     * out; setupAnim: the ears flap by the animation (the left one 1.2 times as fast).
-     */
+    /** Piglin head model with snout, tusks and flapping ears. */
     private static final class PiglinModel extends ModelBase {
 
         final ModelRenderer head;
@@ -198,9 +191,7 @@ public final class DragonHeadRender extends TileEntitySpecialRenderer implements
         }
         // As the other heads (SkullItemRender), the dragon's being twice as big drawn at 3/4
         if (type == ItemRenderType.INVENTORY || type == ItemRenderType.ENTITY) {
-            // The head with its snout is 1.5 blocks long and 0.75 high, its middle 0.375 towards the snout: as big as
-            // 26.3 shows it (its gui scale 0.6 of a skull's, which is 1.6 here), its middle at the slot's, the face to
-            // the right (east)
+            // the head at 26.3's GUI size, centered in the slot, facing east
             GL11.glScalef(0.96F, 0.96F, 0.96F);
             head(-0.375D, -0.375D, 0.0D, 90.0F, 0.0F);
         } else {

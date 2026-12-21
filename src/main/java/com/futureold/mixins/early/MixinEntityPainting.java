@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Paintings;
 
-/**
- * 26.3's paintings (entity/Paintings): a new one chooses as Painting.create (the largest placeable that fit), saves
- * 26.3's "variant" beside 1.7.10's "Motive" and reads it first, and sounds when broken (dropItem: entity.painting.break).
- */
+/** Paintings: 26.3 variant choice, variant saved beside Motive, break sound. */
 @Mixin(EntityPainting.class)
 public abstract class MixinEntityPainting extends EntityHanging {
 

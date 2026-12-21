@@ -4,10 +4,7 @@ import java.util.Random;
 
 import net.minecraft.world.World;
 
-/**
- * What natural spawning reads of 26.3's dimension types (dimension_type/*.json) and noise settings: the overworld's,
- * the Nether's (WorldProvider.isHellWorld) and the End's (dimension 1), other dimensions as the overworld.
- */
+/** Dimension settings that natural spawning reads; other dimensions count as the overworld. */
 final class Dimensions {
 
     private Dimensions() {}

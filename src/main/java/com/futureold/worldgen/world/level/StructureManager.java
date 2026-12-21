@@ -10,11 +10,7 @@ import com.futureold.worldgen.world.level.levelgen.structure.Structure;
 import com.futureold.worldgen.world.level.levelgen.structure.StructurePiece;
 import com.futureold.worldgen.world.level.levelgen.structure.StructureStart;
 
-/**
- * Shim of 26.3's {@code StructureManager}: the structure starts that reach a chunk (26.3's references of the chunk at
- * STRUCTURE_REFERENCES) come from the platform (platform/Structures26: made again from the seed, not kept in chunks);
- * the members over them are 26.3's.
- */
+/** Shim of 26.3's {@code StructureManager}: structure starts come from platform/Structures26. */
 public class StructureManager {
 
     /** The valid starts whose box meets the chunk (26.3: the starts of the chunk's references). */

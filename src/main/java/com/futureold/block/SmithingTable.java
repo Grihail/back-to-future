@@ -18,12 +18,7 @@ import com.futureold.recipe.Smithing;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The smithing table, as 26.3's SmithingTable and SmithingMenu: right-clicked, it opens its screen (client/SmithingGui)
- * of a template, a base and an addition making the upgrade (recipe/Smithing); taking it uses one of each and sounds
- * block.smithing_table.use. The block itself is one of the mod's plain cubes (its id cannot change): the screen opens
- * from the click ({@link Opener}). Armor trims (26.3's smithing_trim) are not in the mod.
- */
+/** Smithing table: opens the smithing screen on click; the block itself is one of the mod's plain cubes. */
 public final class SmithingTable {
 
     public static final int GUI = 7;

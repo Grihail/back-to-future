@@ -6,10 +6,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's DolphinModel and BabyDolphinModel (64 by 64): the body takes the dolphin's pitch and head turn; moving, it
- * bobs and its tail and fin beat (cos of the age times 0.3).
- */
+/** Dolphin model, adult and baby: the body follows pitch and head turn, tail and fin beat while moving. */
 public class ModelDolphin extends ModelBase {
 
     private final ModelPart root;

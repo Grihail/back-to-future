@@ -4,11 +4,7 @@ import java.util.List;
 
 import net.minecraft.entity.Entity;
 
-/**
- * A vehicle of more passengers than 1.7.10's one rider (26.3's passenger list): the first rides it, the others sit on
- * its unseen seats ({@link EntityBoatSeat}), which it places and whose riders it places. The boat (two places) and the
- * happy ghast (four).
- */
+/** A vehicle with more than one passenger: extra riders sit on hidden seats. */
 public interface SeatVehicle {
 
     /** Puts a seat of its in its place (both sides; the client learns of its seats here). */

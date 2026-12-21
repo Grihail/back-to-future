@@ -6,12 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.util.Facing;
 import net.minecraft.world.World;
 
-/**
- * 26.3's RedStoneOreBlock for the mod's deepslate redstone ore (1.7.10's redstone ore has its own): a hit, a step or a
- * click lights it, with red dust on its open faces; lit, it gives light 9 and dust, and a random tick puts it out. The
- * lit state is a meta of its own in the ore's id (its row in {@link Variants} has {@code base}: no item, the ore's
- * name, drops and item). Lit and put out by World.setBlock, which relights: a meta set alone does not.
- */
+/** Deepslate redstone ore: lights up on hit, step or click, goes out on a random tick; lit state is its own meta. */
 final class RedstoneOre {
 
     private RedstoneOre() {}

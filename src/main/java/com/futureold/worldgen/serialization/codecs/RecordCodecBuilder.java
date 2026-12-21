@@ -9,10 +9,7 @@ import com.futureold.worldgen.serialization.DataResult;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.google.gson.JsonObject;
 
-/**
- * Shim of DataFixerUpper's {@code RecordCodecBuilder}: {@code create(i -> i.group(fields...).apply(i, Ctor::new))}
- * reads a record from the fields of a JSON object. The getters ({@code forGetter}) are kept only for the shape.
- */
+/** Shim of RecordCodecBuilder: reads a record from a JSON object's fields. */
 public final class RecordCodecBuilder<O, F> implements App<RecordCodecBuilder.Mu<O>, F> {
 
     private final MapCodec<F> decoder;

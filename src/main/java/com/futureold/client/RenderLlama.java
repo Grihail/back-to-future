@@ -10,11 +10,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityLlama;
 
-/**
- * 26.3's LlamaRenderer: the adult or the baby model (shadow 0.7, halved for a baby), the coat's texture;
- * LlamaDecorLayer: an adult's carpet (llama_body of its color) over it, else a trader llama's own decor (a baby's of
- * its own).
- */
+/** Llama renderer with its carpet or trader decor. */
 public class RenderLlama extends RenderLiving {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[EntityLlama.VARIANTS.length * 2];

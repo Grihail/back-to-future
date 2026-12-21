@@ -26,11 +26,7 @@ import com.futureold.entity.EntityLingeringPotion;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's lingering potion: a splash potion (1.7.10's damage of one, so brewing works on it as on vanilla's) brewed with
- * dragon's breath, thrown as one (LingeringPotionItem: its throw sound) into a cloud of its effects that last a
- * quarter of their time (POTION_DURATION_SCALE), which its tooltip shows. Named as 26.3 names it by its potion.
- */
+/** Lingering potion: thrown into a cloud of its effects at a quarter duration. */
 public class ItemLingeringPotion extends ItemPotion {
 
     public static final float DURATION_SCALE = 0.25F;

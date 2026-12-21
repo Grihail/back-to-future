@@ -30,12 +30,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.gtnewhorizons.angelica.config.FontConfig;
 
-/**
- * 26.4's default font in 1.7.10's FontRenderer (MixinFontRenderer26): a letter comes from 26.4's sheets (Latin with
- * accents, Greek, Cyrillic and so on; font/default.json says where), and only what they do not have from Unifont, which
- * lies in 1.7.10's unicode pages (tools/blocks/fonts.py). Bold, slanted, struck and underlined as 26.4's
- * BakedSheetGlyph. Angelica draws text itself with the same sheets and pages; its renderer is left alone.
- */
+/** 26.4's default font in the FontRenderer: letters from 26.4's sheets, Unifont only for the rest. */
 public final class Fonts26 {
 
     private static final ResourceLocation DEFAULT = new ResourceLocation("futureold", "font/default.json");
@@ -108,10 +103,7 @@ public final class Fonts26 {
         return angelica;
     }
 
-    /**
-     * Are letters beyond ASCII drawn from 26.4's sheets? Then a language does not turn the whole game to Unifont, as
-     * 1.7.10 did with Russian, Greek, Chinese..: only the option "Force Unicode Font" does.
-     */
+    /** Whether non-ASCII letters come from 26.4's sheets, so only "Force Unicode Font" turns Unifont on. */
     public static boolean modern() {
         return angelica() ? Angelica.modernFont() : table() != NONE;
     }

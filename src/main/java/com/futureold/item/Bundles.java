@@ -22,21 +22,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockBeehive;
 import com.futureold.block.BlockShulkerBox;
 
-/**
- * 26.3's bundle contents (BundleContents and its Mutable) and the bundle's behavior (BundleItem): what a bundle holds is
- * a list of stacks, the last put in first, weighing at most one: a stack of n weighs n / its max stack size, a bundle
- * in it its own weight and 1/16, a beehive with bees one; shulker boxes do not go in (canFitInsideContainerItems).
- * <p>
- * Kept in the stack's NBT: {@code bundle_contents} (the stacks) and {@code bundle_selected} (the item the wheel picked
- * in a screen; absent is none). 26.3 tells the server the selection with ServerboundSelectBundleItemPacket; here the
- * server takes it from the click itself (the click packet carries the client's copy of the clicked stack, see
- * {@link #clientClicked}): a mod message is handled at the end of the server's tick and would come after a click
- * sent in the same tick.
- * <p>
- * The clicks (overrideStackedOnOther, overrideOtherStackedOnMe) are taken before vanilla's in Container.slotClick
- * (mixin), on both sides as 26.3 does; the sounds of the clicking player play on its own client, the others' hear the
- * server's.
- */
+/** Bundle contents and clicks: a stack list weighing at most one, stored in NBT, handled before vanilla's. */
 public final class Bundles {
 
     public static final String CONTENTS = "bundle_contents";
@@ -45,10 +31,7 @@ public final class Bundles {
     public static final int USE_TICKS = 200;
     private static final Fraction BUNDLE_IN_BUNDLE_WEIGHT = Fraction.getFraction(1, 16);
 
-    /**
-     * The client's copy of the stack it clicked, while the server handles that click (C0EPacketClickWindow; set and
-     * cleared by the mixin of NetHandlerPlayServer.processClickWindow).
-     */
+    /** The client's copy of the clicked stack while the server handles the click. */
     public static ItemStack clientClicked;
 
     private Bundles() {}
@@ -354,10 +337,7 @@ public final class Bundles {
 
     // ------------------------------------------------------------------ clicks
 
-    /**
-     * On the server, before a plain click: the clicked bundle takes the selection the client's wheel made
-     * (ServerboundSelectBundleItemPacket's work), from the client's copy of it in the click.
-     */
+    /** Takes the selection the client's wheel made from the client's copy in the click. */
     public static void takeClientSelection(Slot slot, int mode, EntityPlayer player) {
         ItemStack clicked = slot.getStack();
         if (mode != 0 || player.worldObj.isRemote || !is(clicked) || !is(clientClicked)
@@ -370,11 +350,7 @@ public final class Bundles {
         m.write(clicked);
     }
 
-    /**
-     * Container.slotClick before vanilla's (both sides). A bundle clicked away (shift-click, number key) loses its
-     * selection (BundleMouseActions.onSlotClicked). A plain click (mode 0, either button, not while dragging) is 26.3's
-     * tryItemClickBehaviourOverride; true if a bundle took it (then vanilla's is skipped).
-     */
+    /** Handles bundle clicks before vanilla's; true if a bundle took it. */
     public static boolean slotClick(Container container, int slotId, int button, int mode, EntityPlayer player,
         boolean dragging) {
         if (slotId < 0 || slotId >= container.inventorySlots.size()) {

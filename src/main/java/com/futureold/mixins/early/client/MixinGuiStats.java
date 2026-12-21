@@ -18,12 +18,7 @@ import com.futureold.ModConfig;
 import com.futureold.client.menu.Screen26Host;
 import com.futureold.client.menu.Stats26;
 
-/**
- * 26.4's statistics screen over 1.7.10's (client/menu/Stats26, from the end of initGui, which still asks the server
- * for the statistics): 1.7.10's buttons are not made (func_146541_h), the statistics' arrival (func_146509_g) fills
- * 26.4's lists, and drawScreen draws 26.4's screen under its Done (id 0, 1.7.10's action). With 1.7.10's interface
- * (ModConfig.modernInterface false) none of that.
- */
+/** 26.4 statistics screen over 1.7.10's. */
 @Mixin(GuiStats.class)
 public abstract class MixinGuiStats extends GuiScreen {
 

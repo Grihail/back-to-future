@@ -18,15 +18,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
 
-/**
- * The effect cards beside an inventory, as 26.4's EffectsInInventory: the inventory stays in the middle (1.7.10 moved
- * it 60 pixels to the right), the cards go to its right, as wide as their text where there is room for 120 pixels,
- * else squares of 32 with the text in a tooltip; none where there is not room even for those.
- *
- * Drawn once, after the screen's background and before its slots (MixinGuiContainer); the tooltip last, at the end of
- * GuiContainer.drawScreen. Every call of InventoryEffectRenderer's own drawing (vanilla's and Hodgepodge's) draws
- * nothing (MixinInventoryEffectRenderer).
- */
+/** Effect cards to the right of the inventory, as in 26.4. */
 public final class EffectCards {
 
     private static final ResourceLocation BACKGROUND = new ResourceLocation(

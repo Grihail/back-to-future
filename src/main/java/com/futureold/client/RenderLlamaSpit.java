@@ -10,10 +10,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's LlamaSpitRenderer and LlamaSpitModel (64 by 32): seven little cubes in a cross, 0.15 up, turned by its yaw
- * (less 90) and its pitch about z.
- */
+/** Llama spit: seven small cubes turned by its yaw and pitch. */
 public class RenderLlamaSpit extends Render {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

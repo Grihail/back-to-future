@@ -18,12 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.entity.EntityCopperGolem;
 import com.futureold.entity.EntityTags;
 
-/**
- * 26.3's OfferFlowerGoal over 1.7.10's: by day, 1 in 8000, the iron golem holds out a poppy for 400 ticks to the
- * nearest candidate_for_iron_golem_gift (a villager, a copper golem) it sees within 6 (and its box grown 6 about and 2
- * up and down); if it held it out to the end and one of accepts_iron_golem_gift (the copper golem) with nothing on its
- * antenna is still in that box, the poppy goes onto its antenna.
- */
+/** Iron golem offers a poppy that lands on a nearby copper golem's antenna. */
 @Mixin(EntityAILookAtVillager.class)
 public abstract class MixinEntityAILookAtVillager {
 

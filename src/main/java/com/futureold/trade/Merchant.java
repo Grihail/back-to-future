@@ -3,10 +3,7 @@ package com.futureold.trade;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-/**
- * 26.3's Merchant: what trades (1.7.10's villager through entity/Villagers, the wandering trader, and on the client
- * {@link ClientMerchant}) and what its trading screen asks of it.
- */
+/** Something that trades: villagers, the wandering trader, or the client copy. */
 public interface Merchant {
 
     EntityPlayer getTradingPlayer();

@@ -26,20 +26,7 @@ import com.futureold.block.CaveBlocks;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's falling leaves (FallingParticlesLeavesBlock.makeFallingLeavesParticles, FallingLeavesParticle): now and then
- * a leaf drops from under leaves that have no full top face below them, by their own chance (oak, birch, jungle, acacia,
- * dark oak, mangrove, azalea 1 in 100, pale oak 2, cherry 10; spruce none), and drifts down, turning: the tinted ones
- * swirl in the leaves' color (vanilla's and the mangrove's — the biome's, the azaleas' — their own), the cherry's
- * flow away on the wind, the pale oak's and the poplars' swirl in their own sprites; the tinted ones are frosted as
- * their leaves in Bedrock's snow (client/SnowyLeaves). Vanilla's leaves:
- * MixinBlockLeavesFalling; the mod's: block/CaveBlocks.Leaves.
- * <p>
- * 26.3 looks at 667 blocks a tick within 16 of the player and at 667 within 32 (ClientLevel.animateTick), 1.7.10 at 1000
- * within 16 only (doVoidFogParticles): the petals of a cherry grove were a dense cloud around the player and none beyond
- * it. So a leaf's own display tick counts for 667 of the 1000, and the farther ones are looked at here
- * ({@link Far}).
- */
+/** Falling leaves from under leaf blocks; the far ring up to 32 blocks is ticked here. */
 public final class FallingLeaves {
 
     /** 26.3's leaf particles: sprites, fall and side acceleration, swirl, flowing away, scale, start velocity. */
@@ -155,10 +142,7 @@ public final class FallingLeaves {
         }
     }
 
-    /**
-     * 26.3's makeFallingLeavesParticles: by the chance, if what is below has no full top face; color -1 is the
-     * block's tint there (getClientLeafTintColor).
-     */
+    /** Spawns a falling leaf by chance if the block below has no full top face. */
     private static void tick(World world, Block block, int x, int y, int z, Random random, float share) {
         Spec spec = at(world, block, x, y, z);
         if (spec == null || random.nextFloat() >= spec.chance * share || fullTop(world, x, y - 1, z)) {
@@ -228,8 +212,7 @@ public final class FallingLeaves {
             this.fall = kind.fallAcceleration * 1.2F * 0.0025F;
             float size = kind.scale * (this.rand.nextBoolean() ? 0.05F : 0.075F);
             this.quadSize = size;
-            // its box around the point and under it: setSize alone leaves the corner of EntityFX's box of 0.2, and the
-            // first move put the leaf a tenth of a block aside (into the leaves beside it, where it was gone)
+            // box around the point, so the first move does not push the leaf aside
             setSize(size, size);
             this.yOffset = size;
             setPosition(x, y, z);

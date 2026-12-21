@@ -27,16 +27,7 @@ import com.futureold.block.ModBlocks;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's hunters of turtles among 1.7.10's mobs (those of the mod have it in their goals): babies on land
- * (Turtle.BABY_ON_LAND_SELECTOR) are targets of zombies and zombie villagers (5, in sight), skeletons and wither
- * skeletons (3, in sight), and untamed wolves (6); zombies also stamp on turtle eggs (ZombieAttackTurtleEggGoal, 4).
- * The ocelot runs 26.3's goals (entity/Ocelots).
- * <p>
- * 1.7.10's ways: its target tasks look every 3 ticks, so 26.3's random interval of 10 (a try every 2 ticks one time in
- * 5) is 1.7.10's chance of 3 (a target about as soon); the egg goal is ported onto 1.7.10's navigator, its waits in
- * ticks of the world. The zombified piglin, which stamps on eggs in 26.3, runs 1.7.10's old AI (no tasks): left out.
- */
+/** Makes vanilla mobs hunt baby turtles on land and zombies stamp on turtle eggs. */
 public final class TurtlePredators {
 
     /** NearestAttackableTargetGoal's random interval of 10 as 1.7.10's chance (its tasks look every 3 ticks). */
@@ -84,13 +75,7 @@ public final class TurtlePredators {
         }
     }
 
-    /**
-     * Zombie's ZombieAttackTurtleEggGoal (RemoveBlockGoal, MoveToBlockGoal) for 1.7.10's zombie: with mob griefing,
-     * to turtle eggs within 24 (3 up and down) with air over them twice; there (within 1.14 of their top), on them or
-     * by them, it stamps (down and up at 0.3, its sound every 6 ticks, bits of egg) and after 60 ticks they are gone
-     * (20 puffs, their break sound). 20 ticks after finding some it looks again, else in 200 to 400; it gives up after
-     * 1200 ticks of trying (its path again every 40), or after staying 1200 to 3600; stopping leaves it a fall of 1.
-     */
+    /** Zombie goal to walk to turtle eggs within 24 and stamp on them until they break. */
     static final class ZombieAttackTurtleEgg extends EntityAIBase {
 
         private static final double ACCEPTED_DISTANCE = 1.14D;

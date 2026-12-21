@@ -53,29 +53,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's CopperGolem (with AbstractGolem and CopperGolemAi): 0.49 by 0.98, eyes at 0.8125, health 12, speed 0.2, steps
- * up a block, never despawns and takes no fall damage (fall_damage_immune; 1.7.10's EntityGolem), breathes under water
- * (can_breathe_under_water). Its brain: it panics when hurt (1.5 times as fast), opens doors (not iron ones), looks
- * at a player within 6 now and then (40 to 80 ticks), and carries items from copper chests to chests and trapped
- * chests ({@link TransportItemsBetweenContainers}: 32 about, 8 up and down; each look into a chest opens it for 60
- * ticks, its sound at the 9th, its animation by {@link State}); between, and resting, it strolls (2 about) or stands.
- * Built of a carved pumpkin on a copper block (any age, waxed or not: MixinBlockPumpkin), the copper becomes a copper
- * chest and the golem is of its age, unwaxed. With an empty hand a player takes what it holds (thrown to him); the
- * poppy an iron golem gives it sits on its antenna (shearable_from_copper_golem: shears or a dispenser of them shear it
- * off). It ages: each stage (exposed, weathered, oxidized) after 504000 to 552000 ticks of the world's time
- * (next_weather_age; -1 to be set, -2 waxed), honeycomb waxes it, an axe takes the wax off or scrapes a stage, so does
- * lightning (once a bolt); oxidized and unwaxed, a tick it is in air, 0.0058 turns it into an oxidized statue of a
- * random pose facing its way (its name kept, what it holds and its poppy dropped, the leash let go). It drops 1 to 3
- * copper ingots (looting 0 to 1 more a level), what it holds and its poppy.
- * <p>
- * 1.7.10's ways: its antenna (26.3's SADDLE slot) is its own slot ({@link #getAntenna}, the DataWatcher's for the
- * client, saved as equipment.saddle); the weather state and its state are bytes of the DataWatcher. The chests it opens
- * are counted as opened by it (their lids, sounds and its waiting): 26.3's ContainerUser, here an open and a close of
- * the chest's inventory - vanilla's chest recounting its players every 10 s keeps it ({@link #openersOf},
- * MixinTileEntityChest). The wax and scrape particles are level events 3003 to 3005 ({@code EffectParticles}). It counts in no category's limit (MobCategory.MISC). Natural spawns: none in 26.3 (oxidized statues in camps
- * are world generation's).
- */
+/** The copper golem: carries items from copper chests to chests, oxidizes, and turns into a statue. */
 public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, Preview {
 
     private static final long IGNORE_WEATHERING_TICK = -2L;
@@ -139,10 +117,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
             return UNAFFECTED;
         }
 
-        /**
-         * CopperGolemOxidationLevels' sounds: the weathered and oxidized ones their own, the exposed one the plain
-         * one's.
-         */
+        /** Its sound for this oxidation stage. */
         String sound(String event) {
             String kind = this == WEATHERED ? "copper_golem_weathered" : this == OXIDIZED ? "copper_golem_oxidized"
                 : "copper_golem";
@@ -620,10 +595,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
 
     // ------------------------------------------------------------------ built of a pumpkin on copper
 
-    /**
-     * Where the copper is from the pumpkin, in the order CarvedPumpkinBlock's pattern (^ over #) finds it
-     * (BlockPattern.find: forwards then up of Direction.values(), the copper being the pumpkin's down).
-     */
+    /** Where the copper block may be relative to the pumpkin, in pattern search order. */
     private static final int[][] COPPER_OFFSETS = { { 0, 0, 1 }, { 0, 0, -1 }, { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 },
         { 0, -1, 0 } };
 
@@ -632,10 +604,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
         return b == net.minecraft.init.Blocks.pumpkin || b == net.minecraft.init.Blocks.lit_pumpkin;
     }
 
-    /**
-     * The pattern's match from a placed pumpkin (BlockPattern.find: from each place of the cube of 2 from it): {pumpkin
-     * x, y, z, copper x, y, z}, or null.
-     */
+    /** The pumpkin and copper positions of a golem pattern, or null. */
     public static int[] findPattern(World world, int x, int y, int z) {
         for (int dz = 0; dz < 2; dz++) {
             for (int dy = 0; dy < 2; dy++) {
@@ -656,11 +625,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
         return null;
     }
 
-    /**
-     * CarvedPumpkinBlock.trySpawnGolem's copper golem: both blocks go (their breaking's look), the golem stands where
-     * the pumpkin was, the copper becomes a copper chest facing the pumpkin's way, and the golem is of the copper's
-     * age (unwaxed), its spawn sound played.
-     */
+    /** Builds a copper golem from a pumpkin on copper, turning the copper into a copper chest. */
     public static boolean trySpawnFromPumpkin(World world, int x, int y, int z) {
         int[] m = findPattern(world, x, y, z);
         if (m == null) {
@@ -710,11 +675,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * mobInteract: an empty hand takes what it holds (thrown to the player); shears take the poppy off (the player's
-     * sound, a vibration); honeycomb waxes it, an axe takes the wax off, else scrapes a stage. Leads and name tags are
-     * 1.7.10's interactFirst's.
-     */
+    /** Empty hand takes its item, shears take the poppy, honeycomb waxes, an axe scrapes. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack itemStack = player.getCurrentEquippedItem();

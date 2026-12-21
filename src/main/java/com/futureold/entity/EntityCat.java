@@ -47,13 +47,7 @@ import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * The cat, as 26.3's Cat: a stray avoids players (16 about) unless tame; cod or salmon tempts it (it stops when a
- * player near moves, but for one it took to) and tames it one time in three, after which it sits. A tame cat follows
- * its owner, sits when told, lies on beds and sits on chests (keeping them shut), lit furnaces and the feet of beds,
- * and lies down by its sleeping owner, leaving a gift in the morning. It has 11 coats (all black ones in swamp huts
- * and at full moon), a collar dyed by its owner, and classic or royal sounds.
- */
+/** Cat: tamed with fish, sits, lies on beds and chests, sleeps by its owner and brings gifts. */
 public class EntityCat extends EntityModTamable {
 
     public static final double TEMPT_SPEED_MOD = 0.6D;
@@ -288,10 +282,7 @@ public class EntityCat extends EntityModTamable {
 
     // ------------------------------------------------------------------ spawning
 
-    /**
-     * finalizeSpawn: a coat by 26.3's spawn conditions where the cat is (all black alone in a swamp hut; with the
-     * others at full moon), and classic or royal sounds.
-     */
+    /** Coat by spawn place (all black in a swamp hut or at full moon) and classic or royal sounds. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         groupData = super.onSpawnWithEgg(groupData);
@@ -556,10 +547,7 @@ public class EntityCat extends EntityModTamable {
 
     // ------------------------------------------------------------------ interaction
 
-    /**
-     * mobInteract: the owner dyes the collar or, its health short, feeds it; else it sits or stands. A stray takes
-     * its food and maybe tames. The rest is Animal's (breeding with food; a kitten grows a tenth of what it has left).
-     */
+    /** Owner dyes the collar, feeds or toggles sitting; a stray may get tamed by food. */
     @Override
     public boolean interact(EntityPlayer player) {
         ItemStack stack = player.inventory.getCurrentItem();
@@ -736,10 +724,7 @@ public class EntityCat extends EntityModTamable {
         }
     }
 
-    /**
-     * CatRelaxOnOwnerGoal: by its owner asleep in a bed within 10 it goes to the bed's foot, looks at them a while and
-     * lies down (one cat to a bed); when they wake after a full sleep it may leave a gift (70% about sunrise).
-     */
+    /** Lies on the foot of its sleeping owner's bed and may leave a gift in the morning. */
     private final class CatRelaxOnOwnerGoal extends Goal {
 
         private EntityPlayer ownerPlayer;
@@ -915,10 +900,7 @@ public class EntityCat extends EntityModTamable {
         }
     }
 
-    /**
-     * LivingEntity.randomTeleport: down from the place to a block that blocks motion (not one of
-     * cat_does_not_teleport_to), where its box meets nothing solid, no liquid and none of them.
-     */
+    /** Teleports down to a solid block where it fits with no liquid around. */
     private boolean randomTeleport(int x, int y, int z) {
         World world = this.worldObj;
         double px = x;

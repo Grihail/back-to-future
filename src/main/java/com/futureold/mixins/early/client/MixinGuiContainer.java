@@ -14,21 +14,14 @@ import com.futureold.client.BundleClient;
 
 import cpw.mods.fml.common.Loader;
 
-/**
- * A container screen and bundles (client/BundleClient): a bundle no longer hovered or left when the screen closes
- * forgets its selection; a hovered bundle shows its tooltip while an item is carried (26.3's
- * showTooltipWithItemInHand; NEI, when there, shows it itself — compat/nei/BundleTooltipHandler).
- */
+/** Bundles in container screens: clear selection when unhovered, tooltip while carrying an item. */
 @Mixin(GuiContainer.class)
 public abstract class MixinGuiContainer extends GuiScreen {
 
     @Shadow
     private Slot theSlot;
 
-    /**
-     * The effect cards of a screen that shows them, after its background and buttons, before its slots and the carried
-     * item, as 26.4's (client/EffectCards); the depth test is off there. A compact card's tooltip comes last.
-     */
+    /** Draws the effect cards after the background, before the slots. */
     @Inject(
         method = "drawScreen",
         at = @At(

@@ -19,13 +19,7 @@ import com.futureold.client.menu.Multiplayer26;
 import com.futureold.client.menu.MultiplayerHost;
 import com.futureold.client.menu.Screen26Host;
 
-/**
- * 26.4's multiplayer screen over 1.7.10's (client/menu/Multiplayer26, from the end of initGui, before Forge's
- * InitGuiEvent.Post): the server list, LAN search, pinger, buttons and actions stay 1.7.10's (its fields point at the
- * buttons' 26.4 copies); drawScreen draws 26.4's list in place of 1.7.10's GuiSlot, whose clicks and keys go to 26.4's
- * (input through MixinGuiScreenMenu26; keys and clicks from here, as 1.7.10's screen overrides them). With 1.7.10's
- * interface (ModConfig.modernInterface false) none of it.
- */
+/** 26.4 multiplayer screen over 1.7.10's, keeping its list, pinger and actions. */
 @Mixin(GuiMultiplayer.class)
 public abstract class MixinGuiMultiplayer extends GuiScreen implements MultiplayerHost {
 

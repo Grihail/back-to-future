@@ -35,15 +35,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Tadpole (an AbstractFish, a WaterAnimal): it swims (its fish goals: panic, flee players, swim about; and its
- * brain, TadpoleAi: panic, follow slime balls, swim, look at players), flops out of water and dries out there (2
- * damage once its air is gone). After 20 min it grows into a frog, sooner fed slime balls (a tenth of what it has left
- * each). A water bucket takes it up (its age and health kept in the bucket). It never despawns, gives no experience.
- * <p>
- * A golden dandelion stops or starts again its growing up (entity/AgeLock). 1.7.10's ways: its sensor of the nearest
- * players is left out, as nothing of its brain reads it.
- */
+/** The tadpole: swims, flops and dries out of water, grows into a frog in 20 min (sooner on slime balls). */
 public class EntityTadpole extends EntityCreature implements AiMob, BrainMob, BucketMob, AgeLock.Grows {
 
     public static final int TICKS_TO_BE_FROG = 24000;
@@ -259,10 +251,7 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob, Bu
         this.motionZ += z * cos + x * sin;
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: in water by 26.3's test ({@link Goals#touchesWater}), not 1.7.10's
-     * (too short for it), with the splash of getting in; else vanilla's (milk).
-     */
+    /** In water by 26.3's touch test, with the splash of getting in; else vanilla's (milk). */
     @Override
     public boolean handleWaterMovement() {
         if (!Goals.touchesWater(this)) {
@@ -408,10 +397,7 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob, Bu
         }
     }
 
-    /**
-     * ageUp: it becomes a frog (convertTo: its place, turn, name, persistence; then the frog's finalizeSpawn), which
-     * stays (persistence required), with the grow-up sound.
-     */
+    /** Turns into a frog that stays, with the grow-up sound. */
     private void ageUp() {
         if (this.worldObj.isRemote || this.isDead) {
             return;

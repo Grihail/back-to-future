@@ -8,17 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
 
-/**
- * 26.3's copper and netherite horse armor (Items.COPPER_HORSE_ARMOR, NETHERITE_HORSE_ARMOR: their ArmorMaterials'
- * body defense 4 and 19, netherite's toughness 3 and knockback resistance 0.1, one to a stack; netherite's does not
- * burn). The horse wears them as vanilla's armor (MixinEntityHorse: armor index {@link #index}, the texture
- * entity/horse/armor/[material], 26.3's laid out for 1.7.10's horse by the generator). 26.3's shears do not take horse
- * armor off here, as they do not take vanilla's.
- * <p>
- * Found where 26.3 puts it, always as often as the iron horse armor beside it (each 26.3 table weighs them the same):
- * the chests of {@link #CHESTS} and the nether fortress (MixinNetherBridgePiece). 26.3's end city has it too; 1.7.10
- * has no end cities.
- */
+/** Copper and netherite horse armor, worn like vanilla's and found in chests beside iron horse armor. */
 public class ItemModHorseArmor extends Item {
 
     /** The horse's armor indexes after vanilla's 0 none, 1 iron, 2 gold, 3 diamond. */
@@ -29,10 +19,7 @@ public class ItemModHorseArmor extends Item {
     public static final int[] DEFENSE = { 4, 19, 3 };
     public static final float[] TOUGHNESS = { 0.0F, 3.0F, 0.0F };
     public static final float[] KNOCKBACK = { 0.0F, 0.1F, 0.0F };
-    /**
-     * The horse's watcher slot of its leather armor's color (MixinEntityHorse). Not 23: Bookshelf's EntityHorseTransformer
-     * keeps its horse armor there ("Duplicate id value for 23!", no horse could be made).
-     */
+    /** Horse watcher slot for the leather armor color; not 23, which Bookshelf uses. */
     public static final int COLOR_DATA = 29;
     /** DyedItemColor.LEATHER_COLOR: leather horse armor never dyed. */
     public static final int LEATHER_COLOR = 0xA06540;
@@ -47,10 +34,7 @@ public class ItemModHorseArmor extends Item {
         setMaxStackSize(1);
     }
 
-    /**
-     * Leather's (26.3's leather_horse_armor): dyed (item/ArmorTrims' dyeing) and drawn as its two layers, the dyed one and
-     * its overlay (on the horse: MixinRenderHorse; its color goes to the clients in the horse's watcher).
-     */
+    /** Leather horse armor's dye color, drawn as a dyed layer and an overlay. */
     public int dyeColor(net.minecraft.item.ItemStack stack) {
         return this.index == LEATHER ? ArmorTrims.colorOrDefault(stack, LEATHER_COLOR) : -1;
     }

@@ -11,10 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.block.NoteBlocks;
 
-/**
- * 26.3's note block (block/NoteBlocks): the note's sound of 26.3's instruments (triggerEvent), and a head held to its
- * top is put there instead of tuning it (useItemOn's noteblock_top_instruments).
- */
+/** Note block with 26.3 instruments; a head is placed on top instead of tuning. */
 @Mixin(BlockNote.class)
 public abstract class MixinBlockNote {
 

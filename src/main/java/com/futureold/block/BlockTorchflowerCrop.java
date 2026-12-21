@@ -19,15 +19,7 @@ import com.futureold.item.ModItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's TorchflowerCropBlock (meta: age 0 or 1) on farmland (supports_crops), crossed as its cross models: a random
- * tick grows it 2 times in 3 as a crop does (CropBlock.randomTick: light of 9 at its place, getGrowthSpeed), and the
- * age after 1 is the torchflower itself; bone meal and a bee's pollen give one age. It is 6 pixels across, 6 or 10
- * high, and stays where its light is 8 (CropBlock.hasSufficientLight); it drops its seeds (always one).
- * <p>
- * 26.3's raw brightness is the sky's as by day: 1.7.10's getBlockLightValue darkens it by the time of day
- * ({@link BlockBeetroots#rawBrightness}). No ravager tramples it (1.7.10 has none).
- */
+/** Torchflower crop (meta: age 0 or 1) on farmland; grows into the torchflower. */
 public class BlockTorchflowerCrop extends BlockCrops {
 
     /** getMaxAge: 2, the torchflower. */
@@ -91,10 +83,7 @@ public class BlockTorchflowerCrop extends BlockCrops {
 
     // ------------------------------------------------------------------ growing
 
-    /**
-     * randomTick: 2 times in 3 a crop's (light of 9 at its place, then one in (25 / growth speed + 1)). Where it
-     * stands is checked by its neighbors' changes only (updateShape), not by this tick as 1.7.10's crops do.
-     */
+    /** Random tick: grows 2 times in 3 like a crop. */
     @Override
     public void updateTick(World world, int x, int y, int z, Random random) {
         if (world.isRemote || random.nextInt(3) == 0) {

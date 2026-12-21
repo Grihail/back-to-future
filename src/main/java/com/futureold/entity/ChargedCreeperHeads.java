@@ -19,12 +19,7 @@ import com.futureold.content.Refs;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's Creeper.killedEntity: a charged creeper whose explosion kills a mob of loot_table/charged_creeper drops its
- * head there (with doMobLoot), once a creeper - the piglin's head, the zombie's, the skeleton's, the wither
- * skeleton's skull and the creeper's (charged_creeper.json: entity type -> item). The types are exact: not a zombie
- * villager or a zombified piglin (1.7.10's zombies too), not a piglin brute. 1.7.10 has none of this.
- */
+/** A charged creeper's explosion makes certain mobs drop their head, once per creeper. */
 public final class ChargedCreeperHeads {
 
     /** The creeper's droppedSkulls (it dies in its explosion: no need to save it). */

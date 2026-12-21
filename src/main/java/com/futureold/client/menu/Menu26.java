@@ -13,13 +13,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.4's GuiGraphics, as much as its title screen and world list use (client/menu): sprites of gui/menu (26.4's
- * gui/sprites, nine_slice with its border: corners as they are, edges and middle tiled), textures blitted with a
- * texture size (tiled where they repeat: the menu backgrounds), fills, and text with an alpha (a widget's fade) and
- * 26.4's clipping and scrolling of a label too wide for its place. Which input came last (26.4's InputType: a widget
- * is highlighted by the mouse over it, or by the keyboard's focus) is kept here.
- */
+/** 26.4 GuiGraphics helpers for the menus: sprites, nine-slice, text and last input type. */
 public final class Menu26 {
 
     /** Minecraft.getLastInputType: true after Tab or an arrow key, false once the mouse moves or clicks. */
@@ -110,10 +104,7 @@ public final class Menu26 {
         quad(x, y, x + w, y + h, 0.0D, 0.0D, 1.0D, 1.0D);
     }
 
-    /**
-     * blit(texture, x, y, u, v, w, h, texW, texH): the texture's texels u..u+w, v..v+h of a texture taken as texW by
-     * texH, repeating where it runs past its edge (1.7.10's textures repeat unless their .mcmeta clamps them).
-     */
+    /** Blits a texture region, repeating past its edge. */
     public static void blit(ResourceLocation texture, int x, int y, float u, float v, int w, int h, int texW, int texH,
         float alpha) {
         bind(texture, alpha);
@@ -126,10 +117,7 @@ public final class Menu26 {
         quad(x, y, x + w, y + h, 0.0D, 0.0D, u1, v1);
     }
 
-    /**
-     * blitSprite of a nine_slice sprite of sw by sh with its border at w by h: the borders (each at most half the size)
-     * as they are, the edges and the middle repeated (stretch_inner false).
-     */
+    /** Draws a nine-slice sprite: corners as is, edges and middle tiled. */
     static void nineSlice(ResourceLocation sprite, int sw, int sh, int border, int x, int y, int w, int h,
         float alpha) {
         nineSlice(sprite, sw, sh, border, x, y, w, h, alpha, false);
@@ -186,21 +174,12 @@ public final class Menu26 {
     static final ResourceLocation TOOLTIP_BACKGROUND = sprite("tooltip/background");
     static final ResourceLocation TOOLTIP_FRAME = sprite("tooltip/frame");
 
-    /**
-     * A tooltip (Tooltip.create: lines of at most 170) as GuiGraphics draws it beside the mouse
-     * (DefaultTooltipPositioner: 12 right, 12 up, kept on the screen).
-     */
+    /** Tooltip beside the mouse. */
     static void tooltip(FontRenderer font, String text, int mouseX, int mouseY, int screenW, int screenH) {
         tooltip(font, text, mouseX, mouseY, screenW, screenH, null, false);
     }
 
-    /**
-     * A widget's tooltip (WidgetTooltipHolder): by the mouse over the widget (MenuTooltipPositioner: above or below
-     * the widget, not over it), or, focused from the keyboard, under or over the widget's left edge
-     * (BelowOrAboveWidgetTooltipPositioner); rect {x, y, w, h} is the widget's. Without a rect, beside the mouse.
-     * TooltipRenderUtil's tooltip/background and tooltip/frame around it, white lines 10 apart and 2 more after the
-     * first.
-     */
+    /** Widget tooltip above or below the widget, or beside the mouse without a rect. */
     static void tooltip(FontRenderer font, String text, int mouseX, int mouseY, int screenW, int screenH, int[] rect,
         boolean byKeyboard) {
         @SuppressWarnings("unchecked")
@@ -265,11 +244,7 @@ public final class Menu26 {
         return Math.round(widgetHeight - 3 + t * (5.0F - (widgetHeight - 3)));
     }
 
-    /**
-     * Screen.extractBackground: out of a world, the panorama, its blur and menu_background over it; in a world, the
-     * world blurred and inworld_menu_background. The menu background from top down (CreateWorldScreen's tabs have
-     * their own header above it).
-     */
+    /** Menu background: blurred panorama or world under the menu background texture. */
     public static void background(int width, int height, int top) {
         Minecraft mc = Minecraft.getMinecraft();
         GL11.glDisable(GL11.GL_ALPHA_TEST);
@@ -373,10 +348,7 @@ public final class Menu26 {
         return font.trimStringToWidth(s, max - font.getStringWidth("...")) + "...";
     }
 
-    /**
-     * ActiveTextCollector.defaultScrollingHelper: a label centered between left and right, or, when wider, scrolling
-     * back and forth inside them (cut by a scissor).
-     */
+    /** Label centered between left and right, scrolling when too wide. */
     static void scrollingText(FontRenderer font, String s, int left, int right, int top, int bottom, int rgb,
         float alpha) {
         int width = font.getStringWidth(s);

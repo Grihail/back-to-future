@@ -7,12 +7,7 @@ import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
 import com.futureold.worldgen.world.level.levelgen.structure.Structure;
 import com.futureold.worldgen.world.level.levelgen.structure.pools.DimensionPadding;
 
-/**
- * The overworld of 26.4 in a world of 0…255 (the world type "normal_26_3", without ExtendedHeight): the land from y 32
- * up is 26.4's, the layers −59…32 lie in 5…32, the bedrock −64…−59 in 0…5. The density functions and material rules of
- * it are data (futureold:low/…, made by tools/worldgen/low.py of 26.4's, the same heights); what 26.4 picks a height
- * for in code — ores and other features, carvers, jigsaw structures — is picked in 26.4's heights and laid here.
- */
+/** 26.4's overworld squeezed into 0…255: −59…32 laid into 5…32, bedrock into 0…5. */
 public final class LowWorld {
 
     /** The noise settings: data/futureold/worldgen/noise_settings/low/overworld.json. */
@@ -25,10 +20,7 @@ public final class LowWorld {
 
     /** 26.4's fluid picker fills caves with lava below -54. */
     static final int LAVA_LEVEL = y(-54);
-    /**
-     * Aquifer.computeFluidType: an aquifer's fluid is lava in places at -10 and lower. Lower here than y(-10): the aquifers'
-     * levels go by cells of 40 blocks, one under 32 here for 26.4's three (as much lava a chunk as 26.4's).
-     */
+    /** Lava aquifers at and below this height, scaled from 26.4's y -10. */
     static final int LAVA_AQUIFERS = 14;
 
     /** Structures under the ground end here: the sea's floor is mostly higher. */
@@ -52,11 +44,7 @@ public final class LowWorld {
         return new VerticalAnchor.Context(MIN_Y_26, HEIGHT_26, seaLevel, true);
     }
 
-    /**
-     * The start height of a jigsaw structure under the ground (no heightmap: an ancient city, trial chambers). Their
-     * sizes are 26.4's, so it is not the start that is laid closer to the bottom but the space under the structure:
-     * an ancient city's lowest blocks (-52) are at 5, trial chambers start at 17…37.
-     */
+    /** Start height of an underground jigsaw structure, squeezing only the space below it. */
     public static int structureStart(VerticalAnchor.Context anchors, int y26) {
         return anchors.low() ? y26 + 57 : y26;
     }

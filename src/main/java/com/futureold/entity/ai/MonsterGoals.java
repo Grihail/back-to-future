@@ -19,11 +19,7 @@ import net.minecraft.world.World;
 import com.futureold.entity.Monsters;
 import com.futureold.item.ItemSpear;
 
-/**
- * 26.3's goals of its monsters (zombies, skeletons): ZombieAttackGoal, RangedBowAttackGoal, RestrictSunGoal,
- * FleeSunGoal, BreakDoorGoal (DoorInteractGoal), MoveThroughVillageGoal, SpearUseGoal. What they ask of the mob is
- * {@link Monster}.
- */
+/** 26.3 monster goals: zombie attack, bow, crossbow, sun, doors, villages and spear. */
 public final class MonsterGoals {
 
     private MonsterGoals() {}
@@ -120,11 +116,7 @@ public final class MonsterGoals {
         }
     }
 
-    /**
-     * RangedBowAttackGoal: with a target and a bow, it comes within the radius and, seeing it 20 ticks, stops and
-     * strafes (turning about at random every 20 ticks, backing off when nearer than half the radius); it draws the
-     * bow and shoots at 20 ticks of pull, then waits its interval.
-     */
+    /** Bow attack: approaches, strafes, draws and shoots on an interval. */
     public static class RangedBowAttack extends Goal {
 
         private final MobAi ai;
@@ -275,12 +267,7 @@ public final class MonsterGoals {
         void releaseUsingItem();
     }
 
-    /**
-     * RangedCrossbowAttackGoal: with a living target and a crossbow in hand, it goes for the target (at half speed
-     * while its crossbow is charged, a new path every 1 to 2 s) until within the radius and seen 5 ticks; there it
-     * stops, charges the crossbow (its charge duration), waits 1 to 2 s and shoots when it sees the target. Stopped,
-     * it forgets the target and an unfinished charge.
-     */
+    /** Crossbow attack: approaches, charges, waits and shoots when it sees the target. */
     public static class RangedCrossbowAttack extends Goal {
 
         private enum CrossbowState {
@@ -513,10 +500,7 @@ public final class MonsterGoals {
 
     // ------------------------------------------------------------------ doors
 
-    /**
-     * DoorInteractGoal: bumping into something, a wooden door on the next two cells of its path within 1.5 (or above
-     * its feet); done once it has passed it.
-     */
+    /** Base goal for a wooden door on the mob's path. */
     public abstract static class DoorInteract extends Goal {
 
         protected final MobAi ai;
@@ -607,11 +591,7 @@ public final class MonsterGoals {
         }
     }
 
-    /**
-     * BreakDoorGoal (on hard, the Zombie's DOOR_BREAKING_PREDICATE; mobGriefing on): it beats on a closed door it is
-     * within 2 of for 240 ticks (the sound now and then: 1.7.10's event 1010, its swing; the cracks), then the door is
-     * gone (both halves, no drop, as 26.3 removes it) with 1.7.10's breaking sound (1012) and the block's particles.
-     */
+    /** Breaks a closed door on hard difficulty after beating on it. */
     public static class BreakDoor extends DoorInteract {
 
         private static final int DOOR_BREAK_TIME = 240;
@@ -694,12 +674,7 @@ public final class MonsterGoals {
 
     // ------------------------------------------------------------------ villages
 
-    /**
-     * MoveThroughVillageGoal (only at night): near a village, it walks to a place of it it has not been to (the last
-     * 15 remembered), within 10 of a random land place within 15. 1.7.10 has no points of interest: its village is
-     * 1.7.10's (VillageCollection), its places that village's doors (26.3's occupied village POIs: beds, job sites,
-     * bells); near one is within 6 sections (96 blocks) of a village's edge.
-     */
+    /** At night walks to unvisited spots in a nearby village. */
     public static class MoveThroughVillage extends Goal {
 
         private final MobAi ai;
@@ -852,12 +827,7 @@ public final class MonsterGoals {
 
     // ------------------------------------------------------------------ spears
 
-    /**
-     * SpearUseGoal: with a target and a spear in the hand, it walks up to it (the approach distance), raises the
-     * spear (its use: the delay and the damage time of the kinetic weapon) and charges at it; when the spear's time is
-     * over or it gets within the range, it backs off (to 9-11, then 6-7 away, a mount's 2 more) and runs at it again;
-     * fleeing longer than 100 ticks ends it.
-     */
+    /** Spear attack: approaches, raises the spear, charges, backs off and repeats. */
     public static class SpearUse extends Goal {
 
         private static final double MAX_FLEEING_TIME = reducedTickDelay(100);
@@ -1027,10 +997,7 @@ public final class MonsterGoals {
         }
     }
 
-    /**
-     * Zombie's ZombieAttackTurtleEggGoal: RemoveBlockGoal of turtle eggs (3 up and down), at 1.14 from them, its
-     * stamping sounding entity.zombie.destroy_egg (0.5) and the egg's break at the end.
-     */
+    /** Zombies stomp turtle eggs. */
     public static class ZombieAttackTurtleEgg extends Goals.RemoveBlock {
 
         public ZombieAttackTurtleEgg(MobAi ai, double speedModifier, int verticalSearchRange) {

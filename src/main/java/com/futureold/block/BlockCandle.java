@@ -27,11 +27,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * Candles, as 26.3's CandleBlock, 2 colors per id (meta: variant << 3 | lit << 2 | candles - 1): up to 4 of one color
- * in a block, put on the middle of a block's top. Flint and steel, a fire charge or a burning arrow lights them (not in
- * water), an empty hand puts them out; lit, each gives 3 light, flickers and smokes. Water puts them out.
- */
+/** Candles: up to 4 of one color in a block, lit by fire items, put out by hand or water. */
 public class BlockCandle extends Block implements ModBlocks.HasVariants, BakedModels.Holder {
 
     static final int LIT = 4;

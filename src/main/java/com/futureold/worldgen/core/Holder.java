@@ -9,10 +9,7 @@ import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.resources.ResourceKey;
 import com.futureold.worldgen.tags.TagKey;
 
-/**
- * Shim of 26.3's {@code Holder}: a value given inline ({@link Direct}) or a registry entry by its key ({@link
- * Reference}, bound on first use from the registry's data).
- */
+/** Shim of 26.3's Holder: a direct value or a registry reference bound on first use. */
 public interface Holder<T> {
 
     T value();

@@ -8,14 +8,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's sheep models on 64 by 32 textures: SheepModel (QuadrupedModel.createBodyMesh(12, false, true): the right legs'
- * texture mirrored, with the sheep's head and body; ModelLayers.SHEEP_WOOL_UNDERCOAT bakes the same), SheepFurModel's
- * wool (ModelLayers.SHEEP_WOOL) and BabySheepModel (a lamb's own; ModelLayers.SHEEP_BABY_WOOL bakes the same, drawn
- * as it is: no baby transform). setupAnim: QuadrupedModel's (the head follows the look, the legs swing), then the
- * head lowered by headEatPositionScale (9 pixels by the age scale, a lamb's 0.5) and pitched by headEatAngleScale
- * (1.7.10's sheep keeps the same eating timer: func_70894_j, func_70890_k; not eating, the look's pitch).
- */
+/** 26.3's sheep, wool and lamb models; the head lowers while eating grass. */
 public class ModelSheep26 extends ModelBase {
 
     public enum Kind {

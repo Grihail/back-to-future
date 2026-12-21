@@ -20,12 +20,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The target, as 26.3's TargetBlock (meta: its output power): a projectile hitting it makes it give power to all
- * sides, the nearer the middle of the face it hit the more (1 to 15), for 20 ticks after an arrow, 8 after anything
- * else (thrown things and fireballs tell it through MixinEntityThrowable, MixinEntityFireball), unless it gives
- * power already.
- */
+/** Target: a projectile hit gives 1-15 power by how close to the face center, for 20 ticks (arrow) or 8. */
 public class BlockTarget extends Block {
 
     private final String[] sprites;
@@ -74,10 +69,7 @@ public class BlockTarget extends Block {
         }
     }
 
-    /**
-     * A projectile's hit (MixinEntityThrowable, MixinEntityFireball): on a target, it tells it; it breaks a chorus
-     * flower, shatters a decorated pot, rings a bell and (a trident) breaks an icicle.
-     */
+    /** Projectile hit: triggers targets, breaks chorus flowers, pots and icicles, rings bells. */
     public static void projectileHit(Entity projectile, MovingObjectPosition hit) {
         if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
             return;
@@ -153,10 +145,7 @@ public class BlockTarget extends Block {
         return true;
     }
 
-    /**
-     * Its own power, or what a block that conducts gives on (26.3's target is both): 1.7.10 reads either a block's own
-     * power or the strong power into it, so the target reads the strong power into it itself.
-     */
+    /** Returns its own power or the strong power into it, since the target is both a source and a conductor. */
     @Override
     public int isProvidingWeakPower(IBlockAccess world, int x, int y, int z, int side) {
         int own = world.getBlockMetadata(x, y, z);

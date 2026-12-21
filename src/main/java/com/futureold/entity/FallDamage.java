@@ -3,11 +3,7 @@ package com.futureold.entity;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.MathHelper;
 
-/**
- * 26.3's LivingEntity.calculateFallDamage for falls the mod hurts by itself (a stalagmite's: causeFallDamage with its
- * own distance and multiplier). A mob that takes less (26.3's goat 10, frog 5) says how much; fall_damage_immune
- * ones take none. Their 1.7.10 fall takes the same off by itself.
- */
+/** Fall damage for falls the mod deals itself; mobs may take less or none. */
 public interface FallDamage {
 
     /** How much less a fall hurts it. */

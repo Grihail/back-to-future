@@ -19,13 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.ModConfig;
 import com.futureold.client.menu.TitleScreen26;
 
-/**
- * 26.4's title screen over 1.7.10's (client/menu/TitleScreen26): the buttons are made 26.4's at 26.4's places at the
- * end of initGui (before Forge's InitGuiEvent.Post, so the buttons other mods add stay theirs), and drawScreen draws
- * 26.4's panorama, logo and splash in place of 1.7.10's; the buttons, Forge's main menu text and 1.7.10's notice of an
- * old OpenGL stay. Keys move 26.4's keyboard focus over the buttons (1.7.10's screen takes no keys). With 1.7.10's
- * interface (ModConfig.modernInterface false) none of it.
- */
+/** 26.4's title screen over GuiMainMenu: buttons, panorama, logo and splash, unless modernInterface is off. */
 @Mixin(GuiMainMenu.class)
 public abstract class MixinGuiMainMenu extends GuiScreen {
 
@@ -59,8 +53,7 @@ public abstract class MixinGuiMainMenu extends GuiScreen {
     @SuppressWarnings("unchecked")
     @Inject(method = "initGui", at = @At("TAIL"))
     private void futureold$buttons26(CallbackInfo ci) {
-        // ModConfig.realmsButton over Hodgepodge's disableRealmsButton (which hides it before this): shown or hidden,
-        // and Forge's Mods beside it or alone in its row
+        // Realms button shown or hidden per ModConfig.realmsButton, with Forge's Mods beside it or alone in the row
         for (Object o : this.buttonList) {
             GuiButton b = (GuiButton) o;
             if (b.getClass() == GuiButton.class && b.id == 14) {

@@ -10,12 +10,7 @@ import com.futureold.client.anim.KeyframeAnimation;
 import com.futureold.client.anim.ModelPart;
 import com.futureold.entity.EntityAxolotl;
 
-/**
- * 26.3's AdultAxolotlModel and BabyAxolotlModel. The adult's poses are blended by its eased factors (playing dead, in
- * water, on the ground, moving): swimming, hovering, crawling, lying still, playing dead, the right legs mirroring the
- * left. The baby's are 26.3's keyframes (client/anim); as in 26.3 its walk under water plays by the walk's state (the
- * walk's on land with it), so its own state never shows.
- */
+/** Axolotl models, adult and baby, with their poses and animations. */
 public class ModelAxolotl extends ModelBase {
 
     private static final float SWIMMING_LEG_XROT = 1.8849558F;

@@ -13,11 +13,7 @@ import com.futureold.client.CompassNeedles;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's recovery compass (Items.RECOVERY_COMPASS): a plain uncommon item whose needle points to where its player last
- * died (entity/DeathLocations), spinning in another dimension or before any death; one of its 32 sprites by the
- * needle's angle (its item model's range_dispatch compass, target recovery: client/CompassNeedles).
- */
+/** Recovery compass: points to where its player last died, spins elsewhere. */
 public class ItemRecoveryCompass extends Item {
 
     @SideOnly(Side.CLIENT)

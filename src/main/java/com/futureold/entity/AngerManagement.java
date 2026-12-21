@@ -15,12 +15,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 
-/**
- * 26.3's AngerManagement: the warden's anger (up to 150) at each suspect. Every second each anger goes down by 1;
- * a suspect that can no longer be targeted is forgotten, one that left (unloaded) is kept by its UUID and found
- * again. The suspects are kept angriest first (an angry one before others, a player before a mob, more anger first);
- * the top one it may target is its "active" entity. Saved as "suspects" (uuid, anger).
- */
+/** Warden anger per suspect, decays every second, angriest first. */
 public final class AngerManagement {
 
     public static final int MAX_ANGER = 150;

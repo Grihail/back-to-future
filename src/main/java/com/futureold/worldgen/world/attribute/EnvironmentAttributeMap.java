@@ -4,10 +4,7 @@ import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.DataResult;
 import com.google.gson.JsonElement;
 
-/**
- * Shim of 26.3's {@code EnvironmentAttributeMap}: a biome's environment (sky, fog and water colours, sounds, ...) is
- * the game's, not generation's; the JSON is kept for the mod's biomes.
- */
+/** Shim of EnvironmentAttributeMap: keeps the JSON for the mod's biomes. */
 public final class EnvironmentAttributeMap {
 
     public static final EnvironmentAttributeMap EMPTY = new EnvironmentAttributeMap(null);

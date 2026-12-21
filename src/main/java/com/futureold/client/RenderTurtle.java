@@ -9,10 +9,7 @@ import net.minecraft.util.ResourceLocation;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityTurtle;
 
-/**
- * 26.3's TurtleRenderer: the adult or the baby model (AgeableMobRenderer), turtle.png or turtle_baby.png; shadow 0.7
- * times the age scale (MobRenderer: 0.3 a baby's), a baby's 0.83 of that besides.
- */
+/** Turtle renderer: adult or baby model and texture, shadow by age. */
 public class RenderTurtle extends RenderLiving {
 
     private static final ResourceLocation TURTLE_LOCATION = new ResourceLocation(

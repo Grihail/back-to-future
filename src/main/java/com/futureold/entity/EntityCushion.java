@@ -27,12 +27,7 @@ import com.futureold.block.BlockComposter;
 import com.futureold.compat.Height;
 import com.futureold.item.ModItems;
 
-/**
- * The cushion, as 26.3's Cushion: a pad of 1 x 0.25 resting on whatever is under it at any height (the top it was set
- * on), turned the way its placer looked in steps of 90 degrees. Using it sits on it (one at a time); sneaking gets up.
- * A hit, fire, lava or lightning breaks it, dropping it (not to a player in creative); so does being moved (a piston).
- * Every 100 ticks it checks it still rests on something and is not buried in full blocks, else it drops.
- */
+/** Cushion: a pad you can sit on, breaks when hit, burned or left without support. */
 public class EntityCushion extends Entity {
 
     /** 26.3's DyeColor names by id (1.7.10's wool meta). */
@@ -100,11 +95,7 @@ public class EntityCushion extends Entity {
         return hasAnchorBelow(world, box) && !isCoveredBySuffocatingBlocks(world, box);
     }
 
-    /**
-     * Some block's shape (its selection box, 26.3's outline) reaches up to within 1/64 under the bottom, looking down
-     * to
-     * 1/8 more. Liquids have no shape.
-     */
+    /** Whether some block's shape reaches up to just under the bottom of the box. */
     private static boolean hasAnchorBelow(World world, AxisAlignedBB box) {
         AxisAlignedBB anchor = AxisAlignedBB.getBoundingBox(
             box.minX,
@@ -224,18 +215,12 @@ public class EntityCushion extends Entity {
         return true;
     }
 
-    /**
-     * 26.3's cushion_uses_collision_shape: cauldrons, hoppers and composters, where a cushion rests on the collision
-     * (inside them) rather than on the block's outline.
-     */
+    /** Blocks where a cushion rests on the collision rather than the outline. */
     public static boolean usesCollision(Block b) {
         return b instanceof BlockCauldron || b instanceof BlockHopper || b instanceof BlockComposter;
     }
 
-    /**
-     * Where a look along a direction, from a point just before the click, meets the block's collision boxes first, or
-     * null (26.3's recalculateContextForSpecialCollisionShapes).
-     */
+    /** Where a look from the click first meets the block's collision boxes, or null. */
     public static MovingObjectPosition hitCollision(World world, int x, int y, int z, Vec3 click, Vec3 look) {
         Vec3 from = click.addVector(-look.xCoord * 0.01D, -look.yCoord * 0.01D, -look.zCoord * 0.01D);
         Vec3 to = click.addVector(look.xCoord * 2.0D, look.yCoord * 2.0D, look.zCoord * 2.0D);
@@ -339,10 +324,7 @@ public class EntityCushion extends Entity {
         return true;
     }
 
-    /**
-     * 26.3: the rider's feet 0.6 under the top (a player's vehicle attachment); 1.7.10 puts a player's feet 0.5 under
-     * this.
-     */
+    /** Rider's feet 0.6 under the top. */
     @Override
     public double getMountedYOffset() {
         return 0.15D;

@@ -18,14 +18,7 @@ import com.futureold.block.BlockModSign;
 import com.futureold.block.TileModSign;
 import com.futureold.network.SignNet;
 
-/**
- * The editor of a sign's side, as 26.3's SignEditScreen and HangingSignEditScreen: the sign big in the middle (its 26.3
- * model; a hanging one its GUI picture), four lines in its text color, each as wide as the sign allows (90 or 60
- * pixels). The text is edited as 26.3's TextFieldHelper edits it, over all four lines: a caret put by the mouse or the
- * arrows (left and right letter by letter, on to the line beside; up and down to the letter at the same place of the
- * line above or below), a selection made by dragging or with shift, over several lines if need be, Home and End,
- * ctrl+A, C, X and V, backspace and delete taking the selection. Done (or leaving) sends the text.
- */
+/** Sign editor: the sign shown big, multi-line text editing with mouse, keys, selection and clipboard. */
 final class GuiSignEdit extends GuiScreen {
 
     /** 26.3's text scales of the editors, and where the text's middle is. */
@@ -385,10 +378,7 @@ final class GuiSignEdit extends GuiScreen {
         t.draw();
     }
 
-    /**
-     * The lines in the side's color (26.3's editor shows the bright one); the caret blinking (26.3's: "_" at a line's
-     * end, a bar within it), the selection inverted over the text as a text field's.
-     */
+    /** Draws the lines, the blinking caret and the selection. */
     private void drawText() {
         int color = TileModSign.TEXT_COLORS[this.sign.side(this.front).color];
         int h = lineHeight();

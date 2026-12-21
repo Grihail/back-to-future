@@ -22,13 +22,7 @@ import com.futureold.entity.EntitySulfurCube;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * 26.3's bucket of sulfur cube (MobBucketItem of no fluid): aimed at a block (not through fluids) it lets out the cube
- * kept in it at the face clicked (BUCKET: an adult; its block - SULFUR_CUBE_CONTENT - in it, then BucketEntityData;
- * from a bucket, so it stays), with the bucket's empty sound, leaving an empty bucket (not in creative); a dispenser
- * does it too (entity/SulfurCubes). Its tooltip names the block in it. It also holds the sulfur cube's goo particle
- * sprite (an item icon).
- */
+/** Sulfur cube bucket: releases the stored cube on a block, also from a dispenser. */
 public class ItemSulfurCubeBucket extends Item {
 
     @SideOnly(Side.CLIENT)
@@ -64,10 +58,7 @@ public class ItemSulfurCubeBucket extends Item {
         return player.capabilities.isCreativeMode ? stack : new ItemStack(Items.bucket);
     }
 
-    /**
-     * emptyContents (the empty sound) and checkExtraContent (on the server: the cube spawned at the block's bottom
-     * center, turned at random, with its ENTITY_PLACE vibration).
-     */
+    /** Empties the bucket and spawns the stored cube at the block. */
     public static void release(World world, int x, int y, int z, ItemStack stack, EntityPlayer player) {
         world.playSoundEffect(
             x + 0.5D,

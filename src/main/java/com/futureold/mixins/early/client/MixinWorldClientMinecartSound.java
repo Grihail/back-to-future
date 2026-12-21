@@ -8,11 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/**
- * A minecart added to the client world starts no sound: its looping sound held a channel, silent, as long as the cart
- * stood (a mineshaft's chest minecarts took every channel). The cart starts it when it moves (client/MinecartSound,
- * MixinEntityMinecartSound).
- */
+/** A minecart doesn't start its sound when added to the client; it starts when it moves. */
 @Mixin(WorldClient.class)
 public abstract class MixinWorldClientMinecartSound {
 

@@ -33,23 +33,7 @@ import com.futureold.entity.ai.MobAi;
 import com.futureold.entity.ai.Node;
 import com.futureold.entity.ai.Path;
 
-/**
- * 26.3's TransportItemsBetweenContainers (the copper golem's): with an empty hand it goes to the nearest chest it
- * takes from (the source: copper chests), else to the nearest it puts into (the destination: chests and trapped
- * chests), among the chests' tiles of the chunks within the search distance (32 about and 8 up and down, 1 while it
- * rides) it has not visited nor found unreachable, and that are not blocked (a solid block or a sitting cat on them).
- * It walks there, waits 3 blocks off while another opens it, and within reach (0.5, 1 once its path is done) looks
- * into it for 60 ticks (the mob's interaction each tick: the opening, its sound, the state its animation shows), then
- * takes up to 16 of the first stack, or puts its stack into the first empty slot or onto stacks of the same; one it
- * did not find what it wants in is visited (10 at most, 50 unreachable ones, forgotten after 6000 ticks or once it
- * found a match), and with none left it rests 140 ticks. A chest it has no path to, or cannot see a side of from its
- * path's end, is unreachable.
- * <p>
- * 1.7.10's ways: a container is the chest's own inventory (a double one both halves, the left first, as
- * ChestBlock.getContainer); 26.3's ItemStack.isSameItem (the same item, its data aside) is the same item and, of an
- * item with subtypes (wool, dyes: items of their own in 26.3), the same damage; potions, one item in 26.3, are all
- * the same. No container is locked (1.7.10 has no lock).
- */
+/** Copper golem moves items from copper chests into chests and trapped chests. */
 public class TransportItemsBetweenContainers<E extends EntityCreature> extends Behavior<E> {
 
     public static final int TARGET_INTERACTION_TIME = 60;
@@ -85,10 +69,7 @@ public class TransportItemsBetweenContainers<E extends EntityCreature> extends B
         void accept(EntityCreature body, TransportItemTarget target, int ticksSinceReachingTarget);
     }
 
-    /**
-     * TransportItemTarget: a chest's place, its container (null when blocked), its tile and its block (26.3's
-     * BlockState: the block and its meta as they were found).
-     */
+    /** A chest target: place, inventory (null when blocked), tile and block. */
     public static final class TransportItemTarget {
 
         public final int x, y, z;
@@ -750,11 +731,7 @@ public class TransportItemsBetweenContainers<E extends EntityCreature> extends B
         return null;
     }
 
-    /**
-     * addItemsToContainer: into the first empty slot whole, or onto the stacks of the same before it; as 26.3, what
-     * goes onto a stack is taken off the hand's as the room that stack had (so a stack it tops up leaves its hand
-     * empty or lighter by that room).
-     */
+    /** Puts the held stack into the first empty slot or onto matching stacks. */
     private static ItemStack addItemsToContainer(EntityCreature body, IInventory container) {
         ItemStack itemStack = body.getHeldItem();
         for (int slot = 0; slot < container.getSizeInventory(); slot++) {

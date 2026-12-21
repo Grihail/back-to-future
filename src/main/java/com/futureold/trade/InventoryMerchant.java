@@ -4,10 +4,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 
-/**
- * 26.3's MerchantContainer: the two payment slots and the result, which is the offer the payment buys (the selected
- * one first; the payment either way round), with the experience it would give.
- */
+/** Merchant slots: two payments and the result of the offer they buy. */
 public final class InventoryMerchant implements IInventory {
 
     private final Merchant merchant;

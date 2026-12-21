@@ -9,11 +9,7 @@ import com.gtnewhorizon.gtnhmixins.LateMixin;
 
 import cpw.mods.fml.relauncher.FMLLaunchHandler;
 
-/**
- * The mixins into other mods' classes (mixins.futureold.late.json, applied once mods are known): NEI's spawner item
- * as 26.3's empty spawner when NEI is there; Xaero's Minimap and World Map with 26.3's y (coordinates shown, the y of
- * its teleport) and the World Map's grass, leaves and water tinted as the game's (mixins/late).
- */
+/** Mixins into other mods (NEI, Xaero's maps), applied once mods are known. */
 @LateMixin
 public class LateMixins implements ILateMixinLoader {
 

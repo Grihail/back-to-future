@@ -18,13 +18,7 @@ import com.futureold.compat.Height;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 
-/**
- * A falling stalactite (pointed dripstone, sulfur spike), as 26.3's FallingBlockEntity of one: falls, and when it
- * lands hurts what it lands on by {@code damagePerDistance} per block fallen (at most {@code maxDamage}; only the tip
- * of a falling stalactite hurts), then breaks into its item. A falling suspicious block (block/BlockBrushable,
- * FallingBlockEntity.disableDrop) breaks where it lands, dropping nothing (onBrokenAfterFall: the breaking's sound and
- * pieces).
- */
+/** Falling stalactite or suspicious block: hurts what it lands on, then breaks. */
 public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawnData {
 
     public static final DamageSource FALLING_STALACTITE = new DamageSource("fallingStalactite");

@@ -58,17 +58,7 @@ import com.google.gson.reflect.TypeToken;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Frog, run by its brain (FrogAi): it walks and swims (amphibious paths; slow on land, quick in water), long
- * jumps every 5 to 7 s to places about it it can't walk to (lily pads and big dripleaves half the time), croaks, is
- * tempted with slime balls and breeds with them, the mother then laying frogspawn on water by land; it eats small
- * slimes and magma cubes with its tongue (a magma cube gives a froglight of its variant, a slime one slime ball). Its
- * variant (temperate, warm, cold) comes from its biome. It never is a baby; falls hurt it 5 less; it breathes under
- * water and the water does not push it.
- * <p>
- * 1.7.10's ways: its pose is synced data of the mod (26.3's Pose); its tongue's target is the server's own (26.3 syncs
- * it, but only the server reads it); its jump strength is 1.7.10's jump of 0.42 (26.3's attribute's default).
- */
+/** Frog run by its brain: long jumps, croaks, eats small slimes and magma cubes, lays frogspawn. */
 public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.LongJumper, FallDamage {
 
     public static final String[] VARIANTS = { "temperate", "warm", "cold" };
@@ -381,10 +371,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
             Behaviors.sample(this.rand, MIN_TIME_BETWEEN_LONG_JUMPS, MAX_TIME_BETWEEN_LONG_JUMPS));
     }
 
-    /**
-     * FrogAi.isAcceptableLandingSpot: no fluid there, under or over it; on or under a block it likes to jump to, yes;
-     * a trapdoor's place (or air over one), yes; else LongJumpToRandomPos's (a full block under, no malus).
-     */
+    /** Whether a long jump may land here: no fluid around, preferring lily pads and dripleaves. */
     private static boolean isAcceptableLandingSpot(EntityFrog body, int[] p) {
         World level = body.worldObj;
         if (hasFluid(level, p[0], p[1], p[2]) || hasFluid(level, p[0], p[1] - 1, p[2])
@@ -496,11 +483,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
 
     // ------------------------------------------------------------------ moving
 
-    /**
-     * travel: in water travelInWater (its speed, no gravity, slowed to 0.9); in lava LivingEntity's; in the air
-     * travelInAir, without friction mid long jump; then updateWalkAnimation (none while the jump plays). Only the
-     * server moves it (26.3's isControlledByLocalInstance): the client follows its positions.
-     */
+    /** Moves in water, lava or air; only the server moves it. */
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
         float up = this.ai.yya;
@@ -595,10 +578,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         this.motionZ += z * cos + x * sin;
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: in water by 26.3's test ({@link Goals#touchesWater}), not 1.7.10's
-     * (too short for it), with the splash of getting in; else vanilla's (milk).
-     */
+    /** Water check using 26.3's touch test, since the frog is too short for 1.7.10's. */
     @Override
     public boolean handleWaterMovement() {
         if (!Goals.touchesWater(this)) {
@@ -689,10 +669,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         int groupSize;
     }
 
-    /**
-     * finalizeSpawn: the variant of its biome, its first long jump's wait; AgeableMob's 5% of a group after the first
-     * spawned with a baby's age (which only keeps it from breeding till it is 0).
-     */
+    /** Sets the biome variant and the first long jump delay on spawn. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         setVariant(variantHere());
@@ -731,10 +708,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         return frog;
     }
 
-    /**
-     * spawnChildFromBreeding: no child (Animal.finalizeSpawnChildFromBreeding: the 5 min wait, the love gone, hearts,
-     * 1 to 7 experience), and it is pregnant, to lay frogspawn.
-     */
+    /** Breeding gives no child: the frog becomes pregnant and lays frogspawn. */
     @Override
     public void spawnChildFromBreeding(EntityAnimal partner) {
         setGrowingAge(6000);
@@ -787,10 +761,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
     @Override
     protected void dropFewItems(boolean killedByPlayer, int looting) {}
 
-    /**
-     * The slime's and the magma cube's loot tables when a frog kills one: a slime of size 1 one slime ball, a magma
-     * cube the froglight of the frog's variant, nothing else.
-     */
+    /** Drops when a frog eats a slime or magma cube: a slime ball or a froglight of its variant. */
     public static final class Food {
 
         @SubscribeEvent
@@ -927,11 +898,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         }
     }
 
-    /**
-     * ShootTongue: it goes to its target (one it can path to within 1.75; else the target is forgotten and kept as
-     * unreachable for 100 ticks, 5 at most) and within 1.75 shoots its tongue, pulling the target to it, and eats it
-     * 6 ticks after (its attack); 10 ticks after that it is done.
-     */
+    /** Goes to its target, shoots its tongue, pulls it in and eats it. */
     private static final class ShootTongue extends Behavior<EntityFrog> {
 
         private static final float EATING_DISTANCE = 1.75F;

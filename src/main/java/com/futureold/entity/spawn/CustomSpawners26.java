@@ -30,14 +30,7 @@ import com.futureold.mixins.early.AccessorWorld;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * The overworld's custom spawners of 26.3 (ServerLevel.customSpawners, ticked by ServerChunkCache when doMobSpawning):
- * PhantomSpawner, PatrolSpawner, VillageSiege, WanderingTraderSpawner (CatSpawner is {@link com.futureold.entity.CatSpawner}).
- * 1.7.10's VillageSiege is off where these run (MixinVillageSiege). Each spawner's state is the world's, as 26.3's
- * (the wandering trader's delay and chance saved: WanderingTraderData "wandering_trader"). The game rules have the
- * names of the versions that had them before 26.3's renaming (doInsomnia, doPatrolSpawning, doTraderSpawning: as
- * doWardenSpawning). A player's TIME_SINCE_REST (1.7.10 has no such statistic) is {@link Rest}.
- */
+/** Overworld custom spawners: phantoms, patrols, village sieges, wandering traders. */
 public final class CustomSpawners26 {
 
     public static final String SPAWN_PHANTOMS = "doInsomnia";
@@ -104,10 +97,7 @@ public final class CustomSpawners26 {
         return !world.provider.hasNoSky && world.skylightSubtracted < 4;
     }
 
-    /**
-     * ServerLevel.isCloseToVillage(pos, 2): within 2 sections of 26.3's village (entity/Pois), or 1.7.10's village
-     * with villagers within 32 of its radius (as Raids.isVillage).
-     */
+    /** Whether a place is near a village. */
     public static boolean isCloseToVillage(World world, int x, int y, int z) {
         if (Pois.sectionsToVillage(world, x >> 4, y >> 4, z >> 4) <= 2) {
             return true;
@@ -478,10 +468,7 @@ public final class CustomSpawners26 {
 
     // ------------------------------------------------------------------ TIME_SINCE_REST
 
-    /**
-     * A player's time since rest (the statistic TIME_SINCE_REST of 26.3): up each tick awake and alive, 0 asleep and
-     * after death; kept through the End's return.
-     */
+    /** A player's time since rest: grows while awake, reset by sleep and death. */
     public static final class Rest implements IExtendedEntityProperties {
 
         private static final String KEY = "futureold:time_since_rest";

@@ -8,11 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.world.World;
 
-/**
- * The honey bottle, as 26.3's: drunk in 2 seconds whether hungry or not (food 6, saturation 0.1), it cures poison and
- * gives the glass bottle back (also when crafted with: its container item); 16 to a stack. Its drinking sound is its
- * own (MixinEntityPlayer); no burp, being a drink.
- */
+/** Honey bottle: drink in 2 s even when full, cures poison, gives the bottle back. */
 public class ItemHoneyBottle extends ItemFood {
 
     public ItemHoneyBottle() {

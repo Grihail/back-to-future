@@ -16,17 +16,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntityCopperGolem;
 
-/**
- * 26.3's CopperGolemRenderer: the texture of its age (CopperGolemOxidationLevels), shadow 0.5; its eyes of that age
- * (LivingEntityEmissiveLayer with RenderTypes.eyes: added on at full light, not writing depth; not when it is
- * invisible); what it holds (ItemInHandLayer, CopperGolemModel.translateToHand: turned out sideways while idle, else
- * 0.55 the size into the chest); the block on its antenna (BlockDecorationLayer: the poppy's model over the antenna,
- * applyBlockOnAntennaTransform).
- * <p>
- * 1.7.10's ways: the held item is shown by its model's thirdperson_righthand as 26.3 would pick it: block/block's
- * for a block drawn in 3D, item/handheld's for a full 3D item, else item/generated's (1.7.10 draws the rest). A head worn by it (CustomHeadLayer) is not drawn: 1.7.10 gives it
- * none.
- */
+/** Copper golem renderer: texture and glowing eyes by oxidation, held item and the flower on its antenna. */
 public class RenderCopperGolem extends RenderLiving {
 
     /** item/handheld's thirdperson_righthand. */
@@ -129,19 +119,14 @@ public class RenderCopperGolem extends RenderLiving {
         GL11.glPopMatrix();
     }
 
-    /**
-     * ItemInHandLayer's item, from the hand's space turned to the item's: its model's thirdperson_righthand as 26.3
-     * would pick it (block/block's for a block drawn in 3D, item/handheld's for a full 3D item, else
-     * item/generated's).
-     */
+    /** Draws a held item using the third-person right-hand transform 26.3 would pick for it. */
     static void drawHeld(net.minecraft.client.renderer.entity.RenderManager renderManager, EntityLivingBase holder,
         ItemStack held) {
         Block block = held.getItem() instanceof ItemBlock ? Block.getBlockFromItem(held.getItem()) : null;
         boolean custom = net.minecraftforge.client.MinecraftForgeClient
             .getItemRenderer(held, net.minecraftforge.client.IItemRenderer.ItemRenderType.EQUIPPED) != null;
         if (custom || block != null && RenderBlocks.renderItemIn3d(block.getRenderType())) {
-            // block/block's thirdperson_righthand; 1.7.10 draws a block (and an item of its own renderer, as a block)
-            // about its middle, with no transform of its own
+            // block/block's third-person transform; 1.7.10 draws blocks centered with no transform of its own
             SpearRender.display(BLOCK, false);
             GL11.glTranslatef(0.5F, 0.5F, 0.5F);
             renderManager.itemRenderer.renderItem(holder, held, 0);
@@ -171,10 +156,7 @@ public class RenderCopperGolem extends RenderLiving {
         }
     }
 
-    /**
-     * BlockDecorationLayer: at the head, 1.75 up, the block's unit cube turned over about its middle (its bottom's middle
-     * on the antenna).
-     */
+    /** Draws the block on the golem's antenna, upside down with its bottom on the antenna. */
     private void renderAntenna(ItemStack antenna) {
         Block block = Block.getBlockFromItem(antenna.getItem());
         if (block == null) {
@@ -186,8 +168,7 @@ public class RenderCopperGolem extends RenderLiving {
         this.golemModel.body.translateAndRotate(s);
         this.golemModel.head.translateAndRotate(s);
         GL11.glTranslatef(0.0F, -1.75F, 0.0F);
-        // translation(-0.5, 0, -0.5).rotateAround(Z 180, 0.5, 0.5, 0.5), then the cube's middle (1.7.10 draws it
-        // about its middle)
+        // 26.3 flips the block around its center; 1.7.10 draws it centered, so shift by half
         GL11.glTranslatef(0.0F, 0.5F, 0.0F);
         GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);
         bindTexture(TextureMap.locationBlocksTexture);

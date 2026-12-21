@@ -3,18 +3,7 @@ package com.futureold.compat.angelica;
 import com.futureold.FutureOld;
 import com.futureold.client.WorldFog;
 
-/**
- * 26.3's fog in the open (client/WorldFog) in Angelica's emulated fixed pipeline, which draws everything but the
- * terrain: mobs, block entities and other mods' models, particles. Its linear fog is one line, visibility =
- * d * u_FogParams.x + u_FogParams.y by GL's fog (z and w are the exp fogs' densities, unused then), so only one of
- * 26.3's two fogs reached it — the render distance's in clear weather: no environment haze, and everything stood out
- * against the terrain's. Here, in the linear fog, the shaders take the lesser visibility of two lines, x/y and z/w
- * (FragmentShaderGenerator's text and combined_glint's, patched), and the uniforms (Uniforms.stageFragment —
- * MixinAngelicaFfpFog) hold the environment's fog in x/y and the render distance's in z/w while GL's fog is
- * WorldFog's, otherwise GL's in x/y and a z/w that never fogs. The distance is the eye's, spherical: the render
- * distance's fog is 26.3's cylindrical one only on the terrain (the difference is in the last tenth of the distance,
- * diagonally up or down). If a text the patch looks for is not there (another Angelica), the shader is left as it is.
- */
+/** Gives Angelica's fixed-pipeline shaders both 26.3 fogs, the environment's and the render distance's. */
 public final class FfpFog {
 
     private static final String FFP_LINEAR = "  f = v_FogCoord * u_FogParams.x + u_FogParams.y;\n";
@@ -51,11 +40,7 @@ public final class FfpFog {
             "float fog = min(v_FogCoord * u_FogParams.x + u_FogParams.y, v_FogCoord * u_FogParams.z + u_FogParams.w);");
     }
 
-    /**
-     * The linear fog's uniforms for GL's fog now (its start and end), {x, y, z, w}; true — all four, 26.3's two fogs,
-     * false — z and w only (a line that never fogs), x and y staying GL's as Angelica put them. The lines' scale and
-     * bias as Angelica's: visibility = (end - d) / (end - start).
-     */
+    /** Fills the fog uniforms for the current GL fog; true sets both fogs, false only the second. */
     public static boolean params(float start, float end, float[] out) {
         if (WorldFog.isGlFog(start, end)) {
             line(WorldFog.envStart, WorldFog.envEnd, out, 0);

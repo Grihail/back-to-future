@@ -22,18 +22,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
-/**
- * 26.3's shoulder riding (ShoulderRidingEntity and ServerPlayer's shoulder entities): a tame parrot that lands on its
- * owner is saved into the player ("ShoulderEntityLeft", then "ShoulderEntityRight", with its id) and gone from the
- * world. The player is no passenger, on the ground, out of water and powder snow, for one to sit. Each tick a parrot on
- * a shoulder, 1 in 200, imitates a mob within 20 (or gives its call); the parrots come off, 20 ticks after one sat,
- * when the player falls more than 0.5, is in water or powder snow, flies, sleeps, is hurt, starts a Riptide spin or
- * dies, back in the world 0.7 over the player's feet, their owner the player.
- * <p>
- * 1.7.10's ways: the saved parrots are in the player's persisted data (kept through death and the End's way back, as
- * ServerPlayer.restoreFrom keeps them); the clients learn of the variants on a player's shoulders by the mod's packet
- * (26.3's player data accessors), drawn by client/RenderParrot.
- */
+/** Parrots sit on the owner's shoulders, saved in player data, and jump off on falls, water or hurt. */
 public final class ShoulderParrots {
 
     private static final String LEFT = "ShoulderEntityLeft";
@@ -180,10 +169,7 @@ public final class ShoulderParrots {
         }
     }
 
-    /**
-     * Player.hurtServer: not invulnerable to it (as 1.7.10's checks before the hurt: invulnerable, creative but for what
-     * harms it there, dead), the shoulders empty, before the i-frames and the difficulty's scaling.
-     */
+    /** A hurt player drops the parrots off the shoulders. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onAttack(LivingAttackEvent event) {
         if (!(event.entityLiving instanceof EntityPlayerMP) || event.isCanceled()) {

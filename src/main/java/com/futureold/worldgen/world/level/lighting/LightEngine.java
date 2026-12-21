@@ -5,10 +5,7 @@ import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.phys.shapes.Shapes;
 import com.futureold.worldgen.world.phys.shapes.VoxelShape;
 
-/**
- * Shim of 26.3's {@code LightEngine}: its static helpers of a block's light properties, as they are (the light itself
- * is the game's, after generation).
- */
+/** LightEngine shim: static helpers for a block's light properties. */
 public abstract class LightEngine {
 
     private LightEngine() {}

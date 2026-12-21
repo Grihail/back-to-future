@@ -8,12 +8,7 @@ import net.minecraft.world.World;
 
 import com.futureold.entity.ai.Goal;
 
-/**
- * 26.3's AbstractSchoolingFish: fish of a kind swim in schools. A fish without a leader now and then (every 10 to 11
- * s) looks within 8 for a leader with room, else becomes one, and takes the loners there as its followers (up to its
- * school's size); a follower swims after its leader while within 11 and swims about only without one. Fish spawned
- * together (a spawn egg's group) follow the first.
- */
+/** Schooling fish: fish without a leader join or become one; followers swim after their leader. */
 public abstract class EntityModSchoolingFish extends EntityModFish {
 
     private EntityModSchoolingFish leader;

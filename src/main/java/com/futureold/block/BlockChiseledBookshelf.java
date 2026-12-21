@@ -27,14 +27,7 @@ import com.futureold.content.Spec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/**
- * The chiseled bookshelf, as 26.3's ChiseledBookShelfBlock: six slots on its front (two rows of three, from the
- * viewer's left, top first) for books, enchanted books, books and quills and written books. A click on an empty slot
- * with a book puts it in, on a full one takes it out. The comparator reads the last slot used (1 to 6). It is taken
- * whole with silk touch only, its books dropped. Meta: facing (south, west, north, east); the books, in the tile,
- * choose
- * the parts drawn (Keyed).
- */
+/** Chiseled bookshelf: six book slots on its front, the comparator reads the last one used. */
 public class BlockChiseledBookshelf extends BlockContainer implements BakedModels.Holder, BakedModels.Keyed {
 
     private final Variants variants;

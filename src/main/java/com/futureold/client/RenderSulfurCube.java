@@ -19,15 +19,7 @@ import org.lwjgl.opengl.GL13;
 import com.futureold.FutureOld;
 import com.futureold.entity.EntitySulfurCube;
 
-/**
- * 26.3's SulfurCubeRenderer (AbstractCubeMobRenderer): a shadow of a quarter of its size; scaled a little down, by its
- * size and squish (none while it holds a block), swelling in the last 10 ticks of its fuse (TntRenderer.getSwellAmount),
- * an adult's model at half, raised by its offset (a pixel less when invisible); the outer cube translucent. Its inner
- * layer (SulfurCubeInnerLayer, drawn first): the block it holds as placed (turned over, half for a small one), flashing
- * white while lit (TntRenderer.isLit: OverlayTexture's white, three quarters), or, holding none and visible, its inner
- * cube translucent. Invisible, only the block shows. A head block inside (26.3's CustomHeadLayer, only by commands) is
- * not drawn.
- */
+/** Sulfur cube renderer: translucent outer cube, inner cube or held block, swelling while its fuse burns. */
 public class RenderSulfurCube extends RenderLiving {
 
     private static final ResourceLocation OUTER = tex("sulfur_cube_outer");
@@ -175,12 +167,7 @@ public class RenderSulfurCube extends RenderLiving {
         return e.hurtTime > 0 || e.deathTime > 0;
     }
 
-    /**
-     * OverlayTexture's red (0xB2FF0000) over what was just drawn: its texels' color mixed 30% toward red, their alpha
-     * kept (the texture's alpha times 0.302 of red blended over them, only where they were drawn). 1.7.10's own red
-     * pass fills the whole untextured faces of the main model instead (ModelSulfurCube.render draws nothing for it),
-     * which on the see-through cube left spots where its texture is clear.
-     */
+    /** Red hurt tint over what was just drawn, only where it has pixels, so the see-through cube stays clean. */
     private static void redOverlay(Runnable draw) {
         GL11.glDepthFunc(GL11.GL_EQUAL);
         GL11.glEnable(GL11.GL_BLEND);

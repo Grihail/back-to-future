@@ -15,16 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.item.ModItems;
 import com.futureold.item.ModPotions;
 
-/**
- * 26.3's brewing of dragon's breath (its recipe/brewing/*_dragon_breath): a splash potion becomes the lingering potion
- * of its potion; the breath's bottle (craftRemainder) is left in the stand, or dropped when more breath is left. The
- * lingering potion is a vanilla potion to the stand, so the other ingredients brew it as vanilla's.
- * <p>
- * 26.3's brewing of the potions 1.7.10's bits cannot hold (item/ModPotions, potions.json): a slot whose potion and
- * reagent are one of their recipes brews by it, before vanilla's bits (slowness and glowstone are strong slowness); a
- * slot of one of those potions brews only by them (vanilla's bits would change its damage under its effects); the
- * other slots as vanilla's. Their reagents go into the stand (isItemValidForSlot, ContainerBrewingStand.Ingredient).
- */
+/** Brewing of lingering potions with dragon's breath and of the mod's potions 1.7.10's bits can't hold. */
 @Mixin(TileEntityBrewingStand.class)
 public abstract class MixinTileEntityBrewingStand {
 

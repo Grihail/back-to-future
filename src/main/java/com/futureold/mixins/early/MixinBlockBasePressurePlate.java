@@ -14,11 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.FutureOld;
 
-/**
- * Pressure plate items as 26.3's pressure_plate_up: a pixel high on the floor of their box (1.7.10's sat midway). The
- * vanilla plates click with their set's sounds of 26.3 (BasePressurePlateBlock.checkPressed): wood, stone, and metal for
- * the weighted ones, at 1.0 and 1.0 (1.7.10's random.click at 0.3); the mod's have their own (BlockModPressurePlate).
- */
+/** Pressure plate items a pixel high on the floor, and vanilla plates click with 26.3's set sounds. */
 @Mixin(BlockBasePressurePlate.class)
 public abstract class MixinBlockBasePressurePlate {
 

@@ -16,14 +16,7 @@ import com.futureold.entity.ai.brain.Sensor;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's PiglinBrute: health 50, speed 0.35, attack 7, follow range 12, 20 experience (with Mob's equipment bonus);
- * gone in peaceful; its brain PiglinBruteAi's ({@link PiglinAi#addBruteActivities}): it attacks whom it is angry at,
- * the nearest player it may and its nemesis, strolls about its home (where it spawned, "home" in its brain: back
- * within 2 from up to 100 away, about it within 5), never hunts nor barters; it spawns with a golden axe and picks up
- * only golden axes; hurt (not by a piglin) it fights back with the piglins about. Its angry sound now and then while
- * fighting (0.0125 a tick).
- */
+/** Piglin brute: strong guard with a golden axe that never barters or hunts. */
 public class EntityPiglinBrute extends EntityModPiglin {
 
     private final Brain<EntityPiglinBrute> brain;

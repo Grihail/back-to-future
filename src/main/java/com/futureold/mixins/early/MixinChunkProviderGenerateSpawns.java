@@ -13,12 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.entity.spawn.NaturalSpawner26;
 
-/**
- * The mobs of a new chunk of 1.7.10's overworld: 26.3's NaturalSpawner.spawnMobsForChunkGeneration where the mod's
- * natural spawning runs (its biome's 26.3 creatures), instead of 1.7.10's SpawnerAnimals.performWorldGenSpawning
- * (not a mixin into SpawnerAnimals: Hodgepodge rewrites that class). Optional: another mod's own populate leaves
- * 1.7.10's.
- */
+/** New overworld chunks spawn 26.3 creatures instead of 1.7.10's world-gen animals. */
 @Mixin(ChunkProviderGenerate.class)
 public abstract class MixinChunkProviderGenerateSpawns {
 

@@ -22,11 +22,7 @@ import com.grihail.modernposes.api.HeldModel;
 import com.grihail.modernposes.api.ModernHands;
 import com.grihail.modernposes.api.SpearMotion;
 
-/**
- * 26.3's spear in the hands: its *_in_hand sprite extruded (item/generated) with spear_in_hand.json's displays, moved
- * by SpearAnimations: the stab (first and third person), the charge (raised, swaying, lowered) and the jolt of a
- * charged hit. The arm's pose is Modern Poses'.
- */
+/** Spear in the hands with its stab and charge animations. */
 public final class SpearRender implements HeldModel {
 
     private static final ResourceLocation GLINT = new ResourceLocation("textures/misc/enchanted_item_glint.png");

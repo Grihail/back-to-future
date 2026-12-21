@@ -26,18 +26,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.mixins.early.AccessorEntityLivingBase;
 
-/**
- * 26.3's EnderDragon AI on 1.7.10's EntityDragon (MixinEntityDragon runs {@link #aiStep} instead of its
- * onLivingUpdate): the phase manager and its eleven phases (holding pattern on the 24 nodes about the fight's origin
- * and A* between them, strafing a player with a fireball, the landing approach, landing on the exit portal, sitting
- * scanning, roaring and flaming, the takeoff, charging a player, dying over the portal, hovering), its flight, its
- * parts' places, wings' knockback, head's bite, block breaking, healing from the nearest end crystal, and its damage
- * (DragonFight is the fight: the End's origin is 0, 0).
- * <p>
- * Not 26.3's: 1.7.10's parts (no neck: its head, 6 blocks, takes the neck's full damage), a dragon with no saved phase
- * holds its pattern (26.3's hover until a fight sets it; 1.7.10's Ends make their dragon without one), the crystal
- * count of the fight is the end crystals within 100 blocks of the origin.
- */
+/** 26.3 ender dragon AI on 1.7.10's dragon: phases, flight, parts and damage. */
 public final class DragonAi {
 
     /** A dragon's mixin. */
@@ -788,10 +777,7 @@ public final class DragonAi {
             return true;
         }
 
-        /**
-         * #cannot_hurt_perching_ender_dragon (arrow, thrown, trident, wind_charge — the mod's wind charges deal 1.7.10's
-         * "mob" kind, so by their entity) bounces off, its entity set burning for a second.
-         */
+        /** Projectiles bounce off a perching dragon and catch fire. */
         @Override
         float onHurt(DamageSource source, float damage) {
             Entity direct = source.getSourceOfDamage();

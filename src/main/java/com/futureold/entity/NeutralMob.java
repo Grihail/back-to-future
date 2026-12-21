@@ -13,12 +13,7 @@ import com.futureold.entity.ai.Goals;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * 26.3's NeutralMob for a mob of the port ({@link AiMob}): its persistent anger, an end time and whom it is angry at
- * (saved "anger_end_time", "angry_at"; an old "AngerTime" read as the time left). Universal anger (a game rule 26.3
- * has off) is not in 1.7.10, so a mob is angry only at its target; forgiveDeadPlayers (on in 26.3) always holds: a
- * player who dies is forgiven by the neutral mobs about ({@link Events}). The bee keeps its own (entity/EntityBee).
- */
+/** Persistent anger for a ported mob: end time and target, saved; dead players are forgiven. */
 public interface NeutralMob {
 
     long NO_ANGER_END_TIME = -1L;
@@ -64,11 +59,7 @@ public interface NeutralMob {
         }
     }
 
-    /**
-     * updatePersistentAnger: a mob it was angry at dead, it calms; a target is whom it is angry at (the timer started
-     * anew for a new one, or always if it stays angry while it has one); out of time it calms, as it does at a player
-     * in creative or in peaceful.
-     */
+    /** Keeps the anger on its target, calming when the target dies, time runs out, or in creative and peaceful. */
     default void updatePersistentAnger(boolean stayAngryIfTargetPresent) {
         EntityLiving mob = neutralMob();
         EntityLivingBase previousTarget = mob.getAttackTarget();

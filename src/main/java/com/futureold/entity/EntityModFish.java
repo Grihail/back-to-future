@@ -23,16 +23,7 @@ import com.futureold.entity.ai.RandomPos;
 import com.futureold.entity.ai.WaterBoundPathNavigation;
 import com.futureold.item.ModItems;
 
-/**
- * 26.3's AbstractFish (a WaterAnimal): health 3, it swims (FishMoveControl, a path in water), panics when hurt, flees
- * players within 8 and swims about now and then; out of water it flops on the ground and dries out (2 damage once
- * its air is gone). A water bucket takes it up (Bucketable: its name, health, persistence and what its kind keeps);
- * let out of a bucket it stays. It despawns as 26.3's water ambient mobs do (beyond 64 blocks, now and then beyond
- * 32), unless it came from a bucket or has a name. 1 to 3 experience; it drops its kind's fish, and a time in 20 bone
- * meal.
- * <p>
- * 1.7.10 has no water ambient spawning group: the fish do not spawn by themselves (spawn eggs and buckets only).
- */
+/** Base for the mod's fish: swims, flops on land, goes in a bucket, despawns far away. */
 public abstract class EntityModFish extends EntityCreature implements AiMob, BucketMob {
 
     private static final int DATA_FROM_BUCKET = 16;
@@ -220,10 +211,7 @@ public abstract class EntityModFish extends EntityCreature implements AiMob, Buc
         this.motionZ += z * cos + x * sin;
     }
 
-    /**
-     * Entity.updateInWaterStateAndDoFluidPushing: in water by 26.3's test ({@link Goals#touchesWater}), not 1.7.10's
-     * (which leaves out the lower 0.4 of its box: too much for a fish), with the splash of getting in.
-     */
+    /** Uses 26.3's water test, which fits a fish's small box. */
     @Override
     public boolean handleWaterMovement() {
         if (!Goals.touchesWater(this)) {
@@ -395,10 +383,7 @@ public abstract class EntityModFish extends EntityCreature implements AiMob, Buc
         }
     }
 
-    /**
-     * AbstractFish.FishMoveControl: with its eyes in water it rises a little; on a path it speeds up toward its speed
-     * (an eighth at a time), climbs or sinks toward the place by a tenth of it, and turns to it up to 90° a tick.
-     */
+    /** Fish swimming control: rises in water, speeds up and turns toward its path. */
     private static final class FishMoveControl extends MoveControl {
 
         FishMoveControl(MobAi ai) {

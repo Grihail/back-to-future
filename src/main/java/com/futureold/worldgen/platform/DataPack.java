@@ -9,10 +9,7 @@ import com.futureold.worldgen.annotations.Nullable;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 
-/**
- * 26.3's data files the mod carries (its {@code data/<namespace>/} folders, copied by tools/worldgen/data.py into
- * {@code assets/futureold/worldgen/data}): read as JSON trees.
- */
+/** Reads 26.3 data files bundled in the mod as JSON. */
 public final class DataPack {
 
     private static final String ROOT = "/assets/futureold/worldgen/data/";
@@ -21,11 +18,7 @@ public final class DataPack {
 
     private static final java.util.Map<String, java.util.List<String>> LISTED = new java.util.concurrent.ConcurrentHashMap<>();
 
-    /**
-     * The files of data/{namespace}/{folder} (and below) with the extension: their paths below the folder without it
-     * (trial_chambers/chamber/end), sorted; what 26.3 lists of a registry or of its templates (/place's suggestions).
-     * Read once from the mod's jar, or its folder in development.
-     */
+    /** Sorted paths of the data files in a folder with the extension, without it. */
     public static java.util.List<String> list(String namespace, String folder, String extension) {
         return LISTED.computeIfAbsent(namespace + "/" + folder + "/" + extension, k -> scan(namespace + "/" + folder + "/", extension));
     }

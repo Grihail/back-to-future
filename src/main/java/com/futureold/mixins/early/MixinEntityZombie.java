@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.futureold.entity.EntityZombieVillager;
 import com.futureold.entity.Villagers;
 
-/**
- * Zombie.killedEntity of 1.7.10's zombies and zombified piglins: a villager they kill becomes 26.3's zombie villager
- * with its data (entity/EntityZombieVillager), not 1.7.10's; another mod's villager as 1.7.10 does.
- */
+/** Villagers killed by vanilla zombies become the mod's zombie villagers. */
 @Mixin(EntityZombie.class)
 public abstract class MixinEntityZombie {
 

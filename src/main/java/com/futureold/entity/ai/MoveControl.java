@@ -6,11 +6,7 @@ import net.minecraft.block.BlockFence;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.util.MathHelper;
 
-/**
- * 26.3's MoveControl: where the mob wants to go and how fast. A walker turns toward it (90 degrees a tick) and walks,
- * jumping when the place is higher than its step and near, or when it stands in a block shorter than its feet (not a
- * door nor a fence); kinds of control move otherwise.
- */
+/** Where the mob wants to go and how fast; walkers turn, walk and jump. */
 public class MoveControl {
 
     public enum Operation {
@@ -170,10 +166,7 @@ public class MoveControl {
         return result;
     }
 
-    /**
-     * 26.3's FlyingMoveControl: turns toward the wanted place and flies there, up or down at the same speed (the
-     * flying speed in the air, the walking one on the ground); a mob that hovers keeps its gravity off when it stops.
-     */
+    /** Flying move control: turns and flies toward the target at a steady speed. */
     public static class Flying extends MoveControl {
 
         private final int maxTurn;
@@ -224,12 +217,7 @@ public class MoveControl {
         }
     }
 
-    /**
-     * 26.3's Ghast.GhastMoveControl: every 2 to 6 ticks the mob is pushed toward the wanted place (its flying speed
-     * times 5/3), if it can reach it; else it waits. One stopped (shouldBeStopped) stands in place. A careful one
-     * (the happy ghast) goes nowhere its box and a block about it would meet a block (or water, lava, or what it
-     * avoids), nor through blocks, water or lava on the way; a careless one only not through blocks.
-     */
+    /** Ghast move control: pushes toward the target every few ticks if the way is clear. */
     public static class Ghast extends MoveControl {
 
         /** What the careful mob keeps away from (HAPPY_GHAST_AVOIDS). */
@@ -404,11 +392,7 @@ public class MoveControl {
             boolean visit(int x, int y, int z);
         }
 
-        /**
-         * BlockGetter.forEachBlockIntersectedBetween: the blocks of the box at its start, those the box's leading
-         * corner passes on the way (with the box behind it), and those at its end, each once, while the visitor says
-         * on.
-         */
+        /** Visits each block the box crosses on its way from start to end. */
         private static boolean forEachBlockIntersectedBetween(double[] from, double[] to,
             net.minecraft.util.AxisAlignedBB atTarget, Visitor visitor) {
             double dx = to[0] - from[0];
@@ -543,12 +527,7 @@ public class MoveControl {
         }
     }
 
-    /**
-     * 26.3's SmoothSwimmingMoveControl: in water it swims toward the wanted place, its body and head turned with it
-     * (the turn's most a tick) and its pitch toward it (5 degrees a tick, within the most), at the in-water part of its
-     * speed; out of water at the other part, slower as it has more to turn; buoyed a little in water if it has
-     * gravity. Without a path it stops.
-     */
+    /** Smooth swimming: turns body, head and pitch toward the target in water. */
     public static class SmoothSwimming extends MoveControl {
 
         private final int maxTurnX;

@@ -7,11 +7,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.futureold.FutureOld;
 
-/**
- * 26.3's OcelotRenderer for 1.7.10's ocelot (entity/Ocelots): AdultOcelotModel or BabyOcelotModel (the feline meshes
- * unscaled, client/ModelCat), crouching and running as the cat does, ocelot.png or the kitten's ocelot_baby.png, shadow
- * 0.4 (halved for a kitten by 1.7.10's renderShadow).
- */
+/** Ocelot renderer with the adult or kitten model. */
 public class RenderOcelot26 extends RenderLiving {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

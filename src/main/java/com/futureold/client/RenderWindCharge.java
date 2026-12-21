@@ -10,11 +10,7 @@ import org.lwjgl.opengl.GL11;
 import com.futureold.FutureOld;
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's WindChargeRenderer and WindChargeModel (64x32), for both wind charges: a small cube turning one way and the
- * wind about it the other (16 degrees a tick), drawn as RenderTypes.breezeWind (blended, both sides, by the block's
- * light, not shaded by the light's direction, its texture sliding 0.03 a tick across). No shadow.
- */
+/** Wind charge renderer: a spinning cube inside counter-spinning wind. */
 final class RenderWindCharge extends Render {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(

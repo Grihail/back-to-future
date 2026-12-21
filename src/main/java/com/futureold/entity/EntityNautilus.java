@@ -22,16 +22,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Nautilus: a water creature of the oceans (one at a time, 5 to 25 under the sea's level, water above and
- * below), its brain NautilusAi's: it panics at 1.6, breeds (fish, tamed adults; the baby tamed by the same owner),
- * follows fish at 1.3 to 3.5 (a baby 2.5), charges what it is angry at at 0.6 (knockback force 2), swims about. Out of
- * water it loses its air (300) and, once it is gone, is hurt 2 a second by drying out. Its sounds are of water or of
- * land by where its eyes are, a baby's its own. Killed by a player it drops a nautilus shell 1 time in 20 (looting:
- * 6%, and 1% more a level).
- * <p>
- * The wiki's health boost of breeding is not in 26.3's code.
- */
+/** Nautilus: an ocean creature that breeds, follows fish, charges and dries out on land. */
 public class EntityNautilus extends EntityModNautilus {
 
     private final Brain<EntityNautilus> brain;
@@ -133,10 +124,7 @@ public class EntityNautilus extends EntityModNautilus {
         return baby;
     }
 
-    /**
-     * baseTick, handleAirSupply: out of water its air runs down, at -20 it is back to 0 and it is hurt 2 by drying out;
-     * in water it is full (300).
-     */
+    /** Out of water it loses air and is hurt by drying out; in water its air is full. */
     @Override
     public void onEntityUpdate() {
         int air = getAir();

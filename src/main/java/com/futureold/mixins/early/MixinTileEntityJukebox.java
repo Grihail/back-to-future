@@ -18,11 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.Jukebox;
 
-/**
- * The jukebox's tile as 26.3's JukeboxBlockEntity (block/Jukebox): its song's time (ticks_since_song_started, kept
- * in the save: a song resumes counting, silent, as 26.3's setSongWithoutPlaying), its tick, its one slot for hoppers
- * (a disc goes into an empty jukebox and plays; taken out it stops), 26.4's playlist_position under a chest.
- */
+/** Jukebox tile as in 26.3: song time, ticking, hopper slot and playlist position. */
 @Mixin(BlockJukebox.TileEntityJukebox.class)
 public abstract class MixinTileEntityJukebox extends TileEntity implements Jukebox.State, IInventory {
 

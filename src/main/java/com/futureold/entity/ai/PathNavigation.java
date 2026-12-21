@@ -16,10 +16,7 @@ import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
 
-/**
- * 26.3's PathNavigation: finds paths with its node evaluator, follows them node by node (cutting corners where it
- * may), gives up a path when the mob is stuck or late, and finds its path again when a block changes along it.
- */
+/** Finds and follows paths, gives up when stuck, and repaths when a block on the path changes. */
 public abstract class PathNavigation {
 
     /** The navigations of each world that follow a path (26.3's ServerLevel.navigatingMobs). */
@@ -73,10 +70,7 @@ public abstract class PathNavigation {
         return new PathFinder(nodeEvaluator, maxVisitedNodes);
     }
 
-    /**
-     * A block changed (Vibrations' world listener): the navigations whose path's rest passes near it find it again
-     * (26.3's ServerLevel.sendBlockUpdated).
-     */
+    /** Repaths navigations whose remaining path passes near the changed block. */
     public static void blockChanged(World world, int x, int y, int z) {
         Set<PathNavigation> set = NAVIGATING.get(world);
         if (set == null) {

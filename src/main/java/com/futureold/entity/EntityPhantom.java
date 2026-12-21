@@ -30,18 +30,7 @@ import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/**
- * 26.3's Phantom: an undead flyer (0.9 by 0.5, 15% bigger a size; its bite 2, or 6 and its size once its size is set otherwise) that circles an anchor
- * point, and with a player to attack (the highest of those within 64 it sees, checked every 3 s) circles over them
- * and now and then swoops down to bite, scared off by a cat within 16 (which hisses). It burns in daylight, takes no
- * fall damage, flaps with its sound and trails mycelium spores from its wings; it goes away in peaceful. The mod does not
- * spawn it (26.3's PhantomSpawner is not ported). Its loot is the phantom membrane.
- *
- * <p>
- * It moves as 26.3's (PhantomMoveControl sets its speed, travelFlying moves it without gravity) on the server only;
- * the client follows its position and pitch. Sunburn is 1.7.10's daylight (World.isDaytime, as zombies burn) for
- * 26.3's environment attribute monsters_burn; its sea level is 63.
- */
+/** Phantom: an undead flyer that circles and swoops to bite, burns by day, fears cats. */
 public class EntityPhantom extends EntityCreature implements IMob, AiMob {
 
     public static final float FLAP_DEGREES_PER_TICK = 7.448451F;
@@ -57,10 +46,7 @@ public class EntityPhantom extends EntityCreature implements IMob, AiMob {
     private int attackPhase = CIRCLE;
     /** Where it circles (null: none yet). */
     private int[] anchorPoint;
-    /**
-     * The size its box and bite were last set for: 0 at first, so a size-0 phantom keeps Monster's attack damage 2
-     * (onSyncedDataUpdated runs only on a change; 26.3's wiki: 2, 3 in hard).
-     */
+    /** The size the box and bite were last set for. */
     private int appliedSize = 0;
 
     public EntityPhantom(World world) {

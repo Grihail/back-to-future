@@ -2,10 +2,7 @@ package com.futureold.entity.ai;
 
 import net.minecraft.util.Vec3;
 
-/**
- * 26.3's AmphibiousPathNavigation: paths over land and through water (its node evaluator's), followed always; in a
- * fluid it goes straight where nothing is in the way; it stands anywhere over something.
- */
+/** Path navigation over land and through water. */
 public class AmphibiousPathNavigation extends PathNavigation {
 
     public AmphibiousPathNavigation(MobAi ai) {

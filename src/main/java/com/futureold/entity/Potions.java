@@ -25,13 +25,7 @@ import net.minecraft.world.World;
 import com.futureold.block.BlockCampfire;
 import com.futureold.block.BlockCandle;
 
-/**
- * Thrown potions as 26.3's AbstractThrownPotion, for vanilla's splash potion (MixinEntityPotion) and the lingering one
- * (EntityLingeringPotion): thrown as 26.3 throws them (Projectile.shootFromRotation, with the thrower's movement); on
- * a hit, water puts out fire, candles and campfires around the face it hit and those on fire near it, and hurts the
- * water sensitive; a splash potion gives its effects by how near each one's box is, a lingering one leaves its cloud;
- * then its particles and sound (the mod's level events, drawn by the client's MixinRenderGlobal).
- */
+/** Thrown potions: throwing, putting out fire with water, splash effects and lingering clouds. */
 public final class Potions {
 
     /** The mod's level events (1.7.10's playAuxSFX), as 26.3's 2002, 2007, 2006 and 2017. */
@@ -65,10 +59,7 @@ public final class Potions {
         return !e.isDead && e.getHealth() > 0.0F && !(e instanceof EntityArmorStand);
     }
 
-    /**
-     * ThrowablePotionItem.use: from its thrower's eyes (ThrowableItemProjectile's place), Projectile.shootFromRotation
-     * with -20 to its pitch, a power of 0.5 and an uncertainty of 1, plus the thrower's movement.
-     */
+    /** Throws a potion from the thrower's eyes, adding the thrower's movement. */
     public static void shoot(EntityThrowable e, EntityLivingBase owner) {
         e.setPosition(owner.posX, owner.posY + owner.getEyeHeight() - 0.1D, owner.posZ);
         float d = (float) Math.PI / 180.0F;
@@ -90,10 +81,7 @@ public final class Potions {
         e.prevRotationPitch = e.rotationPitch = (float) (Math.atan2(yd, h) * 180.0D / Math.PI);
     }
 
-    /**
-     * AbstractThrownPotion.onHit (onHitBlock first), with onHitAsPotion of a splash or a lingering potion (its stack:
-     * its own effects, if it has them, else its damage's).
-     */
+    /** Potion hit: puts out fire on a block hit, then splashes or leaves a cloud. */
     public static void impact(EntityPotion potion, MovingObjectPosition hit, ItemStack stack, boolean lingering) {
         World world = potion.worldObj;
         if (world.isRemote) {
@@ -209,9 +197,7 @@ public final class Potions {
         return dx * dx + dy * dy + dz * dz;
     }
 
-    /**
-     * ThrownLingeringPotion.onHitAsPotion: a cloud of radius 3 for 30 s, 10 ticks to wait, of a quarter of its time.
-     */
+    /** Leaves a lingering cloud of radius 3 for 30 s. */
     private static void cloud(EntityPotion potion, MovingObjectPosition hit, int damage, List<?> custom) {
         Entity at = hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY ? hit.entityHit : potion;
         EntityAreaEffectCloud cloud = new EntityAreaEffectCloud(potion.worldObj, at.posX, at.posY, at.posZ);

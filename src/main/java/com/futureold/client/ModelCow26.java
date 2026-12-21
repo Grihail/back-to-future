@@ -6,12 +6,7 @@ import net.minecraft.util.MathHelper;
 
 import com.futureold.client.anim.ModelPart;
 
-/**
- * 26.3's cow models on 64 by 64 textures (1.7.10's ModelCow was 64 by 32): CowModel (the mooshroom's too), WarmCowModel
- * (its head with the long horns), ColdCowModel (its body with a coat grown by 0.5 over it, its head with the turned
- * horns) and BabyCowModel (a calf's own, of every variant and the mooshroom's, drawn as it is: no baby transform).
- * QuadrupedModel.setupAnim: the head follows the look, the legs swing.
- */
+/** 26.3 cow models: normal, warm, cold and calf. */
 public class ModelCow26 extends ModelBase {
 
     public enum Kind {

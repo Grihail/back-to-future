@@ -15,10 +15,7 @@ import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 import com.futureold.worldgen.world.level.levelgen.Heightmap;
 import com.futureold.worldgen.world.level.material.FluidState;
 
-/**
- * /locate in a world "Default (26.3)" (command/LocateCommand): its biomes are 26.3's biome source's (its 1.7.10 columns
- * and points are the same, LegacyBiome and Biomes3D), found as ServerLevel.findClosestBiome3d (BiomeSource.findClosestBiome3d over the level's height).
- */
+/** /locate support in the 26.3 world type. */
 public final class Locate26 {
 
     private Locate26() {}
@@ -29,11 +26,7 @@ public final class Locate26 {
         return provider == null ? null : provider.decorations().terrain();
     }
 
-    /**
-     * The ported structures of 26.3 to the mod's commands and advancements (pre-init): /locate
-     * structure (command/StructureLocators: Structures26.findNearestMapStructure, the rings and the random spread at
-     * once) and a structure at a block (advancement/Structures: StructureManager.getStructureWithPieceAt).
-     */
+    /** Registers the ported structures for /locate and advancements. */
     public static void registerStructures() {
         com.futureold.command.StructureLocators.register(new com.futureold.command.StructureLocators.Locator() {
 
@@ -79,10 +72,7 @@ public final class Locate26 {
         }
     }
 
-    /**
-     * The eye of ender's structure (ChunkProvider26.func_147416_a, 1.7.10's "Stronghold"): EnderEyeItem's
-     * findNearestMapStructure of the tag eye_of_ender_located, 100 cells about the thrower; null if none.
-     */
+    /** The structure an eye of ender leads to, or null. */
     public static BlockPos eyeOfEnder(Terrain26 terrain, int x, int y, int z) {
         Pair<BlockPos, String> found = terrain.structures().findNearestMapStructure(Structures26.tag("eye_of_ender_located"),
             new BlockPos(x, y, z), 100);
@@ -94,10 +84,7 @@ public final class Locate26 {
         return terrain(world) != null;
     }
 
-    /**
-     * ServerLevel.findClosestBiome3d: the nearest biome of these names (26.3's, without the namespace): {x, y, z, its
-     * registered name}, or null; the world's y in and out (the search's is 26.3's: com.futureold.compat.Height.shift).
-     */
+    /** The nearest biome of these names, or null. */
     public static Object[] findClosestBiome3d(World world, Set<String> names, int x, int y, int z, int radius,
         int horizontalStep, int verticalStep) {
         Terrain26 terrain = terrain(world);
