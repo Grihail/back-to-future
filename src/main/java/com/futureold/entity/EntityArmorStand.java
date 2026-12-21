@@ -25,7 +25,9 @@ import com.futureold.item.ModItems;
  * redstone signal at its feet sets the pose of its strength when it changes (Bedrock's 13 poses,
  * entity/ArmorStandPoses). Using armor on it puts it on (swapping what it wore); an empty hand takes off the piece at the height
  * clicked (feet, legs, chest, head, else the held item). Two hits in quick succession break it, dropping it and what
- * it had; the first only shakes it. Fire wears it down. Equipment: 0 the hand, 1 feet, 2 legs, 3 chest, 4 head.
+ * it had; the first only shakes it. Fire wears it down; arrows and explosions break it, /kill removes it, and
+ * nothing else does: it is not alive (no effects, no death by health: other mods' radiation and digamma).
+ * Equipment: 0 the hand, 1 feet, 2 legs, 3 chest, 4 head.
  */
 public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
 
@@ -37,6 +39,8 @@ public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
     private int lastSignal = -1;
     /** World time of the last hit, for the second hit and the shake. */
     public long lastHit;
+    /** What fire has left of it (26.3's health: 20, broken at 0.5); not the entity's health, which never drops. */
+    private float fireHealth = 20.0F;
 
     public EntityArmorStand(World world) {
         super(world);
@@ -280,12 +284,12 @@ public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
             return false;
         }
         if (source.isFireDamage()) {
-            // Fire wears it down a little at a time
-            float health = getHealth() - (isBurning() ? 0.15F : 4.0F);
+            // Fire wears it down a little at a time (26.3's causeDamage on its health)
+            float health = this.fireHealth - (isBurning() ? 0.15F : 4.0F);
             if (health <= 0.5F) {
                 breakAndDrop();
             } else {
-                setHealth(health);
+                this.fireHealth = health;
             }
             return false;
         }
@@ -311,6 +315,36 @@ public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
             breakAndDrop();
         }
         return true;
+    }
+
+    /**
+     * Not alive: only what breaks it above (and /kill) removes it. Other mods that kill by setting the health to 0
+     * and calling onDeath, or cut the max health by an attribute (NTM's radiation over 1000 and digamma), do nothing
+     * to it: its health stays at its max, it does not die, and it is "alive" while it is in the world.
+     */
+    @Override
+    public void setHealth(float health) {
+        super.setHealth(getMaxHealth());
+    }
+
+    @Override
+    public void onDeath(DamageSource source) {}
+
+    @Override
+    protected void onDeathUpdate() {
+        this.deathTime = 0;
+        super.setHealth(getMaxHealth());
+    }
+
+    @Override
+    public boolean isEntityAlive() {
+        return !this.isDead;
+    }
+
+    /** 26.3's ArmorStand.isAffectedByPotions: no effects. */
+    @Override
+    public boolean isPotionApplicable(net.minecraft.potion.PotionEffect effect) {
+        return false;
     }
 
     @Override
@@ -384,10 +418,14 @@ public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
             tag.setTag("Offhand", getOffhand().writeToNBT(new NBTTagCompound()));
         }
         tag.setInteger("LastSignal", this.lastSignal);
+        tag.setFloat("FireHealth", this.fireHealth);
     }
 
     @Override
     public void readEntityFromNBT(NBTTagCompound tag) {
+        // Saved before FireHealth: fire wore down the entity's health
+        this.fireHealth = tag.hasKey("FireHealth") ? tag.getFloat("FireHealth")
+            : tag.hasKey("HealF") ? Math.max(0.6F, tag.getFloat("HealF")) : 20.0F;
         super.readEntityFromNBT(tag);
         NBTTagList list = tag.getTagList("Equipment", 10);
         for (int i = 0; i < this.equipment.length && i < list.tagCount(); i++) {
