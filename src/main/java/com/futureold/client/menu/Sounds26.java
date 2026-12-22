@@ -20,7 +20,9 @@ public final class Sounds26 extends OptionsSub26 {
     public void init(List<GuiButton> buttons, int width, int height) {
         buttons.removeIf(b -> {
             Class<?> c = b.getClass();
-            return c.getEnclosingClass() == GuiScreenOptionsSounds.class || c == GuiButton.class && b.id == 200;
+            // by name: the released game's classes have no InnerClasses, so getEnclosingClass() is null there
+            return c.getName()
+                .startsWith(GuiScreenOptionsSounds.class.getName() + "$") || c == GuiButton.class && b.id == 200;
         });
         super.init(buttons, width, height);
     }

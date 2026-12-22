@@ -2,11 +2,14 @@ package com.futureold.entity;
 
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 
 import com.futureold.FutureOld;
 import com.futureold.advancement.Biomes26;
+import com.futureold.block.BannerPatterns;
 import com.futureold.entity.spawn.BiomeSpawns26;
 
 /** Wolf variants and sound variants on vanilla wolves, by biome, pack and parents. */
@@ -145,6 +148,20 @@ public final class Wolves {
             }
         }
         return -1;
+    }
+
+    /** Wolf.mobInteract's collar branch for every dye, 1.7.10's works for Items.dye only; true if the color changed. */
+    public static boolean dyeCollar(EntityWolf w, EntityPlayer player) {
+        ItemStack held = player.getCurrentEquippedItem();
+        int color = BannerPatterns.dyeColor(held);
+        if (color < 0 || !w.isTamed() || !w.func_152114_e(player) || w.getCollarColor() == color) {
+            return false;
+        }
+        if (!w.worldObj.isRemote) {
+            w.setCollarColor(color);
+            Sheeps.useDye(w, player, held);
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------ the sounds

@@ -152,11 +152,15 @@ public final class Fonts26 {
         }
     }
 
-    /** The resources were loaded anew. */
+    /** The resources were loaded anew: with 26.4's sheets there now, the language no longer needs Unifont. */
     public static void reset(FontRenderer font) {
         if (plain(font.getClass())) {
             table = null;
             JAPANESE.clear();
+        }
+        Minecraft mc = Minecraft.getMinecraft();
+        if (font == mc.fontRenderer && mc.gameSettings.language != null) {
+            font.setUnicodeFlag(mc.func_152349_b());
         }
     }
 

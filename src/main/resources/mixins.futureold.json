@@ -327,6 +327,7 @@
     "early.client.MixinFontRenderer26",
     "early.client.MixinLanguageManagerFont",
     "early.client.MixinRenderBlocksSnowyLeaves",
+    "early.client.MixinEntityDiggingFXSnowyLeaves",
     "early.client.MixinAnimationMetadataSection",
     "early.client.MixinAnimationMetadataSectionSerializer",
     "early.client.MixinTextureAtlasSprite",

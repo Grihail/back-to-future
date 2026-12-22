@@ -242,6 +242,15 @@ public abstract class MixinEntity implements Stuck {
         func_145780_a(x, y, z, block);
     }
 
+    /** A player hears leaf litter, petals, carpets and the like over the ground (block/StepSounds). */
+    @Inject(method = "func_145780_a", at = @At("HEAD"), cancellable = true)
+    private void futureold$stepOver(int x, int y, int z, net.minecraft.block.Block block, CallbackInfo ci) {
+        if ((Object) this instanceof net.minecraft.entity.player.EntityPlayer
+            && com.futureold.block.StepSounds.play((net.minecraft.entity.player.EntityPlayer) (Object) this, x, y, z, block)) {
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "moveEntity", at = @At("RETURN"))
     private void futureold$next(double x, double y, double z, CallbackInfo ci) {
         this.futureold$active = this.futureold$pending;

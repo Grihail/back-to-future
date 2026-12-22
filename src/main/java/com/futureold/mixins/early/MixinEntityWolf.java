@@ -3,6 +3,7 @@ package com.futureold.mixins.early;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -16,7 +17,7 @@ import com.futureold.FutureOld;
 import com.futureold.entity.WolfArmor;
 import com.futureold.entity.Wolves;
 
-/** Wolf armor, variants and sound variants on vanilla's wolf. */
+/** Wolf armor, variants, sound variants and the collar dyed by any dye on vanilla's wolf. */
 @Mixin(EntityWolf.class)
 public abstract class MixinEntityWolf {
 
@@ -46,6 +47,13 @@ public abstract class MixinEntityWolf {
             WolfArmor.set(futureold$self(), ItemStack.loadItemStackFromNBT(tag.getCompoundTag("body_armor_item")));
         }
         Wolves.read(futureold$self(), tag);
+    }
+
+    @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
+    private void futureold$dyeCollar(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
+        if (Wolves.dyeCollar(futureold$self(), player)) {
+            cir.setReturnValue(true);
+        }
     }
 
     @Inject(method = "getLivingSound", at = @At("HEAD"), cancellable = true)

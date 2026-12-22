@@ -12,6 +12,7 @@ import java.util.List;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraft.client.resources.SimpleReloadableResourceManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -82,11 +83,15 @@ public final class RemoteAssets {
         MinecraftForge.EVENT_BUS.register(new RemoteAssets());
     }
 
-    /** After FML's packs of the mods, so it wins over the mod's jar and vanilla. */
+    /** After FML's packs of the mods, so it wins over the mod's jar and vanilla; at once, as the font loads before the next reload. */
     private static void addPack(RemotePack p) {
         pack = p;
-        ((AccessorMinecraftAssets) Minecraft.getMinecraft()).futureold$defaultPacks()
+        Minecraft mc = Minecraft.getMinecraft();
+        ((AccessorMinecraftAssets) mc).futureold$defaultPacks()
             .add(p);
+        if (mc.getResourceManager() instanceof SimpleReloadableResourceManager) {
+            ((SimpleReloadableResourceManager) mc.getResourceManager()).reloadResourcePack(p);
+        }
     }
 
     private static void apply(AssetBuild.Result result) {

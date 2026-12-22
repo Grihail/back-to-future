@@ -3,7 +3,6 @@ package com.futureold.client.menu;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiOptionButton;
 import net.minecraft.client.gui.GuiOptionSlider;
@@ -16,8 +15,10 @@ import net.minecraft.client.settings.GameSettings;
 public final class Options26 extends Screen26 {
 
     private static final int HEADER = 61, FOOTER = 33;
-    /** 1.7.10's ids in 26.4's grid, row by row (-1: a place without a 1.7.10 button). */
-    private static final int[] GRID = { 8675309, 106, 101, 100, 102, 103, 105, 107, 104, -1 };
+    /** 1.7.10's ids in 26.4's grid, row by row. */
+    private static final int[] GRID = { 106, 101, 100, 102, 103, 105, 107, 104 };
+    /** The id of 1.7.10's "Super Secret Settings...", which 26.4 has not. */
+    private static final int SECRET = 8675309;
 
     private final GuiScreen parent;
     private java.util.Set<Integer> present = java.util.Collections.emptySet();
@@ -29,15 +30,16 @@ public final class Options26 extends Screen26 {
 
     /** initGui's end: 1.7.10's buttons made 26.4's at 26.4's places; other mods' stay theirs. */
     public void init(List<GuiButton> buttons, int width, int height) {
+        buttons.removeIf(b -> b.id == SECRET);
         this.buttons = buttons;
         this.width = width;
         this.height = height;
         int left = width / 2 - 154;
         int gridY = Math.min(HEADER + 30, height - FOOTER - GRID.length / 2 * 24);
-        // a 1.7.10 button that is not there (Super Secret Settings, which some mods remove) or hidden leaves no gap
+        // a 1.7.10 button that another mod removed or hid leaves no gap
         java.util.Set<Integer> present = new java.util.HashSet<>();
         for (GuiButton b : buttons) {
-            if (b.visible && (b.getClass() == GuiButton.class || b.getClass().getEnclosingClass() == GuiOptions.class)) {
+            if (b.visible && b.getClass() == GuiButton.class) {
                 present.add(b.id);
             }
         }
@@ -54,7 +56,7 @@ public final class Options26 extends Screen26 {
                 n.visible = false;
             } else if (b.id == 200 && b.getClass() == GuiButton.class) {
                 n = copy(b, width / 2 - 100, height - FOOTER + 6, 200);
-            } else if (b.getClass() == GuiButton.class || b.getClass().getEnclosingClass() == GuiOptions.class) {
+            } else if (b.getClass() == GuiButton.class) {
                 int slot = slot(b.id);
                 if (slot >= 0) {
                     n = copy(b, left + slot % 2 * 158, gridY + slot / 2 * 24, 150);
@@ -81,16 +83,9 @@ public final class Options26 extends Screen26 {
         return -1;
     }
 
-    /** A 1.7.10 button's copy; Super Secret Settings keeps its own sound (a random sound of the world's). */
+    /** A 1.7.10 button's copy at 26.4's place. */
     private static Button26 copy(GuiButton b, int x, int y, int width) {
-        Button26 n = b.getClass() == GuiButton.class || b instanceof GuiOptionButton ? Button26.of(b, x, y, width)
-            : new Button26(b.id, x, y, width, 20, b.displayString) {
-
-                @Override
-                public void func_146113_a(SoundHandler sounds) {
-                    b.func_146113_a(sounds);
-                }
-            };
+        Button26 n = Button26.of(b, x, y, width);
         n.enabled = b.enabled;
         n.visible = b.visible;
         return n;
