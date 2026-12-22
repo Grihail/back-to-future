@@ -319,6 +319,7 @@
     "early.client.angelica.MixinCeleritasBiomeColors",
     "early.client.angelica.MixinExtendedHeightSliceWorld",
     "early.client.angelica.MixinCeleritasSnowyLeaves",
+    "early.client.angelica.MixinCeleritasMissingSectionLight",
     "early.client.angelica.MixinAngelicaUnifont",
     "early.client.angelica.MixinAngelicaDebugPosition",
     "early.client.angelica.MixinAngelicaDebugHeightmap",
