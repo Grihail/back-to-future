@@ -46,16 +46,13 @@ To try the mod in your own game:
 3. Run `./gradlew deployMod -PmodsDir="<instance>/.minecraft/mods"`. It builds the mod and puts it into the folder in
    place of the older version.
 
-We recommend installing [Extended Height](https://github.com/Grihail/extended-height) as well. Without it the 26.4
-world is squeezed into heights 0 to 255; with it the world has its real height, from −64 to 319.
-
 ## Optional mods
 
 The mod works without them. Each one is called only from its own place in the code, so keep it that way.
 
 | Mod | Download | Code |
 | --- | --- | --- |
-| Extended Height: the world from −64 to 319 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/extended-height/files) | `compat/Height`, `worldgen/platform` |
+| Extended Height: the world from −64 to 319 | [GitHub](https://github.com/Grihail/extended-height/releases/latest) | `compat/Height`, `worldgen/platform` |
 | NotEnoughItems: recipes, trades, mob drops | [GitHub](https://github.com/GTNewHorizons/NotEnoughItems/releases) | `compat/nei` |
 | Angelica: performance, shaders | [GitHub](https://github.com/GTNewHorizons/Angelica/releases) | `compat/angelica`, `mixins/early/client/angelica` |
 | MobsInfo: drops of other mods' mobs | [GitHub](https://github.com/kuba6000/Mobs-Info/releases) | `compat/MobsInfo` |

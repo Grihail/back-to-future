@@ -1,0 +1,21 @@
+{
+  "curseforge": 1794203,
+  "versionKey": "modVersion",
+  "changelog": "CHANGELOG.md",
+  "tag": "{version}",
+  "title": "{version}",
+  "files": [
+    {
+      "id": "1.7.10-forge",
+      "jar": "build/libs/back-to-future-{version}.jar",
+      "name": "{version}",
+      "versions": ["1.7.10", "Forge", "Client", "Server", "Java 8", "Java 25"]
+    }
+  ],
+  "githubOnly": [],
+  "relations": {
+    "requiredDependency": ["unimixins", "modern-poses"],
+    "optionalDependency": ["extended-height", "angelica", "notenoughitems-gtnh", "mobs-info", "xaeros-minimap", "xaeros-world-map"],
+    "incompatible": ["backhand", "et-futurum-requiem", "fastgelica", "universal-adaptive-backporter"]
+  }
+}
