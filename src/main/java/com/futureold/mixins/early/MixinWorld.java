@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.futureold.compat.BreakData;
+
 /** Moving piston blocks collide where they are drawn; chunks tick only within simulation distance. */
 @Mixin(World.class)
 public abstract class MixinWorld {
@@ -122,6 +124,6 @@ public abstract class MixinWorld {
     private void futureold$extinguishSound(World world, net.minecraft.entity.player.EntityPlayer player, int type, int x,
         int y, int z, int data) {
         world.playAuxSFXAtEntity(player, 2001, x, y, z,
-            net.minecraft.block.Block.getIdFromBlock(world.getBlock(x, y, z)) + (world.getBlockMetadata(x, y, z) << 12));
+            BreakData.of(world.getBlock(x, y, z), world.getBlockMetadata(x, y, z)));
     }
 }

@@ -33,6 +33,7 @@ import com.futureold.block.BlockCopperGolemStatue;
 import com.futureold.block.Copper;
 import com.futureold.block.ModBlocks;
 import com.futureold.block.Vibrations;
+import com.futureold.compat.BreakData;
 import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.BodyRotationControl;
 import com.futureold.entity.ai.GroundPathNavigation;
@@ -639,9 +640,9 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
         int stage = age == null ? 0 : age[1] & 3;
         // clearPatternBlocks
         world.setBlock(m[0], m[1], m[2], net.minecraft.init.Blocks.air, 0, 2);
-        world.playAuxSFX(2001, m[0], m[1], m[2], Block.getIdFromBlock(pumpkin) + (pumpkinMeta << 12));
+        world.playAuxSFX(2001, m[0], m[1], m[2], BreakData.of(pumpkin, pumpkinMeta));
         world.setBlock(m[3], m[4], m[5], net.minecraft.init.Blocks.air, 0, 2);
-        world.playAuxSFX(2001, m[3], m[4], m[5], Block.getIdFromBlock(copper) + (copperMeta << 12));
+        world.playAuxSFX(2001, m[3], m[4], m[5], BreakData.of(copper, copperMeta));
         EntityCopperGolem golem = new EntityCopperGolem(world);
         golem.setLocationAndAngles(m[0] + 0.5D, m[1] + 0.05D, m[2] + 0.5D, 0.0F, 0.0F);
         world.spawnEntityInWorld(golem);

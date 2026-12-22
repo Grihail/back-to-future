@@ -19,12 +19,12 @@ public final class FireResistant {
         "netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_horse_armor",
         "netherite_spear", "netherite_nautilus_armor" };
     /** Item id << 16 | damage. */
-    private static Set<Integer> keys;
+    private static Set<Long> keys;
 
     private FireResistant() {}
 
-    private static int key(Item item, int damage) {
-        return Item.getIdFromItem(item) << 16 | damage & 0xFFFF;
+    private static long key(Item item, int damage) {
+        return (long) Item.getIdFromItem(item) << 16 | damage & 0xFFFF;
     }
 
     public static boolean is(ItemStack stack) {
@@ -32,7 +32,7 @@ public final class FireResistant {
             return false;
         }
         if (keys == null) {
-            Set<Integer> k = new HashSet<>();
+            Set<Long> k = new HashSet<>();
             for (String id : IDS) {
                 ItemStack s = ModItems.stack(id, 1);
                 if (s != null) {

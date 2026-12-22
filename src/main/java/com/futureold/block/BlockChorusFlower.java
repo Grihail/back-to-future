@@ -19,6 +19,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.BreakData;
 import com.futureold.content.Spec;
 
 import cpw.mods.fml.relauncher.Side;
@@ -89,7 +90,7 @@ public class BlockChorusFlower extends Block implements BakedModels.Holder {
     public void updateTick(World world, int x, int y, int z, Random random) {
         if (!canSurvive(world, x, y, z)) {
             // destroyBlock without a breaker: its loot table gives nothing
-            world.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(this) + (world.getBlockMetadata(x, y, z) << 12));
+            world.playAuxSFX(2001, x, y, z, BreakData.of(this, world.getBlockMetadata(x, y, z)));
             world.setBlockToAir(x, y, z);
             return;
         }

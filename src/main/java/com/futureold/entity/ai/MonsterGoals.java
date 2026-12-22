@@ -16,6 +16,7 @@ import net.minecraft.village.VillageDoorInfo;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
+import com.futureold.compat.BreakData;
 import com.futureold.entity.Monsters;
 import com.futureold.item.ItemSpear;
 
@@ -667,7 +668,7 @@ public final class MonsterGoals {
                 w.markBlockForUpdate(this.doorX, lower, this.doorZ);
                 w.markBlockForUpdate(this.doorX, lower + 1, this.doorZ);
                 w.playAuxSFX(1012, this.doorX, this.doorY, this.doorZ, 0);
-                w.playAuxSFX(2001, this.doorX, this.doorY, this.doorZ, Block.getIdFromBlock(door) + (meta << 12));
+                w.playAuxSFX(2001, this.doorX, this.doorY, this.doorZ, BreakData.of(door, meta));
             }
         }
     }

@@ -22,6 +22,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.BreakData;
 import com.futureold.compat.Height;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityFallingSpike;
@@ -240,7 +241,7 @@ public class BlockBrushable extends Block implements ITileEntityProvider {
                 this.xCoord,
                 this.yCoord,
                 this.zCoord,
-                Block.getIdFromBlock(block) + (getBlockMetadata() << 12));
+                BreakData.of(block, getBlockMetadata()));
             Block into = block instanceof BlockBrushable ? ((BlockBrushable) block).turnsInto() : Blocks.air;
             this.worldObj.setBlock(this.xCoord, this.yCoord, this.zCoord, into, 0, 3);
         }

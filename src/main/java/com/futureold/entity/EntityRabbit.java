@@ -38,6 +38,7 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockSticky;
 import com.futureold.block.Vibrations;
+import com.futureold.compat.BreakData;
 import com.futureold.content.Refs;
 import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.GroundPathNavigation;
@@ -832,7 +833,7 @@ public class EntityRabbit extends EntityModAnimal {
                     } else {
                         world.setBlockMetadataWithNotify(x, y, z, carrotAge - 1, 2);
                         Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 11, EntityRabbit.this);
-                        world.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (carrotAge << 12));
+                        world.playAuxSFX(2001, x, y, z, BreakData.of(block, carrotAge));
                     }
                     EntityRabbit.this.moreCarrotTicks = 40;
                 }

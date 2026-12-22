@@ -26,6 +26,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.BreakData;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityShulker;
 import com.futureold.entity.EntityTags;
@@ -173,7 +174,7 @@ public class BlockBrittleIce extends BlockIce implements ModBlocks.HasVariants {
                 1.0F);
             if (age == 0) {
                 // Level event 2014 (addDestroyBlockEffect) of the state before
-                world.playAuxSFX(BlockStrawBed.DESTROY_PARTICLES, x, y, z, Block.getIdFromBlock(this));
+                world.playAuxSFX(BlockStrawBed.DESTROY_PARTICLES, x, y, z, BreakData.of(this, 0));
             }
             Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 11, null);
             return false;

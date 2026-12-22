@@ -13,6 +13,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.futureold.compat.BreakData;
 import com.futureold.compat.Height;
 
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
@@ -105,7 +106,7 @@ public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawn
                 MathHelper.floor_double(this.posX),
                 MathHelper.floor_double(this.posY),
                 MathHelper.floor_double(this.posZ),
-                Block.getIdFromBlock(this.block) + (this.meta << 12));
+                BreakData.of(this.block, this.meta));
             return;
         }
         if (this.damagePerDistance > 0) {

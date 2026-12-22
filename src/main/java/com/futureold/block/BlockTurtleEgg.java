@@ -22,6 +22,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.BreakData;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityTurtle;
 
@@ -216,7 +217,7 @@ public class BlockTurtleEgg extends Block implements BakedModels.Holder, BakedMo
             world.setBlockToAir(x, y, z);
             Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 12, null); // block_destroy
             for (int i = 0; i < eggs(meta); i++) {
-                world.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(this) + (meta << 12));
+                world.playAuxSFX(2001, x, y, z, BreakData.of(this, meta));
                 EntityTurtle turtle = new EntityTurtle(world);
                 turtle.setGrowingAge(-24000);
                 turtle.setHomePos(x, y, z);
@@ -272,7 +273,7 @@ public class BlockTurtleEgg extends Block implements BakedModels.Holder, BakedMo
                 world.setBlock(x, y, z, this, meta(eggs - 1, hatch(meta)), 2);
             }
             Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 12, null); // block_destroy
-            world.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(this) + (meta << 12));
+            world.playAuxSFX(2001, x, y, z, BreakData.of(this, meta));
         }
     }
 

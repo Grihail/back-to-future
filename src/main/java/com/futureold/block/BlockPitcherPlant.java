@@ -17,6 +17,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.BreakData;
 import com.futureold.compat.Height;
 import com.futureold.content.Spec;
 
@@ -177,7 +178,7 @@ public class BlockPitcherPlant extends BlockBush implements BakedModels.Holder, 
     public void onBlockHarvested(World world, int x, int y, int z, int meta, EntityPlayer player) {
         if (!world.isRemote && player.capabilities.isCreativeMode && isUpper(meta) && isLowerAt(world, x, y - 1, z)) {
             world.setBlock(x, y - 1, z, Blocks.air, 0, 2);
-            world.playAuxSFX(2001, x, y - 1, z, Block.getIdFromBlock(this));
+            world.playAuxSFX(2001, x, y - 1, z, BreakData.of(this, 0));
         }
         super.onBlockHarvested(world, x, y, z, meta, player);
     }

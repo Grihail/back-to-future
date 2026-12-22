@@ -18,6 +18,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.EnumPlantType;
 
+import com.futureold.compat.BreakData;
 import com.futureold.compat.Height;
 import com.futureold.content.Spec;
 import com.futureold.item.ModItems;
@@ -269,7 +270,7 @@ public class BlockPitcherCrop extends BlockBush implements IGrowable, BakedModel
         if (!world.isRemote && player.capabilities.isCreativeMode && isUpper(meta) && isLowerAt(world, x, y - 1, z)) {
             int lowerMeta = world.getBlockMetadata(x, y - 1, z);
             world.setBlock(x, y - 1, z, Blocks.air, 0, 2);
-            world.playAuxSFX(2001, x, y - 1, z, Block.getIdFromBlock(this) + (lowerMeta << 12));
+            world.playAuxSFX(2001, x, y - 1, z, BreakData.of(this, lowerMeta));
         }
         super.onBlockHarvested(world, x, y, z, meta, player);
     }

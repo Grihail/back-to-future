@@ -111,7 +111,11 @@ public final class ModSounds {
         int n = 0;
         for (Map.Entry<String, String> e : data().vanilla.entrySet()) {
             Block block = Block.getBlockFromName(e.getKey());
-            if (block == null || block == Blocks.air || e.getValue()
+            if (block == null || block == Blocks.air) {
+                continue;
+            }
+            // 1.7.10's anvil has no step sound: its step.anvil isn't in sounds.json
+            if (block.stepSound != Block.soundTypeAnvil && e.getValue()
                 .equals(LEGACY.get(block.stepSound))) {
                 continue;
             }

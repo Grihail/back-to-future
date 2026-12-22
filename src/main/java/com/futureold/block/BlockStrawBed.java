@@ -15,12 +15,13 @@ import net.minecraft.world.WorldProviderEnd;
 import net.minecraft.world.biome.BiomeGenBase;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.BreakData;
 import com.futureold.content.Spec;
 
 /** Straw bed: never sets spawn and goes away when its sleeper wakes; in the End it goes away when used. */
 public class BlockStrawBed extends BlockModBed {
 
-    /** LevelEvent 2014 (Block.spawnDestroyParticles): the breaking's pieces without its sound; data id | meta << 12. */
+    /** LevelEvent 2014 (Block.spawnDestroyParticles): the breaking's pieces without its sound; data BreakData. */
     public static final int DESTROY_PARTICLES = 2014;
 
     /** How much lower than 1.7.10's bed one lies in it: AbstractBedBlock.getSleepHeight, its 4 to a bed's 9 of 16. */
@@ -128,7 +129,7 @@ public class BlockStrawBed extends BlockModBed {
         }
         world.setBlockToAir(x, y, z);
         if (!world.isRemote) {
-            world.playAuxSFX(DESTROY_PARTICLES, x, y, z, Block.getIdFromBlock(this) | meta << 12);
+            world.playAuxSFX(DESTROY_PARTICLES, x, y, z, BreakData.of(this, meta));
             if (head) {
                 dropBlockAsItem(world, x, y, z, meta, 0);
             }
@@ -147,7 +148,7 @@ public class BlockStrawBed extends BlockModBed {
         if (world.getBlock(hx, y, hz) == this && isBlockHeadOfBed(world.getBlockMetadata(hx, y, hz))) {
             int headMeta = world.getBlockMetadata(hx, y, hz);
             world.setBlock(hx, y, hz, net.minecraft.init.Blocks.air, 0, 2);
-            world.playAuxSFXAtEntity(player, 2001, hx, y, hz, Block.getIdFromBlock(this) + (headMeta << 12));
+            world.playAuxSFXAtEntity(player, 2001, hx, y, hz, BreakData.of(this, headMeta));
         }
     }
 

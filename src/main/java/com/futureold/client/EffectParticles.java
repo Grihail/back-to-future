@@ -18,6 +18,7 @@ import net.minecraft.world.World;
 import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.BreakData;
 import com.futureold.entity.Potions;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -330,7 +331,7 @@ public final class EffectParticles {
                 return true;
             case com.futureold.block.BlockBrushable.BRUSHING_DONE: {
                 // The brushing's sound (the block's), the breaking's pieces
-                net.minecraft.block.Block b = net.minecraft.block.Block.getBlockById(data & 4095);
+                net.minecraft.block.Block b = BreakData.block(data);
                 if (b instanceof com.futureold.block.BlockBrushable) {
                     world.playSound(
                         x + 0.5D,
@@ -341,7 +342,7 @@ public final class EffectParticles {
                         1.0F,
                         false);
                 }
-                Minecraft.getMinecraft().effectRenderer.addBlockDestroyEffects(x, y, z, b, data >> 12 & 255);
+                Minecraft.getMinecraft().effectRenderer.addBlockDestroyEffects(x, y, z, b, BreakData.meta(data));
                 return true;
             }
             case com.futureold.block.BlockStrawBed.DESTROY_PARTICLES:
@@ -350,8 +351,8 @@ public final class EffectParticles {
                     x,
                     y,
                     z,
-                    net.minecraft.block.Block.getBlockById(data & 4095),
-                    data >> 12 & 255);
+                    BreakData.block(data),
+                    BreakData.meta(data));
                 return true;
             case com.futureold.block.BlockSnifferEgg.EGG_CRACK:
                 eggCrack(world, x, y, z, random);
@@ -508,11 +509,11 @@ public final class EffectParticles {
 
     /** Plays the shatter sound when a decorated pot breaks cracked. */
     private static boolean potShatters(World world, int x, int y, int z, int data) {
-        net.minecraft.block.Block b = net.minecraft.block.Block.getBlockById(data & 4095);
+        net.minecraft.block.Block b = BreakData.block(data);
         if (!(b instanceof com.futureold.block.BlockDecoratedPot)) {
             return false;
         }
-        int meta = data >> 12 & 255;
+        int meta = BreakData.meta(data);
         Minecraft mc = Minecraft.getMinecraft();
         boolean mine = mc.thePlayer != null && mc.objectMouseOver != null
             && mc.objectMouseOver.typeOfHit == net.minecraft.util.MovingObjectPosition.MovingObjectType.BLOCK

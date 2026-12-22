@@ -27,6 +27,7 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockTurtleEgg;
 import com.futureold.block.ModBlocks;
 import com.futureold.block.Vibrations;
+import com.futureold.compat.BreakData;
 import com.futureold.content.Refs;
 import com.futureold.entity.ai.AmphibiousPathNavigation;
 import com.futureold.entity.ai.Goal;
@@ -287,8 +288,7 @@ public class EntityTurtle extends EntityModAnimal {
                     x,
                     y,
                     z,
-                    Block.getIdFromBlock(this.worldObj.getBlock(x, y - 1, z))
-                        + (this.worldObj.getBlockMetadata(x, y - 1, z) << 12));
+                    BreakData.of(this.worldObj.getBlock(x, y - 1, z), this.worldObj.getBlockMetadata(x, y - 1, z)));
                 Vibrations.emit(this.worldObj, this.posX, this.posY, this.posZ, 4, this); // entity_action
             }
         }

@@ -18,7 +18,10 @@ import com.futureold.FutureOld;
 import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.Goal;
 import com.futureold.entity.ai.Goals;
+import com.futureold.entity.ai.GroundPathNavigation;
+import com.futureold.entity.ai.LookControl;
 import com.futureold.entity.ai.MobAi;
+import com.futureold.entity.ai.MoveControl;
 import com.futureold.trade.Merchant;
 import com.futureold.trade.MerchantOffer;
 import com.futureold.trade.MerchantOffers;
@@ -48,6 +51,9 @@ public class EntityWanderingTrader extends EntityAgeable implements AiMob, Merch
         super(world);
         setSize(0.6F, 1.95F);
         this.ai = new MobAi(this);
+        this.ai.moveControl = new MoveControl(this.ai);
+        this.ai.lookControl = new LookControl(this.ai);
+        this.ai.navigation = new GroundPathNavigation(this.ai);
         // AbstractVillager: fire beside a path costs 16, fire is not walked into
         this.ai.setPathfindingMalus(com.futureold.entity.ai.PathType.FIRE_IN_NEIGHBOR, 16.0F);
         this.ai.setPathfindingMalus(com.futureold.entity.ai.PathType.FIRE, -1.0F);

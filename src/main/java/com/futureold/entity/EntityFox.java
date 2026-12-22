@@ -41,6 +41,7 @@ import com.futureold.block.BlockSweetBerryBush;
 import com.futureold.block.CaveBlocks;
 import com.futureold.block.ModBlocks;
 import com.futureold.block.Vibrations;
+import com.futureold.compat.BreakData;
 import com.futureold.content.Refs;
 import com.futureold.entity.ai.Goal;
 import com.futureold.entity.ai.Goals;
@@ -362,7 +363,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
                     x,
                     y,
                     z,
-                    Block.getIdFromBlock(block) + (this.worldObj.getBlockMetadata(x, y, z) << 12));
+                    BreakData.of(block, this.worldObj.getBlockMetadata(x, y, z)));
             }
         }
         this.interestedAngleO = this.interestedAngle;
