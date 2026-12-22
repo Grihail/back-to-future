@@ -46,12 +46,14 @@ To try the mod in your own game:
 3. Run `./gradlew deployMod -PmodsDir="<instance>/.minecraft/mods"`. It builds the mod and puts it into the folder in
    place of the older version.
 
-## Optional mods
+## Other mods
 
-The mod works without them. Each one is called only from its own place in the code, so keep it that way.
+Modern Poses is required; the mod works without the rest. Each of those is called only from its own place in the
+code, so keep it that way.
 
 | Mod | Download | Code |
 | --- | --- | --- |
+| Modern Poses (required): swimming, crawling, the off hand, arm poses | [GitHub](https://github.com/Grihail/modern-poses/releases/latest) | `compat/Poses`, `client`, `item`, `entity` |
 | Extended Height: the world from −64 to 319 | [GitHub](https://github.com/Grihail/extended-height/releases/latest) | `compat/Height`, `worldgen/platform` |
 | NotEnoughItems: recipes, trades, mob drops | [GitHub](https://github.com/GTNewHorizons/NotEnoughItems/releases) | `compat/nei` |
 | Angelica: performance, shaders | [GitHub](https://github.com/GTNewHorizons/Angelica/releases) | `compat/angelica`, `mixins/early/client/angelica` |
