@@ -11,6 +11,9 @@ public class CommonProxy {
 
     public void init() {}
 
+    /** Before the mod's other set-up: the client gets Minecraft 26.4's assets and their pack (assets/RemoteAssets). */
+    public void preInit() {}
+
     /** The file of a sound the client plays (a sound event's), or null; null on a dedicated server. */
     public java.io.InputStream soundFile(net.minecraft.util.ResourceLocation event) throws java.io.IOException {
         return null;

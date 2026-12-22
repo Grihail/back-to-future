@@ -53,7 +53,7 @@ public final class ModBranding {
     }
 
     /** The mod's own pack.png: "/pack.png" on the classpath is whichever mod's comes first. */
-    private static InputStream ownPackPng() throws java.io.IOException {
+    public static InputStream ownPackPng() throws java.io.IOException {
         File source = Loader.instance()
             .getIndexedModList()
             .get(com.futureold.FutureOld.MOD_ID)

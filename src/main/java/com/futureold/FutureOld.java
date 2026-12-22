@@ -54,6 +54,7 @@ public class FutureOld {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         ModConfig.load(event.getSuggestedConfigurationFile());
+        proxy.preInit();
         // before the mod's other handlers: what a spectator does is cancelled first
         com.futureold.spectator.SpectatorEvents spectators = new com.futureold.spectator.SpectatorEvents();
         MinecraftForge.EVENT_BUS.register(spectators);

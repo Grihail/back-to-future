@@ -11,6 +11,7 @@ import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.client.audio.SoundManager;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Vec3;
 
 import com.futureold.FutureOld;
@@ -87,6 +88,29 @@ public class FlightWind {
         }
     }
 
+    /** A URL that reads through the resource manager: the mod's sounds come from its pack of 26.4's files, not the jar. */
+    private static URL resource(ResourceLocation file) throws java.net.MalformedURLException {
+        return new URL(null, "futureold-resource:" + file, new java.net.URLStreamHandler() {
+
+            @Override
+            protected java.net.URLConnection openConnection(URL u) {
+                return new java.net.URLConnection(u) {
+
+                    @Override
+                    public void connect() {}
+
+                    @Override
+                    public java.io.InputStream getInputStream() throws java.io.IOException {
+                        return Minecraft.getMinecraft()
+                            .getResourceManager()
+                            .getResource(file)
+                            .getInputStream();
+                    }
+                };
+            }
+        });
+    }
+
     /** The elytra's wind loop decoded and mixed down to mono (once). */
     private static boolean decode() {
         if (mono != null) {
@@ -95,8 +119,8 @@ public class FlightWind {
         mono = new byte[0];
         CodecJOrbis codec = new CodecJOrbis();
         try {
-            URL url = FlightWind.class.getResource("/assets/" + FutureOld.MOD_ID + "/sounds/item/elytra/elytra_loop.ogg");
-            if (url == null || !codec.initialize(url)) {
+            URL url = resource(new ResourceLocation(FutureOld.MOD_ID, "sounds/item/elytra/elytra_loop.ogg"));
+            if (!codec.initialize(url)) {
                 return false;
             }
             SoundBuffer all = codec.readAll();

@@ -290,6 +290,7 @@
     "early.client.MixinGuiSlot",
     "early.client.MixinGuiControls",
     "early.client.AccessorIntegratedServer",
+    "early.client.AccessorMinecraftAssets",
     "early.client.MixinGuiScreenResourcePacks",
     "early.client.AccessorResourcePackListEntry",
     "early.client.MixinGuiMultiplayer",

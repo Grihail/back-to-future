@@ -49,6 +49,14 @@ public final class ModConfig {
     /** Max minutes between songs: 20 default, 10 frequent, 0 constant. */
     public static int musicFrequency = 20;
 
+    /** Download Minecraft 26.4's assets the mod builds its textures, sounds and fonts from (assets/RemoteAssets). */
+    public static boolean assetDownload = true;
+    /** Where asset objects are downloaded from, in order: each is a folder of xx/sha1. */
+    public static String[] assetObjectMirrors = { "https://resources.download.minecraft.net/",
+        "https://bmclapi2.bangbang93.com/assets/" };
+    /** Where the client jar is downloaded from, in order: each replaces https://piston-data.mojang.com/ in its address. */
+    public static String[] assetJarMirrors = { "https://piston-data.mojang.com/", "https://bmclapi2.bangbang93.com/" };
+
     private static Configuration config;
     private static Property chunkFade;
     private static Property snowy;
@@ -160,6 +168,21 @@ public final class ModConfig {
             new String[] { "default", "frequent", "constant" });
         musicFrequency = "constant".equals(frequency) ? 0 : "frequent".equals(frequency) ? 10 : 20;
         chunkFadeSteps = Math.max(0, Math.min(40, (int) Math.round(chunkFade.getDouble(0.75) * 20.0)));
+        assetDownload = config.getBoolean(
+            "download",
+            "assets",
+            true,
+            "Download the files of Minecraft 26.4 the mod builds its textures, sounds, music and fonts from (into the launcher's assets folder, futureold). false: only the launcher's files and the folder futureold/drop of the game are used.");
+        assetObjectMirrors = config.getStringList(
+            "objectMirrors",
+            "assets",
+            assetObjectMirrors,
+            "Where Minecraft's asset objects are downloaded from, tried in order: each address is followed by xx/<sha1>.");
+        assetJarMirrors = config.getStringList(
+            "jarMirrors",
+            "assets",
+            assetJarMirrors,
+            "Where Minecraft 26.4's client jar is downloaded from, tried in order: each address takes the place of https://piston-data.mojang.com/ in Mojang's.");
         com.futureold.waterlog.WaterlogConfig.load(config);
         if (config.hasChanged()) {
             config.save();
