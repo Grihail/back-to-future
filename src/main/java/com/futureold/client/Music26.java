@@ -14,7 +14,6 @@ import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.gui.GuiDownloadTerrain;
 import net.minecraft.client.gui.GuiWinGame;
-import net.minecraft.client.renderer.ActiveRenderInfo;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
@@ -228,7 +227,7 @@ public final class Music26 {
             dimension = overworld;
         }
         EntityLivingBase camera = mc.renderViewEntity != null ? mc.renderViewEntity : mc.thePlayer;
-        Vec3 at = ActiveRenderInfo.projectViewFromEntity(camera, 1.0D);
+        Vec3 at = CameraEye.of(camera, 1.0D);
         String name = Biomes26.name(
             world,
             MathHelper.floor_double(at.xCoord),

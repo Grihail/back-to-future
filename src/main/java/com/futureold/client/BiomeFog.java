@@ -1,7 +1,6 @@
 package com.futureold.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ActiveRenderInfo;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -34,7 +33,7 @@ public final class BiomeFog {
         if (camera == null) {
             return null;
         }
-        Vec3 eye = ActiveRenderInfo.projectViewFromEntity(camera, partial);
+        Vec3 eye = CameraEye.of(camera, partial);
         double qx = eye.xCoord * 0.25 - 0.5, qy = eye.yCoord * 0.25 - 0.5, qz = eye.zCoord * 0.25 - 0.5;
         int ix = MathHelper.floor_double(qx), iy = MathHelper.floor_double(qy), iz = MathHelper.floor_double(qz);
         double rx = qx - ix, ry = qy - iy, rz = qz - iz;

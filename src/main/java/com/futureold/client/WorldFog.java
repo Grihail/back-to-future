@@ -1,7 +1,6 @@
 package com.futureold.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ActiveRenderInfo;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.boss.BossStatus;
 import net.minecraft.entity.boss.EntityDragon;
@@ -116,7 +115,7 @@ public final class WorldFog {
         float deltaTicks = lastNanos == 0L ? 0.0F : Math.min(20.0F, (nanos - lastNanos) / 5.0E7F);
         lastNanos = nanos;
         // The camera's block, as 1.7.10's fog finds the block it is in (ActiveRenderInfo)
-        Vec3 eye = ActiveRenderInfo.projectViewFromEntity(camera, partial);
+        Vec3 eye = CameraEye.of(camera, partial);
         int x = MathHelper.floor_double(eye.xCoord);
         int y = MathHelper.floor_double(eye.yCoord);
         int z = MathHelper.floor_double(eye.zCoord);

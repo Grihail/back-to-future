@@ -26,7 +26,7 @@ public abstract class MixinActiveRenderInfo {
             .isLiquid()) {
             return;
         }
-        Vec3 view = ActiveRenderInfo.projectViewFromEntity(entity, partialTicks);
+        Vec3 view = com.futureold.client.CameraEye.of(entity, partialTicks);
         Block water = LiquidHooks.waterAt(
             world,
             MathHelper.floor_double(view.xCoord),
