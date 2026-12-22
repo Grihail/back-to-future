@@ -2,6 +2,31 @@
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-22
+
+### Added
+- Discord shows "Playing Back to Future" with the time played. Turn it off with discordPresence in the config.
+- The mod's icon on the game window and its version on the title screen.
+- Leaf litter, petals, carpets and other thin blocks have their own step sounds.
+
+### Changed
+- The mod is much smaller: Minecraft's textures, sounds and music download on the first start (about 390 MB).
+- Trapdoors can be placed on any face and no longer need support.
+- Trapdoors, carpets, pressure plates and snow are easier to see in hand.
+- Armor stands are no longer destroyed by other mods' radiation, and potion effects no longer affect them.
+
+### Fixed
+- Sheep and wolf collars can be dyed with any dye.
+- Wandering traders spawn again.
+- Generating chunks with sea pickles no longer crashes the server.
+- Opening the video settings on Java 17+ with lwjgl3ify no longer crashes the game.
+- With Angelica, fog no longer turns black when you look straight down.
+- With Angelica, blocks in caves no longer glow.
+- With EndlessIDs, blocks with high IDs break with the right particles and sounds.
+- Fire drives bees out of a nearby hive when it is lit, and dispensers fill bottles with honey.
+- Pieces of snowy leaves match the color of the leaves.
+- Steps on anvils are heard again.
+
 ## [1.1.1] - 2026-12-20
 
 ### Added
