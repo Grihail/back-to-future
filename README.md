@@ -34,6 +34,9 @@ The first build downloads Gradle, Minecraft, Forge and the libraries, and takes 
 Minecraft starts with the mod and with [Modern Poses](https://www.curseforge.com/minecraft/mc-mods/modern-poses),
 which the mod needs.
 
+The mod has no Minecraft textures, sounds or music inside: the first start downloads 26.4's (about 390 MB) from
+Mojang, or takes them from a launcher that already has 26.4, and later starts use them without downloading.
+
 To try the mod in your own game:
 
 1. Make a Minecraft 1.7.10 instance with Forge 10.13.4.1614, for example in
@@ -77,15 +80,6 @@ Code is in `src/main/java/com/futureold`; the mod starts in `FutureOld.java`.
 | `mixins` | changes to Minecraft's code (`early`) and to other mods' code (`late`) |
 
 The lists of mixins are `src/main/resources/mixins.futureold.json` and `mixins.futureold.late.json`.
-
-## Don't edit by hand
-
-- everything in `src/main/resources/assets`: data, translations, textures, sounds;
-- the classes in `worldgen` that begin with `Ported from`.
-
-Tools that are not in this repository make them from Minecraft 26.4's files, and the next run overwrites any hand
-edits. If your change needs other data or a new text, write it in the issue or the pull request. A new text needs
-English, Russian and Simplified Chinese.
 
 ## Rules
 
