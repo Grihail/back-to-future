@@ -421,6 +421,7 @@ public class FutureOld {
         com.futureold.block.RespawnAnchors.registerDispensing();
         com.futureold.entity.Arrows.registerDispensing();
         com.futureold.entity.ShearsDispensing.register();
+        com.futureold.block.BlockBeehive.registerDispensing();
         com.futureold.block.Copper.registerDispenser();
         com.futureold.item.ItemWindCharge
             .registerDispensing((Item) Item.itemRegistry.getObject(MOD_ID + ":wind_charge"));

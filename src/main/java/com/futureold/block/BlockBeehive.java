@@ -7,9 +7,13 @@ import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
+import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.BlockFire;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.dispenser.BehaviorDefaultDispenseItem;
+import net.minecraft.dispenser.IBehaviorDispenseItem;
+import net.minecraft.dispenser.IBlockSource;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -21,6 +25,7 @@ import net.minecraft.entity.item.EntityTNTPrimed;
 import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityWitherSkull;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
@@ -32,18 +37,22 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityDispenser;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
+import net.minecraftforge.fluids.FluidRegistry;
 
 import com.futureold.FutureOld;
 import com.futureold.content.Refs;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityBee;
+import com.futureold.waterlog.Waterlog;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -164,6 +173,69 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
         return true;
     }
 
+    /** FillBottleDispenseBehavior: a dispenser's glass bottle takes honey from a full hive, else water; else what it did before. */
+    public static void registerDispensing() {
+        IBehaviorDispenseItem old = (IBehaviorDispenseItem) BlockDispenser.dispenseBehaviorRegistry
+            .getObject(Items.glass_bottle);
+        BlockDispenser.dispenseBehaviorRegistry.putObject(Items.glass_bottle, new FillBottle(old));
+    }
+
+    private static final class FillBottle implements IBehaviorDispenseItem {
+
+        private final IBehaviorDispenseItem fallback;
+
+        FillBottle(IBehaviorDispenseItem fallback) {
+            this.fallback = fallback != null ? fallback : new BehaviorDefaultDispenseItem();
+        }
+
+        @Override
+        public ItemStack dispense(IBlockSource source, ItemStack stack) {
+            EnumFacing facing = BlockDispenser.func_149937_b(source.getBlockMetadata());
+            World world = source.getWorld();
+            int x = source.getXInt() + facing.getFrontOffsetX();
+            int y = source.getYInt() + facing.getFrontOffsetY();
+            int z = source.getZInt() + facing.getFrontOffsetZ();
+            Block block = world.getBlock(x, y, z);
+            Tile t = block instanceof BlockBeehive ? tile(world, x, y, z) : null;
+            ItemStack filled = null;
+            if (t != null && t.honey >= MAX_HONEY_LEVELS) {
+                filled = Refs.stack(EntityBee.data().honey_bottle, 1);
+                if (filled != null) {
+                    t.setHoneyLevel(0);
+                    t.emptyAllLivingFromHive(null, false);
+                }
+            } else if (block == Blocks.water || block == Blocks.flowing_water
+                || Waterlog.getFluid(world, x, y, z) == FluidRegistry.WATER) {
+                filled = new ItemStack(Items.potionitem, 1, 0);
+            }
+            if (filled == null) {
+                return this.fallback.dispense(source, stack);
+            }
+            Vibrations.emit(world, source.getXInt() + 0.5D, source.getYInt() + 0.5D, source.getZInt() + 0.5D, 12, null);
+            world.playSoundEffect(
+                source.getX() + facing.getFrontOffsetX() * 0.5D,
+                source.getY() + facing.getFrontOffsetY() * 0.5D,
+                source.getZ() + facing.getFrontOffsetZ() * 0.5D,
+                FutureOld.MOD_ID + ":item.bottle.fill",
+                1.0F,
+                1.0F);
+            world.playAuxSFX(
+                2000,
+                source.getXInt(),
+                source.getYInt(),
+                source.getZInt(),
+                facing.getFrontOffsetX() + 1 + (facing.getFrontOffsetZ() + 1) * 3);
+            // consumeWithRemainder: the filled bottle takes the empty one's place, or goes into the dispenser, or out
+            if (--stack.stackSize <= 0) {
+                return filled;
+            }
+            if (((TileEntityDispenser) source.getBlockTileEntity()).func_146019_a(filled) < 0) {
+                new BehaviorDefaultDispenseItem().dispense(source, filled);
+            }
+            return stack;
+        }
+    }
+
     /** useItemOn: full, shears take honeycomb, a bottle honey; bees not calmed by smoke come out angry. */
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hx, float hy,
@@ -188,6 +260,7 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
                     1.0F,
                     1.0F);
                 held.damageItem(1, player);
+                Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 6, player);
             }
             hiveEmptied = true;
         } else if (held.getItem() == Items.glass_bottle) {
@@ -208,6 +281,7 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
                 } else if (!player.inventory.addItemStackToInventory(honey)) {
                     player.dropPlayerItemWithRandomChoice(honey, false);
                 }
+                Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 12, player);
             }
             hiveEmptied = true;
         }
@@ -277,15 +351,27 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
 
     // ------------------------------------------------------------------ fire, breaking, blasts
 
-    /** updateShape: fire next to it drives the bees out. */
+    /** updateShape: fire next to it drives the bees out; 1.7.10 passes the old block, so the neighbours are looked at. */
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
-        if (!world.isRemote && neighbor instanceof BlockFire) {
+        if (world.isRemote) {
+            return;
+        }
+        if (isFire(world.getBlock(x - 1, y, z)) || isFire(world.getBlock(x + 1, y, z))
+            || isFire(world.getBlock(x, y - 1, z))
+            || isFire(world.getBlock(x, y + 1, z))
+            || isFire(world.getBlock(x, y, z - 1))
+            || isFire(world.getBlock(x, y, z + 1))) {
             Tile t = tile(world, x, y, z);
             if (t != null) {
                 t.emptyAllLivingFromHive(null, true);
             }
         }
+    }
+
+    /** 26.3's FireBlock: plain fire, not soul fire. */
+    static boolean isFire(Block block) {
+        return block instanceof BlockFire && !(block instanceof BlockSoulFire);
     }
 
     /** The hive's bees and honey, between its breaking and its drops. */
@@ -440,7 +526,7 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
             return BlockCampfire.isSmokeyPos(this.worldObj, this.xCoord, this.yCoord, this.zCoord);
         }
 
-        /** Fire within 1 about it. */
+        /** Fire (not soul fire) within 1 about it. */
         public boolean isFireNearby() {
             if (this.worldObj == null) {
                 return false;
@@ -448,8 +534,7 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dy = -1; dy <= 1; dy++) {
                     for (int dz = -1; dz <= 1; dz++) {
-                        if (this.worldObj
-                            .getBlock(this.xCoord + dx, this.yCoord + dy, this.zCoord + dz) instanceof BlockFire) {
+                        if (isFire(this.worldObj.getBlock(this.xCoord + dx, this.yCoord + dy, this.zCoord + dz))) {
                             return true;
                         }
                     }
