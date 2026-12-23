@@ -35,7 +35,7 @@ public final class RemoteAssets {
     static final Logger LOG = LogManager.getLogger("futureold-assets");
 
     private static Manifest manifest;
-    private static Store store;
+    private static volatile Store store;
     private static File packDir;
     private static RemotePack pack;
     private static volatile int missing;
@@ -101,6 +101,21 @@ public final class RemoteAssets {
             List<String> some = result.missingPaths.subList(0, Math.min(10, result.missing));
             LOG.warn("{} files of Minecraft 26.4 are missing, such as {}", result.missing, some);
         }
+    }
+
+    /** An asset object at hand, else downloaded if it may be; null if there is none. Any thread. */
+    public static File object(String sha1, long size, boolean download) {
+        Store s = store;
+        if (s == null) {
+            return null;
+        }
+        File f = s.object(sha1, size);
+        return f == null && download ? s.downloadObject(sha1, size) : f;
+    }
+
+    /** Whether the mod may download (assetDownload; not in the dev game, whose files are at hand). */
+    public static boolean downloads() {
+        return store != null && store.downloads();
     }
 
     static int missing() {

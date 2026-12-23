@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Enumeration;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.zip.ZipEntry;
@@ -26,7 +27,7 @@ public final class Unifont {
         byte[] read(String path) throws IOException;
     }
 
-    /** Glyphs of a unihex zip by code (only the first plane): widths, 0 for none, and 16 rows each. */
+    /** Glyphs of a unihex zip by code (the first plane and what is moved into it): widths, 0 for none, and 16 rows each. */
     private static final class Glyphs {
 
         final int[] width = new int[65536];
@@ -41,7 +42,19 @@ public final class Unifont {
 
     /** The files of the unifont step by their paths in the pack. */
     public static Map<String, byte[]> build(JsonObject spec, File hex, File hexJp, Old old) throws IOException {
-        Glyphs glyphs = read(hex), japanese = read(hexJp);
+        // the languages' letters above U+FFFF, where their lang files have them
+        Map<Integer, Integer> moved = new HashMap<>();
+        if (spec.has("moved")) {
+            for (JsonElement e : spec.getAsJsonArray("moved")) {
+                JsonObject o = e.getAsJsonObject();
+                moved.put(
+                    o.get("from")
+                        .getAsInt(),
+                    o.get("to")
+                        .getAsInt());
+            }
+        }
+        Glyphs glyphs = read(hex, moved), japanese = read(hexJp, new HashMap<>());
         JsonArray overrides = spec.getAsJsonArray("overrides"), overridesJp = spec.getAsJsonArray("overrides_jp");
         byte[] sizes = old.read(SIZES);
         if (sizes == null || sizes.length != 65536) {
@@ -96,7 +109,7 @@ public final class Unifont {
         return out;
     }
 
-    private static Glyphs read(File zip) throws IOException {
+    private static Glyphs read(File zip, Map<Integer, Integer> moved) throws IOException {
         Glyphs g = new Glyphs();
         try (ZipFile z = new ZipFile(zip)) {
             Enumeration<? extends ZipEntry> entries = z.entries();
@@ -117,6 +130,7 @@ public final class Unifont {
                         continue;
                     }
                     int code = Integer.parseInt(line.substring(0, colon), 16);
+                    code = moved.getOrDefault(code, code);
                     if (code >= 65536) {
                         continue;
                     }

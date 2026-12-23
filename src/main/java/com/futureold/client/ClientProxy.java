@@ -549,6 +549,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit() {
         com.futureold.assets.RemoteAssets.preInit();
+        LanguagePack.preInit();
     }
 
     @Override
