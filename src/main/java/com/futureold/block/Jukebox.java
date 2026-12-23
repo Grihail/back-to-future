@@ -142,8 +142,7 @@ public final class Jukebox {
             return false;
         }
         if (above == Blocks.chest || above == Blocks.trapped_chest) {
-            return world.getBlock(x - 1, y + 1, z) != above && world.getBlock(x + 1, y + 1, z) != above
-                && world.getBlock(x, y + 1, z - 1) != above && world.getBlock(x, y + 1, z + 1) != above;
+            return Chests.partnerPos(world, x, y + 1, z) == null;
         }
         return above instanceof BlockCopperChest && BlockCopperChest.partnerPos(world, x, y + 1, z) == null;
     }

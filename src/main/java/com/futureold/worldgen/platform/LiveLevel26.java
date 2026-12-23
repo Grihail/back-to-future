@@ -343,6 +343,10 @@ public final class LiveLevel26 implements WorldGenLevel {
             }
             if (world.getBlock(x, y, z) != l.block || world.getBlockMetadata(x, y, z) != l.meta) {
                 world.setBlock(x, y, z, l.block, l.meta, 2);
+                if (com.futureold.block.Chests.applies(l.block)) {
+                    // a chest turns itself by the blocks around when set
+                    world.setBlockMetadataWithNotify(x, y, z, l.meta, 2);
+                }
             }
             if (Waterlog.isWaterlogged(world, x, y, z) != holdsWater
                 && (!holdsWater || Waterlog.canWaterlog(world, x, y, z))) {

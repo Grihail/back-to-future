@@ -27,6 +27,7 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.block.BlockCopperChest;
+import com.futureold.block.Chests;
 import com.futureold.entity.EntityCat;
 import com.futureold.entity.ai.GroundPathNavigation;
 import com.futureold.entity.ai.MobAi;
@@ -474,18 +475,13 @@ public class TransportItemsBetweenContainers<E extends EntityCreature> extends B
         return Collections.singletonList(target);
     }
 
-    /** ChestBlock.getConnectedBlockPos of a double chest's half: the copper chest's partner, or vanilla's neighbor. */
+    /** ChestBlock.getConnectedBlockPos: the other half of a double chest, copper or vanilla. */
     public static int[] connectedPos(TransportItemTarget target, World level) {
         if (target.block instanceof BlockCopperChest) {
             return BlockCopperChest.partnerPos(level, target.x, target.y, target.z);
         }
         if (target.block instanceof BlockChest) {
-            for (ForgeDirection d : new ForgeDirection[] { ForgeDirection.WEST, ForgeDirection.EAST,
-                ForgeDirection.NORTH, ForgeDirection.SOUTH }) {
-                if (level.getBlock(target.x + d.offsetX, target.y, target.z + d.offsetZ) == target.block) {
-                    return new int[] { target.x + d.offsetX, target.y, target.z + d.offsetZ };
-                }
-            }
+            return Chests.partnerPos(level, target.x, target.y, target.z);
         }
         return null;
     }

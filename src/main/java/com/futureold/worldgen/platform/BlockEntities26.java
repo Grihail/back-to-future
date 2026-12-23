@@ -23,14 +23,18 @@ import com.futureold.block.BlockBanner;
 import com.futureold.block.BlockBeehive;
 import com.futureold.block.BlockBrushable;
 import com.futureold.block.BlockDecoratedPot;
+import com.futureold.block.Chests;
 import com.futureold.block.OminousBanner;
 import com.futureold.block.TrialSpawners;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.nbt.CompoundTag;
 import com.futureold.worldgen.world.level.block.AbstractSkullBlock;
+import com.futureold.worldgen.world.level.block.Blocks;
+import com.futureold.worldgen.world.level.block.ChestBlock;
 import com.futureold.worldgen.world.level.block.SkullBlock;
 import com.futureold.worldgen.world.level.block.entity.BlockEntity;
 import com.futureold.worldgen.world.level.block.entity.BrushableBlockEntity;
+import com.futureold.worldgen.world.level.block.entity.ChestBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.RandomizableContainerBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.SkullBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.SpawnerBlockEntity;
@@ -89,7 +93,7 @@ public final class BlockEntities26 {
                 entity = s.getEntityType().id();
             }
             boolean ominous = e instanceof VaultBlockEntity v && v.ominous();
-            CompoundTag data = e instanceof SkullBlockEntity ? skull(e) : e.data();
+            CompoundTag data = e instanceof SkullBlockEntity ? skull(e) : e instanceof ChestBlockEntity ? chest(e, chunk.getBlockState(p)) : e.data();
             if (lootTable != null || entity != null || data != null || ominous) {
                 out.put(key(p.getX(), p.getY(), p.getZ()), new Gen(lootTable, seed, entity, data, ominous));
             }
@@ -113,6 +117,20 @@ public final class BlockEntities26 {
         if (state.hasProperty(SkullBlock.ROTATION)) {
             data.putByte("Rot", (byte) (int) state.getValue(SkullBlock.ROTATION));
         }
+        return data;
+    }
+
+    /** A vanilla chest's half (26.3's block state) for its tile. */
+    private static CompoundTag chest(BlockEntity e, com.futureold.worldgen.world.level.block.state.BlockState state) {
+        if (!state.is(Blocks.CHEST) && !state.is(Blocks.TRAPPED_CHEST)) {
+            return e.data();
+        }
+        CompoundTag data = e.data() == null ? new CompoundTag() : e.data().copy();
+        data.putByte(Chests.TAG, (byte) switch (state.getValue(ChestBlock.TYPE)) {
+            case SINGLE -> Chests.SINGLE;
+            case LEFT -> Chests.LEFT;
+            case RIGHT -> Chests.RIGHT;
+        });
         return data;
     }
 

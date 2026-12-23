@@ -9,7 +9,7 @@ import com.gtnewhorizon.gtnhmixins.LateMixin;
 
 import cpw.mods.fml.relauncher.FMLLaunchHandler;
 
-/** Mixins into other mods (NEI, Xaero's maps), applied once mods are known. */
+/** Mixins into other mods (NEI, Xaero's maps, AE2), applied once mods are known. */
 @LateMixin
 public class LateMixins implements ILateMixinLoader {
 
@@ -29,6 +29,12 @@ public class LateMixins implements ILateMixinLoader {
                 out.add("late.MixinNEISpawnerRenderer");
                 out.add("late.MixinNEICollapsibleItems");
             }
+        }
+        if (loadedMods.contains("CodeChickenCore")) {
+            out.add("late.MixinCodeChickenChests");
+        }
+        if (loadedMods.contains("appliedenergistics2")) {
+            out.add("late.MixinAppliedEnergisticsChests");
         }
         if (loadedMods.contains("XaeroMinimap") && FMLLaunchHandler.side()
             .isClient()) {

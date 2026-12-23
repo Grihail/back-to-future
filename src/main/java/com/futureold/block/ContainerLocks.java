@@ -160,14 +160,8 @@ public final class ContainerLocks {
         Block block = world.getBlock(x, y, z);
         boolean open = unlocks(lock(te), player.getHeldItem());
         if (open && block instanceof BlockChest) {
-            int[][] sides = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
-            for (int[] d : sides) {
-                if (world.getBlock(x + d[0], y, z + d[1]) == block
-                    && !unlocks(lock(world.getTileEntity(x + d[0], y, z + d[1])), player.getHeldItem())) {
-                    open = false;
-                    break;
-                }
-            }
+            int[] other = Chests.partnerPos(world, x, y, z);
+            open = other == null || unlocks(lock(world.getTileEntity(other[0], other[1], other[2])), player.getHeldItem());
         }
         if (open) {
             return true;
@@ -212,14 +206,8 @@ public final class ContainerLocks {
             }
             boolean locked = lock(te) != null;
             if (!locked && event.world.getBlock(event.x, event.y, event.z) instanceof BlockChest) {
-                Block block = event.world.getBlock(event.x, event.y, event.z);
-                int[][] sides = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
-                for (int[] d : sides) {
-                    if (event.world.getBlock(event.x + d[0], event.y, event.z + d[1]) == block
-                        && lock(event.world.getTileEntity(event.x + d[0], event.y, event.z + d[1])) != null) {
-                        locked = true;
-                    }
-                }
+                int[] other = Chests.partnerPos(event.world, event.x, event.y, event.z);
+                locked = other != null && lock(event.world.getTileEntity(other[0], other[1], other[2])) != null;
             }
             if (locked && !canOpen(event.world, event.x, event.y, event.z, player)) {
                 event.setCanceled(true);

@@ -297,7 +297,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
         Block b = world.getBlock(p[0], p[1], p[2]);
         if (b == world.getBlock(x, y, z) && (b == net.minecraft.init.Blocks.chest
             || b == net.minecraft.init.Blocks.trapped_chest)) {
-            return Math.abs(p[0] - x) + Math.abs(p[2] - z) == 1 && p[1] == y;
+            return p[1] == y && com.futureold.block.Chests.isPartner(world, p[0], y, p[2], x, z);
         }
         return false;
     }
