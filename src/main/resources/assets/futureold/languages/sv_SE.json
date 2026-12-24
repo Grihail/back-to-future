@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"När det snöar blir löv under bar himmel i kalla biomer vita, och sedan gröna igen (Bedrock Edition; endast med snygg grafik).",
 "futureold.assets.title":"Filer från Minecraft 26.4 saknas",
 "futureold.assets.missing":"%d filer kunde inte laddas ned eller byggas; spelet körs utan dem.",
+"futureold.assets.launch":"Starta Minecraft 26.4 en gång i den här startaren eller den officiella och tryck på Försök igen. Eller för hand:",
 "futureold.assets.drop":"Lägg klientens jar-fil för Minecraft 26.4 (valfritt namn) eller resursobjekten i den här mappen och tryck på Försök igen:",
 "futureold.assets.retry":"Försök igen",
 "futureold.assets.continue":"Fortsätt",

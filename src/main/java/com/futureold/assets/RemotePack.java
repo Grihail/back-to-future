@@ -24,20 +24,14 @@ import com.futureold.FutureOld;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** The mod's Minecraft 26.4 files: objects straight from their files, the rest from the built pack, or all from a folder in development. */
+/** The mod's Minecraft 26.4 files: objects straight from their files, the rest from the built pack. */
 @SideOnly(Side.CLIENT)
 public final class RemotePack implements IResourcePack {
 
     private static final Set<String> DOMAINS = Collections
         .unmodifiableSet(new HashSet<>(java.util.Arrays.asList("minecraft", FutureOld.MOD_ID)));
 
-    /** -Dfutureold.assets.dir: every file of the folder, or null. */
-    private final File folder;
     private volatile Map<String, File> files = Collections.emptyMap();
-
-    RemotePack(File folder) {
-        this.folder = folder;
-    }
 
     /** The files by their paths in the pack (assets/domain/...). */
     void setFiles(Map<String, File> files) {
@@ -45,12 +39,7 @@ public final class RemotePack implements IResourcePack {
     }
 
     private File file(ResourceLocation location) {
-        String path = "assets/" + location.getResourceDomain() + "/" + location.getResourcePath();
-        if (folder != null) {
-            File f = new File(folder, path);
-            return f.isFile() ? f : null;
-        }
-        return files.get(path);
+        return files.get("assets/" + location.getResourceDomain() + "/" + location.getResourcePath());
     }
 
     @Override

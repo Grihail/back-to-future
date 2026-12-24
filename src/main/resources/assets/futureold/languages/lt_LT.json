@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Kai sninga, šaltų biomų lapai po atviru dangumi pabąla, o paskui vėl sužaliuoja („Bedrock Edition“; tik esant kokybiškai grafikai).",
 "futureold.assets.title":"Trūksta Minecraft 26.4 failų",
 "futureold.assets.missing":"Nepavyko atsisiųsti arba sukurti failų: %d. Žaidimas veikia be jų.",
+"futureold.assets.launch":"Vieną kartą paleiskite Minecraft 26.4 šioje arba oficialioje paleidyklėje ir spauskite „Bandyti dar kartą“. Arba rankiniu būdu:",
 "futureold.assets.drop":"Įdėkite Minecraft 26.4 kliento jar failą (bet kokiu pavadinimu) arba išteklių objektus į šį aplanką ir spauskite „Bandyti dar kartą“:",
 "futureold.assets.retry":"Bandyti dar kartą",
 "futureold.assets.continue":"Tęsti",

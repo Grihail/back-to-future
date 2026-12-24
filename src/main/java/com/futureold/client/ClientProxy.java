@@ -625,11 +625,6 @@ public class ClientProxy extends CommonProxy {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(trident);
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityThrownTrident.class, new TridentRender.Thrown());
-        ElytraSpeedProbe probe = new ElytraSpeedProbe();
-        net.minecraftforge.client.ClientCommandHandler.instance.registerCommand(probe);
-        cpw.mods.fml.common.FMLCommonHandler.instance()
-            .bus()
-            .register(probe);
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(new RiddenPortalEffect());

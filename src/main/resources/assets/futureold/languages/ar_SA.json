@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"أثناء تساقط الثلج تبيضّ أوراق الأشجار المكشوفة للسماء في المناطق الباردة، ثم تعود خضراء بعده (كما في Bedrock Edition؛ مع الرسومات الفاخرة فقط).",
 "futureold.assets.title":"ملفات Minecraft 26.4 مفقودة",
 "futureold.assets.missing":"تعذّر تنزيل أو إنشاء بعض الملفات (العدد: %d)؛ ستعمل اللعبة بدونها.",
+"futureold.assets.launch":"شغّل Minecraft 26.4 مرة واحدة من هذا المشغّل أو من المشغّل الرسمي واضغط «إعادة المحاولة». أو يدويًا:",
 "futureold.assets.drop":"ضع ملف jar لعميل Minecraft 26.4 (بأي اسم) أو ملفات objects الخاصة بالموارد في هذا المجلد واضغط «إعادة المحاولة»:",
 "futureold.assets.retry":"إعادة المحاولة",
 "futureold.assets.continue":"استمر",

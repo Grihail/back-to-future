@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Quando nevica, le foglie dei biomi freddi esposte al cielo diventano bianche, per poi tornare verdi (Bedrock Edition; solo con grafica sofisticata).",
 "futureold.assets.title":"File di Minecraft 26.4 mancanti",
 "futureold.assets.missing":"Impossibile scaricare o generare %d file; il gioco funziona senza di essi.",
+"futureold.assets.launch":"Avvia Minecraft 26.4 una volta in questo launcher o in quello ufficiale, poi premi Riprova. Oppure a mano:",
 "futureold.assets.drop":"Metti in questa cartella il file jar del client di Minecraft 26.4 (con qualsiasi nome) o gli oggetti delle risorse, poi premi Riprova:",
 "futureold.assets.retry":"Riprova",
 "futureold.assets.continue":"Continua",

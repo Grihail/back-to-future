@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"თოვის დროს ცივი ბიომების ფოთლები ღია ცის ქვეშ თეთრდება, შემდეგ კი ისევ მწვანდება (როგორც Bedrock Edition-ში; მხოლოდ ლამაზი გრაფიკისას).",
 "futureold.assets.title":"აკლია Minecraft 26.4-ის ფაილები",
 "futureold.assets.missing":"ვერ ჩამოიტვირთა ან ვერ აიწყო %d ფაილი; თამაში მათ გარეშე იმუშავებს.",
+"futureold.assets.launch":"ერთხელ გაუშვით Minecraft 26.4 ამ ან ოფიციალურ გამშვებში და დააჭირეთ „გამეორებას“. ან ხელით:",
 "futureold.assets.drop":"მოათავსეთ Minecraft 26.4-ის კლიენტის jar ფაილი (ნებისმიერი სახელით) ან რესურსების ობიექტები ამ საქაღალდეში და დააჭირეთ „გამეორებას“:",
 "futureold.assets.retry":"გამეორება",
 "futureold.assets.continue":"გაგრძელება",

@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Кар яуганда салкын биомнарның ачык һава астындагы яфраклары агара, аннары яңадан яшелләнә (Bedrock Edition'дагы кебек; җентекле графикада гына).",
 "futureold.assets.title":"Minecraft 26.4 файллары җитми",
 "futureold.assets.missing":"%d файлны йөкләп яки җыеп булмады; уен алардан башка эшли.",
+"futureold.assets.launch":"Minecraft 26.4не шушы яки рәсми лаунчерда бер тапкыр эшләтеп, «Кабатлау» төймәсенә басыгыз. Яки кулдан:",
 "futureold.assets.drop":"Minecraft 26.4 клиентының jar файлын (исеме теләсә нинди) яки ресурс объектларын бу папкага салып, «Кабатлау» төймәсенә басыгыз:",
 "futureold.assets.retry":"Кабатлау",
 "futureold.assets.continue":"Дәвам итү",

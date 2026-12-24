@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Lumesaju ajal muutuvad külmade bioomide lehed lageda taeva all valgeks ja pärast taas roheliseks (Bedrock Edition; ainult uhke graafikaga).",
 "futureold.assets.title":"Minecraft 26.4 failid on puudu",
 "futureold.assets.missing":"%d faili ei õnnestunud alla laadida ega koostada; mäng töötab ilma nendeta.",
+"futureold.assets.launch":"Käivita Minecraft 26.4 üks kord selles või ametlikus käivitajas ja vajuta „Proovi uuesti“. Või käsitsi:",
 "futureold.assets.drop":"Pane Minecraft 26.4 kliendi jar-fail (nimi pole tähtis) või ressursiobjektid siia kausta ja vajuta „Proovi uuesti“:",
 "futureold.assets.retry":"Proovi uuesti",
 "futureold.assets.continue":"Jätka",

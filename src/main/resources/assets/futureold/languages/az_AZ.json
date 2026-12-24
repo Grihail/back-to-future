@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Qar yağarkən soyuq biomların açıq səma altındakı yarpaqları ağarır, sonra yenidən yaşıllaşır (Bedrock Edition-dakı kimi; yalnız «Həqiqi» qrafikada).",
 "futureold.assets.title":"Minecraft 26.4 faylları çatışmır",
 "futureold.assets.missing":"%d fayl endirilə və ya yığıla bilmədi; oyun onlarsız işləyəcək.",
+"futureold.assets.launch":"Minecraft 26.4-ü bu və ya rəsmi başladıcıda bir dəfə işə salın və «Təkrarla» düyməsini basın. Və ya əl ilə:",
 "futureold.assets.drop":"Minecraft 26.4 klientinin jar faylını (adı istənilən ola bilər) və ya resurs obyektlərini bu qovluğa qoyun və «Təkrarla» düyməsini basın:",
 "futureold.assets.retry":"Təkrarla",
 "futureold.assets.continue":"Davam et",

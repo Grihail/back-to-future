@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"هنگام بارش برف، برگ‌های زیر آسمان باز در زیستگاه‌های سرد سفید و پس از آن دوباره سبز می‌شوند (مانند Bedrock Edition؛ فقط با گرافیک تجملی).",
 "futureold.assets.title":"فایل‌های Minecraft 26.4 پیدا نشدند",
 "futureold.assets.missing":"%d فایل دانلود یا ساخته نشد؛ بازی بدون آن‌ها اجرا می‌شود.",
+"futureold.assets.launch":"Minecraft 26.4 را یک بار در این لانچر یا لانچر رسمی اجرا کنید و «تلاش مجدد» را بزنید. یا به‌صورت دستی:",
 "futureold.assets.drop":"فایل jar کلاینت Minecraft 26.4 (با هر نامی) یا فایل‌های objects منابع را در این پوشه بگذارید و «تلاش مجدد» را بزنید:",
 "futureold.assets.retry":"تلاش مجدد",
 "futureold.assets.continue":"ادامه",

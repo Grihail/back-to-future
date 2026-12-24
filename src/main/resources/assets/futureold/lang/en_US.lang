@@ -17,6 +17,7 @@ options.futureold.snowyLeaves=Snowy Leaves
 options.futureold.snowyLeaves.tooltip=While it snows, the leaves of cold biomes open to the sky turn white, and green again after (Bedrock Edition; fancy graphics only).
 futureold.assets.title=Minecraft 26.4 files are missing
 futureold.assets.missing=%d files could not be downloaded or built; the game runs without them.
+futureold.assets.launch=Start Minecraft 26.4 once in this launcher or the official one and press Retry. Or by hand:
 futureold.assets.drop=Put the Minecraft 26.4 client jar (any name) or the asset objects into this folder and press Retry:
 futureold.assets.retry=Retry
 futureold.assets.continue=Continue

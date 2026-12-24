@@ -11,7 +11,7 @@ import net.minecraft.client.resources.I18n;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** Which of Minecraft 26.4's files are missing, where to put the jar by hand, and a retry. */
+/** Which of Minecraft 26.4's files are missing, how to give the mod the client jar by hand, and a retry. */
 @SideOnly(Side.CLIENT)
 final class MissingAssetsScreen extends GuiScreen {
 
@@ -74,6 +74,9 @@ final class MissingAssetsScreen extends GuiScreen {
                 I18n.format("futureold.assets.missing", RemoteAssets.missing()),
                 wrap));
         lines.add("");
+        if (RemoteAssets.noJar()) {
+            lines.addAll(fontRendererObj.listFormattedStringToWidth(I18n.format("futureold.assets.launch"), wrap));
+        }
         lines.addAll(fontRendererObj.listFormattedStringToWidth(I18n.format("futureold.assets.drop"), wrap));
         File drop = RemoteAssets.drop();
         int pathAt = lines.size();

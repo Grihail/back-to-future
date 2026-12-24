@@ -58,6 +58,19 @@ A new world of the **Default** type gets the 26.4 terrain; with ExtendedHeight, 
 
 Back up your world before adding the mod to it.
 
+## First start
+
+Minecraft's own files are not inside the mod, so the client gets them on the first start:
+
+1. **Sounds, music, fonts and other asset files** (about 390 MB) download from Mojang's server, `resources.download.minecraft.net`. If it doesn't answer, the mod uses the BMCLAPI mirror, `bmclapi2.bangbang93.com`. Every file is checked. If you choose a language other than English, its file (under 2 MB) downloads the same way. Files your launcher already has are not downloaded.
+2. **Most textures** come from the Minecraft 26.4 client jar (43 MB). If your launcher doesn't have it, it downloads from Mojang's server, `piston-data.mojang.com`. The mod only takes textures and other resources from it and never runs it.
+
+It all happens by itself. If something could not be downloaded, the title screen tells you what to do and has a Retry button. To turn downloads off: `download=false` in `config/futureold.cfg`. A server downloads nothing.
+
+## Discord
+
+If Discord is running on your computer, it shows "Playing Back to Future", the mod's version and the time played. The mod also passes Discord the game's process number, which Discord needs, and doesn't use or store anything about your account. To turn it off: `discordPresence=false` in `config/futureold.cfg`.
+
 ## License
 
 The code is under [PolyForm Shield 1.0.0](https://github.com/Grihail/back-to-future/blob/main/LICENSE.md). Minecraft's textures, sounds and names belong to Mojang.

@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Når det snør, blir løv under åpen himmel i kalde markslag hvitt, og etterpå grønt igjen (Bedrock Edition; kun med stilig grafikk).",
 "futureold.assets.title":"Minecraft 26.4-filer mangler",
 "futureold.assets.missing":"%d filer kunne ikke lastes ned eller bygges; spillet kjører uten dem.",
+"futureold.assets.launch":"Start Minecraft 26.4 én gang i denne eller den offisielle launcheren og trykk på Prøv igjen. Eller for hånd:",
 "futureold.assets.drop":"Legg klientens jar-fil for Minecraft 26.4 (navnet er likegyldig) eller ressursobjektene i denne mappen og trykk på Prøv igjen:",
 "futureold.assets.retry":"Prøv igjen",
 "futureold.assets.continue":"Fortsett",

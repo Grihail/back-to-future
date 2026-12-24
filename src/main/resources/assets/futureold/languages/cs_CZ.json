@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Když sněží, listí chladných biomů pod širým nebem zbělá a potom se znovu zazelená (jako v Bedrock Edition; jen s pěknou grafikou).",
 "futureold.assets.title":"Chybí soubory hry Minecraft 26.4",
 "futureold.assets.missing":"Počet souborů, které se nepodařilo stáhnout nebo sestavit: %d. Hra běží bez nich.",
+"futureold.assets.launch":"Spusť jednou Minecraft 26.4 v tomto nebo oficiálním launcheru a stiskni „Zkusit znovu“. Nebo ručně:",
 "futureold.assets.drop":"Vlož do této složky soubor jar klienta Minecraft 26.4 (s libovolným názvem) nebo objekty assetů a stiskni „Zkusit znovu“:",
 "futureold.assets.retry":"Zkusit znovu",
 "futureold.assets.continue":"Pokračovat",

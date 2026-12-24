@@ -23,9 +23,6 @@ final class FeatureErrors {
     static void report(String what, String name, RuntimeException e) {
         if (SEEN.add(name)) {
             LOG.warn("26.3 {} {} failed, skipped: {}", what, name, e.toString(), e);
-            if (Boolean.getBoolean("futureold.worldgen.check")) {
-                System.err.println(what + " " + name + " failed: " + e);
-            }
         }
     }
 }

@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Երբ ձյուն է գալիս, ցուրտ բիոմների բաց երկնքի տակ գտնվող տերեւները սպիտակում են, իսկ հետո նորից կանաչում (ինչպես Bedrock Edition-ում. միայն «Գեղեցիկ» գրաֆիկայով)։",
 "futureold.assets.title":"Minecraft 26.4-ի ֆայլերը պակասում են",
 "futureold.assets.missing":"Չհաջողվեց ներբեռնել կամ կառուցել %d ֆայլ. խաղն աշխատում է առանց դրանց։",
+"futureold.assets.launch":"Մեկ անգամ գործարկեք Minecraft 26.4-ը այս կամ պաշտոնական լաունչերում եւ սեղմեք «Կրկնել»։ Կամ ձեռքով՝",
 "futureold.assets.drop":"Դրեք Minecraft 26.4-ի client jar ֆայլը (ցանկացած անունով) կամ պաշարների օբյեկտներն այս պանակում եւ սեղմեք «Կրկնել»՝",
 "futureold.assets.retry":"Կրկնել",
 "futureold.assets.continue":"Շարունակել",

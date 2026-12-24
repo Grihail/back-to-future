@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Mentre neva, les fulles dels biomes freds a cel obert es tornen blanques i després reverdeixen (com a Bedrock Edition; només amb gràfics detallats).",
 "futureold.assets.title":"Falten fitxers de Minecraft 26.4",
 "futureold.assets.missing":"No s'han pogut descarregar o generar %d fitxers; el joc funciona sense ells.",
+"futureold.assets.launch":"Inicia Minecraft 26.4 una vegada en aquest llançador o en l'oficial i prem \"Torna-ho a provar\". O a mà:",
 "futureold.assets.drop":"Posa el jar del client de Minecraft 26.4 (amb qualsevol nom) o els objectes de recursos en aquesta carpeta i prem \"Torna-ho a provar\":",
 "futureold.assets.retry":"Torna-ho a provar",
 "futureold.assets.continue":"Continuar",

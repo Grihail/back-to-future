@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Havazáskor a hideg biomok szabad ég alatti lombja kifehéredik, utána pedig újra kizöldül (Bedrock Edition; csak szép grafikával).",
 "futureold.assets.title":"Hiányoznak a Minecraft 26.4 fájljai",
 "futureold.assets.missing":"%d fájlt nem sikerült letölteni vagy előállítani; a játék nélkülük fut.",
+"futureold.assets.launch":"Indítsd el egyszer a Minecraft 26.4-et ebben vagy a hivatalos indítóban, majd kattints az Újra gombra. Vagy kézzel:",
 "futureold.assets.drop":"Tedd a Minecraft 26.4 kliensének jar fájlját (bármilyen néven) vagy az erőforrás-objektumokat ebbe a mappába, majd kattints az Újra gombra:",
 "futureold.assets.retry":"Újra",
 "futureold.assets.continue":"Folytatás",

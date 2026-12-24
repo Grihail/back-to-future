@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Mens det sner, bliver løv under åben himmel i kolde biomer hvidt og derefter grønt igen (Bedrock Edition; kun med flot grafik).",
 "futureold.assets.title":"Der mangler filer fra Minecraft 26.4",
 "futureold.assets.missing":"%d filer kunne ikke downloades eller bygges; spillet kører uden dem.",
+"futureold.assets.launch":"Start Minecraft 26.4 én gang i denne launcher eller den officielle, og tryk på Prøv igen. Eller manuelt:",
 "futureold.assets.drop":"Læg klientens jar-fil til Minecraft 26.4 (navnet er ligegyldigt) eller ressourceobjekterne i denne mappe, og tryk på Prøv igen:",
 "futureold.assets.retry":"Prøv igen",
 "futureold.assets.continue":"Fortsæt",

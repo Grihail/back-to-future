@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Пакуль ідзе снег, лісце халодных біёмаў пад адкрытым небам бялее, а потым зноў зелянее (як у Bedrock Edition; толькі з прыгожай графікай).",
 "futureold.assets.title":"Не хапае файлаў Minecraft 26.4",
 "futureold.assets.missing":"Не ўдалося спампаваць або сабраць файлаў: %d. Гульня працуе без іх.",
+"futureold.assets.launch":"Запусціце Minecraft 26.4 адзін раз у гэтым або афіцыйным лаўнчары і націсніце «Паўтарыць». Або ўручную:",
 "futureold.assets.drop":"Пакладзіце ў гэту папку кліенцкі jar Minecraft 26.4 (з любой назвай) або аб’екты рэсурсаў і націсніце «Паўтарыць»:",
 "futureold.assets.retry":"Паўтарыць",
 "futureold.assets.continue":"Працягнуць",

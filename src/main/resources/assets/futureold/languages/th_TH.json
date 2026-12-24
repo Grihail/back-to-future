@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"ขณะหิมะตก ใบไม้กลางแจ้งในไบโอมหนาวจะกลายเป็นสีขาว และกลับเป็นสีเขียวเมื่อหิมะหยุด (แบบ Bedrock Edition เฉพาะกราฟิกแบบสวยงามเท่านั้น)",
 "futureold.assets.title":"ไฟล์ของ Minecraft 26.4 ไม่ครบ",
 "futureold.assets.missing":"ไม่สามารถดาวน์โหลดหรือสร้างไฟล์ได้ %d ไฟล์ เกมจะทำงานโดยไม่มีไฟล์เหล่านี้",
+"futureold.assets.launch":"เปิด Minecraft 26.4 หนึ่งครั้งในตัวเปิดเกมนี้หรือตัวเปิดทางการ แล้วกด \"ลองใหม่\" หรือทำเอง:",
 "futureold.assets.drop":"นำไฟล์ jar ไคลเอนต์ของ Minecraft 26.4 (ชื่อใดก็ได้) หรือไฟล์ทรัพยากร (objects) ใส่ในโฟลเดอร์นี้แล้วกด \"ลองใหม่\":",
 "futureold.assets.retry":"ลองใหม่",
 "futureold.assets.continue":"ดำเนินการต่อ",

@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Mientras nieva, las hojas de los biomas fríos a cielo abierto se vuelven blancas y después reverdecen (como en Bedrock Edition; solo con gráficos detallados).",
 "futureold.assets.title":"Faltan archivos de Minecraft 26.4",
 "futureold.assets.missing":"No se pudieron descargar o generar %d archivos; el juego funciona sin ellos.",
+"futureold.assets.launch":"Inicia Minecraft 26.4 una vez en este launcher o en el oficial y presiona \"Reintentar\". O a mano:",
 "futureold.assets.drop":"Coloca el jar del cliente de Minecraft 26.4 (con cualquier nombre) o los objetos de recursos en esta carpeta y presiona \"Reintentar\":",
 "futureold.assets.retry":"Reintentar",
 "futureold.assets.continue":"Continuar",

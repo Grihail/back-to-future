@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Пока идётъ снѣгъ, листва холодныхъ біомовъ подъ открытымъ небомъ бѣлѣетъ, а послѣ снова зеленѣетъ (какъ въ Bedrock Edition; только при детальномъ изображеніи).",
 "futureold.assets.title":"Не хватаетъ файловъ Minecraft 26.4",
 "futureold.assets.missing":"Не вышло загрузить или собрать файловъ: %d. Игра идётъ безъ нихъ.",
+"futureold.assets.launch":"Запустите Minecraft 26.4 одинъ разъ въ этомъ или офиціальномъ лаунчерѣ и нажмите «Повторить». Или вручную:",
 "futureold.assets.drop":"Положите въ сію папку кліентскій jar Minecraft 26.4 (съ любымъ именемъ) или объекты ресурсовъ и нажмите «Повторить»:",
 "futureold.assets.retry":"Повторить",
 "futureold.assets.continue":"Продолжить",

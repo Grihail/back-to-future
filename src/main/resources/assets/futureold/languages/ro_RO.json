@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Când ninge, frunzele din biomurile reci aflate sub cerul liber se albesc, iar apoi înverzesc la loc (Bedrock Edition; numai cu grafica detaliată).",
 "futureold.assets.title":"Lipsesc fișiere din Minecraft 26.4",
 "futureold.assets.missing":"%d fișiere nu au putut fi descărcate sau generate; jocul rulează fără ele.",
+"futureold.assets.launch":"Pornește Minecraft 26.4 o dată în acest launcher sau în cel oficial și apasă pe Reîncearcă. Sau manual:",
 "futureold.assets.drop":"Pune fișierul jar al clientului Minecraft 26.4 (cu orice nume) sau obiectele de resurse în acest dosar și apasă pe Reîncearcă:",
 "futureold.assets.retry":"Reîncearcă",
 "futureold.assets.continue":"Continuă",

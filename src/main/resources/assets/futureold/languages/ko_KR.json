@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"눈이 오는 동안 추운 생물 군계에서 하늘이 트인 곳의 잎이 하얗게 변하고, 그치면 다시 푸르러집니다 (베드락 에디션 방식, 화려하게 그래픽 전용).",
 "futureold.assets.title":"Minecraft 26.4 파일이 없습니다",
 "futureold.assets.missing":"파일 %d개를 다운로드하거나 생성하지 못했습니다. 게임은 해당 파일 없이 실행됩니다.",
+"futureold.assets.launch":"이 런처나 공식 런처에서 Minecraft 26.4를 한 번 실행한 뒤 \"다시 시도\"를 누르세요. 또는 직접:",
 "futureold.assets.drop":"이 폴더에 Minecraft 26.4 클라이언트 jar(파일 이름 무관) 또는 에셋 objects를 넣고 \"다시 시도\"를 누르세요:",
 "futureold.assets.retry":"다시 시도",
 "futureold.assets.continue":"계속하기",

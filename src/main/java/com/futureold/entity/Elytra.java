@@ -94,10 +94,7 @@ public final class Elytra {
     public static void clientJump(EntityPlayer p, boolean wasJumping, boolean jumping, boolean toggledFlight) {
         if (jumping && !wasJumping && !toggledFlight && !p.isOnLadder()) {
             if (tryToStart(p)) {
-                debug(p, String.format("client: started (motion y %.2f)", p.motionY));
                 SignNet.startGliding();
-            } else if (!isFlying(p)) {
-                debug(p, "client: jump, no start (on ground " + p.onGround + ", can glide " + canGlide(p) + ")");
             }
         }
     }
@@ -112,11 +109,9 @@ public final class Elytra {
             return false;
         }
         if (p.isOnLadder()) { // travelInAir this tick, as vanilla's
-            debug(p, "client: stopped on a ladder");
             stop(p);
             return false;
         }
-        travelCalls++;
         checkFall(p, p.motionY);
         double lastSpeed = Math.sqrt(p.motionX * p.motionX + p.motionZ * p.motionZ);
         glide(p);
@@ -158,9 +153,6 @@ public final class Elytra {
         }
     }
 
-    /** Calls of the own player's glide (client/ElytraSpeedProbe counts them per tick). */
-    public static int travelCalls;
-
     /** The own player was against a wall last tick while gliding. */
     private static boolean againstWall;
 
@@ -201,10 +193,8 @@ public final class Elytra {
             return stack;
         }
         if (!isFlying(p)) {
-            debug(p, "server: rocket used, not gliding: nothing");
             return stack;
         }
-        debug(p, "server: rocket fired");
         boolean dropped = false;
         for (Object o : world.getEntitiesWithinAABB(EntityLiving.class, p.boundingBox.expand(10.0D, 10.0D, 10.0D))) {
             EntityLiving mob = (EntityLiving) o;
@@ -238,37 +228,13 @@ public final class Elytra {
     public static void serverCheckFall(EntityPlayerMP p, double dy, boolean onGround) {
         if (!onGround) {
             checkFall(p, dy);
-        } else if (isFlying(p)) {
-            debug(p, String.format("server: landed gliding, fall distance %.1f", p.fallDistance));
         }
     }
-
-    /** /elytraspeed's log of the glide's starts and ends (singleplayer: its client's switch). */
-    public static void debug(EntityPlayer p, String message) {
-        if (debugOn) {
-            p.addChatMessage(new net.minecraft.util.ChatComponentText(message));
-        }
-    }
-
-    /** Set by the client's /elytraspeed (the integrated server shares it). */
-    public static volatile boolean debugOn;
 
     /** The own client asks to glide (ServerGamePacketListenerImpl.handlePlayerCommand: START_FALL_FLYING). */
     public static void serverStart(EntityPlayerMP p) {
         if (!tryToStart(p)) {
-            debug(
-                p,
-                "server: start refused (gliding " + isFlying(p)
-                    + ", on ground "
-                    + p.onGround
-                    + ", in water "
-                    + p.isInWater()
-                    + ", can glide "
-                    + canGlide(p)
-                    + ")");
             stop(p);
-        } else {
-            debug(p, "server: started");
         }
     }
 
@@ -303,7 +269,6 @@ public final class Elytra {
                 return;
             }
             if (!canGlide(p)) {
-                debug(p, "server: stopped (on ground " + p.onGround + ", elytra " + (glider(p) != null) + ")");
                 setFlying(p, false);
                 ticks[0] = 0;
                 return;

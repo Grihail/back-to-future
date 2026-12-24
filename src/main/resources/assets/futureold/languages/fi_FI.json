@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Lumisateella kylmien biomien lehdet muuttuvat avotaivaan alla valkoisiksi ja sateen jälkeen taas vihreiksi (Bedrock Edition; vain hienolla grafiikalla).",
 "futureold.assets.title":"Minecraft 26.4:n tiedostoja puuttuu",
 "futureold.assets.missing":"%d tiedostoa ei voitu ladata tai koota; peli toimii ilman niitä.",
+"futureold.assets.launch":"Käynnistä Minecraft 26.4 kerran tässä tai virallisessa käynnistimessä ja paina Yritä uudelleen. Tai käsin:",
 "futureold.assets.drop":"Laita Minecraft 26.4:n asiakasohjelman jar-tiedosto (nimellä ei ole väliä) tai resurssiobjektit tähän kansioon ja paina Yritä uudelleen:",
 "futureold.assets.retry":"Yritä uudelleen",
 "futureold.assets.continue":"Jatka",

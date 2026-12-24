@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"בזמן שיורד שלג, עלים החשופים לשמיים בסביבות קרות נצבעים לבן, ואחריו חוזרים לירוק (כמו ב-Bedrock Edition; רק בגרפיקה מפוארת).",
 "futureold.assets.title":"חסרים קבצים של Minecraft 26.4",
 "futureold.assets.missing":"לא ניתן היה להוריד או לבנות %d קבצים; המשחק ירוץ בלעדיהם.",
+"futureold.assets.launch":"הפעל את Minecraft 26.4 פעם אחת במפעיל הזה או במפעיל הרשמי ולחץ על \"נסה שוב\". או ידנית:",
 "futureold.assets.drop":"שים בתיקייה הזו את קובץ ה-jar של Minecraft 26.4 (בכל שם) או את קובצי ה-objects של המשאבים ולחץ על \"נסה שוב\":",
 "futureold.assets.retry":"נסה שוב",
 "futureold.assets.continue":"המשך",

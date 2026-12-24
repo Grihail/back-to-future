@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Gdy pada śnieg, liście w zimnych biomach pod gołym niebem bieleją, a potem znów się zielenią (jak w Bedrock Edition; tylko przy dokładnej grafice).",
 "futureold.assets.title":"Brakuje plików Minecraft 26.4",
 "futureold.assets.missing":"Nie udało się pobrać lub utworzyć plików: %d. Gra działa bez nich.",
+"futureold.assets.launch":"Uruchom raz Minecraft 26.4 w tym lub oficjalnym launcherze i kliknij „Spróbuj ponownie”. Albo ręcznie:",
 "futureold.assets.drop":"Umieść w tym folderze plik jar klienta Minecraft 26.4 (o dowolnej nazwie) lub obiekty zasobów i kliknij „Spróbuj ponownie”:",
 "futureold.assets.retry":"Spróbuj ponownie",
 "futureold.assets.continue":"Kontynuuj",

@@ -5,15 +5,19 @@
 ## [1.1.3] - 2026-12-24
 
 ### Added
-- All 145 languages of Minecraft 26.4, 73 of them new to the language list, such as Belarusian, Kazakh and Tamil. The chosen one downloads when needed (under 2 MB).
+- All 145 languages of Minecraft 26.4. The chosen one downloads when needed (under 2 MB).
 - The mod's own texts, such as the NEI tabs, are translated into all of them.
+- Chests and trapped chests can stand side by side without joining: sneak while placing.
 
 ### Changed
-- Menus, blocks and items of 1.7.10 left in English in a language now use Minecraft 26.4's translation.
+- Download addresses can no longer be changed in the config.
 
 ### Fixed
 - The descriptions of the "A Throwaway Joke" and "Voluntary Exile" advancements are no longer cut off.
 - A shulker box's tooltip says how many more items are inside.
+
+### Removed
+- The `/elytraspeed` test command.
 
 ## [1.1.2] - 2026-12-22
 

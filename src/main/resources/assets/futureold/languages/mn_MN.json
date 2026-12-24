@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Цас орох үед хүйтэн биомын ил задгай навч цайрч, дараа нь эргээд ногоорно (Bedrock Edition шиг; зөвхөн чамин графикт).",
 "futureold.assets.title":"Minecraft 26.4-ийн файлууд дутуу байна",
 "futureold.assets.missing":"%d файлыг татаж эсвэл бүтээж чадсангүй; тоглоом тэдгээргүйгээр ажиллана.",
+"futureold.assets.launch":"Minecraft 26.4-ийг энэ эсвэл албан ёсны эхлүүлэгчээр нэг удаа ажиллуулаад «Дахин оролдох» товчийг дарна уу. Эсвэл гараар:",
 "futureold.assets.drop":"Minecraft 26.4 клиентийн jar файлыг (ямар ч нэртэй) эсвэл дүрслэлийн объектуудыг энэ хавтсанд хийгээд «Дахин оролдох» товчийг дарна уу:",
 "futureold.assets.retry":"Дахин оролдох",
 "futureold.assets.continue":"Үргэлжлүүлэх",

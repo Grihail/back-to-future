@@ -35,7 +35,7 @@ Minecraft starts with the mod and with [Modern Poses](https://www.curseforge.com
 which the mod needs.
 
 The mod has no Minecraft textures, sounds, music or translations inside: the first start downloads 26.4's (about
-390 MB) from Mojang, or takes them from a launcher that already has 26.4, and later starts use them without downloading.
+430 MB) from Mojang, or takes them from a launcher that already has 26.4, and later starts use them without downloading.
 
 To try the mod in your own game:
 

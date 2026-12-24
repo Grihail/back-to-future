@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Während es schneit, wird Laub kalter Biome unter freiem Himmel weiß und danach wieder grün (wie in der Bedrock Edition; nur bei schöner Grafik).",
 "futureold.assets.title":"Dateien von Minecraft 26.4 fehlen",
 "futureold.assets.missing":"%d Dateien konnten nicht heruntergeladen oder erstellt werden; das Spiel läuft ohne sie.",
+"futureold.assets.launch":"Starte Minecraft 26.4 einmal in diesem oder dem offiziellen Launcher und klicke auf „Wiederholen“. Oder von Hand:",
 "futureold.assets.drop":"Lege die Client‐JAR von Minecraft 26.4 (Name beliebig) oder die Asset‐Objekte in diesen Ordner und klicke auf „Wiederholen“:",
 "futureold.assets.retry":"Wiederholen",
 "futureold.assets.continue":"Fortfahren",

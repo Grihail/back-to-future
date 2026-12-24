@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Ko sneži, listje mrzlih ekosistemov pod odprtim nebom pobeli, nato pa spet ozeleni (kot v Bedrock Edition; samo pri lepi grafiki).",
 "futureold.assets.title":"Manjkajo datoteke igre Minecraft 26.4",
 "futureold.assets.missing":"Število datotek, ki jih ni bilo mogoče prenesti ali sestaviti: %d. Igra deluje brez njih.",
+"futureold.assets.launch":"Enkrat zaženi Minecraft 26.4 v tem ali uradnem zaganjalniku in pritisni »Poizkusi ponovno«. Ali ročno:",
 "futureold.assets.drop":"V to mapo daj datoteko jar odjemalca Minecraft 26.4 (s poljubnim imenom) ali objekte sredstev in pritisni »Poizkusi ponovno«:",
 "futureold.assets.retry":"Poizkusi ponovno",
 "futureold.assets.continue":"Nadaljuj",

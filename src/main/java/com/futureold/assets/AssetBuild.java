@@ -44,23 +44,26 @@ public final class AssetBuild {
         void end();
     }
 
-    /** Files of the pack by path, and how many of remote.json's are not there. */
+    /** Files of the pack by path, how many of remote.json's are not there, and whether 26.4's client jar was needed and not found. */
     public static final class Result {
 
         public final Map<String, File> files;
         public final int missing;
         public final List<String> missingPaths;
+        public final boolean noJar;
 
-        Result(Map<String, File> files, List<String> missingPaths) {
+        Result(Map<String, File> files, List<String> missingPaths, boolean noJar) {
             this.files = files;
             this.missing = missingPaths.size();
             this.missingPaths = missingPaths;
+            this.noJar = noJar;
         }
     }
 
     /** Raised when the way files are built changes, so all of them are built again. */
     private static final String BUILDER = "1";
     private static final String UNIFONT = "#unifont";
+    private static final String META = ".mcmeta";
     private static final int DOWNLOADS = 6;
 
     private final Manifest manifest;
@@ -87,7 +90,7 @@ public final class AssetBuild {
             Map<String, String> recipes = new LinkedHashMap<>();
             List<String> pending = new ArrayList<>();
             Map<String, Long> objects = new LinkedHashMap<>();
-            boolean needJar = false;
+            Set<String> ofJar = new java.util.HashSet<>();
             for (Map.Entry<String, JsonObject> e : manifest.files.entrySet()) {
                 JsonObject entry = e.getValue();
                 if (isObject(entry)) {
@@ -104,10 +107,12 @@ public final class AssetBuild {
                 }
                 pending.add(e.getKey());
                 if (entry.has("raw")) {
-                    needJar = true;
+                    ofJar.add(e.getKey());
                 } else if (entry.has("png")) {
                     Set<String> read = new LinkedHashSet<>();
-                    needJar |= Images.reads(entry.get("png"), read);
+                    if (Images.reads(entry.get("png"), read)) {
+                        ofJar.add(e.getKey());
+                    }
                     for (String sha1 : read) {
                         if (!objects.containsKey(sha1)) {
                             objects.put(sha1, 0L);
@@ -128,11 +133,11 @@ public final class AssetBuild {
             }
 
             host.step("Downloading");
-            Map<String, File> found = fetch(objects, needJar && manifest.jar != null);
+            Map<String, File> found = fetch(objects, !ofJar.isEmpty() && manifest.jar != null);
             File jar = found.get("jar");
 
             host.step("Building");
-            Map<String, String> done = buildAll(pending, jar, found, built, recipes, font, fontRecipe);
+            Map<String, String> done = buildAll(pending, ofJar, jar, found, built, recipes, font, fontRecipe);
 
             // what an older remote.json had and this one has not
             for (String path : built.keySet()) {
@@ -141,7 +146,7 @@ public final class AssetBuild {
                 }
             }
             writeBuilt(done);
-            return result(found, done);
+            return result(found, done, !ofJar.isEmpty() && jar == null);
         } finally {
             host.end();
         }
@@ -222,9 +227,9 @@ public final class AssetBuild {
         return found;
     }
 
-    /** Builds the pending files and the unifont step; the recipes of the files now in the pack by their paths. */
-    private Map<String, String> buildAll(List<String> pending, File jarFile, Map<String, File> found,
-        Map<String, String> built, Map<String, String> recipes, boolean font, String fontRecipe) {
+    /** Builds the pending files (without the jar, those that need nothing of it) and the unifont step; the recipes of the files now in the pack by their paths. */
+    private Map<String, String> buildAll(List<String> pending, Set<String> ofJar, File jarFile,
+        Map<String, File> found, Map<String, String> built, Map<String, String> recipes, boolean font, String fontRecipe) {
         Map<String, String> done = new ConcurrentHashMap<>();
         Set<String> waiting = new java.util.HashSet<>(pending);
         for (Map.Entry<String, String> e : recipes.entrySet()) {
@@ -263,8 +268,12 @@ public final class AssetBuild {
                     host.warn("Could not open " + jarFile, e);
                 }
             }
+            List<String> ready = new ArrayList<>(pending);
+            if (jar == null && ready.removeAll(ofJar)) {
+                host.info(ofJar.size() + " files wait for the client jar");
+            }
             Images images = new Images(sources(jar, found));
-            host.begin("Building", pending.size() + (font ? 1 : 0));
+            host.begin("Building", ready.size() + (font ? 1 : 0));
             ExecutorService pool = Executors.newFixedThreadPool(
                 Math.max(
                     1,
@@ -275,7 +284,7 @@ public final class AssetBuild {
                 List<Future<?>> all = new ArrayList<>();
                 AtomicInteger failed = new AtomicInteger();
                 ZipFile zip = jar;
-                for (String path : pending) {
+                for (String path : ready) {
                     all.add(pool.submit(() -> {
                         try {
                             Store.write(new File(pack, path), build(manifest.files.get(path), zip, images));
@@ -408,7 +417,7 @@ public final class AssetBuild {
         }
     }
 
-    private Result result(Map<String, File> found, Map<String, String> done) {
+    private Result result(Map<String, File> found, Map<String, String> done, boolean noJar) {
         Map<String, File> files = new HashMap<>();
         List<String> missing = new ArrayList<>();
         for (Map.Entry<String, JsonObject> e : manifest.files.entrySet()) {
@@ -435,11 +444,18 @@ public final class AssetBuild {
                 files.put(path, f);
             }
         }
+        // the animation of a picture that is not there would go to 1.7.10's picture of the same name
+        files.keySet()
+            .removeIf(path -> path.endsWith(META) && isMissing(path.substring(0, path.length() - META.length()), files));
         if (manifest.unifont != null && !done.containsKey(Unifont.SIZES)) {
             missing.add(Unifont.SIZES);
         }
         Collections.sort(missing);
-        return new Result(Collections.unmodifiableMap(files), missing);
+        return new Result(Collections.unmodifiableMap(files), missing, noJar);
+    }
+
+    private boolean isMissing(String path, Map<String, File> files) {
+        return manifest.files.containsKey(path) && !files.containsKey(path);
     }
 
     private Map<String, String> readBuilt() {

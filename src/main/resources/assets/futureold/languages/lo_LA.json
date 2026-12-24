@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"ຕອນຫິມະຕົກ, ໃບໄມ້ກາງແຈ້ງໃນຊີວະນິເວດໜາວຈະກາຍເປັນສີຂາວ ແລະ ກັບມາຂຽວເມື່ອຫິມະຢຸດ (ແບບ Bedrock Edition; ສະເພາະກຣາບຟິກແບບງົດງາມ).",
 "futureold.assets.title":"ໄຟລ໌ຂອງ Minecraft 26.4 ບໍ່ຄົບ",
 "futureold.assets.missing":"ບໍ່ສາມາດດາວໂຫຼດ ຫຼື ສ້າງໄດ້ %d ໄຟລ໌; ເກມຈະເຮັດວຽກໂດຍບໍ່ມີໄຟລ໌ເຫຼົ່ານັ້ນ.",
+"futureold.assets.launch":"ເປີດ Minecraft 26.4 ໜຶ່ງຄັ້ງໃນລັນເຊີນີ້ ຫຼື ລັນເຊີທາງການ ແລ້ວກົດ \"ລອງໃໝ່\". ຫຼື ເຮັດເອງ:",
 "futureold.assets.drop":"ເອົາໄຟລ໌ jar ຂອງ Minecraft 26.4 (ຊື່ຫຍັງກໍໄດ້) ຫຼື ໄຟລ໌ຊັບພະຍາກອນ (objects) ໃສ່ໂຟນເດີນີ້ ແລ້ວກົດ \"ລອງໃໝ່\":",
 "futureold.assets.retry":"ລອງໃໝ່",
 "futureold.assets.continue":"ສືບຕໍ່",

@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"落雪時，寒冷生物羣落中露天的樹葉會變白，雪停後再變回綠色（基巖版特性；僅限細緻畫質）。",
 "futureold.assets.title":"缺少 Minecraft 26.4 檔案",
 "futureold.assets.missing":"有 %d 個檔案無法下載或產生，遊戲將在缺少該等檔案的情況下運行。",
+"futureold.assets.launch":"請在此啟動器或官方啟動器中啟動一次 Minecraft 26.4，然後按「重試」。或手動操作：",
 "futureold.assets.drop":"請將 Minecraft 26.4 客戶端 jar（檔名不限）或資源的 objects 放入此文件夾，然後按「重試」：",
 "futureold.assets.retry":"重試",
 "futureold.assets.continue":"繼續",

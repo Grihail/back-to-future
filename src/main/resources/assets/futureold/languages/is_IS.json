@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Þegar snjóar verður lauf undir berum himni í köldum vistkerfum hvítt og svo grænt aftur (Bedrock Edition; aðeins með flottri grafík).",
 "futureold.assets.title":"Skrár úr Minecraft 26.4 vantar",
 "futureold.assets.missing":"Ekki tókst að sækja eða smíða %d skrár; leikurinn keyrir án þeirra.",
+"futureold.assets.launch":"Ræstu Minecraft 26.4 einu sinni í þessum ræsi eða þeim opinbera og ýttu á Reyna aftur. Eða handvirkt:",
 "futureold.assets.drop":"Settu jar-skrá biðlarans fyrir Minecraft 26.4 (nafnið skiptir ekki máli) eða efnishlutina í þessa möppu og ýttu á Reyna aftur:",
 "futureold.assets.retry":"Reyna aftur",
 "futureold.assets.continue":"Halda áfram",

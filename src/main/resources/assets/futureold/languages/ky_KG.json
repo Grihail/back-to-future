@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Кар жааганда суук биомдордун ачык асман астындагы жалбырагы агарып, кийин кайра көгөрөт (Bedrock Edition'догудай; кооз графикада гана).",
 "futureold.assets.title":"Minecraft 26.4 файлдары жетишпейт",
 "futureold.assets.missing":"%d файлды жүктөп же чогултуп алуу мүмкүн болгон жок; оюн аларсыз иштейт.",
+"futureold.assets.launch":"Minecraft 26.4түн бул же расмий лаунчерде бир жолу иштетип, «Кайталоо» баскычын басыңыз. Же кол менен:",
 "futureold.assets.drop":"Minecraft 26.4 клиентинин jar файлын (аты каалагандай) же ресурс объекттерин бул папкага салып, «Кайталоо» баскычын басыңыз:",
 "futureold.assets.retry":"Кайталоо",
 "futureold.assets.continue":"Улантуу",

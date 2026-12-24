@@ -6,7 +6,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
-import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 
@@ -39,6 +38,7 @@ public final class RemoteAssets {
     private static File packDir;
     private static RemotePack pack;
     private static volatile int missing;
+    private static volatile boolean noJar;
     private static volatile Host running;
     private static boolean shown;
 
@@ -46,12 +46,6 @@ public final class RemoteAssets {
 
     public static void preInit() {
         Minecraft mc = Minecraft.getMinecraft();
-        String dev = System.getProperty("futureold.assets.dir");
-        if (dev != null && !dev.isEmpty()) {
-            LOG.info("Minecraft 26.4's files from {}", dev);
-            addPack(new RemotePack(new File(dev)));
-            return;
-        }
         try (InputStream in = RemoteAssets.class.getResourceAsStream("/assets/futureold/remote.json")) {
             if (in == null) {
                 LOG.warn("The mod has no remote.json: no Minecraft 26.4 files");
@@ -66,12 +60,10 @@ public final class RemoteAssets {
         store = new Store(
             assets,
             mc.mcDataDir,
-            Arrays.asList(ModConfig.assetObjectMirrors),
-            Arrays.asList(ModConfig.assetJarMirrors),
             ModConfig.assetDownload,
             new Host(true));
         packDir = new File(mc.mcDataDir, "futureold/pack");
-        addPack(new RemotePack(null));
+        addPack(new RemotePack());
         long start = System.currentTimeMillis();
         try {
             apply(AssetBuild.run(manifest, store, packDir, new Host(true)));
@@ -97,6 +89,7 @@ public final class RemoteAssets {
     private static void apply(AssetBuild.Result result) {
         pack.setFiles(result.files);
         missing = result.missing;
+        noJar = result.noJar;
         if (result.missing > 0) {
             List<String> some = result.missingPaths.subList(0, Math.min(10, result.missing));
             LOG.warn("{} files of Minecraft 26.4 are missing, such as {}", result.missing, some);
@@ -113,13 +106,18 @@ public final class RemoteAssets {
         return f == null && download ? s.downloadObject(sha1, size) : f;
     }
 
-    /** Whether the mod may download (assetDownload; not in the dev game, whose files are at hand). */
+    /** Whether the mod may download (assetDownload). */
     public static boolean downloads() {
         return store != null && store.downloads();
     }
 
     static int missing() {
         return missing;
+    }
+
+    /** Whether 26.4's client jar was needed and could not be found or downloaded. */
+    static boolean noJar() {
+        return noJar;
     }
 
     static File drop() {

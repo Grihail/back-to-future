@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Kad snieg, aukstu biomu lapas zem klajas debess kļūst baltas un pēc tam atkal zaļas (Bedrock Edition; tikai ar detalizētu grafiku).",
 "futureold.assets.title":"Trūkst Minecraft 26.4 failu",
 "futureold.assets.missing":"Neizdevās lejupielādēt vai izveidot failus: %d. Spēle darbojas bez tiem.",
+"futureold.assets.launch":"Vienreiz palaid Minecraft 26.4 šajā vai oficiālajā palaidējā un spied „Mēģināt vēlreiz”. Vai manuāli:",
 "futureold.assets.drop":"Ieliec Minecraft 26.4 klienta jar failu (ar jebkādu nosaukumu) vai resursu objektus šajā mapē un spied „Mēģināt vēlreiz”:",
 "futureold.assets.retry":"Mēģināt vēlreiz",
 "futureold.assets.continue":"Turpināt",

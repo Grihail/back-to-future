@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"हिमपात के दौरान ठंडे जैवक्षेत्रों में खुले आसमान के नीचे के पत्ते सफ़ेद हो जाते हैं और बाद में फिर हरे (Bedrock Edition जैसा; केवल सुंदर ग्राफिक्स में)।",
 "futureold.assets.title":"Minecraft 26.4 की फ़ाइलें नहीं मिलीं",
 "futureold.assets.missing":"%d फ़ाइलें डाउनलोड नहीं हो सकीं या बनाई नहीं जा सकीं; खेल उनके बिना चलेगा।",
+"futureold.assets.launch":"Minecraft 26.4 को इस लॉन्चर या आधिकारिक लॉन्चर में एक बार चलाएँ और \"पुनः प्रयास करें\" दबाएँ। या खुद से:",
 "futureold.assets.drop":"Minecraft 26.4 की क्लाइंट jar (कोई भी नाम) या एसेट की objects फ़ाइलें इस फ़ोल्डर में रखें और \"पुनः प्रयास करें\" दबाएँ:",
 "futureold.assets.retry":"पुनः प्रयास करें",
 "futureold.assets.continue":"जारी रखें",

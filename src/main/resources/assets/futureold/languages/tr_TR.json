@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Kar yağarken soğuk biyomlarda gökyüzüne açık yapraklar beyazlar, sonra yeniden yeşerir (Bedrock Edition’daki gibi; yalnızca hoş grafiklerde).",
 "futureold.assets.title":"Minecraft 26.4 dosyaları eksik",
 "futureold.assets.missing":"%d dosya indirilemedi veya oluşturulamadı; oyun bunlar olmadan çalışacak.",
+"futureold.assets.launch":"Minecraft 26.4'ü bu başlatıcıda veya resmî başlatıcıda bir kez açıp Tekrar Dene düğmesine basın. Ya da elle:",
 "futureold.assets.drop":"Minecraft 26.4 istemci jar dosyasını (adı fark etmez) veya varlık dosyalarını bu klasöre koyup Tekrar Dene düğmesine basın:",
 "futureold.assets.retry":"Tekrar Dene",
 "futureold.assets.continue":"Devam",

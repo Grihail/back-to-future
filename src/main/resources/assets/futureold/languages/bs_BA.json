@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Dok pada snijeg, lišće hladnih bioma pod otvorenim nebom pobijeli, a poslije ponovo ozeleni (kao u Bedrock Edition; samo uz lijepu grafiku).",
 "futureold.assets.title":"Nedostaju datoteke za Minecraft 26.4",
 "futureold.assets.missing":"Broj datoteka koje se nisu mogle preuzeti ili sastaviti: %d. Igra radi bez njih.",
+"futureold.assets.launch":"Pokreni Minecraft 26.4 jednom u ovom ili zvaničnom pokretaču i pritisni „Pokušaj ponovo“. Ili ručno:",
 "futureold.assets.drop":"Stavi u ovu fasciklu klijentsku jar datoteku za Minecraft 26.4 (pod bilo kojim imenom) ili objekte resursa i pritisni „Pokušaj ponovo“:",
 "futureold.assets.retry":"Pokušaj ponovo",
 "futureold.assets.continue":"Nastavi",

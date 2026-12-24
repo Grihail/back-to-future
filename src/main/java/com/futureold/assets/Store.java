@@ -14,9 +14,10 @@ import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-/** Mojang's files on disk and on the net: the launcher's, the drop folder's, the mirrors', each checked by SHA-1. */
+/** Mojang's files on disk and on the net, each checked by SHA-1. */
 public final class Store {
 
     /** Where a store tells what it does. */
@@ -27,7 +28,11 @@ public final class Store {
         void warn(String message, Throwable error);
     }
 
-    public static final String PISTON = "https://piston-data.mojang.com/";
+    /** Where asset objects are downloaded from, in order: each is a folder of xx/sha1. */
+    private static final String[] OBJECT_URLS = { "https://resources.download.minecraft.net/",
+        "https://bmclapi2.bangbang93.com/assets/" };
+    /** Where the client jar is downloaded from, only from Mojang: sha1/client.jar follows. */
+    private static final String JAR_URL = "https://piston-data.mojang.com/v1/objects/";
     private static final int CONNECT_TIMEOUT = 15000, READ_TIMEOUT = 30000, ROUNDS = 2;
 
     /** The launcher's assets folder, or null. */
@@ -36,15 +41,11 @@ public final class Store {
     public final File own;
     /** Where a player puts the jar or objects by hand. */
     public final File drop;
-    private final List<String> objectMirrors, jarMirrors;
     private final boolean download;
     private final Log log;
 
-    public Store(File assets, File game, List<String> objectMirrors, List<String> jarMirrors, boolean download,
-        Log log) {
+    public Store(File assets, File game, boolean download, Log log) {
         this.assets = assets;
-        this.objectMirrors = objectMirrors;
-        this.jarMirrors = jarMirrors;
         this.download = download;
         this.log = log;
         File shared = assets == null ? null : new File(assets, "futureold");
@@ -77,11 +78,11 @@ public final class Store {
         return null;
     }
 
-    /** Downloads an asset object from the mirrors; null if none had it. */
+    /** Downloads an asset object; null if no address had it. */
     public File downloadObject(String sha1, long size) {
         List<String> urls = new ArrayList<>();
-        for (String m : objectMirrors) {
-            urls.add(slash(m) + sha1.substring(0, 2) + "/" + sha1);
+        for (String m : OBJECT_URLS) {
+            urls.add(m + sha1.substring(0, 2) + "/" + sha1);
         }
         return fetch(urls, new File(own, sub(sha1)), sha1, size);
     }
@@ -89,9 +90,14 @@ public final class Store {
     /** The client jar at hand (the launcher's, downloaded, or the drop folder's), or null. */
     public File jar(Manifest.Jar jar) {
         List<File> candidates = new ArrayList<>();
+        List<File> roots = new ArrayList<>();
         if (assets != null) {
-            File root = assets.getAbsoluteFile()
-                .getParentFile();
+            roots.add(
+                assets.getAbsoluteFile()
+                    .getParentFile());
+        }
+        roots.add(officialLauncher());
+        for (File root : roots) {
             candidates.add(new File(root, "versions/" + jar.version + "/" + jar.version + ".jar"));
             // Prism and MultiMC
             candidates.add(
@@ -123,24 +129,29 @@ public final class Store {
         return f.isFile() && (jar.size <= 0 || f.length() == jar.size) && jar.sha1.equalsIgnoreCase(sha1(f));
     }
 
-    /** Downloads the client jar from the mirrors; null if none had it. */
+    /** Downloads the client jar from Mojang; null if it could not. */
     public File downloadJar(Manifest.Jar jar) {
-        List<String> urls = new ArrayList<>();
-        for (String m : jarMirrors) {
-            String url = jar.url.replace(PISTON, slash(m));
-            if (!urls.contains(url)) {
-                urls.add(url);
-            }
+        return fetch(
+            Collections.singletonList(JAR_URL + jar.sha1 + "/client.jar"),
+            new File(own, "jars/" + jar.sha1 + ".jar"),
+            jar.sha1,
+            jar.size);
+    }
+
+    /** The official launcher's folder, whichever launcher runs the game. */
+    private static File officialLauncher() {
+        String os = System.getProperty("os.name", "")
+            .toLowerCase(java.util.Locale.ROOT);
+        String home = System.getProperty("user.home", ".");
+        String appData = System.getenv("APPDATA");
+        if (os.contains("win") && !os.contains("darwin")) {
+            return new File(appData == null ? home : appData, ".minecraft");
         }
-        return fetch(urls, new File(own, "jars/" + jar.sha1 + ".jar"), jar.sha1, jar.size);
+        return new File(home, os.contains("mac") ? "Library/Application Support/minecraft" : ".minecraft");
     }
 
     public boolean downloads() {
         return download;
-    }
-
-    private static String slash(String url) {
-        return url.endsWith("/") ? url : url + "/";
     }
 
     /** A checked file copied into the store; the file itself if it cannot be. */

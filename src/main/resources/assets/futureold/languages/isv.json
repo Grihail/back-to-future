@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Kogda padaje sněg, listy hladnyh biomov pod otvorenym nebom stavajut se běle, a potom znova zelene (kako v Bedrock Edition; jedino s izmysljenoju grafikoju).",
 "futureold.assets.title":"Ne hvataje fajlov Minecraft 26.4",
 "futureold.assets.missing":"Ne udalo se dostati ili sbudovati fajlov: %d. Igra rabotaje bez njih.",
+"futureold.assets.launch":"Zapusti Minecraft 26.4 jedin raz v tutom ili oficialnom launčeru i pritisni „Povtori”. Ili ručno:",
 "futureold.assets.drop":"Položi v tutu papku jar-fajl klienta Minecraft 26.4 (s kakymkoli imenem) ili objekty resursov i pritisni „Povtori”:",
 "futureold.assets.retry":"Povtori",
 "futureold.assets.continue":"Nastaviti",

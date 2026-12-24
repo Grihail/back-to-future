@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Quand il neige, les feuilles des biomes froids situées à ciel ouvert blanchissent, puis reverdissent ensuite (Bedrock Edition; graphismes détaillés seulement).",
 "futureold.assets.title":"Fichiers de Minecraft 26.4 manquants",
 "futureold.assets.missing":"%d fichiers n'ont pas pu être téléchargés ou générés; le jeu fonctionne sans eux.",
+"futureold.assets.launch":"Lancez Minecraft 26.4 une fois dans ce lanceur ou dans l'officiel, puis cliquez sur Réessayer. Ou à la main :",
 "futureold.assets.drop":"Placez le fichier jar du client Minecraft 26.4 (peu importe son nom) ou les objets des ressources dans ce dossier, puis cliquez sur Réessayer :",
 "futureold.assets.retry":"Réessayer",
 "futureold.assets.continue":"Continuer",

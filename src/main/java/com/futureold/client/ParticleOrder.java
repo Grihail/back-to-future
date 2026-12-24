@@ -13,9 +13,6 @@ import com.futureold.waterlog.Waterlog;
 /** Draws each particle before or after water depending on its medium, and rain and snow after water. */
 public final class ParticleOrder {
 
-    /** {@code -Dfutureold.particleOrder=false}: vanilla's order (every particle before the water). */
-    private static final boolean ON = !"false".equals(System.getProperty("futureold.particleOrder"));
-
     /** The call after the water has run (so the one before may leave particles to it). */
     private static boolean hooked;
     /** Drawing the particles after the water now. */
@@ -42,9 +39,6 @@ public final class ParticleOrder {
 
     /** Marks the pass after the water; false on the first frame, true after. */
     public static boolean startAfter() {
-        if (!ON) {
-            return false;
-        }
         if (!hooked) {
             hooked = true;
             return false;
@@ -62,12 +56,12 @@ public final class ParticleOrder {
 
     /** Whether vanilla's call of the weather, before the water, is skipped: it is drawn after it this frame. */
     public static boolean skipWeather() {
-        return ON && hooked && !cameraInWater && !weatherNow;
+        return hooked && !cameraInWater && !weatherNow;
     }
 
     /** Whether the weather is drawn in the call after the water (it was skipped before it). */
     public static boolean weatherAfter() {
-        return ON && hooked && !cameraInWater;
+        return hooked && !cameraInWater;
     }
 
     public static void weather(boolean now) {

@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"Поки йде сніг, листя холодних біомів просто неба біліє, а потім знову зеленіє (як у Bedrock Edition; лише з красивою графікою).",
 "futureold.assets.title":"Бракує файлів Minecraft 26.4",
 "futureold.assets.missing":"Не вдалося завантажити або зібрати файлів: %d. Гра працює без них.",
+"futureold.assets.launch":"Запустіть Minecraft 26.4 один раз у цьому або офіційному лаунчері й натисніть «Повторити». Або вручну:",
 "futureold.assets.drop":"Покладіть у цю теку клієнтський jar Minecraft 26.4 (з будь-якою назвою) або об’єкти ресурсів і натисніть «Повторити»:",
 "futureold.assets.retry":"Повторити",
 "futureold.assets.continue":"Продовжити",

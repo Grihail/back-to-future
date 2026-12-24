@@ -16,13 +16,11 @@ public final class Manifest {
     /** 26.4's client jar. */
     public static final class Jar {
 
-        public final String version, url, sha1;
+        public final String version, sha1;
         public final long size;
 
         Jar(JsonObject o) {
             version = o.get("version")
-                .getAsString();
-            url = o.get("url")
                 .getAsString();
             sha1 = o.get("sha1")
                 .getAsString();

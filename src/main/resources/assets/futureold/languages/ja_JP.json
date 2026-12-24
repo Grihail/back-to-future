@@ -3,6 +3,7 @@
 "options.futureold.snowyLeaves.tooltip":"雪が降っている間、寒いバイオームの空にさらされた葉が白くなり、やむと緑に戻ります（統合版の仕様。描画優先のみ）。",
 "futureold.assets.title":"Minecraft 26.4のファイルが不足しています",
 "futureold.assets.missing":"%d個のファイルをダウンロードまたは生成できませんでした。ゲームはそれらなしで動作します。",
+"futureold.assets.launch":"このランチャーか公式ランチャーでMinecraft 26.4を一度起動して、「再試行」を押してください。手動の場合：",
 "futureold.assets.drop":"Minecraft 26.4のクライアントjar（ファイル名は自由）またはアセットのobjectsをこのフォルダーに入れて、「再試行」を押してください：",
 "futureold.assets.retry":"再試行",
 "futureold.assets.continue":"続ける",
