@@ -347,7 +347,7 @@ public class ChunkProvider26 implements IChunkProvider {
 
         /** NBT keys for work left on a saved chunk. */
         private static final String TO_WAKE = "futureold:ToWake", TO_LIGHT = "futureold:ToLight", ENTITIES = "futureold:Entities26",
-            TO_SPAWN = "futureold:ToSpawn";
+            TO_SPAWN = "futureold:ToSpawn", LOOKALIKES = "futureold:Lookalikes";
 
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onDataSave(net.minecraftforge.event.world.ChunkDataEvent.Save event) {
@@ -358,6 +358,7 @@ public class ChunkProvider26 implements IChunkProvider {
             Chunk chunk = event.getChunk();
             long k = key(chunk.xPosition, chunk.zPosition);
             net.minecraft.nbt.NBTTagCompound level = event.getData().getCompoundTag("Level");
+            level.setBoolean(LOOKALIKES, true);
             // 1.7.10 unloads a chunk, then saves it: then it is the saved data's only
             boolean unloaded = !chunk.isChunkLoaded;
             save(level, TO_WAKE, unloaded ? provider.toWake.remove(k) : provider.toWake.get(k));
@@ -405,6 +406,9 @@ public class ChunkProvider26 implements IChunkProvider {
             // a column the worker threads made again for this saved chunk (aheadOf) is not its
             provider.forget(chunk.xPosition, chunk.zPosition);
             net.minecraft.nbt.NBTTagCompound level = event.getData().getCompoundTag("Level");
+            if (!level.getBoolean(LOOKALIKES) && provider.terrain.dimension() == Terrain26.Dimension.OVERWORLD) {
+                replaceLookalikes(chunk);
+            }
             load(level, TO_WAKE, provider.toWake, k);
             load(level, TO_LIGHT, provider.toLight, k);
             if (level.getBoolean(TO_SPAWN)) {
@@ -419,6 +423,35 @@ public class ChunkProvider26 implements IChunkProvider {
                 if (!mobs.isEmpty()) {
                     provider.entities.put(k, mobs);
                 }
+            }
+        }
+
+        /** Chunks made up to 1.1.3 have vanilla lookalikes for granite, polished andesite, smooth stone and smooth sandstone: puts in the mod's blocks. */
+        private static void replaceLookalikes(Chunk chunk) {
+            net.minecraft.block.Block stone = net.minecraft.init.Blocks.stone, slab = net.minecraft.init.Blocks.double_stone_slab;
+            boolean changed = false;
+            for (net.minecraft.world.chunk.storage.ExtendedBlockStorage s : chunk.getBlockStorageArray()) {
+                if (s == null || s.isEmpty()) {
+                    continue;
+                }
+                for (int i = 0; i < 4096; i++) {
+                    int x = i & 15, y = i >> 8, z = i >> 4 & 15;
+                    net.minecraft.block.Block block = s.getBlockByExtId(x, y, z);
+                    if (block != stone && block != slab) {
+                        continue;
+                    }
+                    int meta = s.getExtBlockMetadata(x, y, z);
+                    if (block == stone ? meta != 1 && meta != 6 : meta != 8 && meta != 9) {
+                        continue;
+                    }
+                    LegacyStates.Legacy own = LegacyStates.of(LegacyStates.state(block, meta));
+                    s.func_150818_a(x, y, z, own.block);
+                    s.setExtBlockMetadata(x, y, z, own.meta);
+                    changed = true;
+                }
+            }
+            if (changed) {
+                chunk.setChunkModified();
             }
         }
 

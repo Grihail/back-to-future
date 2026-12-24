@@ -146,12 +146,18 @@ public final class LegacyTable {
             if (agrees && !r.registryName.startsWith("minecraft:flowing_")) {
                 score += 1000;
             }
-            if (agrees && (score > bestScore || score == bestScore && r.meta < best.meta)) {
+            if (agrees && (score > bestScore || score == bestScore && before(r, best))) {
                 best = r;
                 bestScore = score;
             }
         }
         return best;
+    }
+
+    /** Of two rows that fit alike: the mod's own block before vanilla's lookalike (granite is not stone:1), then the lower meta. */
+    private static boolean before(Row r, Row best) {
+        boolean own = r.registryName.startsWith("futureold:");
+        return own == best.registryName.startsWith("futureold:") ? r.meta < best.meta : own;
     }
 
     /** Multiface blocks keep west and east in the block id, so pick the id from the state. */

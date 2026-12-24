@@ -15,6 +15,7 @@
 ### Fixed
 - The descriptions of the "A Throwaway Joke" and "Voluntary Exile" advancements are no longer cut off.
 - A shulker box's tooltip says how many more items are inside.
+- 26.4 worlds had plain stone instead of granite and polished andesite, and slabs instead of smooth stone and smooth sandstone.
 
 ### Removed
 - The `/elytraspeed` test command.
