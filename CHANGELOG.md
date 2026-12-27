@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- New chunks of 26.4 worlds with ExtendedHeight had light cut off at chunk borders.
+
 ## [1.1.3] - 2026-12-24
 
 ### Added

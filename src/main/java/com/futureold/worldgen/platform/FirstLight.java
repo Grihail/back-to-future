@@ -104,10 +104,10 @@ final class FirstLight {
                 int h = c.getHeightValue(x, z);
                 int around = Math.max(Math.max(height(light, x0 + x - 1, z0 + z), height(light, x0 + x + 1, z0 + z)),
                     Math.max(height(light, x0 + x, z0 + z - 1), height(light, x0 + x, z0 + z + 1)));
-                for (int y = h; y < Math.min(around, 256); y++) {
+                for (int y = h; y < Math.min(around, light.maxY + 1); y++) {
                     light.push(x0 + x, y, z0 + z);
                 }
-                for (int y = h - 1; y >= 0 && c.getSavedLightValue(EnumSkyBlock.Sky, x, y, z) > 1; y--) {
+                for (int y = h - 1; y >= light.minY && c.getSavedLightValue(EnumSkyBlock.Sky, x, y, z) > 1; y--) {
                     light.push(x0 + x, y, z0 + z);
                 }
             }

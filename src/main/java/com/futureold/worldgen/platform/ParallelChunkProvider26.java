@@ -18,7 +18,7 @@ final class ParallelChunkProvider26 extends ChunkProvider26 implements IParallel
     }
 
     @Override
-    boolean lightsItself() {
+    boolean makesItself() {
         return false;
     }
 
@@ -46,18 +46,8 @@ final class ParallelChunkProvider26 extends ChunkProvider26 implements IParallel
         section(ctx.cx(), ctx.cz(), ctx.sy() - (shift >> 4), ctx.writer()::set);
     }
 
-    /** Lights whole columns so side-open caves below y 63 get sky light. */
-    @Override
-    public boolean lightsWholeColumn() {
-        return true;
-    }
-
     @Override
     public void onChunkAssembled(World world, Chunk chunk) {
-        if (terrain.dimension() != Terrain26.Dimension.OVERWORLD) {
-// ExtendedHeight lights 0-255 like 1.7.10, so the Nether needs relight checks
-            chunk.resetRelightChecks();
-        }
         assembled(chunk);
     }
 

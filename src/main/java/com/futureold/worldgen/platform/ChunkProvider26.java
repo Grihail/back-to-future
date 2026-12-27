@@ -63,7 +63,7 @@ public class ChunkProvider26 implements IChunkProvider {
         this.shift = com.futureold.compat.Height.shift(world);
         this.terrain = new Terrain26(world.getSeed(), dimension, low);
         this.decorations = new Decorations26(terrain);
-        this.workers = lightsItself() ? new ChunkWorkers(world, this) : null;
+        this.workers = makesItself() ? new ChunkWorkers(world, this) : null;
         this.mapGens = ModdedMapGens.of(world, this, dimension);
     }
 
@@ -90,8 +90,8 @@ public class ChunkProvider26 implements IChunkProvider {
             && server.theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26 p ? p : null;
     }
 
-    /** The chunks are made and lit here ({@link ChunkWorkers}, {@link FirstLight}), not by ExtendedHeight. */
-    boolean lightsItself() {
+    /** The chunks are made ahead here ({@link ChunkWorkers}), not by ExtendedHeight. */
+    boolean makesItself() {
         return true;
     }
 
@@ -275,7 +275,7 @@ public class ChunkProvider26 implements IChunkProvider {
                     Entities26.spawn(world, chunk, mobs);
                 }
             }
-            if (!provider.toLight.isEmpty() && !provider.lightsItself()) {
+            if (!provider.toLight.isEmpty()) {
                 for (int dz = -1; dz <= 1; dz++) {
                     for (int dx = -1; dx <= 1; dx++) {
                         tryLight(provider, (net.minecraft.world.WorldServer) world, chunk.xPosition + dx, chunk.zPosition + dz);
@@ -317,6 +317,7 @@ public class ChunkProvider26 implements IChunkProvider {
             com.futureold.entity.spawn.NaturalSpawner26.spawnsForChunkGeneration(world, cx, cz);
         }
 
+        /** A chunk saved with its first light but not these blocks'; the others' are the first light's ({@link FirstLight}). */
         private static void tryLight(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {
             long k = key(cx, cz);
             if (!provider.toLight.containsKey(k)) {
@@ -329,6 +330,9 @@ public class ChunkProvider26 implements IChunkProvider {
                         return;
                     }
                 }
+            }
+            if (!world.getChunkFromChunkCoords(cx, cz).isLightPopulated) {
+                return;
             }
             Map<Integer, int[]> sections = provider.toLight.remove(k);
             if (sections == null) {
@@ -648,7 +652,7 @@ public class ChunkProvider26 implements IChunkProvider {
     /** The first light of a chunk made here (mixins/early/MixinChunkFirstLight26); false: 1.7.10's. */
     public static boolean firstLight(World world, Chunk chunk) {
         ChunkProvider26 provider = of(world);
-        return provider != null && provider.lightsItself() && provider.firstLight.light(chunk);
+        return provider != null && provider.firstLight.light(chunk);
     }
 
     private final FirstLight firstLight = new FirstLight(this);

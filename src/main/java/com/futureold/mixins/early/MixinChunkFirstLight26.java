@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.worldgen.platform.ChunkProvider26;
 
-/** The first light of the chunks 26.4's generator makes without ExtendedHeight (worldgen/platform/FirstLight). */
-@Mixin(Chunk.class)
+/** The first light of the chunks 26.4's generator makes (worldgen/platform/FirstLight), before ExtendedHeight's, which lights a chunk after its neighbour is sent. */
+@Mixin(value = Chunk.class, priority = 900)
 public abstract class MixinChunkFirstLight26 {
 
     @Shadow

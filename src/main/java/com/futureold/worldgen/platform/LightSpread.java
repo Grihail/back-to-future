@@ -13,7 +13,7 @@ final class LightSpread {
 
     private final World world;
     private final EnumSkyBlock kind;
-    private final int minY, maxY;
+    final int minY, maxY;
     private int[] queue = new int[3 * 1024];
     private int head, tail;
     private final Map<Long, Chunk> chunks = new HashMap<>();
